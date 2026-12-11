@@ -588,7 +588,13 @@ pub fn main(init: std.process.Init) !void {
         , .{ arg_list.items, clean_js });
 
         try cwd.writeFile(io, .{ .sub_path = "/tmp/zunder_headless.js", .data = runner_js });
-        const res = try std.process.run(alloc, io, .{ .argv = &.{ "osascript", "-l", "JavaScript", "/tmp/zunder_headless.js" } });
+        const builtin = @import("builtin");
+        const runner_argv: []const []const u8 = switch (builtin.os.tag) {
+            .macos => &.{ "osascript", "-l", "JavaScript", "/tmp/zunder_headless.js" },
+            .windows => &.{ "node", "/tmp/zunder_headless.js" },
+            else => &.{ "node", "/tmp/zunder_headless.js" },
+        };
+        const res = try std.process.run(alloc, io, .{ .argv = runner_argv });
         std.debug.print("{s}{s}", .{ res.stdout, res.stderr });
     } else if (std.mem.eql(u8, cmd, "run") or std.mem.eql(u8, cmd, "-r")) {
         const src = if (args.len > 2) args[2] else "app.zunder";

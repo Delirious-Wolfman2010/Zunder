@@ -1,4 +1,4 @@
-name: Maintain License Year
+name: Maintain License
 
 on:
   push:
@@ -17,18 +17,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Update copyright year in LICENSE and LICENSE.de_DE
+      - name: Update MIT copyright year in LICENSE and LICENSE.de_DE
         run: |
           YEAR=$(date +'%Y')
           for f in LICENSE LICENSE.de_DE; do
-            if [ "$YEAR" = "2026" ]; then
-              sed -i -E "s/Copyright \(c\) 2026(-[0-9]{4})? .*/Copyright (c) 2026 StriderTheLiar (Delirious-Wolfman2010)/" "$f"
-            else
-              sed -i -E "s/Copyright \(c\) 2026(-[0-9]{4})? .*/Copyright (c) 2026-$YEAR StriderTheLiar (Delirious-Wolfman2010)/" "$f"
-            fi
+            sed -i -E "s/Copyright \(c\) 2026(-[0-9]{4})? .*/Copyright (c) 2026-$YEAR StriderTheLiar (Delirious-Wolfman2010)/" "$f"
+            sed -i -E "s/Copyright \(c\) 2026-2026/Copyright (c) 2026/" "$f"
           done
       - name: Commit changes if updated
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@https://github.com"
-          git diff --quiet || (git add LICENSE LICENSE.de_DE && git commit -m "chore: update copyright year" && git push)
+          git config user.email "github-actions[bot]@https://github.com"
+          git diff --quiet || (git add LICENSE LICENSE.de_DE && git commit -m "chore: update MIT copyright year" && git push)

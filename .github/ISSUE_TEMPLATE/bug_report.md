@@ -1,6 +1,6 @@
 ---
 name: Bug Report
-about: Report a Zunder compiler, CLI, runtime, or Studio bug
+about: Report a Zunder compiler, CLI, or Zunder Studio bug
 title: "[Bug]: "
 labels: bug
 ---
@@ -18,5 +18,4 @@ What you expected Zunder to compile or render.
 
 ### Environment
 - Zunder Version: (run `zunder -v`)
-- Doctor Output: (run `zunder -d`)
-- OS: (e.g., macOS / Linux / Windows)
+- OS & Runtime: (e.g., macOS / Debian / Ubuntu / Windows)

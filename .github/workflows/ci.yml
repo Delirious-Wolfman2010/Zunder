@@ -7,27 +7,68 @@ on:
 
 jobs:
   build-and-test:
-    strategy:
-      matrix:
-        os: [ macos-latest, ubuntu-latest ]
+    name: Build & Test (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest, windows-latest]
+
     steps:
       - uses: actions/checkout@v4
 
-      - name: Set up Zig
-        uses: mlugg/setup-zig@v2
+      - name: Set up Zig 0.17.1
+        uses: mlugg/setup-zig@v1
         with:
           version: 0.17.1
 
-      - name: Build Zunder Compiler & Runtime
+      - name: Build Native Zunder Compiler (Unix)
+        if: runner.os != 'Windows'
         run: |
-          ./install.sh --rebuild
+          mkdir -p bin
+          zig build-exe src/main.zig -fllvm -ODebug --name zunder
+          mv zunder bin/zunder
+          chmod +x bin/zunder
 
-      - name: Syntax Check & Run Test Suite
+      - name: Build Native Zunder Compiler (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
         run: |
-          export PATH="$HOME/.local/bin:$PATH"
-          zunder -v
+          New-Item -ItemType Directory -Force -Path bin | Out-Null
+          zig build-exe src/main.zig -fllvm -ODebug --name zunder
+          Move-Item -Force zunder.exe bin/zunder.exe
+
+      - name: Run Full Zunder Test Suite & Syntax Audit
+        shell: bash
+        run: |
+          ./bin/zunder -v
+          ./bin/zunder -t
           for f in studio.zunder src/compiler.zndr src/lib/*.zunder examples/*.zunder examples/*.zndr; do
-            zunder -c "$f"
+            ./bin/zunder -c "$f"
           done
-          zunder -t
+
+      - name: Validate VS Code Extension JSON Files
+        shell: bash
+        run: |
+          python3 -m json.tool vscode-extension/package.json > /dev/null
+          python3 -m json.tool vscode-extension/syntaxes/zunder.tmLanguage.json > /dev/null
+          python3 -m json.tool vscode-extension/snippets/zunder.code-snippets.json > /dev/null
+          python3 -m json.tool vscode-extension/themes/zunder-dark.json > /dev/null
+
+  debian-compatibility:
+    name: Debian Bookworm Runtime Compatibility
+    runs-on: ubuntu-latest
+    container: debian:bookworm-slim
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify Debian CLI & Tarball Build
+        run: |
+          apt-get update -qq && apt-get install -y -qq curl xz-utils ca-certificates > /dev/null
+          curl -fsSL https://ziglang.org -o /tmp/zig.tar.xz
+          tar -xf /tmp/zig.tar.xz -C /usr/local
+          export PATH="/usr/local/zig-x86_64-linux-0.17.1:$PATH"
+          mkdir -p bin
+          zig build-exe src/main.zig -fllvm -ODebug --name zunder
+          mv zunder bin/zunder
+          ./bin/zunder -v
+          ./bin/zunder -t
