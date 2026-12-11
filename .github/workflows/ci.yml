@@ -15,10 +15,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Set up Zig 0.14.0
+      - name: Set up Zig (0.16+ / master)
         uses: mlugg/setup-zig@v1
         with:
-          version: 0.14.0
+          version: master
           use-cache: true
 
       - name: Build Native Zunder Compiler (Unix)
@@ -59,13 +59,16 @@ jobs:
     runs-on: ubuntu-latest
     container: debian:bookworm-slim
     steps:
+      - name: Install Debian Prerequisites
+        run: apt-get update -qq && apt-get install -y -qq curl xz-utils ca-certificates git > /dev/null
       - uses: actions/checkout@v4
-      - name: Verify Debian CLI & Tarball Build
+      - name: Set up Zig on Debian
+        uses: mlugg/setup-zig@v1
+        with:
+          version: master
+          use-cache: true
+      - name: Build & Verify Zunder on Debian Bookworm
         run: |
-          apt-get update -qq && apt-get install -y -qq curl xz-utils ca-certificates > /dev/null
-          curl -fsSL https://ziglang.org -o /tmp/zig.tar.xz
-          tar -xf /tmp/zig.tar.xz -C /usr/local
-          export PATH="/usr/local/zig-linux-x86_64-0.14.0:$PATH"
           mkdir -p bin
           zig build-exe src/main.zig -fllvm -ODebug --name zunder
           mv zunder bin/zunder
