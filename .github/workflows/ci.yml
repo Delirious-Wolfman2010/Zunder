@@ -2,25 +2,32 @@ name: Zunder CI
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [ main ]
   pull_request:
 
 jobs:
-  test-compiler:
-    runs-on: ubuntu-latest
+  build-and-test:
+    strategy:
+      matrix:
+        os: [ macos-latest, ubuntu-latest ]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
-      - name: Set up Python
-        uses: actions/setup-python@v5
+
+      - name: Set up Zig
+        uses: mlugg/setup-zig@v2
         with:
-          python-version: "3.11"
-      - name: Install Zunder CLI
+          version: 0.17.1
+
+      - name: Build Zunder Compiler & Runtime
         run: |
-          chmod +x bin/zunder
-          mkdir -p ~/.local/bin
-          ln -sf "$(pwd)/bin/zunder" ~/.local/bin/zunder
-      - name: Validate Compiler & Example Apps
+          ./install.sh --rebuild
+
+      - name: Syntax Check & Run Test Suite
         run: |
           export PATH="$HOME/.local/bin:$PATH"
-          python3 -m py_compile src/compiler.py
-          zunder test
+          zunder -v
+          for f in studio.zunder src/compiler.zndr src/lib/*.zunder examples/*.zunder examples/*.zndr; do
+            zunder -c "$f"
+          done
+          zunder -t

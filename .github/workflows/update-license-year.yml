@@ -1,9 +1,10 @@
-name: Maintain License
+name: Maintain License Year
 
 on:
   push:
     paths:
       - "LICENSE"
+      - "LICENSE.de_DE"
   schedule:
     - cron: "0 0 1 1 *"
   workflow_dispatch:
@@ -16,15 +17,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Fix links and update copyright year in LICENSE
+      - name: Update copyright year in LICENSE and LICENSE.de_DE
         run: |
           YEAR=$(date +'%Y')
-          sed -i -E 's|https?://(www\.)?apache\.org([[:space:]]*$)|http://www.apache.org/licenses/LICENSE-2.0|g' LICENSE
-          sed -i -E 's|https?://(www\.)?apache\.org/licenses/LICENSE-2\.0\.txt|http://www.apache.org/licenses/LICENSE-2.0|g' LICENSE
-          sed -i -E "s/Copyright (\[yyyy\]|[0-9]{4}(-[0-9]{4})?) .*/Copyright 2026-$YEAR StriderTheLiar (Delirious-Wolfman2010)/" LICENSE
-          sed -i -E "s/Copyright 2026-2026/Copyright 2026/" LICENSE
+          for f in LICENSE LICENSE.de_DE; do
+            if [ "$YEAR" = "2026" ]; then
+              sed -i -E "s/Copyright \(c\) 2026(-[0-9]{4})? .*/Copyright (c) 2026 StriderTheLiar (Delirious-Wolfman2010)/" "$f"
+            else
+              sed -i -E "s/Copyright \(c\) 2026(-[0-9]{4})? .*/Copyright (c) 2026-$YEAR StriderTheLiar (Delirious-Wolfman2010)/" "$f"
+            fi
+          done
       - name: Commit changes if updated
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@https://github.com"
-          git diff --quiet || (git add LICENSE && git commit -m "chore: fix license URLs and update copyright year" && git push)
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+          git diff --quiet || (git add LICENSE LICENSE.de_DE && git commit -m "chore: update copyright year" && git push)

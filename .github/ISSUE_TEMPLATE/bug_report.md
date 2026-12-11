@@ -1,6 +1,6 @@
 ---
 name: Bug Report
-about: Report a compiler, CLI, or Loom Studio bug
+about: Report a Zunder compiler, CLI, runtime, or Studio bug
 title: "[Bug]: "
 labels: bug
 ---
@@ -8,14 +8,15 @@ labels: bug
 ### Description
 A clear description of what happened.
 
-### Loom Code to Reproduce
-```loom
-// Paste your .loom snippet here
+### Zunder Code to Reproduce
+```zunder
+// Paste your .zunder or .zndr snippet here
 ```
 
 ### Expected Behavior
-What you expected Loom to compile or render.
+What you expected Zunder to compile or render.
 
 ### Environment
-- Loom Version: (run `loom version`)
-- OS & Browser: (e.g., macOS / Safari)
+- Zunder Version: (run `zunder -v`)
+- Doctor Output: (run `zunder -d`)
+- OS: (e.g., macOS / Linux / Windows)
