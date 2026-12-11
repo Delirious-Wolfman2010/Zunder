@@ -1,0 +1,51 @@
+# Changelog
+
+All notable changes across the **Zunder** alpha releases (`v1.0.0-alpha.1` through `v1.0.0-alpha.42`) are documented in this file.
+
+## `v1.0.0-alpha.42` — Universal Standard Commands & Full Repo Verification
+* **Top-5-Language Universal Commands:** Added `mod`, `pow`, `floor`, `ceil`, `break`, `continue`, `try ... catch ... end`, `sortList`, `reverseList`, `hasItem`, `toNum`, `toStr`, `typeOf`, `toLower`, `toUpper`, `replaceStr`, `contains`, `joinStr`, `parseJson`, and `toJson`.
+* **Changelog & Full File Audit:** Added `CHANGELOG.md` and `CHANGELOG.de_DE.md` and verified every `.zunder` and `.zndr` file across the repository.
+
+## `v1.0.0-alpha.41` — Unified Zunder Dark Theme
+* **Consistent Visual Identity:** Unified `src/style.css`, **Zunder Studio**, all showcase examples, and the self-hosted compiler template with the official **Zunder Dark** charcoal (`#141414`), elevated card (`#1f1f1f`), flame orange (`#f97316`), and amber gold (`#f59e0b`) theme from the VS Code extension.
+
+## `v1.0.0-alpha.40` — Zero-Zig End-User Install & Native File Dialogs
+* **Zero-Zig Installation:** Updated `install.sh` to install precompiled `bin/zunder` and `bin/zunder-runtime` binaries directly when present without requiring end users to install Zig.
+* **Zunder Studio Open & Save:** Added `openFileDialog` and `saveFileDialog` with native macOS file pickers (**Open File** / **Save File** in English and German).
+
+## `v1.0.0-alpha.39` — Headless Script Runner & Self-Hosted Compiler (`src/compiler.zndr`)
+* **Headless CLI Execution (`zunder runScript` / `-rS`):** Added native macOS JXA headless script execution so `.zndr` / `.zunder` tools run directly from Terminal without opening a GUI window.
+* **Self-Hosted Compiler:** Created `src/compiler.zndr`, a working Zunder compiler written in Zunder itself that compiles `.zndr` source files into standalone HTML.
+
+## `v1.0.0-alpha.38` — Self-Hosting Primitives (`str`, `fs`, `sys`, `dict`, `callOut`)
+* **String & Character Slicing (`use "str"`):** Added `charAt`, `slice`, `startsWith`, `indexOf`, `charCode`, `appendStr`, `splitStr`, and `trimStr`.
+* **Structured Data & Return Assignment:** Added `dict`, `setKey`, `getKey`, `hasKey`, and `callOut`.
+* **Filesystem & Process Bridge (`use "fs"`, `use "sys"`):** Added `readFile`, `writeFile`, `fileExists`, `getArgs`, `execCmd`, `printLine`, and `exitApp`, plus `examples/selfhost_compiler.zndr`.
+
+## `v1.0.0-alpha.37` — Project Scaffolding (`zunder new` / `-n`)
+* **Clean Project Creation:** Added `zunder new <projectName>` (`-n`) to scaffold a dedicated project folder with `app.zndr` and `.gitignore`.
+
+## `v1.0.0-alpha.35` – `v1.0.0-alpha.36` — Bilingual Localization (`en_US` & `de_DE`) & Topic Help
+* **Bilingual Toolchain:** Kept Zunder programming syntax universal while translating CLI help, compiler errors, `README.md` / `README.de_DE.md`, and `LICENSE` / `LICENSE.de_DE` into German (`--lang de_DE` / `LANG=de_DE`).
+* **Zunder Studio Live Locale Toggle:** Added a reactive **English / Deutsch** toggle button and dynamic editor placeholders (`Write Zunder code...` ↔ `Zunder-Code schreiben...`).
+* **Topic Help:** Restored `zunder help <command>` (`-h <topic>`) for CLI commands and language keywords.
+
+## `v1.0.0-alpha.33` – `v1.0.0-alpha.34` — Live Studio Preview, `.icns` Icon Bundling, & Calculator Showcase
+* **Native Zig Studio Bridge:** Added the local TCP HTTP compiler bridge (`127.0.0.1:8420`) with full `Content-Length` reads and `WKWebView` universal file access so **Run Side-by-Side** and **Open in New Window** compile live inside Zunder Studio.
+* **Custom App Icon Bundling:** Upgraded `zunder exportApp` (`-eA`) to automatically generate multi-resolution `.icns` icons from `src/assets/default-icon.png` or a custom PNG.
+* **2D/3D Expansion & Showcases:** Added `imageCanvas`, `scaleObj`, new `sfx` presets (`sfxJump`, `sfxPowerup`, `sfxWin`), and `examples/calculator.zndr`.
+
+## `v1.0.0-alpha.30` – `v1.0.0-alpha.32.1` — Native Zig Compiler & Multi-Window Architecture
+* **100% Native Zig Compiler (`src/main.zig` + `src/compiler.zig`):** Replaced the Python compiler with a zero-dependency native Zig compiler and CLI (`Zunder CLI` / `Zunder Compiler`).
+* **Non-Blocking Window Spawning:** Switched `run`, `examples`, `studio`, and `devBuild` to spawn detached background windows without locking the terminal.
+* **Language v2 Overhaul:** Standardized `camelCase` commands, `-cCR` shorthands, `"Did you mean...?"` command suggestions, and dual `.zunder` / `.zndr` extension support.
+
+## `v1.0.0-alpha.20` – `v1.0.0-alpha.29` — Zunder Studio, Standard Library, & VS Code Extension
+* **Zunder Studio (`studio.zunder`):** Built the native split-pane IDE with templates, clipboard actions, and live compilation.
+* **Standard Library Expansion:** Added 7 built-in modules (`ui`, `canvas`, `threeD`, `input`, `audio`, `net`, `math`) and 9 pure-Zunder libraries (`colors`, `physics`, `sfx`, `camera3D`, `convert`, `validate`, `mathPlus`, `easing`, `particles`).
+* **VS Code Extension:** Created the **Zunder Dark** theme, TextMate syntax grammar, and merged **Seti + Zunder Flame** file icon theme.
+
+## `v1.0.0-alpha.1` – `v1.0.0-alpha.19` — Core Language, Cocoa/WebKit Runtime, & 2D/3D Engine
+* **Language Foundation:** Designed Zunder's readable block syntax (`let`, `watch`, `if/else/end`, `repeat`, `while`, `each`, `fn/call/return`, `every`, `wait`).
+* **Native macOS Runtime (`src/runtime.swift`):** Built the lightweight Cocoa + `WKWebView` desktop window host with custom rounded Zunder flame app icons.
+* **2D Canvas, 3D WebGL, & Web Audio:** Added hardware-accelerated 2D canvas drawing, Three.js 3D scene primitives, keyboard/mouse input, and Web Audio synthesizer beeps.

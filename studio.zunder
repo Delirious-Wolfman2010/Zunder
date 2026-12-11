@@ -1,0 +1,134 @@
+use "ui"
+use "net"
+use "fs"
+
+title "Zunder Studio"
+
+let lang to "en_US"
+let currentFile to ""
+let lblOpen to "Open File"
+let lblSave to "Save File"
+let lblRun to "Run Side-by-Side"
+let lblPop to "Open in New Window"
+let lblCopy to "Copy"
+let lblPaste to "Paste"
+let lblClear to "Clear All"
+let lblTpl to "Templates:"
+let lblCalc to "Calculator"
+let lblPhys to "2D Physics"
+let lbl3D to "3D Orbit"
+let lblSynth to "BPM Synth"
+let lblLangBtn to "Deutsch"
+let phEditor to "Write Zunder code..."
+let statusText to "Ready"
+
+let code to "use \"ui\"\nuse \"audio\"\n\ntitle \"Zunder Calculator\"\nlet display to 0\nlet stored to 0\nlet op to \"\"\n\ncard\n    subheading \"Calculator\"\n    watch display\n    row\n        button \"7\"\n            mul display by 10\n            add display by 7\n        end\n        button \"8\"\n            mul display by 10\n            add display by 8\n        end\n        button \"9\"\n            mul display by 10\n            add display by 9\n        end\n        button \"+\"\n            let stored to display\n            let display to 0\n            let op to \"+\"\n        end\n    end\n    row\n        button \"4\"\n            mul display by 10\n            add display by 4\n        end\n        button \"5\"\n            mul display by 10\n            add display by 5\n        end\n        button \"6\"\n            mul display by 10\n            add display by 6\n        end\n        button \"-\"\n            let stored to display\n            let display to 0\n            let op to \"-\"\n        end\n    end\n    row\n        button \"1\"\n            mul display by 10\n            add display by 1\n        end\n        button \"2\"\n            mul display by 10\n            add display by 2\n        end\n        button \"3\"\n            mul display by 10\n            add display by 3\n        end\n        button \"*\"\n            let stored to display\n            let display to 0\n            let op to \"*\"\n        end\n    end\n    row\n        button \"C\"\n            let display to 0\n            let stored to 0\n            let op to \"\"\n        end\n        button \"0\"\n            mul display by 10\n        end\n        button \"=\"\n            if op is \"+\"\n                add stored by display\n                let display to stored\n            end\n            if op is \"-\"\n                sub stored by display\n                let display to stored\n            end\n            if op is \"*\"\n                mul stored by display\n                let display to stored\n            end\n            beep 784 0.06\n        end\n    end\nend"
+let previewHtml to ""
+
+fn applyLocale
+    if lang is "de_DE"
+        let lblOpen to "Datei öffnen"
+        let lblSave to "Datei speichern"
+        let lblRun to "Nebeneinander starten"
+        let lblPop to "In neuem Fenster"
+        let lblCopy to "Kopieren"
+        let lblPaste to "Einfügen"
+        let lblClear to "Alles löschen"
+        let lblTpl to "Vorlagen:"
+        let lblCalc to "Rechner"
+        let lblPhys to "2D-Physik"
+        let lbl3D to "3D-Orbit"
+        let lblSynth to "Ton-Synth"
+        let lblLangBtn to "English"
+        let phEditor to "Zunder-Code schreiben..."
+        let statusText to "Bereit"
+    else
+        let lblOpen to "Open File"
+        let lblSave to "Save File"
+        let lblRun to "Run Side-by-Side"
+        let lblPop to "Open in New Window"
+        let lblCopy to "Copy"
+        let lblPaste to "Paste"
+        let lblClear to "Clear All"
+        let lblTpl to "Templates:"
+        let lblCalc to "Calculator"
+        let lblPhys to "2D Physics"
+        let lbl3D to "3D Orbit"
+        let lblSynth to "BPM Synth"
+        let lblLangBtn to "Deutsch"
+        let phEditor to "Write Zunder code..."
+        let statusText to "Ready"
+    end
+end
+
+if zunderLang is "de_DE"
+    let lang to "de_DE"
+    call applyLocale
+end
+
+row
+    button lblOpen
+        openFileDialog code currentFile
+        compileZunder code previewHtml false
+        let statusText to currentFile
+    end
+    button lblSave
+        saveFileDialog code currentFile
+        let statusText to currentFile
+        notify lblSave
+    end
+    button lblRun
+        compileZunder code previewHtml false
+    end
+    button lblPop
+        compileZunder code previewHtml true
+    end
+    button lblCopy
+        copy code
+        notify lblCopy
+    end
+    button lblPaste
+        paste code
+    end
+    button lblClear
+        let code to ""
+        let previewHtml to ""
+        let currentFile to ""
+    end
+    button lblLangBtn
+        if lang is "en_US"
+            let lang to "de_DE"
+        else
+            let lang to "en_US"
+        end
+        call applyLocale
+    end
+end
+
+row
+    watch lblTpl
+    button lblCalc
+        let code to "use \"ui\"\nuse \"audio\"\n\ntitle \"Zunder Calculator\"\nlet display to 0\nlet stored to 0\nlet op to \"\"\n\ncard\n    subheading \"Calculator\"\n    watch display\n    row\n        button \"7\"\n            mul display by 10\n            add display by 7\n        end\n        button \"8\"\n            mul display by 10\n            add display by 8\n        end\n        button \"9\"\n            mul display by 10\n            add display by 9\n        end\n        button \"+\"\n            let stored to display\n            let display to 0\n            let op to \"+\"\n        end\n    end\n    row\n        button \"4\"\n            mul display by 10\n            add display by 4\n        end\n        button \"5\"\n            mul display by 10\n            add display by 5\n        end\n        button \"6\"\n            mul display by 10\n            add display by 6\n        end\n        button \"-\"\n            let stored to display\n            let display to 0\n            let op to \"-\"\n        end\n    end\n    row\n        button \"1\"\n            mul display by 10\n            add display by 1\n        end\n        button \"2\"\n            mul display by 10\n            add display by 2\n        end\n        button \"3\"\n            mul display by 10\n            add display by 3\n        end\n        button \"*\"\n            let stored to display\n            let display to 0\n            let op to \"*\"\n        end\n    end\n    row\n        button \"C\"\n            let display to 0\n            let stored to 0\n            let op to \"\"\n        end\n        button \"0\"\n            mul display by 10\n        end\n        button \"=\"\n            if op is \"+\"\n                add stored by display\n                let display to stored\n            end\n            if op is \"-\"\n                sub stored by display\n                let display to stored\n            end\n            if op is \"*\"\n                mul stored by display\n                let display to stored\n            end\n            beep 784 0.06\n        end\n    end\nend"
+        compileZunder code previewHtml false
+    end
+    button lblPhys
+        let code to "use \"ui\"\nuse \"canvas\"\nuse \"input\"\nuse \"colors\"\n\ntitle \"2D Gravity Bounce\"\ncanvas box 340 280\nlet y to 40\nlet vy to 0\n\nevery 0.016\n    add vy by 0.6\n    add y by vy\n    if y > 250\n        let y to 250\n        mul vy by -0.85\n    end\n    clearCanvas box\n    rect box 0 0 340 280 \"#0d0d0d\"\n    circle box 170 y 20 colorOrange\nend"
+        compileZunder code previewHtml false
+    end
+    button lbl3D
+        let code to "use \"threeD\"\nuse \"input\"\nuse \"colors\"\n\nfullScene\nfloor \"g\" 18 18 \"#1f1f1f\"\ncube \"sun\" 0 1 0 1.6 colorOrange\nsphere \"moon\" 3.5 1 0 0.5 colorSky\npointLight \"glow\" 0 3 0 3 colorOrange\n\nevery 0.016\n    rotateObj \"sun\" 0.01 0.02 0\nend"
+        compileZunder code previewHtml false
+    end
+    button lblSynth
+        let code to "use \"ui\"\nuse \"audio\"\nuse \"input\"\n\ntitle \"Synth\"\nlet note to 440\n\ncard\n    subheading \"Tone Generator\"\n    slider note 110 880\n    watch note\n    row\n        button \"Pulse\"\n            beep note 0.2\n        end\n        button \"Chord\"\n            beep 440 0.25\n            beep 554 0.25\n            beep 659 0.25\n        end\n    end\nend"
+        compileZunder code previewHtml false
+    end
+end
+
+row
+    editor code 22 phEditor
+    frame preview previewHtml
+end
+
+watch statusText
+compileZunder code previewHtml false

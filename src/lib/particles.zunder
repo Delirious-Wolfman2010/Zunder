@@ -1,0 +1,15 @@
+use "canvas"
+use "math"
+
+fn burst canvasName cx cy count radius col
+    repeat count
+        let _ox = 0
+        let _oy = 0
+        let _neg = 0 - radius
+        random _ox _neg radius
+        random _oy _neg radius
+        let _px = cx + _ox
+        let _py = cy + _oy
+        circle canvasName _px _py 3 col
+    end
+end

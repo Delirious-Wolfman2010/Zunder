@@ -1,0 +1,13 @@
+use "threeD"
+use "math"
+
+fn orbitCamera3D angleRad radius height
+    let _sx = 0
+    let _sz = 0
+    sin _sx angleRad
+    cos _sz angleRad
+    mul _sx radius
+    mul _sz radius
+    setCamera _sx height _sz
+    lookAt 0 0 0
+end

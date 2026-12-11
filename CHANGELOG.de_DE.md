@@ -1,0 +1,30 @@
+# Änderungsprotokoll (Changelog)
+
+Alle wichtigen Änderungen der **Zunder** Alpha-Versionen (`v1.0.0-alpha.1` bis `v1.0.0-alpha.42`) sind hier dokumentiert.
+
+## `v1.0.0-alpha.42` — Universelle Standardbefehle & Vollständige Dateiprüfung
+* **Universelle Befehle der Top-5-Programmiersprachen:** `mod`, `pow`, `floor`, `ceil`, `break`, `continue`, `try ... catch ... end`, `sortList`, `reverseList`, `hasItem`, `toNum`, `toStr`, `typeOf`, `toLower`, `toUpper`, `replaceStr`, `contains`, `joinStr`, `parseJson` und `toJson` hinzugefügt.
+* **Änderungsprotokoll & Datei-Audit:** `CHANGELOG.md` und `CHANGELOG.de_DE.md` erstellt und alle `.zunder`- sowie `.zndr`-Dateien im gesamten Repository geprüft.
+
+## `v1.0.0-alpha.41` — Einheitliches Zunder-Dark-Design
+* **Einheitliche Optik:** `src/style.css`, **Zunder Studio**, alle Beispielprogramme und den selbstgehosteten Compiler auf das offizielle **Zunder Dark**-Farbschema (`#141414`, `#1f1f1f`, `#f97316`, `#f59e0b`) abgestimmt.
+
+## `v1.0.0-alpha.40` — Installation ohne Zig & Native Dateidialoge
+* **Endanwender-Installation ohne Zig:** `install.sh` nutzt vorkompilierte `bin/zunder`- und `bin/zunder-runtime`-Dateien direkt, ohne dass Zig installiert sein muss.
+* **Datei öffnen & speichern in Zunder Studio:** `openFileDialog` und `saveFileDialog` mit nativen macOS-Dateidialogen integriert.
+
+## `v1.0.0-alpha.39` — Headless-Skriptausführung & Selbstgehosteter Compiler (`src/compiler.zndr`)
+* **Terminal-Ausführung (`zunder runScript` / `-rS`):** Führt `.zndr`- und `.zunder`-Skripte direkt im Terminal ohne Fenster aus.
+* **Selbstgehosteter Compiler:** `src/compiler.zndr` kompiliert Zunder-Programme direkt in Zunder selbst.
+
+## `v1.0.0-alpha.38` — Grundlagen für Self-Hosting (`str`, `fs`, `sys`, `dict`, `callOut`)
+* **Zeichenketten (`use "str"`):** `charAt`, `slice`, `startsWith`, `indexOf`, `charCode`, `appendStr`, `splitStr`, `trimStr`.
+* **Wörterbücher & Rückgabewerte:** `dict`, `setKey`, `getKey`, `hasKey` und `callOut`.
+* **Dateisystem & System (`use "fs"`, `use "sys"`):** `readFile`, `writeFile`, `fileExists`, `getArgs`, `execCmd`, `printLine`, `exitApp`.
+
+## `v1.0.0-alpha.30` – `v1.0.0-alpha.37` — Nativer Zig-Compiler, Zweisprachigkeit (`en_US` & `de_DE`) & Studio-Live-Vorschau
+* **Nativer Zunder Compiler & CLI:** Vollständig nativer Zig-Compiler (`src/main.zig` + `src/compiler.zig`) mit `.icns`-App-Export (`exportApp`), Projekt-Generator (`new`) und Live-Vorschau in Zunder Studio.
+* **Zweisprachige Oberfläche & Dokumentation:** Lokalisierte CLI-Hilfe, Fehlermeldungen, `README.de_DE.md`, `LICENSE.de_DE` und Live-Sprachumschalter in Zunder Studio.
+
+## `v1.0.0-alpha.1` – `v1.0.0-alpha.29` — Kernsprache, macOS-Runtime, 2D/3D-Engine & VS Code Erweiterung
+* **Kernsprache & Runtime:** Entwicklung der Zunder-Syntax, der nativen Cocoa/WebKit-Laufzeitumgebung (`src/runtime.swift`), 16 Standardbibliotheken und der VS Code Erweiterung.

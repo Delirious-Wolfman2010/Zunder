@@ -1,0 +1,63 @@
+# Zunder Programming Language (`v1.0.0-alpha.42`)
+
+> **Sprache / Language:** [English (`en_US`)](README.md) · [Deutsch (`de_DE`)](README.de_DE.md)
+
+**Zunder** (*"tinder"* in German) is a fast, readable programming language for building desktop UI apps, 2D canvas games, and 3D WebGL scenes—powered by the native **Zunder Compiler**. Supports both `.zunder` and `.zndr` source files.
+
+## Installation
+```bash
+./install.sh
+```
+
+## CLI Commands (`zunder`)
+
+| Command | Shorthand | Description |
+| :--- | :--- | :--- |
+| `zunder new <name>` | `-n` | Create a new Zunder project folder with `app.zndr` |
+| `zunder run [file]` | `-r` | Compile and launch in a native desktop window |
+| `zunder runScript <file>` | `-rS` | Run a `.zndr`/`.zunder` script headlessly in Terminal |
+| `zunder build [file]` | `-b` | Compile to `index.html` |
+| `zunder bundle <file> [out]` | `-B` | Export a standalone single-file HTML bundle |
+| `zunder exportApp <file> [Name]` | `-eA` | Build a native desktop executable with custom icon |
+| `zunder studio` | `-s` | Launch native Zunder Studio with live preview |
+| `zunder examples [name]` | `-e` | List or run built-in example apps |
+| `zunder libs` | `-l` | List all built-in and standard library modules |
+| `zunder check [file]` | `-c` | Validate syntax without writing HTML |
+| `zunder test` | `-t` | Run automated tests across all libraries & examples |
+| `zunder doctor` | `-d` | Verify compiler, runtime, and VS Code health |
+| `zunder update` | `-u` | Pull updates and rebuild Zunder CLI & extension |
+| `zunder devBuild` | `-dB` | Run update, test suite, and launch Zunder Studio |
+| `zunder clean` | `-C` | Remove generated HTML files |
+| `zunder version` | `-v` | Print installed Zunder version |
+| `zunder help [--lang de_DE]` | `-h` | Show CLI help (`en_US` or `de_DE`) |
+
+## Core Language Commands (Always Available)
+* **Imports & Metadata:** `use "lib"`, `title "Title"`, `icon "logo.png"`
+* **Variables & Reactive UI:** `let x = 10` (or `let x to 10`), `watch x`
+* **Math:** `add x 5`, `sub x 2`, `mul x 3`, `div x 2`, `mod x 2`, `pow x 3`, `floor x`, `ceil x`, `round x`
+* **Lists:** `list items`, `push items val`, `get out items idx`, `remove items idx`, `len out items`, `clearList items`, `sortList items`, `reverseList items`, `hasItem out items val`, `dict d`, `setKey d k v`, `getKey out d k`, `hasKey out d k`
+* **Control Flow & Functions:** `if cond ... else ... end`, `repeat n ... end`, `while cond ... end`, `each item in list ... end`, `break`, `continue`, `try ... catch ... end`, `fn name arg1 arg2 ... end`, `call name 1 2`, `callOut out fn 1 2`, `return val`, `toNum`, `toStr`, `typeOf`
+
+## Standard Libraries (`use "..."`)
+
+| Library | Type | Commands & Constants Included |
+| :--- | :--- | :--- |
+| `ui` | Built-in | `heading`, `subheading`, `text`, `box`, `card`, `row`, `hud`, `page`, `navLink`, `goTo`, `button`, `input`, `editor`, `frame`, `slider`, `select`, `checkbox`, `image`, `link`, `color`, `bg`, `cursor`, `clear` |
+| `canvas` | Built-in | `canvas`, `rect`, `circle`, `imageCanvas`, `line`, `poly`, `clearCanvas` |
+| `threeD` | Built-in | `scene`, `fullScene`, `cube`, `sphere`, `floor`, `pointLight`, `setPos`, `moveObj`, `rotateObj`, `scaleObj`, `checkHit3D`, `setCamera`, `lookAt`, `removeObj` |
+| `input` | Built-in | `onKeyDown`, `onKeyUp`, `isKeyDown`, `onClick`, `onMove`, `onCanvasClick`, `onCanvasMove`, `every`, `wait` |
+| `audio` | Built-in | `beep` |
+| `net` | Built-in | `save`, `load`, `fetchJson`, `parseJson`, `toJson`, `copy`, `paste`, `compileZunder`, `openUrl`, `notify`, `time` |
+| `str` | Built-in | `charAt`, `slice`, `startsWith`, `indexOf`, `charCode`, `appendStr`, `splitStr`, `trimStr`, `toLower`, `toUpper`, `replaceStr`, `contains`, `joinStr` |
+| `fs` | Built-in | `readFile`, `writeFile`, `fileExists`, `openFileDialog`, `saveFileDialog` |
+| `sys` | Built-in | `getArgs`, `execCmd`, `printLine`, `exitApp` |
+| `math` | Built-in | `random`, `min`, `max`, `abs`, `sqrt`, `sin`, `cos`, `tan`, `atan2` |
+| `colors` | Zunder Lib | `colorSky`, `colorEmerald`, `colorRose`, `colorAmber`, `colorViolet`, `colorSlate`, `colorGold`, `colorOrange` |
+| `physics` | Zunder Lib | `checkBoxHit`, `checkCircleHit`, `keepInBounds` |
+| `sfx` | Zunder Lib | `sfxCoin`, `sfxHit`, `sfxJump`, `sfxPowerup`, `sfxWin` |
+| `camera3D` | Zunder Lib | `orbitCamera3D` |
+| `convert` | Zunder Lib | `cToF`, `fToC` |
+| `validate` | Zunder Lib | `hasMinLength` |
+| `mathPlus` | Zunder Lib | `clampNum`, `lerpNum` |
+| `easing` | Zunder Lib | `easeInQuad`, `easeOutQuad` |
+| `particles` | Zunder Lib | `burst` |

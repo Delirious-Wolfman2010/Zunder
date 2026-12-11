@@ -1,0 +1,26 @@
+use "math"
+
+fn checkBoxHit hitVar x1 y1 w1 h1 x2 y2 w2 h2
+    let hitVar = false
+    if x1 < x2 + w2 and x1 + w1 > x2 and y1 < y2 + h2 and y1 + h1 > y2
+        let hitVar = true
+    end
+end
+
+fn checkCircleHit hitVar x1 y1 r1 x2 y2 r2
+    let _dx = x2 - x1
+    let _dy = y2 - y1
+    let _distSq = (_dx * _dx) + (_dy * _dy)
+    let _radSum = r1 + r2
+    let _radSq = _radSum * _radSum
+    if _distSq <= _radSq
+        let hitVar = true
+    else
+        let hitVar = false
+    end
+end
+
+fn keepInBounds posVar minVal maxVal
+    max posVar posVar minVal
+    min posVar posVar maxVal
+end

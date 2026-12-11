@@ -1,0 +1,78 @@
+{
+  "name": "Zunder Dark",
+  "type": "dark",
+  "colors": {
+    "editor.background": "#141414",
+    "editor.foreground": "#f3f4f6",
+    "editorCursor.foreground": "#ff6b00",
+    "editor.lineHighlightBackground": "#1f1f1f",
+    "editor.selectionBackground": "#ff6b0038",
+    "activityBar.background": "#141414",
+    "activityBar.foreground": "#ff6b00",
+    "activityBar.border": "#262626",
+    "sideBar.background": "#141414",
+    "sideBar.foreground": "#d4d4d4",
+    "sideBar.border": "#262626",
+    "statusBar.background": "#141414",
+    "statusBar.foreground": "#facc15",
+    "statusBar.border": "#262626",
+    "titleBar.activeBackground": "#141414",
+    "titleBar.activeForeground": "#ff6b00",
+    "tab.activeBackground": "#141414",
+    "tab.inactiveBackground": "#141414",
+    "tab.activeBorderTop": "#ff6b00",
+    "panel.background": "#141414",
+    "panel.border": "#262626",
+    "terminal.background": "#141414"
+  },
+  "tokenColors": [
+    {
+      "scope": ["comment", "comment.line.double-slash.zunder"],
+      "settings": { "foreground": "#737373", "fontStyle": "italic" }
+    },
+    {
+      "scope": ["string", "string.quoted.double.zunder"],
+      "settings": { "foreground": "#fde68a" }
+    },
+    {
+      "scope": ["constant.numeric", "constant.numeric.zunder", "constant.language", "constant.language.zunder"],
+      "settings": { "foreground": "#4ade80" }
+    },
+    {
+      "scope": ["keyword.control", "keyword.control.zunder"],
+      "settings": { "foreground": "#ff6b00", "fontStyle": "bold" }
+    },
+    {
+      "scope": ["keyword.operator.word.zunder", "keyword.operator.symbol.zunder"],
+      "settings": { "foreground": "#f43f5e", "fontStyle": "bold" }
+    },
+    {
+      "scope": ["support.function.ui.zunder"],
+      "settings": { "foreground": "#facc15" }
+    },
+    {
+      "scope": ["support.function.graphics.zunder"],
+      "settings": { "foreground": "#d946ef" }
+    },
+    {
+      "scope": ["support.function.data.zunder"],
+      "settings": { "foreground": "#818cf8" }
+    },
+    {
+      "scope": ["support.function.math.zunder"],
+      "settings": { "foreground": "#f472b6" }
+    },
+    {
+      "scope": ["support.function.system.zunder"],
+      "settings": { "foreground": "#2dd4bf" }
+    },
+    {
+      "scope": ["entity.name.function.zunder"],
+      "settings": { "foreground": "#38bdf8", "fontStyle": "bold" }
+    },
+    {
+      "scope": ["variable.other.zunder"],
+      "settings": { "foreground": "#e0f2fe" }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+index.html
+dist.html
+*.app/
+*.o
+.zig-cache/
+zig-out/
+__pycache__/
+*.pyc
+.DS_Store
+vscode-extension/*.vsix

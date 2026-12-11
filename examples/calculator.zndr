@@ -1,0 +1,119 @@
+use "ui"
+use "audio"
+
+title "Zunder Calculator"
+
+let display to 0
+let stored to 0
+let op to ""
+
+card
+    heading "Zunder Calculator"
+    watch display
+    row
+        button "7"
+            mul display by 10
+            add display by 7
+            beep 520 0.03
+        end
+        button "8"
+            mul display by 10
+            add display by 8
+            beep 540 0.03
+        end
+        button "9"
+            mul display by 10
+            add display by 9
+            beep 560 0.03
+        end
+        button "+"
+            let stored to display
+            let display to 0
+            let op to "+"
+            beep 660 0.04
+        end
+    end
+    row
+        button "4"
+            mul display by 10
+            add display by 4
+            beep 460 0.03
+        end
+        button "5"
+            mul display by 10
+            add display by 5
+            beep 480 0.03
+        end
+        button "6"
+            mul display by 10
+            add display by 6
+            beep 500 0.03
+        end
+        button "-"
+            let stored to display
+            let display to 0
+            let op to "-"
+            beep 660 0.04
+        end
+    end
+    row
+        button "1"
+            mul display by 10
+            add display by 1
+            beep 400 0.03
+        end
+        button "2"
+            mul display by 10
+            add display by 2
+            beep 420 0.03
+        end
+        button "3"
+            mul display by 10
+            add display by 3
+            beep 440 0.03
+        end
+        button "*"
+            let stored to display
+            let display to 0
+            let op to "*"
+            beep 660 0.04
+        end
+    end
+    row
+        button "C"
+            let display to 0
+            let stored to 0
+            let op to ""
+            beep 300 0.05
+        end
+        button "0"
+            mul display by 10
+            beep 380 0.03
+        end
+        button "="
+            if op is "+"
+                add stored by display
+                let display to stored
+            end
+            if op is "-"
+                sub stored by display
+                let display to stored
+            end
+            if op is "*"
+                mul stored by display
+                let display to stored
+            end
+            if op is "/" and display isNot 0
+                div stored by display
+                let display to stored
+            end
+            beep 880 0.08
+        end
+        button "/"
+            let stored to display
+            let display to 0
+            let op to "/"
+            beep 660 0.04
+        end
+    end
+end

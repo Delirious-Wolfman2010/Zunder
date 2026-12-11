@@ -1,0 +1,132 @@
+{
+  "Zunder UI App": {
+    "prefix": "zapp",
+    "body": [
+      "use \"ui\"",
+      "use \"audio\"",
+      "",
+      "title \"${1:Zunder App}\"",
+      "let ${2:count} to 0",
+      "",
+      "card",
+      "    heading \"${1:Zunder App}\"",
+      "    watch ${2:count}",
+      "    row",
+      "        button \"${3:+1}\"",
+      "            add ${2:count} by 1",
+      "            beep 523 0.05",
+      "        end",
+      "    end",
+      "end"
+    ],
+    "description": "Scaffold a complete Zunder UI application"
+  },
+  "Zunder 2D Canvas Game": {
+    "prefix": "zcanvas",
+    "body": [
+      "use \"ui\"",
+      "use \"canvas\"",
+      "use \"input\"",
+      "use \"colors\"",
+      "",
+      "title \"${1:2D Game}\"",
+      "canvas ${2:screen} ${3:480} ${4:360}",
+      "let x to 240",
+      "let y to 180",
+      "",
+      "every 0.016",
+      "    clearCanvas ${2:screen}",
+      "    rect ${2:screen} 0 0 ${3:480} ${4:360} \"#141414\"",
+      "    circle ${2:screen} x y 18 colorOrange",
+      "end"
+    ],
+    "description": "Scaffold a 60 FPS 2D Canvas game loop"
+  },
+  "Zunder 3D Scene": {
+    "prefix": "z3d",
+    "body": [
+      "use \"threeD\"",
+      "use \"input\"",
+      "use \"colors\"",
+      "",
+      "fullScene",
+      "floor \"ground\" 20 20 \"#1f1f1f\"",
+      "cube \"${1:player}\" 0 1 0 1.5 colorOrange",
+      "pointLight \"glow\" 0 4 2 2.5 colorGold",
+      "",
+      "every 0.016",
+      "    rotateObj \"${1:player}\" 0.01 0.02 0",
+      "end"
+    ],
+    "description": "Scaffold a 3D WebGL scene with lighting and rotation"
+  },
+  "Zunder Headless CLI Script": {
+    "prefix": "zcli",
+    "body": [
+      "use \"str\"",
+      "use \"fs\"",
+      "use \"sys\"",
+      "",
+      "list args",
+      "getArgs args",
+      "printLine \"Running Zunder CLI script...\""
+    ],
+    "description": "Scaffold a headless terminal script (zunder -rS)"
+  },
+  "Button Block": {
+    "prefix": "button",
+    "body": [
+      "button \"${1:Click Me}\"",
+      "    $0",
+      "end"
+    ],
+    "description": "Create an interactive UI button"
+  },
+  "If / Else Block": {
+    "prefix": "if",
+    "body": [
+      "if ${1:x} is ${2:0}",
+      "    $0",
+      "end"
+    ],
+    "description": "Conditional if block"
+  },
+  "Try / Catch Block": {
+    "prefix": "try",
+    "body": [
+      "try",
+      "    $1",
+      "catch",
+      "    $0",
+      "end"
+    ],
+    "description": "Safe try/catch error handling block"
+  },
+  "Each Loop": {
+    "prefix": "each",
+    "body": [
+      "each ${1:item} in ${2:items}",
+      "    $0",
+      "end"
+    ],
+    "description": "Iterate over every item in a list"
+  },
+  "Function Definition": {
+    "prefix": "fn",
+    "body": [
+      "fn ${1:myFunc} ${2:arg1}",
+      "    $0",
+      "    return ${2:arg1}",
+      "end"
+    ],
+    "description": "Define a reusable function"
+  },
+  "Dictionary Setup": {
+    "prefix": "dict",
+    "body": [
+      "dict ${1:data}",
+      "setKey ${1:data} \"${2:key}\" ${3:\"value\"}"
+    ],
+    "description": "Create a key-value dictionary"
+  }
+}

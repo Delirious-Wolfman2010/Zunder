@@ -1,0 +1,26 @@
+name: Zunder CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+
+jobs:
+  test-compiler:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Zunder CLI
+        run: |
+          chmod +x bin/zunder
+          mkdir -p ~/.local/bin
+          ln -sf "$(pwd)/bin/zunder" ~/.local/bin/zunder
+      - name: Validate Compiler & Example Apps
+        run: |
+          export PATH="$HOME/.local/bin:$PATH"
+          python3 -m py_compile src/compiler.py
+          zunder test

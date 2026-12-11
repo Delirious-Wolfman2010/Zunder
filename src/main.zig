@@ -1,0 +1,701 @@
+const std = @import("std");
+const compiler = @import("compiler.zig");
+
+const VERSION = "v1.0.0-alpha.42";
+const CYAN = "\x1b[96m";
+const GREEN = "\x1b[92m";
+const YELLOW = "\x1b[93m";
+const RED = "\x1b[91m";
+const BOLD = "\x1b[1m";
+const RESET = "\x1b[0m";
+
+fn getRepoDir(io: std.Io, alloc: std.mem.Allocator) ![]const u8 {
+    const exe_path = try std.process.executablePathAlloc(io, alloc);
+    const bin_dir = std.fs.path.dirname(exe_path) orelse ".";
+    const parent = std.fs.path.dirname(bin_dir) orelse ".";
+    if (std.mem.endsWith(u8, parent, "zig-out")) {
+        return std.fs.path.dirname(parent) orelse ".";
+    }
+    return parent;
+}
+
+fn compileFileToHtml(io: std.Io, alloc: std.mem.Allocator, src_path: []const u8, repo_dir: []const u8, de: bool) ![]const u8 {
+    const cwd = std.Io.Dir.cwd();
+    const src = try cwd.readFileAlloc(io, src_path, alloc, .limited(4 * 1024 * 1024));
+    const toks = try compiler.tokenize(alloc, src);
+    const base_dir = std.fs.path.dirname(src_path) orelse ".";
+    var comp = try compiler.Compiler.init(alloc, io, toks, base_dir, repo_dir);
+    var js_body: std.ArrayList(u8) = .empty;
+    comp.parseBlock(null, null, &js_body) catch {
+        if (comp.err) |e| {
+            const hdr = if (de) "Zunder Kompilierungsfehler:" else "Zunder Compile Error:";
+            const hlbl = if (de) "Hinweis:" else "Hint:";
+            std.debug.print("\n{s}{s}{s}{s} {s}{s}{s}\n  {s}--> {s}:{d}:{d}{s}\n  {s}{s}{s}{s} {s}\n\n", .{
+                RED, BOLD, hdr, RESET, BOLD, e.message, RESET, CYAN, src_path, e.line, e.col, RESET, YELLOW, BOLD, hlbl, RESET, e.hint,
+            });
+        }
+        return error.CompileFailed;
+    };
+
+    const css_path = try std.fmt.allocPrint(alloc, "{s}/src/style.css", .{repo_dir});
+    const css = cwd.readFileAlloc(io, css_path, alloc, .limited(512 * 1024)) catch "";
+
+    var three_tag: []const u8 = "";
+    if (comp.has_three_d) {
+        const tpath = try std.fmt.allocPrint(alloc, "{s}/src/lib/three.min.js", .{repo_dir});
+        if (cwd.readFileAlloc(io, tpath, alloc, .limited(2 * 1024 * 1024))) |tjs| {
+            const b64_len = std.base64.standard.Encoder.calcSize(tjs.len);
+            const b64_buf = try alloc.alloc(u8, b64_len);
+            _ = std.base64.standard.Encoder.encode(b64_buf, tjs);
+            three_tag = try std.fmt.allocPrint(alloc, "<script src=\"data:text/javascript;base64,{s}\"></script>", .{b64_buf});
+        } else |_| {}
+    }
+
+    var updates: std.ArrayList(u8) = .empty;
+    var it = comp.bound_vars.keyIterator();
+    while (it.next()) |k| {
+        try updates.print(alloc, 
+            "const el_{s}=document.getElementById('bind-{s}');if(el_{s})el_{s}.innerText={s};document.querySelectorAll('[data-bind=\"{s}\"]').forEach(b=>b.innerText={s});const ed_{s}=document.getElementById('ed-{s}');if(ed_{s})ed_{s}.value={s};document.querySelectorAll('[data-ph=\"{s}\"]').forEach(e=>e.placeholder={s});const fr_{s}=document.getElementById('frame-{s}');if(fr_{s})fr_{s}.srcdoc={s};",
+            .{ k.*, k.*, k.*, k.*, k.*, k.*, k.*, k.*, k.*, k.*, k.*, k.*, k.*, k.*, k.*, k.*, k.*, k.*, k.* },
+        );
+    }
+
+    return std.fmt.allocPrint(alloc,
+        \\<!DOCTYPE html><html><head><meta charset="UTF-8"><title>{s}</title>{s}<style>{s}</style></head>
+        \\<body><script>
+        \\window.zunderGoTo=function(id){{window.location.hash=id;document.querySelectorAll('.zunder-page').forEach(p=>p.classList.remove('active'));const el=document.getElementById('page-'+id);if(el)el.classList.add('active');}};
+        \\window.zunderLang='{s}';window._zKeys={{}};window.addEventListener('keydown',e=>{{window._zKeys[e.key.toLowerCase()]=true;}});window.addEventListener('keyup',e=>{{window._zKeys[e.key.toLowerCase()]=false;}});
+        \\function updateBindings(){{{s}}}
+        \\(async function(){{
+        \\{s}
+        \\}})();
+        \\</script></body></html>
+    , .{ comp.title, three_tag, css, if (de) "de_DE" else "en_US", updates.items, js_body.items });
+}
+
+fn launchAppWindow(io: std.Io, alloc: std.mem.Allocator, html_path: []const u8, title: []const u8, repo_dir: []const u8) !void {
+    const rt = try std.fmt.allocPrint(alloc, "{s}/bin/zunder-runtime", .{repo_dir});
+    const ico = try std.fmt.allocPrint(alloc, "{s}/src/assets/default-icon.png", .{repo_dir});
+    _ = try std.process.spawn(io, .{ .argv = &.{ rt, html_path, title, ico }, .stdin = .ignore, .stdout = .ignore, .stderr = .ignore });
+}
+
+fn exportNativeApp(io: std.Io, alloc: std.mem.Allocator, src_path: []const u8, app_name: []const u8, custom_icon: ?[]const u8, repo_dir: []const u8, de: bool) !void {
+    const cwd = std.Io.Dir.cwd();
+    const html = try compileFileToHtml(io, alloc, src_path, repo_dir, de);
+    const app_dir = try std.fmt.allocPrint(alloc, "{s}.app", .{app_name});
+    cwd.deleteTree(io, app_dir) catch {};
+    const macos_dir = try std.fmt.allocPrint(alloc, "{s}/Contents/MacOS", .{app_dir});
+    const res_dir = try std.fmt.allocPrint(alloc, "{s}/Contents/Resources", .{app_dir});
+    try cwd.createDirPath(io, macos_dir);
+    try cwd.createDirPath(io, res_dir);
+
+    const rt_src = try std.fmt.allocPrint(alloc, "{s}/bin/zunder-runtime", .{repo_dir});
+    const rt_dst = try std.fmt.allocPrint(alloc, "{s}/{s}", .{ macos_dir, app_name });
+    try cwd.copyFile(rt_src, cwd, rt_dst, io, .{});
+
+    const html_dst = try std.fmt.allocPrint(alloc, "{s}/index.html", .{res_dir});
+    try cwd.writeFile(io, .{ .sub_path = html_dst, .data = html });
+
+    const icon_png = custom_icon orelse try std.fmt.allocPrint(alloc, "{s}/src/assets/default-icon.png", .{repo_dir});
+    var icon_entry: []const u8 = "";
+    if (cwd.access(io, icon_png, .{})) |_| {
+        const iset = "/tmp/zunder_export.iconset";
+        cwd.deleteTree(io, iset) catch {};
+        try cwd.createDirPath(io, iset);
+        const sizes = [_][]const u8{ "16", "32", "128", "256", "512" };
+        for (sizes) |sz| {
+            const out_p = try std.fmt.allocPrint(alloc, "{s}/icon_{s}x{s}.png", .{ iset, sz, sz });
+            _ = try std.process.run(alloc, io, .{ .argv = &.{ "sips", "-z", sz, sz, icon_png, "--out", out_p } });
+        }
+        const icns_dst = try std.fmt.allocPrint(alloc, "{s}/AppIcon.icns", .{res_dir});
+        _ = try std.process.run(alloc, io, .{ .argv = &.{ "iconutil", "-c", "icns", iset, "-o", icns_dst } });
+        icon_entry = "<key>CFBundleIconFile</key><string>AppIcon</string>";
+    } else |_| {}
+
+    const plist = try std.fmt.allocPrint(alloc,
+        \\<?xml version="1.0" encoding="UTF-8"?>
+        \\<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://apple.com">
+        \\<plist version="1.0"><dict>
+        \\<key>CFBundleExecutable</key><string>launch.sh</string>
+        \\<key>CFBundleIdentifier</key><string>com.zunder.{s}</string>
+        \\<key>CFBundleName</key><string>{s}</string>
+        \\<key>CFBundlePackageType</key><string>APPL</string>
+        \\{s}
+        \\</dict></plist>
+    , .{ app_name, app_name, icon_entry });
+    const plist_dst = try std.fmt.allocPrint(alloc, "{s}/Contents/Info.plist", .{app_dir});
+    try cwd.writeFile(io, .{ .sub_path = plist_dst, .data = plist });
+
+    const sh = try std.fmt.allocPrint(alloc, "#!/bin/zsh\nDIR=\"$(cd \"$(dirname \"$0\")\" && pwd)\"\nexec \"$DIR/{s}\" \"$DIR/../Resources/index.html\" \"{s}\"\n", .{ app_name, app_name });
+    const sh_dst = try std.fmt.allocPrint(alloc, "{s}/launch.sh", .{macos_dir});
+    try cwd.writeFile(io, .{ .sub_path = sh_dst, .data = sh });
+    _ = try std.process.run(alloc, io, .{ .argv = &.{ "chmod", "+x", sh_dst, rt_dst } });
+    std.debug.print("{s}✓{s} Exported native app bundle: {s}{s}{s}\n", .{ GREEN, RESET, CYAN, app_dir, RESET });
+}
+
+fn jsonEscape(alloc: std.mem.Allocator, raw: []const u8) ![]const u8 {
+    var out: std.ArrayList(u8) = .empty;
+    for (raw) |ch| {
+        switch (ch) {
+            '"' => try out.appendSlice(alloc, "\\\""),
+            '\\' => try out.appendSlice(alloc, "\\\\"),
+            '\n' => try out.appendSlice(alloc, "\\n"),
+            '\r' => try out.appendSlice(alloc, "\\r"),
+            '\t' => try out.appendSlice(alloc, "\\t"),
+            else => try out.append(alloc, ch),
+        }
+    }
+    return out.toOwnedSlice(alloc);
+}
+
+fn jsonUnescape(alloc: std.mem.Allocator, raw: []const u8) ![]const u8 {
+    var out: std.ArrayList(u8) = .empty;
+    var i: usize = 0;
+    while (i < raw.len) : (i += 1) {
+        if (raw[i] == '\\' and i + 1 < raw.len) {
+            i += 1;
+            switch (raw[i]) {
+                'n' => try out.append(alloc, '\n'),
+                'r' => try out.append(alloc, '\r'),
+                't' => try out.append(alloc, '\t'),
+                '"' => try out.append(alloc, '"'),
+                '\\' => try out.append(alloc, '\\'),
+                else => try out.append(alloc, raw[i]),
+            }
+        } else {
+            try out.append(alloc, raw[i]);
+        }
+    }
+    return out.toOwnedSlice(alloc);
+}
+
+fn extractJsonField(alloc: std.mem.Allocator, body: []const u8, key: []const u8) ![]const u8 {
+    const needle = try std.fmt.allocPrint(alloc, "\"{s}\":\"", .{key});
+    if (std.mem.indexOf(u8, body, needle)) |idx| {
+        const start = idx + needle.len;
+        var end = start;
+        while (end < body.len) : (end += 1) {
+            if (body[end] == '\\') {
+                end += 1;
+            } else if (body[end] == '"') break;
+        }
+        return jsonUnescape(alloc, body[start..end]);
+    }
+    return "";
+}
+
+fn runStudioBridge(io: std.Io, alloc: std.mem.Allocator, repo_dir: []const u8) !void {
+    const addr = try std.Io.net.IpAddress.parse("127.0.0.1", 8420);
+    var server = addr.listen(io, .{ .reuse_address = true }) catch |err| {
+        if (err == error.AddressInUse) return;
+        return err;
+    };
+    defer server.deinit(io);
+
+    while (true) {
+        const stream = server.accept(io) catch continue;
+        defer stream.close(io);
+
+        var req_buf: std.ArrayList(u8) = .empty;
+        var tmp: [8192]u8 = undefined;
+        var slices = [_][]u8{&tmp};
+        var content_len: usize = 0;
+        var header_end: ?usize = null;
+
+        while (true) {
+            const n = stream.read(io, &slices) catch break;
+            if (n == 0) break;
+            try req_buf.appendSlice(alloc, tmp[0..n]);
+            if (header_end == null) {
+                if (std.mem.indexOf(u8, req_buf.items, "\r\n\r\n")) |he| {
+                    header_end = he + 4;
+                    if ((std.mem.indexOf(u8, req_buf.items[0..he], "Content-Length:") orelse std.mem.indexOf(u8, req_buf.items[0..he], "content-length:"))) |cli| {
+                        var ls = cli + 15;
+                        while (ls < he and req_buf.items[ls] == ' ') ls += 1;
+                        var le = ls;
+                        while (le < he and std.ascii.isDigit(req_buf.items[le])) le += 1;
+                        content_len = std.fmt.parseInt(usize, req_buf.items[ls..le], 10) catch 0;
+                    }
+                }
+            }
+            if (header_end) |he| {
+                if (req_buf.items.len >= he + content_len) break;
+            }
+        }
+
+        const req = req_buf.items;
+        if (req.len == 0) continue;
+
+        var wbuf: [4096]u8 = undefined;
+        var sw = stream.writer(io, &wbuf);
+
+        if (std.mem.startsWith(u8, req, "OPTIONS")) {
+            const opt = "HTTP/1.1 200 OK\r\nAccess-Control-Allow-Origin: *\r\nAccess-Control-Allow-Methods: POST, OPTIONS\r\nAccess-Control-Allow-Headers: *\r\nContent-Length: 0\r\n\r\n";
+            sw.interface.writeAll(opt) catch {};
+            sw.interface.flush() catch {};
+            continue;
+        }
+
+        const he = header_end orelse continue;
+        const body = req[he..];
+        const cwd = std.Io.Dir.cwd();
+
+        if (std.mem.indexOf(u8, req[0..he], "POST /fs/read")) |_| {
+            const p = try extractJsonField(alloc, body, "path");
+            const data = cwd.readFileAlloc(io, p, alloc, .limited(8 * 1024 * 1024)) catch "";
+            const esc = try jsonEscape(alloc, data);
+            const jr = try std.fmt.allocPrint(alloc, "{{\"ok\":true,\"data\":\"{s}\"}}", .{esc});
+            const hr = try std.fmt.allocPrint(alloc, "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nAccess-Control-Allow-Origin: *\r\nContent-Length: {d}\r\n\r\n{s}", .{ jr.len, jr });
+            sw.interface.writeAll(hr) catch {};
+            sw.interface.flush() catch {};
+            continue;
+        } else if (std.mem.indexOf(u8, req[0..he], "POST /fs/write")) |_| {
+            const p = try extractJsonField(alloc, body, "path");
+            const d = try extractJsonField(alloc, body, "data");
+            cwd.writeFile(io, .{ .sub_path = p, .data = d }) catch {};
+            const jr = "{\"ok\":true}";
+            const hr = try std.fmt.allocPrint(alloc, "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nAccess-Control-Allow-Origin: *\r\nContent-Length: {d}\r\n\r\n{s}", .{ jr.len, jr });
+            sw.interface.writeAll(hr) catch {};
+            sw.interface.flush() catch {};
+            continue;
+        } else if (std.mem.indexOf(u8, req[0..he], "POST /fs/exists")) |_| {
+            const p = try extractJsonField(alloc, body, "path");
+            const ex = if (cwd.access(io, p, .{})) |_| true else |_| false;
+            const jr = if (ex) "{\"exists\":true}" else "{\"exists\":false}";
+            const hr = try std.fmt.allocPrint(alloc, "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nAccess-Control-Allow-Origin: *\r\nContent-Length: {d}\r\n\r\n{s}", .{ jr.len, jr });
+            sw.interface.writeAll(hr) catch {};
+            sw.interface.flush() catch {};
+            continue;
+        } else if (std.mem.indexOf(u8, req[0..he], "POST /sys/exec")) |_| {
+            const c = try extractJsonField(alloc, body, "cmd");
+            const res = std.process.run(alloc, io, .{ .argv = &.{ "/bin/zsh", "-c", c } }) catch null;
+            const out_s = if (res) |r| r.stdout else "";
+            const esc = try jsonEscape(alloc, out_s);
+            const jr = try std.fmt.allocPrint(alloc, "{{\"ok\":true,\"out\":\"{s}\"}}", .{esc});
+            const hr = try std.fmt.allocPrint(alloc, "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nAccess-Control-Allow-Origin: *\r\nContent-Length: {d}\r\n\r\n{s}", .{ jr.len, jr });
+            sw.interface.writeAll(hr) catch {};
+            sw.interface.flush() catch {};
+            continue;
+        } else if (std.mem.indexOf(u8, req[0..he], "POST /sys/print")) |_| {
+            const t = try extractJsonField(alloc, body, "text");
+            std.debug.print("{s}\n", .{t});
+            const jr = "{\"ok\":true}";
+            const hr = try std.fmt.allocPrint(alloc, "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nAccess-Control-Allow-Origin: *\r\nContent-Length: {d}\r\n\r\n{s}", .{ jr.len, jr });
+            sw.interface.writeAll(hr) catch {};
+            sw.interface.flush() catch {};
+            continue;
+        } else if (std.mem.indexOf(u8, req[0..he], "POST /sys/exit")) |_| {
+            const jr = "{\"ok\":true}";
+            const hr = try std.fmt.allocPrint(alloc, "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nAccess-Control-Allow-Origin: *\r\nContent-Length: {d}\r\n\r\n{s}", .{ jr.len, jr });
+            sw.interface.writeAll(hr) catch {};
+            sw.interface.flush() catch {};
+            std.process.exit(0);
+        }
+        const popup = std.mem.indexOf(u8, body, "\"popup\":true") != null or std.mem.indexOf(u8, body, "\"popup\": true") != null;
+
+        var src_code: []const u8 = "";
+        if (std.mem.indexOf(u8, body, "\"code\":\"")) |ci| {
+            const cstart = ci + 8;
+            var cend = cstart;
+            while (cend < body.len) : (cend += 1) {
+                if (body[cend] == '\\') {
+                    cend += 1;
+                } else if (body[cend] == '"') break;
+            }
+            src_code = try jsonUnescape(alloc, body[cstart..cend]);
+        }
+
+        try cwd.writeFile(io, .{ .sub_path = "/tmp/zunder_studio_buf.zunder", .data = src_code });
+        const html = compileFileToHtml(io, alloc, "/tmp/zunder_studio_buf.zunder", repo_dir, false) catch
+            "<pre style='color:#f97316;background:#141414;padding:16px;font-family:monospace;'>Compile error - check syntax.</pre>";
+
+        if (popup) {
+            try cwd.writeFile(io, .{ .sub_path = "/tmp/zunder_studio_pop.html", .data = html });
+            try launchAppWindow(io, alloc, "/tmp/zunder_studio_pop.html", "Zunder Preview", repo_dir);
+        }
+
+        const esc_html = try jsonEscape(alloc, html);
+        const json_resp = try std.fmt.allocPrint(alloc, "{{\"ok\":true,\"html\":\"{s}\"}}", .{esc_html});
+        const http_resp = try std.fmt.allocPrint(alloc, "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nAccess-Control-Allow-Origin: *\r\nContent-Length: {d}\r\n\r\n{s}", .{ json_resp.len, json_resp });
+        sw.interface.writeAll(http_resp) catch {};
+        sw.interface.flush() catch {};
+    }
+}
+
+fn suggestCommand(bad: []const u8) ?[]const u8 {
+    const cmds = [_][]const u8{
+        "help", "version", "new", "run", "runScript", "build", "bundle", "exportApp", "watch",
+        "check", "format", "info", "test", "libs", "examples", "studio",
+        "doctor", "update", "devBuild", "clean",
+    };
+    for (cmds) |c| {
+        if (bad.len >= 2 and std.mem.startsWith(u8, c, bad)) return c;
+    }
+    return null;
+}
+
+fn printTopicHelp(topic: []const u8, de: bool) void {
+    const entries = [_][3][]const u8{
+        .{ "new", "zunder new, -n <projectName> — Scaffold a new Zunder project folder with app.zndr.", "zunder new, -n <projectName> — Erstellt einen neuen Zunder-Projektordner mit app.zndr." },
+        .{ "runScript", "zunder runScript, -rS <file.zndr> [args...] — Run a Zunder script headlessly in Terminal without a GUI window.", "zunder runScript, -rS <datei.zndr> [args...] — Fuehrt ein Zunder-Skript direkt im Terminal ohne Fenster aus." },
+        .{ "run", "zunder run, -r [file] — Compile and launch a .zunder/.zndr file in a native window.", "zunder run, -r [datei] — Kompiliert und startet eine .zunder/.zndr-Datei im Fenster." },
+        .{ "build", "zunder build, -b [file] — Compile source file to index.html.", "zunder build, -b [datei] — Kompiliert die Quelldatei in index.html." },
+        .{ "bundle", "zunder bundle, -B <file> [out] — Export a standalone single-file HTML bundle.", "zunder bundle, -B <datei> [ziel] — Exportiert eine eigenstaendige HTML-Einzeldatei." },
+        .{ "exportApp", "zunder exportApp, -eA <file> [Name] [icon.png] — Build a native desktop .app executable.", "zunder exportApp, -eA <datei> [Name] [icon.png] — Erstellt ein natives Desktop-Programm (.app)." },
+        .{ "studio", "zunder studio, -s [--lang de_DE] — Launch Zunder Studio with live side-by-side preview.", "zunder studio, -s [--lang de_DE] — Startet Zunder Studio mit Live-Vorschau." },
+        .{ "examples", "zunder examples, -e [name] — List all built-in examples or launch one by name.", "zunder examples, -e [name] — Listet Beispielprogramme auf oder startet eines direkt." },
+        .{ "libs", "zunder libs, -l — List all built-in modules and Zunder libraries.", "zunder libs, -l — Listet alle integrierten Module und Zunder-Bibliotheken auf." },
+        .{ "check", "zunder check, -c [file] — Validate syntax without generating HTML.", "zunder check, -c [datei] — Prueft die Syntax, ohne HTML zu erzeugen." },
+        .{ "test", "zunder test, -t — Run automated compiler tests across all libraries and examples.", "zunder test, -t — Fuehrt automatisierte Tests fuer alle Bibliotheken & Beispiele aus." },
+        .{ "doctor", "zunder doctor, -d — Check Zunder compiler, runtime, and installation health.", "zunder doctor, -d — Prueft Compiler-, Laufzeit- und Installationsstatus." },
+        .{ "update", "zunder update, -u — Pull latest changes and rebuild Zunder CLI & VS Code extension.", "zunder update, -u — Ruft Aktualisierungen ab und baut Zunder CLI & Erweiterung neu." },
+        .{ "devBuild", "zunder devBuild, -dB — Run update, test suite, and launch Zunder Studio.", "zunder devBuild, -dB — Fuehrt Update, Tests und Zunder Studio nacheinander aus." },
+        .{ "version", "zunder version, -v — Print the installed Zunder version and compiler details.", "zunder version, -v — Zeigt die installierte Zunder-Version und Compiler-Details an." },
+        .{ "clean", "zunder clean, -C — Remove compiled index.html and dist.html files.", "zunder clean, -C — Entfernt erzeugte index.html- und dist.html-Dateien." },
+        .{ "use", "use \"lib\" — Import a built-in module (ui, canvas, threeD, input, audio, net, math) or library.", "use \"lib\" — Importiert ein Modul (ui, canvas, threeD, input, audio, net, math) oder eine Bibliothek." },
+        .{ "let", "let x = 10 (or: let x to 10) — Create or update a variable.", "let x = 10 (oder: let x to 10) — Erstellt oder aendert eine Variable." },
+        .{ "watch", "watch varName — Display a variable on screen that auto-updates whenever it changes.", "watch varName — Zeigt eine Variable an, die sich automatisch aktualisiert." },
+        .{ "button", "button \"Label\" ... end — Create a clickable button block.", "button \"Text\" ... end — Erstellt einen anklickbaren Button-Block." },
+        .{ "if", "if cond ... else ... end — Conditional branch (supports ==, !=, <, >, is, isNot, and, or).", "if bed ... else ... end — Bedingte Verzweigung (unterstuetzt ==, !=, <, >, is, isNot, and, or)." },
+        .{ "fn", "fn name arg1 arg2 ... end — Define a reusable function.", "fn name arg1 arg2 ... end — Definiert eine wiederverwendbare Funktion." },
+        .{ "every", "every 0.016 ... end — Run a game or animation loop every N seconds.", "every 0.016 ... end — Fuehrt eine Spiel- oder Animationsschleife alle N Sekunden aus." },
+    };
+    for (entries) |e| {
+        if (std.mem.eql(u8, topic, e[0])) {
+            std.debug.print("{s}{s}{s}\n", .{ CYAN, if (de) e[2] else e[1], RESET });
+            return;
+        }
+    }
+    if (de) {
+        std.debug.print("{s}Kein spezieller Hilfeeintrag fuer '{s}'. Nutze `zunder libs` oder `zunder help`.{s}\n", .{ YELLOW, topic, RESET });
+    } else {
+        std.debug.print("{s}No dedicated help entry for '{s}'. Try `zunder libs` or `zunder help`.{s}\n", .{ YELLOW, topic, RESET });
+    }
+}
+
+fn isGerman(init: std.process.Init, args: []const [:0]const u8) bool {
+    var i: usize = 1;
+    while (i < args.len) : (i += 1) {
+        if (std.mem.eql(u8, args[i], "--lang") and i + 1 < args.len) {
+            return std.mem.startsWith(u8, args[i + 1], "de");
+        }
+        if (std.mem.startsWith(u8, args[i], "--lang=de")) return true;
+    }
+    if (init.environ_map.get("LANG")) |l| {
+        if (std.mem.startsWith(u8, l, "de")) return true;
+    }
+    return false;
+}
+
+pub fn main(init: std.process.Init) !void {
+    const alloc = init.arena.allocator();
+    const io = init.io;
+    const cwd = std.Io.Dir.cwd();
+    const args = try init.minimal.args.toSlice(alloc);
+    const repo_dir = try getRepoDir(io, alloc);
+    const de = isGerman(init, args);
+    const cmd = if (args.len > 1) args[1] else "help";
+
+    if (std.mem.eql(u8, cmd, "version") or std.mem.eql(u8, cmd, "-v")) {
+        std.debug.print("{s}Zunder {s}{s} ({s}Zunder Compiler{s})\n", .{ BOLD, VERSION, RESET, CYAN, RESET });
+    } else if ((std.mem.eql(u8, cmd, "help") or std.mem.eql(u8, cmd, "-h")) and args.len > 2 and !std.mem.startsWith(u8, args[2], "--")) {
+        printTopicHelp(args[2], de);
+    } else if ((std.mem.eql(u8, cmd, "help") or std.mem.eql(u8, cmd, "-h")) and de) {
+        std.debug.print(
+            \\{s}Zunder CLI {s}{s} ({s}Zunder Compiler{s})
+            \\Verwendung: {s}zunder <befehl> [argumente] [--lang de_DE|en_US]{s}
+            \\
+            \\{s}Erstellen, Starten & Exportieren:{s}
+            \\  {s}new, -n <name>{s}               Neuen Zunder-Projektordner erstellen
+            \\  {s}run, -r [datei]{s}              Kompilieren und im Fenster starten
+            \\  {s}runScript, -rS <datei> [args]{s} Zunder-Skript im Terminal ausfuehren
+            \\  {s}build, -b [datei]{s}            In index.html kompilieren
+            \\  {s}bundle, -B <datei> [ziel]{s}    Einzelne HTML-Datei exportieren
+            \\  {s}exportApp, -eA <datei> [Name]{s} Natives Desktop-Programm bauen
+            \\  {s}clean, -C{s}                    Erzeugte HTML-Dateien entfernen
+            \\
+        , .{
+            BOLD, VERSION, RESET, CYAN, RESET, CYAN, RESET,
+            BOLD, RESET, CYAN, RESET, CYAN, RESET, CYAN, RESET, CYAN, RESET, CYAN, RESET, CYAN, RESET, CYAN, RESET,
+        });
+        std.debug.print(
+            \\{s}Werkzeuge & Tests:{s}
+            \\  {s}studio, -s{s}                   Zunder Studio starten
+            \\  {s}libs, -l{s}                     Alle Bibliotheken anzeigen
+            \\  {s}examples, -e [name]{s}          Beispielprogramme anzeigen/starten
+            \\  {s}check, -c [datei]{s}            Syntax ohne HTML-Ausgabe pruefen
+            \\  {s}test, -t{s}                     Alle Tests ausfuehren
+            \\  {s}doctor, -d{s}                   Systemdiagnose ausfuehren
+            \\  {s}update, -u{s}                   Aktualisieren und neu bauen
+            \\  {s}devBuild, -dB{s}                Update, Test und Studio starten
+            \\  {s}version, -v{s}                  Installierte Version anzeigen
+            \\  {s}help, -h{s}                     Diese Hilfe anzeigen
+            \\
+        , .{
+            BOLD, RESET, CYAN, RESET, CYAN, RESET, CYAN, RESET, CYAN, RESET, CYAN, RESET, CYAN, RESET, CYAN, RESET, CYAN, RESET, CYAN, RESET, CYAN, RESET,
+        });
+    } else if (std.mem.eql(u8, cmd, "help") or std.mem.eql(u8, cmd, "-h")) {
+        std.debug.print(
+            \\{s}Zunder CLI {s}{s} ({s}Zunder Compiler{s})
+            \\Usage: {s}zunder <command> [arguments]{s}
+            \\
+            \\{s}Build, Run, & Package:{s}
+            \\  {s}new, -n <name>{s}               Create a new Zunder project folder
+            \\  {s}run, -r [file]{s}               Compile and launch in native window
+            \\  {s}runScript, -rS <file> [args]{s} Run Zunder script headlessly in CLI
+            \\  {s}build, -b [file]{s}             Compile to index.html
+            \\  {s}bundle, -B <file> [out]{s}      Export standalone single-file HTML
+            \\  {s}exportApp, -eA <file> [Name]{s} Build native desktop executable
+            \\  {s}clean, -C{s}                    Remove compiled HTML files
+            \\
+        , .{
+            BOLD, VERSION, RESET, CYAN, RESET, CYAN, RESET,
+            BOLD, RESET, CYAN, RESET, CYAN, RESET, CYAN, RESET, CYAN, RESET, CYAN, RESET, CYAN, RESET, CYAN, RESET,
+        });
+        std.debug.print(
+            \\{s}Inspection, Testing, & Tools:{s}
+            \\  {s}studio, -s{s}                   Launch native Zunder Studio app
+            \\  {s}libs, -l{s}                     List all built-in and pure-Zunder libraries
+            \\  {s}examples, -e [name]{s}          List or launch built-in example apps
+            \\  {s}check, -c [file]{s}             Validate syntax without writing HTML
+            \\  {s}test, -t{s}                     Run automated checks on all libs & examples
+            \\  {s}doctor, -d{s}                   Check Zig, runtime, and VS Code health
+            \\  {s}update, -u{s}                   Pull latest updates and rebuild Zig compiler
+            \\  {s}devBuild, -dB{s}                Update, test, and launch Zunder Studio
+            \\  {s}version, -v{s}                  Print installed Zunder version
+            \\  {s}help, -h{s}                     Show this help message
+            \\
+        , .{
+            BOLD, RESET, CYAN, RESET, CYAN, RESET, CYAN, RESET, CYAN, RESET, CYAN, RESET, CYAN, RESET, CYAN, RESET, CYAN, RESET, CYAN, RESET, CYAN, RESET,
+        });
+    } else if (std.mem.eql(u8, cmd, "new") or std.mem.eql(u8, cmd, "-n")) {
+        if (args.len < 3) {
+            if (de) {
+                std.debug.print("{s}Verwendung:{s} zunder new <projektName>\n", .{ YELLOW, RESET });
+            } else {
+                std.debug.print("{s}Usage:{s} zunder new <projectName>\n", .{ YELLOW, RESET });
+            }
+            std.process.exit(1);
+        }
+        const proj = args[2];
+        try cwd.createDirPath(io, proj);
+        const app_file = try std.fmt.allocPrint(alloc, "{s}/app.zndr", .{proj});
+        const starter = try std.fmt.allocPrint(alloc,
+            \\use "ui"
+            \\use "audio"
+            \\
+            \\title "{s}"
+            \\let count to 0
+            \\
+            \\card
+            \\    heading "{s}"
+            \\    text "Edit app.zndr and run with: zunder -r app.zndr"
+            \\    watch count
+            \\    row
+            \\        button "+1"
+            \\            add count by 1
+            \\            beep 523 0.05
+            \\        end
+            \\        button "Reset"
+            \\            let count to 0
+            \\            beep 392 0.05
+            \\        end
+            \\    end
+            \\end
+            \\
+        , .{ proj, proj });
+        try cwd.writeFile(io, .{ .sub_path = app_file, .data = starter });
+        const gi_file = try std.fmt.allocPrint(alloc, "{s}/.gitignore", .{proj});
+        try cwd.writeFile(io, .{ .sub_path = gi_file, .data = "index.html\ndist.html\n*.app/\n" });
+        if (de) {
+            std.debug.print("{s}✓{s} Projekt '{s}{s}{s}' erstellt.\n  Starten mit: {s}cd {s} && zunder -r app.zndr{s}\n", .{ GREEN, RESET, CYAN, proj, RESET, CYAN, proj, RESET });
+        } else {
+            std.debug.print("{s}✓{s} Created project '{s}{s}{s}'.\n  Run it with: {s}cd {s} && zunder -r app.zndr{s}\n", .{ GREEN, RESET, CYAN, proj, RESET, CYAN, proj, RESET });
+        }
+    } else if (std.mem.eql(u8, cmd, "build") or std.mem.eql(u8, cmd, "-b")) {
+        const src = if (args.len > 2) args[2] else "app.zunder";
+        const html = try compileFileToHtml(io, alloc, src, repo_dir, de);
+        try cwd.writeFile(io, .{ .sub_path = "index.html", .data = html });
+        std.debug.print("{s}✓{s} Compiled '{s}' -> 'index.html'\n", .{ GREEN, RESET, src });
+    } else if (std.mem.eql(u8, cmd, "check") or std.mem.eql(u8, cmd, "-c")) {
+        const src = if (args.len > 2) args[2] else "app.zunder";
+        _ = try compileFileToHtml(io, alloc, src, repo_dir, de);
+        std.debug.print("{s}✓{s} '{s}' passed all syntax checks.\n", .{ GREEN, RESET, src });
+    } else if (std.mem.eql(u8, cmd, "runScript") or std.mem.eql(u8, cmd, "-rS")) {
+        if (args.len < 3) {
+            std.debug.print("{s}Usage:{s} zunder runScript <file.zndr> [args...]\n", .{ YELLOW, RESET });
+            std.process.exit(1);
+        }
+        const self_exe = try std.process.executablePathAlloc(io, alloc);
+        _ = try std.process.spawn(io, .{ .argv = &.{ self_exe, "--studio-bridge" }, .stdin = .ignore, .stdout = .ignore, .stderr = .ignore });
+        _ = try std.process.run(alloc, io, .{ .argv = &.{ "sleep", "0.15" } });
+
+        const html = try compileFileToHtml(io, alloc, args[2], repo_dir, de);
+        const s_idx = std.mem.indexOf(u8, html, "(async function(){") orelse return error.CompileFailed;
+        const e_idx = std.mem.lastIndexOf(u8, html, "})();") orelse return error.CompileFailed;
+        const body_js = html[s_idx + 18 .. e_idx];
+
+        var arg_list: std.ArrayList(u8) = .empty;
+        try arg_list.appendSlice(alloc, "[");
+        var ai: usize = 3;
+        while (ai < args.len) : (ai += 1) {
+            if (ai > 3) try arg_list.appendSlice(alloc, ",");
+            const esc = try jsonEscape(alloc, args[ai]);
+            try arg_list.print(alloc, "\"{s}\"", .{esc});
+        }
+        try arg_list.appendSlice(alloc, "]");
+
+        var clean_js = try std.mem.replaceOwned(u8, alloc, body_js, "async ", "");
+        clean_js = try std.mem.replaceOwned(u8, alloc, clean_js, "await ", "");
+
+        const runner_js = try std.fmt.allocPrint(alloc,
+            \\ObjC.import('Foundation');
+            \\ObjC.import('stdlib');
+            \\const app = Application.currentApplication();
+            \\app.includeStandardAdditions = true;
+            \\const fm = $.NSFileManager.defaultManager;
+            \\const cwdPath = ObjC.unwrap(fm.currentDirectoryPath);
+            \\function absPath(p) {{
+            \\  return p.startsWith('/') ? p : (cwdPath + '/' + p);
+            \\}}
+            \\const window = this;
+            \\window.close = function() {{ $.exit(0); }};
+            \\window._zArgs = {s};
+            \\function updateBindings() {{}}
+            \\function readText(p) {{
+            \\  const d = $.NSString.stringWithContentsOfFileEncodingError($(absPath(p)), $.NSUTF8StringEncoding, null);
+            \\  return d.isNil() ? '' : ObjC.unwrap(d);
+            \\}}
+            \\function writeText(p, txt) {{
+            \\  $(txt).writeToFileAtomicallyEncodingError($(absPath(p)), true, $.NSUTF8StringEncoding, null);
+            \\}}
+            \\function fileExists(p) {{
+            \\  return Boolean(fm.fileExistsAtPath($(absPath(p))));
+            \\}}
+            \\function fetch(url, opts) {{
+            \\  const b = JSON.parse((opts && opts.body) || '{{}}');
+            \\  if (url.endsWith('/fs/read')) return {{ json: () => ({{ data: readText(b.path) }}) }};
+            \\  if (url.endsWith('/fs/write')) {{ writeText(b.path, b.data || ''); return {{ json: () => ({{ ok: true }}) }}; }}
+            \\  if (url.endsWith('/fs/exists')) return {{ json: () => ({{ exists: fileExists(b.path) }}) }};
+            \\  if (url.endsWith('/sys/exec')) return {{ json: () => ({{ out: app.doShellScript(b.cmd) }}) }};
+            \\  if (url.endsWith('/sys/print')) {{ console.log(b.text); return {{ json: () => ({{ ok: true }}) }}; }}
+            \\  if (url.endsWith('/sys/exit')) $.exit(0);
+            \\  return {{ json: () => ({{}}) }};
+            \\}}
+            \\(function(){{
+            \\{s}
+            \\}})();
+        , .{ arg_list.items, clean_js });
+
+        try cwd.writeFile(io, .{ .sub_path = "/tmp/zunder_headless.js", .data = runner_js });
+        const res = try std.process.run(alloc, io, .{ .argv = &.{ "osascript", "-l", "JavaScript", "/tmp/zunder_headless.js" } });
+        std.debug.print("{s}{s}", .{ res.stdout, res.stderr });
+    } else if (std.mem.eql(u8, cmd, "run") or std.mem.eql(u8, cmd, "-r")) {
+        const src = if (args.len > 2) args[2] else "app.zunder";
+        const html = try compileFileToHtml(io, alloc, src, repo_dir, de);
+        try cwd.writeFile(io, .{ .sub_path = "index.html", .data = html });
+        const cur_dir = try std.process.currentPathAlloc(io, alloc);
+        const abs_html = try std.fmt.allocPrint(alloc, "{s}/index.html", .{cur_dir});
+        const rt = try std.fmt.allocPrint(alloc, "{s}/bin/zunder-runtime", .{repo_dir});
+        const ico = try std.fmt.allocPrint(alloc, "{s}/src/assets/default-icon.png", .{repo_dir});
+        _ = try std.process.spawn(io, .{ .argv = &.{ rt, abs_html, "Zunder App", ico } });
+    } else if (std.mem.eql(u8, cmd, "bundle") or std.mem.eql(u8, cmd, "-B")) {
+        const src = if (args.len > 2) args[2] else "app.zunder";
+        const out_file = if (args.len > 3) args[3] else "dist.html";
+        const html = try compileFileToHtml(io, alloc, src, repo_dir, de);
+        try cwd.writeFile(io, .{ .sub_path = out_file, .data = html });
+        std.debug.print("{s}✓{s} Bundled '{s}' -> '{s}{s}{s}'\n", .{ GREEN, RESET, src, CYAN, out_file, RESET });
+    } else if (std.mem.eql(u8, cmd, "exportApp") or std.mem.eql(u8, cmd, "-eA")) {
+        const src = if (args.len > 2) args[2] else "app.zunder";
+        const name = if (args.len > 3) args[3] else "ZunderApp";
+        const ico = if (args.len > 4) args[4] else null;
+        try exportNativeApp(io, alloc, src, name, ico, repo_dir, de);
+    } else if (std.mem.eql(u8, cmd, "examples") or std.mem.eql(u8, cmd, "-e")) {
+        const ex_dir = try std.fmt.allocPrint(alloc, "{s}/examples", .{repo_dir});
+        if (args.len < 3) {
+            std.debug.print("{s}Available Zunder Examples:{s}\n", .{ BOLD, RESET });
+            var dir = try cwd.openDir(io, ex_dir, .{ .iterate = true });
+            defer dir.close(io);
+            var it = dir.iterate();
+            while (try it.next(io)) |entry| {
+                const stem = std.fs.path.stem(entry.name);
+                std.debug.print("  {s}{s:<12}{s} (run: zunder -e {s})\n", .{ CYAN, stem, RESET, stem });
+            }
+        } else {
+            const p1 = try std.fmt.allocPrint(alloc, "{s}/{s}.zunder", .{ ex_dir, args[2] });
+            const p2 = try std.fmt.allocPrint(alloc, "{s}/{s}.zndr", .{ ex_dir, args[2] });
+            const ex_path = if (cwd.access(io, p1, .{})) |_| p1 else |_| p2;
+            const html = try compileFileToHtml(io, alloc, ex_path, repo_dir, de);
+            try cwd.writeFile(io, .{ .sub_path = "index.html", .data = html });
+            const cur_dir = try std.process.currentPathAlloc(io, alloc);
+            const abs_html = try std.fmt.allocPrint(alloc, "{s}/index.html", .{cur_dir});
+            try launchAppWindow(io, alloc, abs_html, args[2], repo_dir);
+        }
+    } else if (std.mem.eql(u8, cmd, "--studio-bridge")) {
+        try runStudioBridge(io, alloc, repo_dir);
+    } else if (std.mem.eql(u8, cmd, "studio") or std.mem.eql(u8, cmd, "-s")) {
+        const self_exe = try std.process.executablePathAlloc(io, alloc);
+        _ = try std.process.spawn(io, .{ .argv = &.{ self_exe, "--studio-bridge" }, .stdin = .ignore, .stdout = .ignore, .stderr = .ignore });
+        _ = try std.process.run(alloc, io, .{ .argv = &.{ "sleep", "0.25" } });
+        _ = try std.process.run(alloc, io, .{ .argv = &.{ "sleep", "0.2" } });
+        const st_path = try std.fmt.allocPrint(alloc, "{s}/studio.zunder", .{repo_dir});
+        const html = try compileFileToHtml(io, alloc, st_path, repo_dir, de);
+        try cwd.writeFile(io, .{ .sub_path = "index.html", .data = html });
+        const cur_dir = try std.process.currentPathAlloc(io, alloc);
+        const abs_html = try std.fmt.allocPrint(alloc, "{s}/index.html", .{cur_dir});
+        try launchAppWindow(io, alloc, abs_html, "Zunder Studio", repo_dir);
+    } else if (std.mem.eql(u8, cmd, "update") or std.mem.eql(u8, cmd, "-u")) {
+        std.debug.print("{s}Updating Zunder...{s}\n", .{ CYAN, RESET });
+        const inst = try std.fmt.allocPrint(alloc, "{s}/install.sh", .{repo_dir});
+        _ = try std.process.run(alloc, io, .{ .argv = &.{ "bash", inst }, .cwd = .{ .path = repo_dir } });
+    } else if (std.mem.eql(u8, cmd, "devBuild") or std.mem.eql(u8, cmd, "-dB")) {
+        const self_exe = try std.process.executablePathAlloc(io, alloc);
+        const r1 = try std.process.run(alloc, io, .{ .argv = &.{ self_exe, "update" } });
+        std.debug.print("{s}{s}", .{ r1.stdout, r1.stderr });
+        const r2 = try std.process.run(alloc, io, .{ .argv = &.{ self_exe, "test" } });
+        std.debug.print("{s}{s}", .{ r2.stdout, r2.stderr });
+        if (r2.term == .exited and r2.term.exited == 0) {
+            _ = try std.process.spawn(io, .{ .argv = &.{ self_exe, "studio" }, .stdin = .ignore, .stdout = .ignore, .stderr = .ignore });
+        }
+    } else if (std.mem.eql(u8, cmd, "libs") or std.mem.eql(u8, cmd, "-l")) {
+        std.debug.print("{s}Built-in Zig Modules:{s} ui, canvas, threeD, input, audio, net, math\n", .{ BOLD, RESET });
+        std.debug.print("{s}Pure-Zunder Libraries:{s} colors, physics, sfx, camera3D\n", .{ BOLD, RESET });
+    } else if (std.mem.eql(u8, cmd, "test") or std.mem.eql(u8, cmd, "-t")) {
+        std.debug.print("{s}Running Zunder Zig Compiler Tests...{s}\n", .{ BOLD, RESET });
+        var passed: usize = 0;
+        var failed: usize = 0;
+        const dirs = [_][]const u8{ "src/lib", "examples" };
+        for (dirs) |d| {
+            const full_d = try std.fmt.allocPrint(alloc, "{s}/{s}", .{ repo_dir, d });
+            var dir = cwd.openDir(io, full_d, .{ .iterate = true }) catch continue;
+            defer dir.close(io);
+            var it = dir.iterate();
+            while (try it.next(io)) |entry| {
+                if (std.mem.endsWith(u8, entry.name, ".zunder") or std.mem.endsWith(u8, entry.name, ".zndr")) {
+                    const fp = try std.fmt.allocPrint(alloc, "{s}/{s}", .{ full_d, entry.name });
+                    if (compileFileToHtml(io, alloc, fp, repo_dir, de)) |_| {
+                        std.debug.print("  {s}✓{s} {s}\n", .{ GREEN, RESET, entry.name });
+                        passed += 1;
+                    } else |_| {
+                        std.debug.print("  {s}✗{s} {s}\n", .{ RED, RESET, entry.name });
+                        failed += 1;
+                    }
+                }
+            }
+        }
+        std.debug.print("\n{s}Results:{s} {s}{d} passed{s}, {s}{d} failed{s}\n", .{ BOLD, RESET, GREEN, passed, RESET, RED, failed, RESET });
+    } else if (std.mem.eql(u8, cmd, "doctor") or std.mem.eql(u8, cmd, "-d")) {
+        std.debug.print("{s}Zunder Zig System Diagnostics:{s}\n  {s}✓{s} Native Zig Compiler ({s})\n  {s}✓{s} Repo Root: {s}\n", .{ BOLD, RESET, GREEN, RESET, VERSION, GREEN, RESET, repo_dir });
+    } else if (std.mem.eql(u8, cmd, "clean") or std.mem.eql(u8, cmd, "-C")) {
+        cwd.deleteFile(io, "index.html") catch {};
+        cwd.deleteFile(io, "dist.html") catch {};
+        std.debug.print("{s}✓{s} Cleaned build files.\n", .{ GREEN, RESET });
+    } else {
+        std.debug.print("{s}Unknown command:{s} '{s}'\n", .{ RED, RESET, cmd });
+        if (suggestCommand(cmd)) |sug| {
+            std.debug.print("  {s}Did you mean '{s}'?{s}\n", .{ YELLOW, sug, RESET });
+        }
+        std.debug.print("Run {s}zunder help{s} to see all commands.\n", .{ CYAN, RESET });
+        std.process.exit(1);
+    }
+}

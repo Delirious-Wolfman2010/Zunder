@@ -1,0 +1,91 @@
+use "ui"
+use "canvas"
+use "input"
+use "audio"
+use "net"
+use "colors"
+use "sfx"
+use "physics"
+
+title "Zunder Paddle Arcade"
+
+let padX = 190
+let ballX = 240
+let ballY = 160
+let velX = 3.5
+let velY = -3.5
+let score = 0
+let best = 0
+let gameOver = false
+let hitPad = false
+let goLeft = false
+let goRight = false
+
+load "zunder_arcade_best" best
+
+heading "Zunder Paddle Arcade"
+row
+    text "Score:"
+    watch score
+    text "Best:"
+    watch best
+    button "Restart"
+        let ballX = 240
+        let ballY = 140
+        let velX = 3.5
+        let velY = -3.5
+        let score = 0
+        let gameOver = false
+        beep 523 0.08
+    end
+end
+
+canvas arena 480 320
+
+every 0.016
+    if gameOver is false
+        isKeyDown goLeft "a"
+        if goLeft is false
+            isKeyDown goLeft "ArrowLeft"
+        end
+        isKeyDown goRight "d"
+        if goRight is false
+            isKeyDown goRight "ArrowRight"
+        end
+        if goLeft is true
+            sub padX 6
+        end
+        if goRight is true
+            add padX 6
+        end
+        call keepInBounds padX 0 380
+
+        add ballX velX
+        add ballY velY
+        if ballX <= 10 or ballX >= 470
+            mul velX -1
+        end
+        if ballY <= 10
+            mul velY -1
+        end
+        call checkBoxHit hitPad ballX ballY 12 12 padX 290 100 14
+        if hitPad is true and velY > 0
+            mul velY -1.04
+            add score 1
+            call sfxCoin
+            if score > best
+                let best = score
+                save "zunder_arcade_best" best
+            end
+        end
+        if ballY > 325
+            let gameOver = true
+            call sfxHit
+        end
+    end
+
+    clearCanvas arena
+    rect arena 0 0 480 320 "#0d0d0d"
+    rect arena padX 290 100 14 colorSky
+    circle arena ballX ballY 10 colorGold
+end

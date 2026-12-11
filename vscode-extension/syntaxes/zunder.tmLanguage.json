@@ -1,0 +1,73 @@
+{
+  "$schema": "https://githubusercontent.com",
+  "name": "Zunder",
+  "scopeName": "source.zunder",
+  "patterns": [
+    {
+      "name": "comment.line.double-slash.zunder",
+      "match": "//.*$"
+    },
+    {
+      "name": "string.quoted.double.zunder",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "name": "constant.character.escape.zunder",
+          "match": "\\\\."
+        }
+      ]
+    },
+    {
+      "match": "\\b(fn|call|callOut)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+      "captures": {
+        "1": { "name": "keyword.control.zunder" },
+        "2": { "name": "entity.name.function.zunder" }
+      }
+    },
+    {
+      "name": "constant.numeric.zunder",
+      "match": "\\b[0-9]+(\\.[0-9]+)?\\b"
+    },
+    {
+      "name": "constant.language.zunder",
+      "match": "\\b(true|false|colorSky|colorEmerald|colorRose|colorAmber|colorViolet|colorSlate|colorGold|colorOrange)\\b"
+    },
+    {
+      "name": "keyword.control.zunder",
+      "match": "\\b(use|include|title|icon|let|watch|if|else|repeat|while|each|break|continue|try|catch|fn|call|callOut|return|end|every|wait)\\b"
+    },
+    {
+      "name": "keyword.operator.word.zunder",
+      "match": "\\b(and|or|not|is|isNot|equals|to|by|from|at|with|in|into|as)\\b"
+    },
+    {
+      "name": "keyword.operator.symbol.zunder",
+      "match": "(==|!=|<=|>=|<|>|=|\\+|\\-|\\*|/)"
+    },
+    {
+      "name": "support.function.ui.zunder",
+      "match": "\\b(heading|subheading|text|box|card|row|hud|page|navLink|goTo|button|input|editor|frame|slider|select|checkbox|image|link|color|bg|cursor|clear)\\b"
+    },
+    {
+      "name": "support.function.graphics.zunder",
+      "match": "\\b(canvas|rect|circle|imageCanvas|line|poly|clearCanvas|scene|fullScene|cube|sphere|floor|pointLight|setPos|moveObj|rotateObj|scaleObj|checkHit3D|setCamera|lookAt|removeObj|orbitCamera3D|burst)\\b"
+    },
+    {
+      "name": "support.function.data.zunder",
+      "match": "\\b(list|push|get|remove|len|clearList|sortList|reverseList|hasItem|dict|setKey|getKey|hasKey|charAt|slice|startsWith|indexOf|charCode|appendStr|splitStr|trimStr|toLower|toUpper|replaceStr|contains|joinStr)\\b"
+    },
+    {
+      "name": "support.function.math.zunder",
+      "match": "\\b(add|sub|mul|div|mod|pow|floor|ceil|round|random|min|max|abs|sqrt|sin|cos|tan|atan2|toNum|toStr|typeOf|cToF|fToC|clampNum|lerpNum|easeInQuad|easeOutQuad|checkBoxHit|checkCircleHit|keepInBounds|hasMinLength)\\b"
+    },
+    {
+      "name": "support.function.system.zunder",
+      "match": "\\b(onKeyDown|onKeyUp|isKeyDown|onClick|onMove|onCanvasClick|onCanvasMove|beep|sfxCoin|sfxHit|sfxJump|sfxPowerup|sfxWin|save|load|fetchJson|parseJson|toJson|copy|paste|compileZunder|openUrl|notify|time|readFile|writeFile|fileExists|openFileDialog|saveFileDialog|getArgs|execCmd|printLine|exitApp)\\b"
+    },
+    {
+      "name": "variable.other.zunder",
+      "match": "\\b[A-Za-z_][A-Za-z0-9_]*\\b"
+    }
+  ]
+}

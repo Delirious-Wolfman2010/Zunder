@@ -1,0 +1,285 @@
+use "str"
+use "fs"
+use "sys"
+
+list cliArgs
+getArgs cliArgs
+
+let argc to 0
+len argc cliArgs
+if argc < 1
+    printLine "Zunder Self-Hosted Compiler (v1.0.0-alpha.39)"
+    printLine "Usage: zunder -rS src/compiler.zndr <input.zndr> [output.html]"
+    exitApp
+end
+
+let inFile to ""
+get inFile cliArgs 0
+
+let outFile to "index.html"
+if argc >= 2
+    get outFile cliArgs 1
+end
+
+let exists to false
+fileExists exists inFile
+if exists is false
+    printLine "Error: Input file not found."
+    exitApp
+end
+
+let srcCode to ""
+readFile srcCode inFile
+
+let appTitle to "Zunder Self-Hosted App"
+let jsCode to ""
+let watchUpdates to ""
+let btnCounter to 0
+list blockStack
+dict btnLabels
+
+list lines
+splitStr lines srcCode "\n"
+each rawLine in lines
+    let line to ""
+    trimStr line rawLine
+    let lineLen to 0
+    len lineLen line
+    let isComment to false
+    startsWith isComment line "//"
+
+    if lineLen > 0 and isComment is false
+        let isTitle to false
+        let isHead to false
+        let isSub to false
+        let isText to false
+        let isLet to false
+        let isWatch to false
+        let isAdd to false
+        let isSubOp to false
+        let isMul to false
+        let isDiv to false
+
+        startsWith isTitle line "title "
+        startsWith isHead line "heading "
+        startsWith isSub line "subheading "
+        startsWith isText line "text "
+        startsWith isLet line "let "
+        startsWith isWatch line "watch "
+        startsWith isAdd line "add "
+        startsWith isSubOp line "sub "
+        startsWith isMul line "mul "
+        startsWith isDiv line "div "
+
+        if isTitle is true
+            slice appTitle line 7 lineLen - 1
+        end
+        if isHead is true
+            let arg to ""
+            slice arg line 8 lineLen
+            appendStr jsCode "_t.insertAdjacentHTML('beforeend', `<h1>${"
+            appendStr jsCode arg
+            appendStr jsCode "}</h1>`);\n"
+        end
+        if isSub is true
+            let arg to ""
+            slice arg line 11 lineLen
+            appendStr jsCode "_t.insertAdjacentHTML('beforeend', `<h2>${"
+            appendStr jsCode arg
+            appendStr jsCode "}</h2>`);\n"
+        end
+        if isText is true
+            let arg to ""
+            slice arg line 5 lineLen
+            appendStr jsCode "_t.insertAdjacentHTML('beforeend', `<p>${"
+            appendStr jsCode arg
+            appendStr jsCode "}</p>`);\n"
+        end
+        if isWatch is true
+            let vname to ""
+            slice vname line 6 lineLen
+            appendStr jsCode "_t.insertAdjacentHTML('beforeend', `<div class='box' id='bind-"
+            appendStr jsCode vname
+            appendStr jsCode "'>${"
+            appendStr jsCode vname
+            appendStr jsCode "}</div>`);\n"
+            appendStr watchUpdates "const _el_"
+            appendStr watchUpdates vname
+            appendStr watchUpdates "=document.getElementById('bind-"
+            appendStr watchUpdates vname
+            appendStr watchUpdates "');if(_el_"
+            appendStr watchUpdates vname
+            appendStr watchUpdates ")_el_"
+            appendStr watchUpdates vname
+            appendStr watchUpdates ".innerText="
+            appendStr watchUpdates vname
+            appendStr watchUpdates ";"
+        end
+        if isLet is true
+            list parts
+            splitStr parts line " "
+            let vname to ""
+            get vname parts 1
+            let val to ""
+            get val parts 3
+            appendStr jsCode "window."
+            appendStr jsCode vname
+            appendStr jsCode " = "
+            appendStr jsCode val
+            appendStr jsCode "; updateBindings();\n"
+        end
+        if isAdd is true
+            list parts
+            splitStr parts line " "
+            let vname to ""
+            get vname parts 1
+            let val to ""
+            get val parts 3
+            appendStr jsCode vname
+            appendStr jsCode " += Number("
+            appendStr jsCode val
+            appendStr jsCode "); updateBindings();\n"
+        end
+        if isSubOp is true
+            list parts
+            splitStr parts line " "
+            let vname to ""
+            get vname parts 1
+            let val to ""
+            get val parts 3
+            appendStr jsCode vname
+            appendStr jsCode " -= Number("
+            appendStr jsCode val
+            appendStr jsCode "); updateBindings();\n"
+        end
+        if isMul is true
+            list parts
+            splitStr parts line " "
+            let vname to ""
+            get vname parts 1
+            let val to ""
+            get val parts 3
+            appendStr jsCode vname
+            appendStr jsCode " *= Number("
+            appendStr jsCode val
+            appendStr jsCode "); updateBindings();\n"
+        end
+        if isDiv is true
+            list parts
+            splitStr parts line " "
+            let vname to ""
+            get vname parts 1
+            let val to ""
+            get val parts 3
+            appendStr jsCode vname
+            appendStr jsCode " /= Number("
+            appendStr jsCode val
+            appendStr jsCode "); updateBindings();\n"
+        end
+        let isBtn to false
+        let isIf to false
+        let isBeep to false
+        startsWith isBtn line "button "
+        startsWith isIf line "if "
+        startsWith isBeep line "beep "
+
+        if line is "card"
+            push blockStack "container"
+            appendStr jsCode "{ const _prev = _t; const _d = document.createElement('div'); _d.className = 'card'; _prev.appendChild(_d); _t = _d;\n"
+        end
+        if line is "row"
+            push blockStack "container"
+            appendStr jsCode "{ const _prev = _t; const _d = document.createElement('div'); _d.className = 'row'; _prev.appendChild(_d); _t = _d;\n"
+        end
+        if isBtn is true
+            add btnCounter by 1
+            push blockStack "button"
+            let lbl to ""
+            slice lbl line 7 lineLen
+            setKey btnLabels btnCounter lbl
+            appendStr jsCode "window._btn_"
+            appendStr jsCode btnCounter
+            appendStr jsCode " = async function() {\n"
+        end
+        if isIf is true
+            push blockStack "if"
+            let cond to ""
+            slice cond line 3 lineLen
+            list cparts
+            splitStr cparts cond " "
+            let jsCond to ""
+            each tok in cparts
+                let outTok to tok
+                if tok is "is"
+                    let outTok to "==="
+                end
+                if tok is "isNot"
+                    let outTok to "!=="
+                end
+                if tok is "and"
+                    let outTok to "&&"
+                end
+                if tok is "or"
+                    let outTok to "||"
+                end
+                appendStr jsCond outTok
+                appendStr jsCond " "
+            end
+            appendStr jsCode "if ("
+            appendStr jsCode jsCond
+            appendStr jsCode ") {\n"
+        end
+        if line is "else"
+            appendStr jsCode "} else {\n"
+        end
+        if line is "end"
+            let slen to 0
+            len slen blockStack
+            if slen > 0
+                let topKind to ""
+                get topKind blockStack slen - 1
+                remove blockStack slen - 1
+                if topKind is "container"
+                    appendStr jsCode "_t = _prev; }\n"
+                end
+                if topKind is "button"
+                    let lbl to ""
+                    getKey lbl btnLabels btnCounter
+                    appendStr jsCode "};\n_t.insertAdjacentHTML('beforeend', `<button onclick='_btn_"
+                    appendStr jsCode btnCounter
+                    appendStr jsCode "()'>${"
+                    appendStr jsCode lbl
+                    appendStr jsCode "}</button>`);\n"
+                end
+                if topKind is "if"
+                    appendStr jsCode "}\n"
+                end
+            end
+        end
+        if isBeep is true
+            list parts
+            splitStr parts line " "
+            let freq to ""
+            get freq parts 1
+            let dur to ""
+            get dur parts 2
+            appendStr jsCode "{ const _ac = new AudioContext(); const _o = _ac.createOscillator(); _o.frequency.value = "
+            appendStr jsCode freq
+            appendStr jsCode "; _o.connect(_ac.destination); _o.start(); setTimeout(() => _o.stop(), "
+            appendStr jsCode dur
+            appendStr jsCode " * 1000); }\n"
+        end
+    end
+end
+
+let html to "<!DOCTYPE html><html><head><meta charset='UTF-8'><title>"
+appendStr html appTitle
+appendStr html "</title><style>body{font-family:system-ui;background:#141414;color:#f3f4f6;padding:24px;max-width:860px;margin:auto}.card{background:#1f1f1f;padding:18px;border-radius:12px;margin:12px 0}.row{display:flex;gap:10px;align-items:center;margin:6px 0}button{background:#f97316;color:#fff;border:none;padding:9px 15px;border-radius:8px;font-weight:600;cursor:pointer}.box{background:#0d0d0d;padding:8px 12px;border-radius:6px;font-family:monospace}</style></head><body><script>\n"
+appendStr html "let _t = document.body;\nfunction updateBindings(){"
+appendStr html watchUpdates
+appendStr html "}\n(async function(){\n"
+appendStr html jsCode
+appendStr html "})();\n</script></body></html>"
+
+writeFile outFile html
+printLine "Self-Hosted Zunder Compiler: Built HTML successfully!"
