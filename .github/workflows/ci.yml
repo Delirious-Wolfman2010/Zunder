@@ -2,25 +2,24 @@ name: Zunder CI
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, master ]
   pull_request:
 
 jobs:
   build-and-test:
-    name: Build & Test (${{ matrix.os }})
-    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-latest, ubuntu-latest, windows-latest]
-
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
 
-      - name: Set up Zig 0.17.1
+      - name: Set up Zig 0.14.0
         uses: mlugg/setup-zig@v1
         with:
-          version: 0.17.1
+          version: 0.14.0
+          use-cache: true
 
       - name: Build Native Zunder Compiler (Unix)
         if: runner.os != 'Windows'
@@ -51,11 +50,11 @@ jobs:
         shell: bash
         run: |
           python3 -m json.tool vscode-extension/package.json > /dev/null
+          python3 -m json.tool vscode-extension/themes/zunder-dark.json > /dev/null
           python3 -m json.tool vscode-extension/syntaxes/zunder.tmLanguage.json > /dev/null
           python3 -m json.tool vscode-extension/snippets/zunder.code-snippets.json > /dev/null
-          python3 -m json.tool vscode-extension/themes/zunder-dark.json > /dev/null
 
-  debian-compatibility:
+  debian-bookworm-compat:
     name: Debian Bookworm Runtime Compatibility
     runs-on: ubuntu-latest
     container: debian:bookworm-slim
@@ -66,7 +65,7 @@ jobs:
           apt-get update -qq && apt-get install -y -qq curl xz-utils ca-certificates > /dev/null
           curl -fsSL https://ziglang.org -o /tmp/zig.tar.xz
           tar -xf /tmp/zig.tar.xz -C /usr/local
-          export PATH="/usr/local/zig-x86_64-linux-0.17.1:$PATH"
+          export PATH="/usr/local/zig-linux-x86_64-0.14.0:$PATH"
           mkdir -p bin
           zig build-exe src/main.zig -fllvm -ODebug --name zunder
           mv zunder bin/zunder
