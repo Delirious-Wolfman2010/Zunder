@@ -20,12 +20,13 @@ pub fn build(b: *std.Build) void {
     });
 
     const link = if (target.result.os.tag == .macos)
-        b.addSystemCommand(&.{ "cc", "-mmacosx-version-min=15.0", "-o" })
+        b.addSystemCommand(&.{ b.graph.zig_exe, "cc", "-mmacosx-version-min=15.0", "-o" })
     else
-        b.addSystemCommand(&.{ "cc", "-o" });
-    const out_exe = link.addOutputFileArg("zunder");
+        b.addSystemCommand(&.{ b.graph.zig_exe, "cc", "-o" });
+    const exe_name = if (target.result.os.tag == .windows) "zunder.exe" else "zunder";
+    const out_exe = link.addOutputFileArg(exe_name);
     link.addFileArg(obj.getEmittedBin());
 
-    const install = b.addInstallBinFile(out_exe, "zunder");
+    const install = b.addInstallBinFile(out_exe, exe_name);
     b.getInstallStep().dependOn(&install.step);
 }
