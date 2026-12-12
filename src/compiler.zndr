@@ -2657,6 +2657,7 @@ printLine "Self-Hosted Zunder Compiler: Built HTML successfully!"
 
 fn interpStr raw
     let res to ""
+    let changed to false
     let n to 0
     len n raw
     let i to 0
@@ -2691,16 +2692,32 @@ fn interpStr raw
                     charAt c raw j
                     if c is "\}"
                         let done to true
-                    elif c is " "
-                        let ok to false
-                        let done to true
-                    elif c is "\""
-                        let ok to false
-                        let done to true
-                    elif c is ":"
-                        let ok to false
-                        let done to true
-                    else
+                    end
+                    if done is false
+                        if c is " "
+                            let ok to false
+                            let done to true
+                        end
+                    end
+                    if done is false
+                        if c is "\""
+                            let ok to false
+                            let done to true
+                        end
+                    end
+                    if done is false
+                        if c is ":"
+                            let ok to false
+                            let done to true
+                        end
+                    end
+                    if done is false
+                        if c is "["
+                            let ok to false
+                            let done to true
+                        end
+                    end
+                    if done is false
                         appendStr expr c
                         add j 1
                     end
@@ -2714,6 +2731,7 @@ fn interpStr raw
                             appendStr res "\{"
                             appendStr res expr
                             appendStr res "\}"
+                            let changed to true
                             let i to j
                             add i 1
                             let handled to true
@@ -2725,6 +2743,28 @@ fn interpStr raw
         if handled is false
             appendStr res ch
             add i 1
+        end
+    end
+    if changed is true
+        let rlen to 0
+        len rlen res
+        if rlen >= 2
+            let firstC to ""
+            let lastC to ""
+            let lastIdx to rlen
+            sub lastIdx 1
+            charAt firstC res 0
+            charAt lastC res lastIdx
+            if firstC is "\""
+                if lastC is "\""
+                    let inner to ""
+                    slice inner res 1 lastIdx
+                    let wrapped to "`"
+                    appendStr wrapped inner
+                    appendStr wrapped "`"
+                    return wrapped
+                end
+            end
         end
     end
     return res

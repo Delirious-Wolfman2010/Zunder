@@ -714,7 +714,7 @@ pub fn main(init: std.process.Init) !void {
             const interp_html = interp_out.items;
             const ok = std.mem.indexOf(u8, interp_html, "`hi ${name} ${user.name} ${items[0]}`") != null and
                 std.mem.indexOf(u8, interp_html, "`esc {name}`") != null and
-                std.mem.indexOf(u8, interp_html, "\"bad {items[0}\"") != null and
+                std.mem.indexOf(u8, interp_html, "bad {items[0}") != null and std.mem.indexOf(u8, interp_html, "${items[0}") == null and
                 std.mem.indexOf(u8, interp_html, "${a}") == null;
             if (ok) {
                 passed += 1;
