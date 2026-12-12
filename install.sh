@@ -41,3 +41,26 @@ if [ -d "$HOME/.vscode/extensions" ]; then
     fi
 fi
 echo "Installed Zunder CLI & VS Code Extension (v$(grep -oE "1\.0\.0-alpha\.[0-9]+" src/main.zig | head -n1))!"
+
+if [ "$(uname -s)" = "Darwin" ] && command -v swiftc >/dev/null 2>&1; then
+  APP="$HOME/Applications/Zunder.app"
+  mkdir -p "$APP/Contents/MacOS"
+  cat > "$APP/Contents/Info.plist" <<'PLIST'
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://apple.com">
+<plist version="1.0"><dict>
+  <key>CFBundleExecutable</key><string>ZunderLauncher</string>
+  <key>CFBundleIdentifier</key><string>dev.zunder.launcher</string>
+  <key>CFBundleName</key><string>Zunder</string>
+  <key>CFBundlePackageType</key><string>APPL</string>
+  <key>CFBundleDocumentTypes</key><array><dict>
+    <key>CFBundleTypeName</key><string>Zunder Source</string>
+    <key>CFBundleTypeRole</key><string>Viewer</string>
+    <key>LSHandlerRank</key><string>Owner</string>
+    <key>CFBundleTypeExtensions</key><array><string>zndr</string><string>zunder</string></array>
+  </dict></array>
+</dict></plist>
+PLIST
+  swiftc src/launcher.swift -o "$APP/Contents/MacOS/ZunderLauncher"
+  /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$APP"
+fi
