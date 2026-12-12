@@ -1,5 +1,17 @@
 # Änderungsprotokoll (Changelog)
 
+## v1.0.0-alpha.53
+
+- Bezeichner- und Pfadzeichen in `interpStr` in `src/compiler.zndr` geprüft, sodass Ausdrücke wie `{a+b}` literal bleiben.
+- `interpStr` in `button`-Beschriftungen in `src/compiler.zndr` eingebunden.
+- Literales `${` in `interpolateString` in `src/compiler.zig` maskiert und `${10}`-Parität in `interp:basic` geprüft.
+
+## v1.0.0-alpha.52
+
+- `interpStr` in `printLine`-Literale in `src/compiler.zndr` eingebunden.
+- Literale `${`-Sequenzen in interpolierten Template-Strings in `src/compiler.zig` maskiert.
+- Positive und negative `interpStr`-Fälle in `scripts/check_selfhost.sh` über Stufe 2 kompiliert und geprüft.
+
 ## v1.0.0-alpha.51
 
 - Backticks und literale `${`-Sequenzen in `interpStr` in `src/compiler.zndr` maskiert.

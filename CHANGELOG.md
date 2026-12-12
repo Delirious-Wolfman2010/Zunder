@@ -1,5 +1,17 @@
 # Changelog
 
+## v1.0.0-alpha.53
+
+- Validate identifier/path characters in `interpStr` in `src/compiler.zndr` so expressions like `{a+b}` stay literal.
+- Wire `interpStr` into quoted `button` labels in `src/compiler.zndr`.
+- Escape literal `${` in `interpolateString` in `src/compiler.zig` and assert `${10}` parity in `interp:basic`.
+
+## v1.0.0-alpha.52
+
+- Wire `interpStr` into `printLine` literals in `src/compiler.zndr`.
+- Escape literal `${` sequences in interpolated template strings in `src/compiler.zig`.
+- Compile and assert positive and negative `interpStr` cases through stage 2 in `scripts/check_selfhost.sh`.
+
 ## v1.0.0-alpha.51
 
 - Escape backticks and literal `${` sequences in `interpStr` in `src/compiler.zndr`.

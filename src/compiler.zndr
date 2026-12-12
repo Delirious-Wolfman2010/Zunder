@@ -3,12 +3,199 @@ use "fs"
 use "sys"
 
 list cliArgs
+fn interpStr raw
+    let code_34 to 34
+    let code_36 to 36
+    let code_46 to 46
+    let code_48 to 48
+    let code_57 to 57
+    let code_65 to 65
+    let code_90 to 90
+    let code_91 to 91
+    let code_92 to 92
+    let code_93 to 93
+    let code_95 to 95
+    let code_96 to 96
+    let code_97 to 97
+    let code_122 to 122
+    let code_123 to 123
+    let code_125 to 125
+    let res to ""
+    let changed to false
+    let n to 0
+    len n raw
+    let i to 0
+    while i < n
+        let ch to ""
+        charAt ch raw i
+        let chCode to 0
+        charCode chCode ch
+        let handled to false
+        let nextIdx to i
+        add nextIdx 1
+        if chCode is code_92
+            if nextIdx < n
+                let nxt to ""
+                charAt nxt raw nextIdx
+                let nxtCode to 0
+                charCode nxtCode nxt
+                if nxtCode is code_123
+                    appendStr res nxt
+                    add i 2
+                    let handled to true
+                end
+            end
+        end
+        if handled is false
+            if chCode is code_123
+                let j to nextIdx
+                let ok to true
+                let expr to ""
+                let done to false
+                let inBracket to false
+                while j < n
+                    if done is true
+                        break
+                    end
+                    let c to ""
+                    charAt c raw j
+                    let cc to 0
+                    charCode cc c
+                    if cc is code_93
+                        let inBracket to false
+                    end
+                    if cc is code_125
+                        if inBracket is true
+                            let ok to false
+                        end
+                        let done to true
+                    end
+                    if done is false
+                        if cc is code_91
+                            let inBracket to true
+                        end
+                    end
+                    if done is false
+                        let charOk to false
+                        if cc >= code_65
+                            if cc <= code_90
+                                let charOk to true
+                            end
+                        end
+                        if cc >= code_97
+                            if cc <= code_122
+                                let charOk to true
+                            end
+                        end
+                        if cc >= code_48
+                            if cc <= code_57
+                                let charOk to true
+                            end
+                        end
+                        if cc is code_95
+                            let charOk to true
+                        end
+                        if cc is code_46
+                            let charOk to true
+                        end
+                        if cc is code_91
+                            let charOk to true
+                        end
+                        if cc is code_93
+                            let charOk to true
+                        end
+                        if charOk is false
+                            let ok to false
+                            let done to true
+                        end
+                        if charOk is true
+                            appendStr expr c
+                            add j 1
+                        end
+                    end
+                end
+                let elen to 0
+                len elen expr
+                if ok is true
+                    if j < n
+                        if elen > 0
+                            appendStr res "$"
+                            appendStr res ch
+                            appendStr res expr
+                            let closeBrace to ""
+                            charAt closeBrace raw j
+                            appendStr res closeBrace
+                            let changed to true
+                            let i to j
+                            add i 1
+                            let handled to true
+                        end
+                    end
+                end
+            end
+        end
+        if handled is false
+            if chCode is code_96
+                appendStr res "\`"
+                add i 1
+                let handled to true
+            end
+        end
+        if handled is false
+            if chCode is code_36
+                if nextIdx < n
+                    let nxt to ""
+                    charAt nxt raw nextIdx
+                    let nxtCode to 0
+                    charCode nxtCode nxt
+                    if nxtCode is code_123
+                        appendStr res "\$"
+                        add i 1
+                        let handled to true
+                    end
+                end
+            end
+        end
+        if handled is false
+            appendStr res ch
+            add i 1
+        end
+    end
+    if changed is true
+        let rlen to 0
+        len rlen res
+        if rlen >= 2
+            let firstC to ""
+            let lastC to ""
+            let lastIdx to rlen
+            sub lastIdx 1
+            charAt firstC res 0
+            charAt lastC res lastIdx
+            let firstCode to 0
+            let lastCode to 0
+            charCode firstCode firstC
+            charCode lastCode lastC
+            if firstCode is code_34
+                if lastCode is code_34
+                    let inner to ""
+                    slice inner res 1 lastIdx
+                    let wrapped to "`"
+                    appendStr wrapped inner
+                    appendStr wrapped "`"
+                    return wrapped
+                end
+            end
+        end
+    end
+    return res
+end
+
 getArgs cliArgs
 
 let argc to 0
 len argc cliArgs
 if argc < 1
-    printLine "Zunder Self-Hosted Compiler (v1.0.0-alpha.51)"
+    printLine "Zunder Self-Hosted Compiler (v1.0.0-alpha.53)"
     printLine "Usage: zunder -rS src/compiler.zndr <input.zndr> [output.html]"
     exitApp 1
 end
@@ -561,6 +748,11 @@ each rawLine in lines
             push blockStack "button"
             let lbl to ""
             slice lbl line 7 lineLen
+            let btnLit to false
+            startsWith btnLit lbl "\""
+            if btnLit is true
+                callOut lbl interpStr lbl
+            end
             setKey btnLabels btnCounter lbl
             appendStr jsCode "window._btn_"
             appendStr jsCode btnCounter
@@ -691,7 +883,7 @@ each rawLine in lines
                 add fi by 1
             end
             push blockStack "fn"
-            appendStr jsCode "async function "
+            appendStr jsCode "function "
             appendStr jsCode fname
             appendStr jsCode "("
             appendStr jsCode fargs
@@ -1464,6 +1656,11 @@ each rawLine in lines
         if isPrintLine is true
             let plexpr to ""
             slice plexpr line 10 lineLen
+            let isLit to false
+            startsWith isLit plexpr "\""
+            if isLit is true
+                callOut plexpr interpStr plexpr
+            end
             appendStr jsCode "console.log("
             appendStr jsCode plexpr
             appendStr jsCode ");\n"
@@ -2654,144 +2851,3 @@ appendStr html "})();\n</script></body></html>"
 
 writeFile outFile html
 printLine "Self-Hosted Zunder Compiler: Built HTML successfully!"
-
-fn interpStr raw
-    let res to ""
-    let changed to false
-    let n to 0
-    len n raw
-    let i to 0
-    while i < n
-        let ch to ""
-        charAt ch raw i
-        let handled to false
-        let nextIdx to i
-        add nextIdx 1
-        if ch is "\\"
-            if nextIdx < n
-                let nxt to ""
-                charAt nxt raw nextIdx
-                if nxt is "\{"
-                    appendStr res "\{"
-                    add i 2
-                    let handled to true
-                end
-            end
-        end
-        if handled is false
-            if ch is "\{"
-                let j to nextIdx
-                let ok to true
-                let expr to ""
-                let done to false
-                let inBracket to false
-                while j < n
-                    if done is true
-                        break
-                    end
-                    let c to ""
-                    charAt c raw j
-                    if c is "]"
-                        let inBracket to false
-                    end
-                    if c is "\}"
-                        if inBracket is true
-                            let ok to false
-                        end
-                        let done to true
-                    end
-                    if done is false
-                        if c is " "
-                            let ok to false
-                            let done to true
-                        end
-                    end
-                    if done is false
-                        if c is "\""
-                            let ok to false
-                            let done to true
-                        end
-                    end
-                    if done is false
-                        if c is ":"
-                            let ok to false
-                            let done to true
-                        end
-                    end
-                    if done is false
-                        if c is "["
-                            let inBracket to true
-                        end
-                    end
-                    if done is false
-                        appendStr expr c
-                        add j 1
-                    end
-                end
-                let elen to 0
-                len elen expr
-                if ok is true
-                    if j < n
-                        if elen > 0
-                            appendStr res "$"
-                            appendStr res "\{"
-                            appendStr res expr
-                            appendStr res "\}"
-                            let changed to true
-                            let i to j
-                            add i 1
-                            let handled to true
-                        end
-                    end
-                end
-            end
-        end
-        if handled is false
-            if ch is "`"
-                appendStr res "\\`"
-                add i 1
-                let handled to true
-            end
-        end
-        if handled is false
-            if ch is "$"
-                if nextIdx < n
-                    let nxt to ""
-                    charAt nxt raw nextIdx
-                    if nxt is "\{"
-                        appendStr res "\\$"
-                        add i 1
-                        let handled to true
-                    end
-                end
-            end
-        end
-        if handled is false
-            appendStr res ch
-            add i 1
-        end
-    end
-    if changed is true
-        let rlen to 0
-        len rlen res
-        if rlen >= 2
-            let firstC to ""
-            let lastC to ""
-            let lastIdx to rlen
-            sub lastIdx 1
-            charAt firstC res 0
-            charAt lastC res lastIdx
-            if firstC is "\""
-                if lastC is "\""
-                    let inner to ""
-                    slice inner res 1 lastIdx
-                    let wrapped to "`"
-                    appendStr wrapped inner
-                    appendStr wrapped "`"
-                    return wrapped
-                end
-            end
-        end
-    end
-    return res
-end
