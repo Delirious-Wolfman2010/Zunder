@@ -253,7 +253,7 @@ pub const Compiler = struct {
         return self.fail(t, "Unexpected token in expression", "Expected a number, string, variable, or '('.");
     }
 
-    pub fn parseBlock(self: *Compiler, stop_a: ?[]const u8, stop_b: ?[]const u8, out: *std.ArrayList(u8)) anyerror!void {
+    pub fn parseBlock(self: *Compiler, stop_a: ?[]const u8, stop_b: ?[]const u8, opener: ?Token, out: *std.ArrayList(u8)) anyerror!void {
         while (self.peek().kind != .eof) {
             self.skipNewlines();
             if (self.peek().kind == .eof) break;
@@ -262,6 +262,10 @@ pub const Compiler = struct {
                 if (stop_b) |sb| if (std.mem.eql(u8, self.peek().text, sb)) return;
             }
             try self.parseStmt(out);
+        }
+        if (stop_a != null) {
+            const at = opener orelse self.peek();
+            return self.fail(at, "Unclosed block", "Add a matching `end` for this block.");
         }
     }
 
@@ -274,6 +278,9 @@ pub const Compiler = struct {
         const tok = self.next();
         if (tok.kind != .ident) return self.fail(tok, "Expected a command", "Every line in Zunder starts with a command name.");
         const cmd = tok.text;
+        if (std.mem.eql(u8, cmd, "end") or std.mem.eql(u8, cmd, "else") or std.mem.eql(u8, cmd, "catch")) {
+            return self.fail(tok, "Unexpected block keyword", "Remove extra `end`/`else`/`catch` or open a matching block.");
+        }
         const tgt = self.target();
         
         if (requiredLib(cmd)) |req| {
@@ -307,7 +314,7 @@ pub const Compiler = struct {
             const sub_toks = try tokenize(self.alloc, sub_src);
             var sub_comp = try Compiler.init(self.alloc, self.io, sub_toks, self.base_dir, self.repo_dir);
             sub_comp.used_libs = self.used_libs;
-            try sub_comp.parseBlock(null, null, out);
+            try sub_comp.parseBlock(null, null, null, out);
             self.used_libs = sub_comp.used_libs;
             if (sub_comp.has_three_d) self.has_three_d = true;
         } else if (std.mem.eql(u8, cmd, "title")) {
@@ -354,12 +361,12 @@ pub const Compiler = struct {
         } else if (std.mem.eql(u8, cmd, "try")) {
             self.skipNewlines();
             try out.appendSlice(self.alloc, "try {\n");
-            try self.parseBlock("catch", "end", out);
+            try self.parseBlock("catch", "end", tok, out);
             if (self.peek().kind == .ident and std.mem.eql(u8, self.peek().text, "catch")) {
                 _ = self.next();
                 self.skipNewlines();
                 try out.appendSlice(self.alloc, "} catch (_err) {\n");
-                try self.parseBlock("end", null, out);
+                try self.parseBlock("end", null, tok, out);
             }
             if (self.peek().kind == .ident and std.mem.eql(u8, self.peek().text, "end")) _ = self.next();
             try out.appendSlice(self.alloc, "}\n");
@@ -465,12 +472,12 @@ pub const Compiler = struct {
             const cond = try self.parseExpr();
             self.skipNewlines();
             try out.print(self.alloc, "if ({s}) {{\n", .{cond});
-            try self.parseBlock("else", "end", out);
+            try self.parseBlock("else", "end", tok, out);
             if (self.peek().kind == .ident and std.mem.eql(u8, self.peek().text, "else")) {
                 _ = self.next();
                 self.skipNewlines();
                 try out.appendSlice(self.alloc, "} else {\n");
-                try self.parseBlock("end", null, out);
+                try self.parseBlock("end", null, tok, out);
             }
             if (self.peek().kind == .ident and std.mem.eql(u8, self.peek().text, "end")) _ = self.next();
             try out.appendSlice(self.alloc, "}\n");
@@ -478,14 +485,14 @@ pub const Compiler = struct {
             const cnt = try self.parseExpr();
             self.skipNewlines();
             try out.print(self.alloc, "for (let _i = 0; _i < {s}; _i++) {{\n", .{cnt});
-            try self.parseBlock("end", null, out);
+            try self.parseBlock("end", null, tok, out);
             if (self.peek().kind == .ident and std.mem.eql(u8, self.peek().text, "end")) _ = self.next();
             try out.appendSlice(self.alloc, "}\n");
         } else if (std.mem.eql(u8, cmd, "while")) {
             const cond = try self.parseExpr();
             self.skipNewlines();
             try out.print(self.alloc, "while ({s}) {{\n", .{cond});
-            try self.parseBlock("end", null, out);
+            try self.parseBlock("end", null, tok, out);
             if (self.peek().kind == .ident and std.mem.eql(u8, self.peek().text, "end")) _ = self.next();
             try out.appendSlice(self.alloc, "}\n");
         } else if (std.mem.eql(u8, cmd, "each")) {
@@ -494,7 +501,7 @@ pub const Compiler = struct {
             const l = self.next().text;
             self.skipNewlines();
             try out.print(self.alloc, "for (const {s} of {s}) {{\n", .{ item, l });
-            try self.parseBlock("end", null, out);
+            try self.parseBlock("end", null, tok, out);
             if (self.peek().kind == .ident and std.mem.eql(u8, self.peek().text, "end")) _ = self.next();
             try out.appendSlice(self.alloc, "}\n");
         } else if (std.mem.eql(u8, cmd, "fn")) {
@@ -508,7 +515,7 @@ pub const Compiler = struct {
             }
             try out.appendSlice(self.alloc, ") {\n");
             self.skipNewlines();
-            try self.parseBlock("end", null, out);
+            try self.parseBlock("end", null, tok, out);
             if (self.peek().kind == .ident and std.mem.eql(u8, self.peek().text, "end")) _ = self.next();
             try out.appendSlice(self.alloc, "};\n");
         } else if (std.mem.eql(u8, cmd, "dict")) {
@@ -568,7 +575,7 @@ pub const Compiler = struct {
             self.skipNewlines();
             try self.container_stack.append(self.alloc, cvar);
             try out.print(self.alloc, "const {s} = document.createElement('div'); {s}.className = '{s}'; {s}.appendChild({s});\n", .{ cvar, cvar, cls, tgt, cvar });
-            try self.parseBlock("end", null, out);
+            try self.parseBlock("end", null, tok, out);
             if (self.peek().kind == .ident and std.mem.eql(u8, self.peek().text, "end")) _ = self.next();
             _ = self.container_stack.pop();
         } else if (std.mem.eql(u8, cmd, "page")) {
@@ -578,7 +585,7 @@ pub const Compiler = struct {
             self.skipNewlines();
             try self.container_stack.append(self.alloc, pvar);
             try out.print(self.alloc, "const {s} = document.createElement('div'); {s}.className = 'zunder-page'; {s}.id = 'page-{s}'; {s}.appendChild({s});\n", .{ pvar, pvar, pvar, pid, tgt, pvar });
-            try self.parseBlock("end", null, out);
+            try self.parseBlock("end", null, tok, out);
             if (self.peek().kind == .ident and std.mem.eql(u8, self.peek().text, "end")) _ = self.next();
             _ = self.container_stack.pop();
             try out.print(self.alloc, "if (window.location.hash === '#{s}' || (!window.location.hash && document.querySelectorAll('.zunder-page').length === 1)) {s}.classList.add('active');\n", .{ pid, pvar });
@@ -595,7 +602,7 @@ pub const Compiler = struct {
             if (lbl.len > 0 and lbl[0] != '"') try self.bound_vars.put(lbl, {});
             self.skipNewlines();
             try out.print(self.alloc, "window.{s} = async function() {{\n", .{bfn});
-            try self.parseBlock("end", null, out);
+            try self.parseBlock("end", null, tok, out);
             if (self.peek().kind == .ident and std.mem.eql(u8, self.peek().text, "end")) _ = self.next();
             try out.print(self.alloc, "}};\n{s}.insertAdjacentHTML(\"beforeend\", `<button data-bind=\"{s}\" onclick=\"{s}()\">${{{s}}}</button>`);\n", .{ tgt, lbl, bfn, lbl });
         } else if (std.mem.eql(u8, cmd, "input")) {
@@ -793,26 +800,26 @@ pub const Compiler = struct {
             const k = try self.parseExpr();
             self.skipNewlines();
             try out.print(self.alloc, "window.addEventListener('keydown', async (e) => {{ if (e.key === {s} || e.code === {s}) {{\n", .{ k, k });
-            try self.parseBlock("end", null, out);
+            try self.parseBlock("end", null, tok, out);
             if (self.peek().kind == .ident and std.mem.eql(u8, self.peek().text, "end")) _ = self.next();
             try out.appendSlice(self.alloc, "}});\n");
         } else if (std.mem.eql(u8, cmd, "onKeyUp")) {
             const k = try self.parseExpr();
             self.skipNewlines();
             try out.print(self.alloc, "window.addEventListener('keyup', async (e) => {{ if (e.key === {s} || e.code === {s}) {{\n", .{ k, k });
-            try self.parseBlock("end", null, out);
+            try self.parseBlock("end", null, tok, out);
             if (self.peek().kind == .ident and std.mem.eql(u8, self.peek().text, "end")) _ = self.next();
             try out.appendSlice(self.alloc, "}});\n");
         } else if (std.mem.eql(u8, cmd, "onClick")) {
             self.skipNewlines();
             try out.appendSlice(self.alloc, "window.addEventListener('click', async () => {\n");
-            try self.parseBlock("end", null, out);
+            try self.parseBlock("end", null, tok, out);
             if (self.peek().kind == .ident and std.mem.eql(u8, self.peek().text, "end")) _ = self.next();
             try out.appendSlice(self.alloc, "});\n");
         } else if (std.mem.eql(u8, cmd, "onMove")) {
             self.skipNewlines();
             try out.appendSlice(self.alloc, "window.addEventListener('mousemove', async () => {\n");
-            try self.parseBlock("end", null, out);
+            try self.parseBlock("end", null, tok, out);
             if (self.peek().kind == .ident and std.mem.eql(u8, self.peek().text, "end")) _ = self.next();
             try out.appendSlice(self.alloc, "});\n");
         } else if (std.mem.eql(u8, cmd, "beep")) {
@@ -825,7 +832,7 @@ pub const Compiler = struct {
             const yv = self.next().text;
             self.skipNewlines();
             try out.print(self.alloc, "document.getElementById('canvas-{s}').addEventListener('click', async function(e) {{ const _r = e.target.getBoundingClientRect(); window.{s} = Math.round(e.clientX - _r.left); window.{s} = Math.round(e.clientY - _r.top);\n", .{ cn, xv, yv });
-            try self.parseBlock("end", null, out);
+            try self.parseBlock("end", null, tok, out);
             if (self.peek().kind == .ident and std.mem.eql(u8, self.peek().text, "end")) _ = self.next();
             try out.appendSlice(self.alloc, "});\n");
         } else if (std.mem.eql(u8, cmd, "onCanvasMove")) {
@@ -834,7 +841,7 @@ pub const Compiler = struct {
             const yv = self.next().text;
             self.skipNewlines();
             try out.print(self.alloc, "document.getElementById('canvas-{s}').addEventListener('mousemove', async function(e) {{ const _r = e.target.getBoundingClientRect(); window.{s} = Math.round(e.clientX - _r.left); window.{s} = Math.round(e.clientY - _r.top);\n", .{ cn, xv, yv });
-            try self.parseBlock("end", null, out);
+            try self.parseBlock("end", null, tok, out);
             if (self.peek().kind == .ident and std.mem.eql(u8, self.peek().text, "end")) _ = self.next();
             try out.appendSlice(self.alloc, "});\n");
         } else if (std.mem.eql(u8, cmd, "isKeyDown")) {
@@ -845,7 +852,7 @@ pub const Compiler = struct {
             const sec = try self.parseExpr();
             self.skipNewlines();
             try out.appendSlice(self.alloc, "setInterval(async function() {\n");
-            try self.parseBlock("end", null, out);
+            try self.parseBlock("end", null, tok, out);
             if (self.peek().kind == .ident and std.mem.eql(u8, self.peek().text, "end")) _ = self.next();
             try out.print(self.alloc, "}}, Number({s}) * 1000);\n", .{sec});
         } else if (std.mem.eql(u8, cmd, "wait")) {

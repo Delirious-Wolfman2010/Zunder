@@ -26,7 +26,7 @@ fn compileFileToHtml(io: std.Io, alloc: std.mem.Allocator, src_path: []const u8,
     const base_dir = std.fs.path.dirname(src_path) orelse ".";
     var comp = try compiler.Compiler.init(alloc, io, toks, base_dir, repo_dir);
     var js_body: std.ArrayList(u8) = .empty;
-    comp.parseBlock(null, null, &js_body) catch {
+    comp.parseBlock(null, null, null, &js_body) catch {
         if (comp.err) |e| {
             const hdr = if (de) "Zunder Kompilierungsfehler:" else "Zunder Compile Error:";
             const hlbl = if (de) "Hinweis:" else "Hint:";
@@ -519,7 +519,7 @@ pub fn main(init: std.process.Init) !void {
         std.debug.print("{s}✓{s} Compiled '{s}' -> 'index.html'\n", .{ GREEN, RESET, src });
     } else if (std.mem.eql(u8, cmd, "check") or std.mem.eql(u8, cmd, "-c")) {
         const src = if (args.len > 2) args[2] else "app.zunder";
-        _ = try compileFileToHtml(io, alloc, src, repo_dir, de);
+        _ = compileFileToHtml(io, alloc, src, repo_dir, de) catch std.process.exit(1);
         std.debug.print("{s}✓{s} '{s}' passed all syntax checks.\n", .{ GREEN, RESET, src });
     } else if (std.mem.eql(u8, cmd, "runScript") or std.mem.eql(u8, cmd, "-rS")) {
         if (args.len < 3) {
@@ -664,8 +664,8 @@ pub fn main(init: std.process.Init) !void {
             _ = try std.process.spawn(io, .{ .argv = &.{ self_exe, "studio" }, .stdin = .ignore, .stdout = .ignore, .stderr = .ignore });
         }
     } else if (std.mem.eql(u8, cmd, "libs") or std.mem.eql(u8, cmd, "-l")) {
-        std.debug.print("{s}Built-in Zig Modules:{s} ui, canvas, threeD, input, audio, net, math\n", .{ BOLD, RESET });
-        std.debug.print("{s}Pure-Zunder Libraries:{s} colors, physics, sfx, camera3D\n", .{ BOLD, RESET });
+        std.debug.print("{s}Built-in Zig Modules:{s} ui, canvas, threeD, input, audio, net, str, fs, sys, math\n", .{ BOLD, RESET });
+        std.debug.print("{s}Pure-Zunder Libraries:{s} colors, physics, sfx, camera3D, convert, validate, mathPlus, easing, particles\n", .{ BOLD, RESET });
     } else if (std.mem.eql(u8, cmd, "test") or std.mem.eql(u8, cmd, "-t")) {
         std.debug.print("{s}Running Zunder Zig Compiler Tests...{s}\n", .{ BOLD, RESET });
         var passed: usize = 0;
