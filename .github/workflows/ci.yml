@@ -13,5 +13,5 @@ jobs:
           version: 0.17.1
       - run: zig build
       - run: |
-          ZBIN=$([ -x bin/zunder ] && echo bin/zunder || echo zig-out/bin/zunder)
+          ZBIN=zig-out/bin/zunder
           "$ZBIN" -t
