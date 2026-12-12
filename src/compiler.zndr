@@ -436,6 +436,10 @@ each rawLine in lines
         startsWith isSetCamera line "setCamera "
         startsWith isLookAt line "lookAt "
         startsWith isRemoveObj line "removeObj "
+        let isOpenFileDialog to false
+        let isSaveFileDialog to false
+        startsWith isOpenFileDialog line "openFileDialog "
+        startsWith isSaveFileDialog line "saveFileDialog "
 
         if line is "card"
             push blockStack "container"
@@ -2066,7 +2070,7 @@ each rawLine in lines
             appendStr jsCode " = Date.now(); updateBindings();\n"
         end
         if line is "scene"
-            appendStr jsCode "window._zScene = new THREE.Scene(); window._zCam = new THREE.PerspectiveCamera(60, 640 / 400, 0.1, 1000); window._zCam.position.set(0, 2, 6); window._zRenderer = new THREE.WebGLRenderer({ antialias: true }); window._zRenderer.setSize(640, 400); _t.appendChild(window._zRenderer.domElement); window._zObjs = {};\n"
+            appendStr jsCode "window._zScene = new THREE.Scene(); window._zCam = new THREE.PerspectiveCamera(60, 640 / 400, 0.1, 1000); window._zCam.position.set(0, 2, 6); window._zRenderer = new THREE.WebGLRenderer({ antialias: true }); window._zRenderer.setSize(640, 400); _t.appendChild(window._zRenderer.domElement); window._zObjs = {}; window._zRen = window._zRenderer; window._zScene.add(new THREE.AmbientLight(0xffffff, 0.7)); function _zLoop() { requestAnimationFrame(_zLoop); window._zRen.render(window._zScene, window._zCam); } _zLoop();\n"
         end
         if isScene is true
             list scp
@@ -2083,11 +2087,11 @@ each rawLine in lines
             appendStr jsCode scw
             appendStr jsCode "), Number("
             appendStr jsCode sch
-            appendStr jsCode ")); _t.appendChild(window._zRenderer.domElement); window._zObjs = {};\n"
+            appendStr jsCode ")); _t.appendChild(window._zRenderer.domElement); window._zObjs = {}; window._zRen = window._zRenderer; window._zScene.add(new THREE.AmbientLight(0xffffff, 0.7)); function _zLoop() { requestAnimationFrame(_zLoop); window._zRen.render(window._zScene, window._zCam); } _zLoop();\n"
         end
         if line is "fullScene"
             appendStr jsCode "document.body.style.cssText = 'margin:0;overflow:hidden;max-width:none;padding:0;background:#020617;';\n"
-            appendStr jsCode "window._zScene = new THREE.Scene(); window._zScene.background = new THREE.Color(0x020617); window._zCam = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000); window._zCam.position.set(0, 2, 6); window._zRenderer = new THREE.WebGLRenderer({ antialias: true }); window._zRenderer.setSize(window.innerWidth, window.innerHeight); _t.appendChild(window._zRenderer.domElement); window._zObjs = {};\n"
+            appendStr jsCode "window._zScene = new THREE.Scene(); window._zScene.background = new THREE.Color(0x020617); window._zCam = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000); window._zCam.position.set(0, 2, 6); window._zRenderer = new THREE.WebGLRenderer({ antialias: true }); window._zRenderer.setSize(window.innerWidth, window.innerHeight); _t.appendChild(window._zRenderer.domElement); window._zObjs = {}; window._zRen = window._zRenderer; window._zScene.add(new THREE.AmbientLight(0xffffff, 0.7)); function _zLoop() { requestAnimationFrame(_zLoop); window._zRen.render(window._zScene, window._zCam); } _zLoop();\n"
         end
         if isCube is true
             list cup
@@ -2201,7 +2205,7 @@ each rawLine in lines
             appendStr jsCode posb
             appendStr jsCode "), Number("
             appendStr jsCode posc
-            appendStr jsCode "));\\n"
+            appendStr jsCode "));\n"
         end
         if isMoveObj is true
             list mop
@@ -2286,7 +2290,7 @@ each rawLine in lines
             appendStr jsCode sob
             appendStr jsCode "), Number("
             appendStr jsCode soc
-            appendStr jsCode "));\\n"
+            appendStr jsCode "));\n"
         end
         if isCheckHit3D is true
             list chp
@@ -2357,6 +2361,34 @@ each rawLine in lines
             appendStr jsCode "]); delete window._zObjs["
             appendStr jsCode rmId
             appendStr jsCode "]; }\n"
+        end
+        if isOpenFileDialog is true
+            list ofp
+            splitStr ofp line " "
+            let ofCode to ""
+            let ofPath to ""
+            get ofCode ofp 1
+            get ofPath ofp 2
+            appendStr jsCode "try { const _r = await fetch('http://127.0.0.1:8420/fs/openDialog', { method: 'POST', body: '{}' }); const _d = await _r.json(); if (_d.ok) { window."
+            appendStr jsCode ofCode
+            appendStr jsCode " = _d.data; window."
+            appendStr jsCode ofPath
+            appendStr jsCode " = _d.path; updateBindings(); } } catch(_e) {}\n"
+        end
+        if isSaveFileDialog is true
+            list sfp
+            splitStr sfp line " "
+            let sfData to ""
+            let sfPath to ""
+            get sfData sfp 1
+            get sfPath sfp 2
+            appendStr jsCode "try { const _r = await fetch('http://127.0.0.1:8420/fs/saveDialog', { method: 'POST', body: JSON.stringify({ data: String("
+            appendStr jsCode sfData
+            appendStr jsCode "), path: String("
+            appendStr jsCode sfPath
+            appendStr jsCode ") }) }); const _d = await _r.json(); if (_d.ok) { window."
+            appendStr jsCode sfPath
+            appendStr jsCode " = _d.path; updateBindings(); } } catch(_e) {}\n"
         end
         if line is "else"
             appendStr jsCode "} else {\n"
