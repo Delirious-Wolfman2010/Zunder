@@ -71,3 +71,7 @@ Launch with `zunder studio` (or `zunder -s`).
 | `mathPlus` | Zunder Lib | `clampNum`, `lerpNum` |
 | `easing` | Zunder Lib | `easeInQuad`, `easeOutQuad` |
 | `particles` | Zunder Lib | `burst` |
+
+## Attribution
+
+Copyright (c) 2026 StriderTheLiar (Delirious-Wolfman2010)
