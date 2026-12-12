@@ -351,6 +351,14 @@ each rawLine in lines
         startsWith isPoly line "poly "
         startsWith isImageCanvas line "imageCanvas "
         startsWith isClearCanvas line "clearCanvas "
+        let isInput to false
+        let isSlider to false
+        let isSelect to false
+        let isCheckbox to false
+        startsWith isInput line "input "
+        startsWith isSlider line "slider "
+        startsWith isSelect line "select "
+        startsWith isCheckbox line "checkbox "
 
         if line is "card"
             push blockStack "container"
@@ -1538,6 +1546,84 @@ each rawLine in lines
             appendStr jsCode "{ const _c = document.getElementById('canvas-"
             appendStr jsCode ccid
             appendStr jsCode "'); if (_c) _c.getContext('2d').clearRect(0, 0, _c.width, _c.height); }\n"
+        end
+        if isInput is true
+            list inp
+            splitStr inp line " "
+            let inv to ""
+            get inv inp 1
+            let invLen to 0
+            len invLen inv
+            let phStart to 7
+            add phStart invLen
+            let inPh to ""
+            slice inPh line phStart lineLen
+            appendStr jsCode "_t.insertAdjacentHTML('beforeend', `<input type=\"text\" placeholder=\"${"
+            appendStr jsCode inPh
+            appendStr jsCode "}\" oninput=\"window."
+            appendStr jsCode inv
+            appendStr jsCode " = this.value; updateBindings();\">`);\n"
+        end
+        if isSlider is true
+            list slp
+            splitStr slp line " "
+            let slv to ""
+            let slmn to ""
+            let slmx to ""
+            get slv slp 1
+            get slmn slp 2
+            get slmx slp 3
+            appendStr jsCode "_t.insertAdjacentHTML('beforeend', `<input type=\"range\" min=\"${"
+            appendStr jsCode slmn
+            appendStr jsCode "}\" max=\"${"
+            appendStr jsCode slmx
+            appendStr jsCode "}\" value=\"${"
+            appendStr jsCode slv
+            appendStr jsCode "}\" oninput=\"window."
+            appendStr jsCode slv
+            appendStr jsCode " = Number(this.value); updateBindings();\">`);\n"
+        end
+        if isSelect is true
+            list sep
+            splitStr sep line " "
+            let sev to ""
+            get sev sep 1
+            let selen to 0
+            len selen sep
+            appendStr jsCode "_t.insertAdjacentHTML('beforeend', `<select onchange=\"window."
+            appendStr jsCode sev
+            appendStr jsCode " = this.value; updateBindings();\">"
+            let sei to 2
+            while sei < selen
+                let seopt to ""
+                get seopt sep sei
+                appendStr jsCode "<option value=\"${"
+                appendStr jsCode seopt
+                appendStr jsCode "}\">${"
+                appendStr jsCode seopt
+                appendStr jsCode "}</option>"
+                add sei 1
+            end
+            appendStr jsCode "</select>`);\n"
+        end
+        if isCheckbox is true
+            list cbp
+            splitStr cbp line " "
+            let cbv to ""
+            get cbv cbp 1
+            let cbvLen to 0
+            len cbvLen cbv
+            let cbStart to 10
+            add cbStart cbvLen
+            let cbLbl to ""
+            slice cbLbl line cbStart lineLen
+            appendStr jsCode "_t.insertAdjacentHTML('beforeend', `<label style=\"display:inline-flex;align-items:center;gap:6px\"><input type=\"checkbox\" ${"
+            appendStr jsCode cbv
+            appendStr jsCode " ? 'checked' : ''} onchange=\"window."
+            appendStr jsCode cbv
+            appendStr jsCode " = this.checked; updateBindings();\"> ${"
+            appendStr jsCode cbLbl
+            appendStr jsCode "}</label>`);\n"
         end
         if line is "else"
             appendStr jsCode "} else {\n"
