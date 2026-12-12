@@ -1,5 +1,10 @@
 # Änderungsprotokoll (Changelog)
 
+## v1.0.0-alpha.50
+
+- Nicht geschlossene `[`-Klammern bei `{var}`-String-Interpolation in `src/compiler.zig` abgelehnt und in `interp:basic` geprüft.
+- `interpStr` in `src/compiler.zndr` für `heading`-, `subheading`- und `text`-Literale samt Klammerprüfung ergänzt.
+
 ## v1.0.0-alpha.49
 
 - Numerischen Indexzugriff (`{items[0]}`) bei der String-Interpolation in `src/compiler.zig` unterstützt.

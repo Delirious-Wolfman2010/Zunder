@@ -254,6 +254,7 @@ pub const Compiler = struct {
             if (inner[i] == '{') {
                 var j = i + 1;
                 if (j < inner.len and (std.ascii.isAlphabetic(inner[j]) or inner[j] == '_')) {
+                    var valid_path = true;
                     j += 1;
                     while (j < inner.len and (std.ascii.isAlphanumeric(inner[j]) or inner[j] == '_')) : (j += 1) {}
                     while (j < inner.len) {
@@ -266,13 +267,14 @@ pub const Compiler = struct {
                             if (j < inner.len and inner[j] == ']') {
                                 j += 1;
                             } else {
+                                valid_path = false;
                                 break;
                             }
                         } else {
                             break;
                         }
                     }
-                    if (j < inner.len and inner[j] == '}') {
+                    if (valid_path and j < inner.len and inner[j] == '}') {
                         try buf.appendSlice(self.alloc, "${");
                         try buf.appendSlice(self.alloc, inner[i + 1 .. j]);
                         try buf.append(self.alloc, '}');

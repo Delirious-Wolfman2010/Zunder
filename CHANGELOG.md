@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.0.0-alpha.50
+
+- Reject unclosed `[` brackets in `{var}` string interpolation in `src/compiler.zig` and verify with `interp:basic`.
+- Add `interpStr` to `src/compiler.zndr` for `heading`, `subheading`, and `text` literals, including bracket balance checks.
+
 ## v1.0.0-alpha.49
 
 - Support numeric index access (`{items[0]}`) in string interpolation in `src/compiler.zig`.
