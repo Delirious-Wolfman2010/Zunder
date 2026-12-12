@@ -2561,8 +2561,7 @@ end
 
 let html to "<!DOCTYPE html><html><head><meta charset='UTF-8'><title>"
 appendStr html appTitle
-appendStr html "</title><style>body{font-family:system-ui;background:#141414;color:#f3f4f6;padding:24px;max-width:860px;margin:auto}.card{background:#1f1f1f;padding:18px;border-radius:12px;margin:12px 0}.row{display:flex;gap:10px;align-items:center;margin:6px 0}
-.row button { min-width: 2.6rem; text-align: center; }button{background:#f97316;color:#fff;border:none;padding:9px 15px;border-radius:8px;font-weight:600;cursor:pointer}.box{background:#0d0d0d;padding:8px 12px;border-radius:6px;font-family:monospace}</style></head><body><script>\n"
+appendStr html "</title><style>body{font-family:system-ui;background:#141414;color:#f3f4f6;padding:24px;max-width:860px;margin:auto}.card{background:#1f1f1f;padding:18px;border-radius:12px;margin:12px 0}.row{display:flex;gap:10px;align-items:center;margin:6px 0}.row button{min-width:2.6rem;text-align:center}button{background:#f97316;color:#fff;border:none;padding:9px 15px;border-radius:8px;font-weight:600;cursor:pointer}.box{background:#0d0d0d;padding:8px 12px;border-radius:6px;font-family:monospace}</style></head><body><script>\n"
 appendStr html "let _t = document.body;\nfunction updateBindings(){"
 appendStr html watchUpdates
 appendStr html "}\nwindow._zKeys={};if(window.addEventListener){window.addEventListener('keydown',e=>{window._zKeys[e.key.toLowerCase()]=true;});window.addEventListener('keyup',e=>{window._zKeys[e.key.toLowerCase()]=false;});}\n(async function(){\n"
