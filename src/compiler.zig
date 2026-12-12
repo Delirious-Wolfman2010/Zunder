@@ -256,9 +256,21 @@ pub const Compiler = struct {
                 if (j < inner.len and (std.ascii.isAlphabetic(inner[j]) or inner[j] == '_')) {
                     j += 1;
                     while (j < inner.len and (std.ascii.isAlphanumeric(inner[j]) or inner[j] == '_')) : (j += 1) {}
-                    while (j + 1 < inner.len and inner[j] == '.' and (std.ascii.isAlphabetic(inner[j + 1]) or inner[j + 1] == '_')) {
-                        j += 2;
-                        while (j < inner.len and (std.ascii.isAlphanumeric(inner[j]) or inner[j] == '_')) : (j += 1) {}
+                    while (j < inner.len) {
+                        if (j + 1 < inner.len and inner[j] == '.' and (std.ascii.isAlphabetic(inner[j + 1]) or inner[j + 1] == '_')) {
+                            j += 2;
+                            while (j < inner.len and (std.ascii.isAlphanumeric(inner[j]) or inner[j] == '_')) : (j += 1) {}
+                        } else if (inner[j] == '[' and j + 1 < inner.len and std.ascii.isDigit(inner[j + 1])) {
+                            j += 1;
+                            while (j < inner.len and std.ascii.isDigit(inner[j])) : (j += 1) {}
+                            if (j < inner.len and inner[j] == ']') {
+                                j += 1;
+                            } else {
+                                break;
+                            }
+                        } else {
+                            break;
+                        }
                     }
                     if (j < inner.len and inner[j] == '}') {
                         try buf.appendSlice(self.alloc, "${");

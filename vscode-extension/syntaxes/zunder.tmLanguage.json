@@ -18,7 +18,7 @@
         },
         {
           "name": "meta.interpolation.zunder",
-          "match": "(\\{)([A-Za-z_][A-Za-z0-9_]*(?:\\.[A-Za-z_][A-Za-z0-9_]*)*)(\\})",
+          "match": "(\\{)([A-Za-z_][A-Za-z0-9_]*(?:\\[[0-9]+\\])*(?:\\.[A-Za-z_][A-Za-z0-9_]*(?:\\[[0-9]+\\])*)*)(\\})",
           "captures": {
             "1": {
               "name": "punctuation.definition.template-expression.begin.zunder"
