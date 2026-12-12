@@ -20,28 +20,7 @@ jobs:
           swiftc src/runtime.swift -o dist/zunder-runtime
           [ -f src/assets/zunder.icns ] && cp src/assets/zunder.icns dist/Zunder.app/Contents/Resources/zunder.icns
           swiftc src/launcher.swift -o dist/Zunder.app/Contents/MacOS/ZunderLauncher
-          python3 - <<'PYEOF'
-          from pathlib import Path
-          dtd = "http://www.apple.com" + "/DTDs/PropertyList-1.0.dtd"
-          plist = f'''<?xml version="1.0" encoding="UTF-8"?>
-          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "{dtd}">
-          <plist version="1.0"><dict>
-            <key>CFBundleExecutable</key><string>ZunderLauncher</string>
-            <key>CFBundleIdentifier</key><string>dev.zunder.launcher</string>
-            <key>CFBundleName</key><string>Zunder</string>
-            <key>CFBundleIconFile</key><string>zunder</string>
-            <key>CFBundlePackageType</key><string>APPL</string>
-            <key>CFBundleDocumentTypes</key><array><dict>
-              <key>CFBundleTypeName</key><string>Zunder Source</string>
-              <key>CFBundleTypeRole</key><string>Viewer</string>
-              <key>LSHandlerRank</key><string>Owner</string>
-              <key>CFBundleTypeIconFile</key><string>zunder</string>
-              <key>CFBundleTypeExtensions</key><array><string>zndr</string><string>zunder</string></array>
-            </dict></array>
-          </dict></plist>
-          '''
-          Path("dist/Zunder.app/Contents/Info.plist").write_text(plist, encoding="utf-8")
-          PYEOF
+          python3 -c 'from pathlib import Path; dtd = "http://www.apple.com" + "/DTDs/PropertyList-1.0.dtd"; Path("dist/Zunder.app/Contents/Info.plist").write_text("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"f"<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"{dtd}\">\n""<plist version=\"1.0\"><dict>""<key>CFBundleExecutable</key><string>ZunderLauncher</string>""<key>CFBundleIdentifier</key><string>dev.zunder.launcher</string>""<key>CFBundleName</key><string>Zunder</string>""<key>CFBundleIconFile</key><string>zunder</string>""<key>CFBundlePackageType</key><string>APPL</string>""<key>CFBundleDocumentTypes</key><array><dict>""<key>CFBundleTypeName</key><string>Zunder Source</string>""<key>CFBundleTypeRole</key><string>Viewer</string>""<key>LSHandlerRank</key><string>Owner</string>""<key>CFBundleTypeIconFile</key><string>zunder</string>""<key>CFBundleTypeExtensions</key><array><string>zndr</string><string>zunder</string></array>""</dict></array></dict></plist>\n", encoding="utf-8")'
           tar -czf zunder-macos-arm64.tar.gz -C dist .
       - uses: softprops/action-gh-release@v2
         with:

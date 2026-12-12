@@ -19,7 +19,10 @@ pub fn build(b: *std.Build) void {
         }),
     });
 
-    const link = b.addSystemCommand(&.{ "cc", "-mmacosx-version-min=15.0", "-o" });
+    const link = if (target.result.os.tag == .macos)
+        b.addSystemCommand(&.{ "cc", "-mmacosx-version-min=15.0", "-o" })
+    else
+        b.addSystemCommand(&.{ "cc", "-o" });
     const out_exe = link.addOutputFileArg("zunder");
     link.addFileArg(obj.getEmittedBin());
 
