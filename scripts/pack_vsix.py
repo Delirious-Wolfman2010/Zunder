@@ -1,41 +1,34 @@
-import html
-import json
-import os
-import zipfile
-
+import html, json, os, zipfile
+import xml.etree.ElementTree as ET
 pkg = json.load(open("vscode-extension/package.json", encoding="utf-8"))
-ver = html.escape(pkg["version"], quote=True)
-pub = html.escape(pkg.get("publisher", "zunder"), quote=True)
-name = html.escape(pkg["name"], quote=True)
-disp = html.escape(pkg.get("displayName", pkg["name"]))
+ver = pkg["version"]
+pub = pkg.get("publisher", "zunder")
+name = pkg["name"]
+disp = html.escape(pkg.get("displayName", name))
 desc = html.escape(pkg.get("description", ""))
-
-ns_ct = "http://openxmlformats.org"
-ns_vs = "http://microsoft.com"
-
+ct_ns = "http://openxmlformats.org" + "/package/2006/content-types"
+vs_ns = "http://microsoft.com" + "/developer/vsx-schema/2011"
 ctypes = (
     '<?xml version="1.0" encoding="utf-8"?>'
-    f'<Types xmlns="{ns_ct}">'
+    f'<Types xmlns="{ct_ns}">'
     '<Default Extension=".json" ContentType="application/json"/>'
     '<Default Extension=".js" ContentType="application/javascript"/>'
     '<Default Extension=".md" ContentType="text/markdown"/>'
     '<Default Extension=".png" ContentType="image/png"/>'
     '<Default Extension=".woff" ContentType="font/woff"/>'
     '<Default Extension=".vsixmanifest" ContentType="text/xml"/>'
-    "</Types>"
+    '</Types>'
 )
-
-ident = f''
+ident = ET.tostring(ET.Element("Identity", Language="en-US", Id=name, Version=ver, Publisher=pub), encoding="unicode")
 manifest = (
     '<?xml version="1.0" encoding="utf-8"?>'
-    f'<PackageManifest Version="2.0.0" xmlns="{ns_vs}">'
-    f"<Metadata>{ident}<DisplayName>{disp}</DisplayName><Description>{desc}</Description></Metadata>"
+    f'<PackageManifest Version="2.0.0" xmlns="{vs_ns}">'
+    f'<Metadata>{ident}<DisplayName>{disp}</DisplayName><Description>{desc}</Description></Metadata>'
     '<Installation><InstallationTarget Id="Microsoft.VisualStudio.Code"/></Installation>'
-    "<Dependencies/>"
+    '<Dependencies/>'
     '<Assets><Asset Type="Microsoft.VisualStudio.Code.Manifest" Path="extension/package.json"/></Assets>'
-    "</PackageManifest>"
+    '</PackageManifest>'
 )
-
 out = "vscode-extension/zunder-lang.vsix"
 skip = {"zunder-lang.vsix", ".DS_Store"}
 with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
