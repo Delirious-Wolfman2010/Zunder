@@ -76,3 +76,4 @@ jobs:
           mv zunder bin/zunder
           ./bin/zunder -v
           ./bin/zunder -t
+          if [ "$(uname -s)" = "Darwin" ]; then sh scripts/check_selfhost.sh; fi
