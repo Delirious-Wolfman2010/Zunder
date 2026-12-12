@@ -1,5 +1,10 @@
 # Änderungsprotokoll (Changelog)
 
+## v1.0.0-alpha.44
+- Native macOS-Dialoge zum Öffnen/Speichern (`NSOpenPanel` / `NSSavePanel`) in Zunder Studio.
+- Doppelklick-Start für `.zndr` / `.zunder` über `Zunder.app` (macOS) und Registry-Zuordnungen (Windows).
+- Vorgefertigte Release-Pakete für macOS `arm64` und Windows `x86_64`.
+
 Alle wichtigen Änderungen der **Zunder** Alpha-Versionen (`v1.0.0-alpha.1` bis `v1.0.0-alpha.43`) sind hier dokumentiert.
 
 ## v1.0.0-alpha.43 (2026-12-11)

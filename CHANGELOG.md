@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.0.0-alpha.44
+- Native macOS Open/Save dialogs (`NSOpenPanel` / `NSSavePanel`) in Zunder Studio.
+- Double-click `.zndr` / `.zunder` support via `Zunder.app` (macOS) and registry associations (Windows).
+- Prebuilt macOS `arm64` and Windows `x86_64` release artifacts.
+
 All notable changes across the **Zunder** alpha releases (`v1.0.0-alpha.1` through `v1.0.0-alpha.43`) are documented in this file.
 
 ## v1.0.0-alpha.43 (2026-12-11)

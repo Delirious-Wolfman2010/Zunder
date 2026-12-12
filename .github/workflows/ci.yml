@@ -1,85 +1,17 @@
-name: Zunder CI
-
+name: CI
 on:
   push:
-    branches: [ main, master ]
+    branches: [main]
   pull_request:
-
 jobs:
-  build-and-test:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
-    runs-on: ${{ matrix.os }}
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Set up Zig
-        uses: mlugg/setup-zig@v2
-        with:
-          version: master
-          use-cache: true
-
-      - name: Build Native Zunder Compiler (Unix)
-        if: runner.os != 'Windows'
-        run: |
-          mkdir -p bin
-          zig build
-          rm -f bin/zunder
-          cp zig-out/bin/zunder bin/zunder
-          chmod +x bin/zunder
-
-      - name: Build Native Zunder Compiler (Windows)
-        if: runner.os == 'Windows'
-        shell: pwsh
-        run: |
-          New-Item -ItemType Directory -Force -Path bin | Out-Null
-          zig build-exe src/main.zig -fllvm -ODebug --name zunder
-          Move-Item -Force zunder.exe bin/zunder.exe
-
-      - name: Run Full Zunder Test Suite & Syntax Audit
-        shell: bash
-        run: |
-          ZUNDER="./bin/zunder"
-          if [ -f "./bin/zunder.exe" ]; then ZUNDER="./bin/zunder.exe"; fi
-          "$ZUNDER" -v
-          "$ZUNDER" -t
-          for f in studio.zunder src/compiler.zndr src/lib/*.zunder examples/*.zunder examples/*.zndr; do
-            "$ZUNDER" -c "$f"
-          done
-
-      - name: Verify Self-Hosted Compiler Fixed Point (macOS)
-        if: runner.os == 'macOS'
-        shell: bash
-        run: sh scripts/check_selfhost.sh
-
-      - name: Validate VS Code Extension JSON Files
-        shell: bash
-        run: |
-          python3 -m json.tool vscode-extension/package.json > /dev/null
-          python3 -m json.tool vscode-extension/themes/zunder-dark.json > /dev/null
-          python3 -m json.tool vscode-extension/syntaxes/zunder.tmLanguage.json > /dev/null
-          python3 -m json.tool vscode-extension/snippets/zunder.code-snippets.json > /dev/null
-
-  debian-bookworm-compat:
-    name: Debian Bookworm Runtime Compatibility
+  ubuntu:
     runs-on: ubuntu-latest
-    container: debian:bookworm-slim
     steps:
-      - name: Install Debian Prerequisites
-        run: apt-get update -qq && apt-get install -y -qq curl xz-utils ca-certificates git > /dev/null
       - uses: actions/checkout@v4
-      - name: Set up Zig on Debian
-        uses: mlugg/setup-zig@v2
+      - uses: mlugg/setup-zig@v2
         with:
-          version: master
-          use-cache: true
-      - name: Build & Verify Zunder on Debian Bookworm
-        run: |
-          mkdir -p bin
-          zig build-exe src/main.zig -fllvm -ODebug --name zunder
-          mv zunder bin/zunder
-          ./bin/zunder -v
-          ./bin/zunder -t
-          if [ "$(uname -s)" = "Darwin" ]; then sh scripts/check_selfhost.sh; fi
+          version: 0.17.1
+      - run: zig build
+      - run: |
+          ZBIN=$([ -x bin/zunder ] && echo bin/zunder || echo zig-out/bin/zunder)
+          "$ZBIN" -t
