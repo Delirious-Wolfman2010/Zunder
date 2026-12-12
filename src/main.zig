@@ -607,6 +607,10 @@ pub fn main(init: std.process.Init) !void {
         };
         const res = try std.process.run(alloc, io, .{ .argv = runner_argv });
         std.debug.print("{s}{s}", .{ res.stdout, res.stderr });
+        switch (res.term) {
+            .exited => |code| if (code != 0) std.process.exit(code),
+            else => std.process.exit(1),
+        }
     } else if (std.mem.eql(u8, cmd, "run") or std.mem.eql(u8, cmd, "-r")) {
         const src = if (args.len > 2) args[2] else "app.zunder";
         const html = try compileFileToHtml(io, alloc, src, repo_dir, de);
