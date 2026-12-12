@@ -160,43 +160,43 @@ each rawLine in lines
             appendStr watchUpdates "=document.getElementById('bind-"
             appendStr watchUpdates vname
             appendStr watchUpdates "');if(_el_"
-            appendStr html "document.querySelectorAll('[data-bind=\""
-            appendStr html "');if(_el_"
-            appendStr html "\"]').forEach(b=>b.innerText="
-            appendStr html "');if(_el_"
-            appendStr html ");"
-            appendStr html "const ed_"
-            appendStr html "');if(_el_"
-            appendStr html "=document.getElementById('ed-"
-            appendStr html "');if(_el_"
-            appendStr html "');if(ed_"
-            appendStr html "');if(_el_"
-            appendStr html ")ed_"
-            appendStr html "');if(_el_"
-            appendStr html ".value="
-            appendStr html "');if(_el_"
-            appendStr html ";"
-            appendStr html "document.querySelectorAll('[data-ph=\""
-            appendStr html "');if(_el_"
-            appendStr html "\"]').forEach(e=>e.placeholder="
-            appendStr html "');if(_el_"
-            appendStr html ");"
-            appendStr html "const fr_"
-            appendStr html "');if(_el_"
-            appendStr html "=document.getElementById('frame-"
-            appendStr html "');if(_el_"
-            appendStr html "');if(fr_"
-            appendStr html "');if(_el_"
-            appendStr html ")fr_"
-            appendStr html "');if(_el_"
-            appendStr html ".srcdoc="
-            appendStr html "');if(_el_"
-            appendStr html ";"
             appendStr watchUpdates vname
             appendStr watchUpdates ")_el_"
             appendStr watchUpdates vname
             appendStr watchUpdates ".innerText="
             appendStr watchUpdates vname
+            appendStr watchUpdates "document.querySelectorAll('[data-bind=\""
+            appendStr watchUpdates vname
+            appendStr watchUpdates "\"]').forEach(b=>b.innerText="
+            appendStr watchUpdates vname
+            appendStr watchUpdates ");"
+            appendStr watchUpdates "const ed_"
+            appendStr watchUpdates vname
+            appendStr watchUpdates "=document.getElementById('ed-"
+            appendStr watchUpdates vname
+            appendStr watchUpdates "');if(ed_"
+            appendStr watchUpdates vname
+            appendStr watchUpdates ")ed_"
+            appendStr watchUpdates vname
+            appendStr watchUpdates ".value="
+            appendStr watchUpdates vname
+            appendStr watchUpdates ";"
+            appendStr watchUpdates "document.querySelectorAll('[data-ph=\""
+            appendStr watchUpdates vname
+            appendStr watchUpdates "\"]').forEach(e=>e.placeholder="
+            appendStr watchUpdates vname
+            appendStr watchUpdates ");"
+            appendStr watchUpdates "const fr_"
+            appendStr watchUpdates vname
+            appendStr watchUpdates "=document.getElementById('frame-"
+            appendStr watchUpdates vname
+            appendStr watchUpdates "');if(fr_"
+            appendStr watchUpdates vname
+            appendStr watchUpdates ")fr_"
+            appendStr watchUpdates vname
+            appendStr watchUpdates ".srcdoc="
+            appendStr watchUpdates vname
+            appendStr watchUpdates ";"
             appendStr watchUpdates ";"
         end
         if isLet is true
