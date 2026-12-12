@@ -10,7 +10,7 @@ len argc cliArgs
 if argc < 1
     printLine "Zunder Self-Hosted Compiler (v1.0.0-alpha.45)"
     printLine "Usage: zunder -rS src/compiler.zndr <input.zndr> [output.html]"
-    exitApp
+    exitApp 1
 end
 
 let inFile to ""
@@ -25,7 +25,7 @@ let exists to false
 fileExists exists inFile
 if exists is false
     printLine "Error: Input file not found."
-    exitApp
+    exitApp 1
 end
 
 let srcCode to ""
@@ -932,7 +932,7 @@ each rawLine in lines
             len clen blockStack
             if clen == 0
                 printLine "Zunder Compile Error: Unexpected block keyword (catch)"
-                exitApp
+                exitApp 1
             end
             appendStr jsCode "} catch (_err) {\n"
         end
@@ -1471,8 +1471,18 @@ each rawLine in lines
             appendStr jsCode eccmd
             appendStr jsCode ") }) })).json()).out || ''; updateBindings();\n"
         end
+        startsWith isExitApp line "exitApp "
         if line is "exitApp"
-            appendStr jsCode "try { await fetch('http://127.0.0.1:8420/sys/exit', { method: 'POST', body: '{}' }); } catch(_e) {} window.close();\n"
+            appendStr jsCode "try { await fetch('http://127.0.0.1:8420/sys/exit', { method: 'POST', body: '{\"code\":0}' }); } catch(_e) {} window.close();\n"
+        end
+        if isExitApp is true
+            list eap
+            splitStr eap line " "
+            let eac to "0"
+            get eac eap 1
+            appendStr jsCode "try { await fetch('http://127.0.0.1:8420/sys/exit', { method: 'POST', body: JSON.stringify({ code: Number("
+            appendStr jsCode eac
+            appendStr jsCode ") || 0 }) }); } catch(_e) {} window.close();\n"
         end
         if isReadFile is true
             list rfp
@@ -2493,7 +2503,7 @@ each rawLine in lines
             len elen blockStack
             if elen == 0
                 printLine "Zunder Compile Error: Unexpected block keyword (else)"
-                exitApp
+                exitApp 1
             end
             appendStr jsCode "} else {\n"
         end
@@ -2502,7 +2512,7 @@ each rawLine in lines
             len slen blockStack
             if slen == 0
                 printLine "Zunder Compile Error: Unexpected block keyword (end)"
-                exitApp
+                exitApp 1
             end
             if slen > 0
                 let topIdx to slen
@@ -2579,7 +2589,7 @@ let remBlocks to 0
 len remBlocks blockStack
 if remBlocks > 0
     printLine "Zunder Compile Error: Unclosed block"
-    exitApp
+    exitApp 1
 end
 
 let html to "<!DOCTYPE html><html><head><meta charset='UTF-8'><title>"

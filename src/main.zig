@@ -285,11 +285,22 @@ fn runStudioBridge(io: std.Io, alloc: std.mem.Allocator, repo_dir: []const u8) !
             sw.interface.flush() catch {};
             continue;
         } else if (std.mem.indexOf(u8, req[0..he], "POST /sys/exit")) |_| {
+            var exit_code: u8 = 0;
+            if (std.mem.indexOf(u8, body, "\"code\":")) |ci| {
+                var num_start = ci + 7;
+                while (num_start < body.len and body[num_start] == ' ') : (num_start += 1) {}
+                var num_end = num_start;
+                while (num_end < body.len and body[num_end] >= '0' and body[num_end] <= '9') : (num_end += 1) {}
+                if (num_end > num_start) {
+                    const parsed = std.fmt.parseInt(u32, body[num_start..num_end], 10) catch 0;
+                    exit_code = @intCast(@min(parsed, 255));
+                }
+            }
             const jr = "{\"ok\":true}";
             const hr = try std.fmt.allocPrint(alloc, "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nAccess-Control-Allow-Origin: *\r\nContent-Length: {d}\r\n\r\n{s}", .{ jr.len, jr });
             sw.interface.writeAll(hr) catch {};
             sw.interface.flush() catch {};
-            std.process.exit(0);
+            std.process.exit(exit_code);
         }
         const popup = std.mem.indexOf(u8, body, "\"popup\":true") != null or std.mem.indexOf(u8, body, "\"popup\": true") != null;
 
@@ -579,7 +590,7 @@ pub fn main(init: std.process.Init) !void {
             \\  if (url.endsWith('/fs/exists')) return {{ json: () => ({{ exists: fileExists(b.path) }}) }};
             \\  if (url.endsWith('/sys/exec')) return {{ json: () => ({{ out: app.doShellScript(b.cmd) }}) }};
             \\  if (url.endsWith('/sys/print')) {{ return {{ json: () => ({{ ok: true }}) }}; }}
-            \\  if (url.endsWith('/sys/exit')) $.exit(0);
+            \\  if (url.endsWith('/sys/exit')) $.exit(Number(b.code) || 0);
             \\  return {{ json: () => ({{}}) }};
             \\}}
             \\(function(){{

@@ -991,7 +991,8 @@ pub const Compiler = struct {
             const msg = try self.parseExpr();
             try out.print(self.alloc, "console.log({s}); try {{ await fetch('http://127.0.0.1:8420/sys/print', {{ method: 'POST', body: JSON.stringify({{ text: String({s}) }}) }}); }} catch(_e) {{}}\n", .{ msg, msg });
         } else if (std.mem.eql(u8, cmd, "exitApp")) {
-            try out.appendSlice(self.alloc, "try { await fetch('http://127.0.0.1:8420/sys/exit', { method: 'POST', body: '{}' }); } catch(_e) {} window.close();\n");
+            const code_e = if (self.peek().kind != .newline and self.peek().kind != .eof) try self.parseExpr() else "0";
+            try out.print(self.alloc, "try {{ await fetch('http://127.0.0.1:8420/sys/exit', {{ method: 'POST', body: JSON.stringify({{ code: Number({s}) || 0 }}) }}); }} catch(_e) {{}} window.close();\n", .{code_e});
         } else if (std.mem.eql(u8, cmd, "fetchJson")) {
             const out_v = self.next().text;
             const url_e = try self.parseExpr();
