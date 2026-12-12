@@ -2,6 +2,26 @@
 
 if [ "${ZUNDER_BUILD_FROM_SOURCE:-0}" != "1" ] && [ "$(uname -s)" = "Darwin" ] && [ "$(uname -m)" = "arm64" ] && command -v curl >/dev/null 2>&1; then
   TMP_DL=$(mktemp -d)
+  URL="https://github.comDelirious-Wolfman2010/Zunder/releases/latest/download/zunder-macos-arm64.tar.gz"
+  if curl -fsSL "$URL" -o "$TMP_DL/zunder.tar.gz" && tar -xzf "$TMP_DL/zunder.tar.gz" -C "$TMP_DL" && [ -x "$TMP_DL/zunder" ]; then
+    mkdir -p "$HOME/.local/bin" "$HOME/Applications"
+    cp "$TMP_DL/zunder" "$HOME/.local/bin/zunder"
+    [ -f "$TMP_DL/zunder-runtime" ] && cp "$TMP_DL/zunder-runtime" "$HOME/.local/bin/zunder-runtime"
+    if [ -d "$TMP_DL/Zunder.app" ]; then
+      rm -rf "$HOME/Applications/Zunder.app"
+      cp -R "$TMP_DL/Zunder.app" "$HOME/Applications/Zunder.app"
+      xattr -dr com.apple.quarantine "$HOME/Applications/Zunder.app" 2>/dev/null || true
+      /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$HOME/Applications/Zunder.app"
+    fi
+    rm -rf "$TMP_DL"
+    echo "Installed prebuilt Zunder (macos-arm64)!"
+    exit 0
+  fi
+  rm -rf "$TMP_DL"
+fi
+
+if [ "${ZUNDER_BUILD_FROM_SOURCE:-0}" != "1" ] && [ "$(uname -s)" = "Darwin" ] && [ "$(uname -m)" = "arm64" ] && command -v curl >/dev/null 2>&1; then
+  TMP_DL=$(mktemp -d)
   URL="https://github.com"
   if curl -fsSL "$URL" -o "$TMP_DL/zunder.tar.gz" && tar -xzf "$TMP_DL/zunder.tar.gz" -C "$TMP_DL" && [ -x "$TMP_DL/zunder" ]; then
     mkdir -p "$HOME/.local/bin" "$HOME/Applications"
