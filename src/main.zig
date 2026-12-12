@@ -1,7 +1,7 @@
 const std = @import("std");
 const compiler = @import("compiler.zig");
 
-const VERSION = "v1.0.0-alpha.45";
+const VERSION = "v1.0.0-alpha.46";
 const CYAN = "\x1b[96m";
 const GREEN = "\x1b[92m";
 const YELLOW = "\x1b[93m";
@@ -706,6 +706,7 @@ pub fn main(init: std.process.Init) !void {
         }
         const bad_cases = [_]struct { name: []const u8, code: []const u8, line: usize }{
             .{ .name = "stray_end", .code = "let x = 1\nend\n", .line = 2 },
+            .{ .name = "stray_elif", .code = "let x = 1\nelif x == 2\nend\n", .line = 2 },
             .{ .name = "unclosed_if", .code = "let x = 1\nif x == 1\n  let x = 2\n", .line = 2 },
             .{ .name = "unclosed_fn", .code = "fn demo\n  let x = 1\n", .line = 1 },
         };
