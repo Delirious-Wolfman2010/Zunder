@@ -964,7 +964,7 @@ pub const Compiler = struct {
         } else if (std.mem.eql(u8, cmd, "openFileDialog")) {
             const out_code = self.next().text;
             const out_path = self.next().text;
-            try out.print(self.alloc, "let _opened=false;try{{const _r=await fetch('http://127.0.0.1:8420/fs/openDialog',{{method:'POST',body:'{{}}'}});const _d=await _r.json();if(_d.ok){{window.{s}=_d.data;window.{s}=_d.path;updateBindings();_opened=true;}}}}catch(_e){{}}if(!_opened){{await new Promise(_res=>{{const _i=document.createElement('input');_i.type='file';_i.accept='.zndr,.zunder,.txt';_i.onchange=async()=>{{const _f=_i.files&&_i.files[0];if(_f){{window.{s}=await _f.text();window.{s}=_f.name;updateBindings();}}_res();}};_i.oncancel=_res;_i.click();}});}}\n", .{ out_code, out_path });
+            try out.print(self.alloc, "let _opened=false;try{{const _r=await fetch('http://127.0.0.1:8420/fs/openDialog',{{method:'POST',body:'{{}}'}});const _d=await _r.json();if(_d.ok){{window.{s}=_d.data;window.{s}=_d.path;updateBindings();_opened=true;}}}}catch(_e){{}}if(!_opened){{await new Promise(_res=>{{const _i=document.createElement('input');_i.type='file';_i.accept='.zndr,.zunder,.txt';_i.onchange=async()=>{{const _f=_i.files&&_i.files[0];if(_f){{window.{s}=await _f.text();window.{s}=_f.name;updateBindings();}}_res();}};_i.oncancel=_res;_i.click();}});}}\n", .{ out_code, out_path, out_code, out_path });
         } else if (std.mem.eql(u8, cmd, "saveFileDialog")) {
             const in_code = self.next().text;
             const cur_path = self.next().text;
