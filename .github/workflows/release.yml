@@ -36,7 +36,7 @@ jobs:
               <key>CFBundleTypeExtensions</key><array><string>zndr</string><string>zunder</string></array>
             </dict></array>
           </dict></plist>
-          PLIST
+PLIST
           tar -czf zunder-macos-arm64.tar.gz -C dist .
       - uses: softprops/action-gh-release@v2
         with:
