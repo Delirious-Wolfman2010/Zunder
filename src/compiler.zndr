@@ -369,6 +369,12 @@ each rawLine in lines
         startsWith isImage line "image "
         startsWith isLink line "link "
         startsWith isCursor line "cursor "
+        let isPage to false
+        let isNavLink to false
+        let isGoTo to false
+        startsWith isPage line "page "
+        startsWith isNavLink line "navLink "
+        startsWith isGoTo line "goTo "
 
         if line is "card"
             push blockStack "container"
@@ -1705,6 +1711,49 @@ each rawLine in lines
             appendStr jsCode "_t.style.cursor = "
             appendStr jsCode curExpr
             appendStr jsCode ";\n"
+        end
+        if line is "hud"
+            appendStr jsCode "{ const _prev = _t; const _d = document.createElement('div'); _d.className = 'hud'; _prev.appendChild(_d); _t = _d;\n"
+            push blockStack "container"
+        end
+        if isPage is true
+            let pgExpr to ""
+            slice pgExpr line 5 lineLen
+            appendStr jsCode "{ const _prev = _t; const _d = document.createElement('div'); _d.className = 'zunder-page'; _d.id = 'page-' + String("
+            appendStr jsCode pgExpr
+            appendStr jsCode "); _prev.appendChild(_d); _t = _d;\n"
+            push blockStack "container"
+        end
+        if isNavLink is true
+            list nlp
+            splitStr nlp line " "
+            let nlLen to 0
+            len nlLen nlp
+            let nlLast to nlLen
+            sub nlLast 1
+            let nlPid to ""
+            get nlPid nlp nlLast
+            let nlPidLen to 0
+            len nlPidLen nlPid
+            let nlLblEnd to lineLen
+            sub nlLblEnd nlPidLen
+            sub nlLblEnd 1
+            let nlLbl to ""
+            slice nlLbl line 8 nlLblEnd
+            appendStr jsCode "_t.insertAdjacentHTML('beforeend', `<a class=\"nav-link\" href=\"#${"
+            appendStr jsCode nlPid
+            appendStr jsCode "}\" onclick=\"event.preventDefault(); window.zunderGoTo('${"
+            appendStr jsCode nlPid
+            appendStr jsCode "}');\">${"
+            appendStr jsCode nlLbl
+            appendStr jsCode "}</a>`);\n"
+        end
+        if isGoTo is true
+            let gtExpr to ""
+            slice gtExpr line 5 lineLen
+            appendStr jsCode "if (!window.zunderGoTo) window.zunderGoTo = (id) => { document.querySelectorAll('.zunder-page').forEach(el => el.style.display = el.id === 'page-' + id ? '' : 'none'); }; window.zunderGoTo("
+            appendStr jsCode gtExpr
+            appendStr jsCode ");\n"
         end
         if line is "else"
             appendStr jsCode "} else {\n"
