@@ -299,6 +299,24 @@ each rawLine in lines
         startsWith isCharCode line "charCode "
         startsWith isSlice line "slice "
         startsWith isReplaceStr line "replaceStr "
+        let isAbs to false
+        let isSqrt to false
+        let isSin to false
+        let isCos to false
+        let isTan to false
+        let isMin to false
+        let isMax to false
+        let isAtan2 to false
+        startsWith isAbs line "abs "
+        startsWith isSqrt line "sqrt "
+        startsWith isSin line "sin "
+        startsWith isCos line "cos "
+        startsWith isTan line "tan "
+        startsWith isMin line "min "
+        startsWith isMax line "max "
+        startsWith isAtan2 line "atan2 "
+        let isRandom to false
+        startsWith isRandom line "random "
 
         if line is "card"
             push blockStack "container"
@@ -1058,6 +1076,141 @@ each rawLine in lines
             appendStr jsCode "), String("
             appendStr jsCode rpnew
             appendStr jsCode ")); updateBindings();\n"
+        end
+        if isAbs is true
+            list mp
+            splitStr mp line " "
+            let mo to ""
+            let mv to ""
+            get mo mp 1
+            get mv mp 2
+            appendStr jsCode "window."
+            appendStr jsCode mo
+            appendStr jsCode " = Math.abs(Number("
+            appendStr jsCode mv
+            appendStr jsCode ")); updateBindings();\n"
+        end
+        if isSqrt is true
+            list mp
+            splitStr mp line " "
+            let mo to ""
+            let mv to ""
+            get mo mp 1
+            get mv mp 2
+            appendStr jsCode "window."
+            appendStr jsCode mo
+            appendStr jsCode " = Math.sqrt(Number("
+            appendStr jsCode mv
+            appendStr jsCode ")); updateBindings();\n"
+        end
+        if isSin is true
+            list mp
+            splitStr mp line " "
+            let mo to ""
+            let mv to ""
+            get mo mp 1
+            get mv mp 2
+            appendStr jsCode "window."
+            appendStr jsCode mo
+            appendStr jsCode " = Math.sin(Number("
+            appendStr jsCode mv
+            appendStr jsCode ")); updateBindings();\n"
+        end
+        if isCos is true
+            list mp
+            splitStr mp line " "
+            let mo to ""
+            let mv to ""
+            get mo mp 1
+            get mv mp 2
+            appendStr jsCode "window."
+            appendStr jsCode mo
+            appendStr jsCode " = Math.cos(Number("
+            appendStr jsCode mv
+            appendStr jsCode ")); updateBindings();\n"
+        end
+        if isTan is true
+            list mp
+            splitStr mp line " "
+            let mo to ""
+            let mv to ""
+            get mo mp 1
+            get mv mp 2
+            appendStr jsCode "window."
+            appendStr jsCode mo
+            appendStr jsCode " = Math.tan(Number("
+            appendStr jsCode mv
+            appendStr jsCode ")); updateBindings();\n"
+        end
+        if isMin is true
+            list mp
+            splitStr mp line " "
+            let mo to ""
+            let ma to ""
+            let mb to ""
+            get mo mp 1
+            get ma mp 2
+            get mb mp 3
+            appendStr jsCode "window."
+            appendStr jsCode mo
+            appendStr jsCode " = Math.min(Number("
+            appendStr jsCode ma
+            appendStr jsCode "), Number("
+            appendStr jsCode mb
+            appendStr jsCode ")); updateBindings();\n"
+        end
+        if isMax is true
+            list mp
+            splitStr mp line " "
+            let mo to ""
+            let ma to ""
+            let mb to ""
+            get mo mp 1
+            get ma mp 2
+            get mb mp 3
+            appendStr jsCode "window."
+            appendStr jsCode mo
+            appendStr jsCode " = Math.max(Number("
+            appendStr jsCode ma
+            appendStr jsCode "), Number("
+            appendStr jsCode mb
+            appendStr jsCode ")); updateBindings();\n"
+        end
+        if isAtan2 is true
+            list mp
+            splitStr mp line " "
+            let mo to ""
+            let ma to ""
+            let mb to ""
+            get mo mp 1
+            get ma mp 2
+            get mb mp 3
+            appendStr jsCode "window."
+            appendStr jsCode mo
+            appendStr jsCode " = Math.atan2(Number("
+            appendStr jsCode ma
+            appendStr jsCode "), Number("
+            appendStr jsCode mb
+            appendStr jsCode ")); updateBindings();\n"
+        end
+        if isRandom is true
+            list rndp
+            splitStr rndp line " "
+            let rno to ""
+            let rnmin to ""
+            let rnmax to ""
+            get rno rndp 1
+            get rnmin rndp 2
+            get rnmax rndp 3
+            appendStr jsCode "window."
+            appendStr jsCode rno
+            appendStr jsCode " = Math.floor(Math.random() * (Number("
+            appendStr jsCode rnmax
+            appendStr jsCode ") - Number("
+            appendStr jsCode rnmin
+            appendStr jsCode ") + 1)) + Number("
+            appendStr jsCode rnmin
+            appendStr jsCode "); updateBindings();\n"
         end
         if line is "else"
             appendStr jsCode "} else {\n"
