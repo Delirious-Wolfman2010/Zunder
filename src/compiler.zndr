@@ -40,7 +40,58 @@ list everyStack
 dict btnLabels
 
 list lines
-splitStr lines srcCode "\n"
+splitStr rawLines srcCode "\n"
+list lines
+list usedLibs
+each rawLine in rawLines
+    let rlTrim to ""
+    trimStr rlTrim rawLine
+    let isUseLine to false
+    startsWith isUseLine rlTrim "use "
+    if isUseLine is true
+        let rlLen to 0
+        len rlLen rlTrim
+        let libArg to ""
+        slice libArg rlTrim 4 rlLen
+        trimStr libArg libArg
+        replaceStr libArg libArg "\"" ""
+        let alreadyUsed to false
+        hasItem alreadyUsed usedLibs libArg
+        if alreadyUsed is false
+            push usedLibs libArg
+            let libPath1 to "src/lib/"
+            appendStr libPath1 libArg
+            appendStr libPath1 ".zunder"
+            let libPath2 to "src/lib/"
+            appendStr libPath2 libArg
+            appendStr libPath2 ".zndr"
+            let hasLib1 to false
+            fileExists hasLib1 libPath1
+            let hasLib2 to false
+            fileExists hasLib2 libPath2
+            let libSrc to ""
+            if hasLib1 is true
+                readFile libSrc libPath1
+            end
+            if hasLib1 is false
+                if hasLib2 is true
+                    readFile libSrc libPath2
+                end
+            end
+            let libLen to 0
+            len libLen libSrc
+            if libLen > 0
+                list libLines
+                splitStr libLines libSrc "\n"
+                each ll in libLines
+                    push lines ll
+                end
+            end
+        end
+    else
+        push lines rawLine
+    end
+end
 each rawLine in lines
     let line to ""
     trimStr line rawLine
@@ -2472,7 +2523,7 @@ appendStr html appTitle
 appendStr html "</title><style>body{font-family:system-ui;background:#141414;color:#f3f4f6;padding:24px;max-width:860px;margin:auto}.card{background:#1f1f1f;padding:18px;border-radius:12px;margin:12px 0}.row{display:flex;gap:10px;align-items:center;margin:6px 0}button{background:#f97316;color:#fff;border:none;padding:9px 15px;border-radius:8px;font-weight:600;cursor:pointer}.box{background:#0d0d0d;padding:8px 12px;border-radius:6px;font-family:monospace}</style></head><body><script>\n"
 appendStr html "let _t = document.body;\nfunction updateBindings(){"
 appendStr html watchUpdates
-appendStr html "}\n(async function(){\n"
+appendStr html "}\nwindow._zKeys={};window.addEventListener('keydown',e=>{window._zKeys[e.key.toLowerCase()]=true;});window.addEventListener('keyup',e=>{window._zKeys[e.key.toLowerCase()]=false;});\n(async function(){\n"
 appendStr html jsCode
 appendStr html "})();\n</script></body></html>"
 
