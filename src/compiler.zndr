@@ -345,6 +345,12 @@ each rawLine in lines
         startsWith isRect line "rect "
         startsWith isCircle line "circle "
         startsWith isLine line "line "
+        let isPoly to false
+        let isImageCanvas to false
+        let isClearCanvas to false
+        startsWith isPoly line "poly "
+        startsWith isImageCanvas line "imageCanvas "
+        startsWith isClearCanvas line "clearCanvas "
 
         if line is "card"
             push blockStack "container"
@@ -1359,32 +1365,42 @@ each rawLine in lines
         if isCanvas is true
             list cvp
             splitStr cvp line " "
+            let cvid to ""
             let cvw to ""
             let cvh to ""
-            get cvw cvp 1
-            get cvh cvp 2
-            appendStr jsCode "{ const _c = document.createElement('canvas'); _c.width = Number("
+            get cvid cvp 1
+            get cvw cvp 2
+            get cvh cvp 3
+            appendStr jsCode "{ const _c = document.createElement('canvas'); _c.id = 'canvas-"
+            appendStr jsCode cvid
+            appendStr jsCode "'; _c.width = Number("
             appendStr jsCode cvw
             appendStr jsCode "); _c.height = Number("
             appendStr jsCode cvh
-            appendStr jsCode "); _t.appendChild(_c); window._ctx = _c.getContext('2d'); }\n"
+            appendStr jsCode "); _t.appendChild(_c); window._ctx_"
+            appendStr jsCode cvid
+            appendStr jsCode " = _c.getContext('2d'); }\n"
         end
         if isRect is true
             list rcp
             splitStr rcp line " "
+            let rcid to ""
             let rcx to ""
             let rcy to ""
             let rcw to ""
             let rch to ""
             let rcc to ""
-            get rcx rcp 1
-            get rcy rcp 2
-            get rcw rcp 3
-            get rch rcp 4
-            get rcc rcp 5
-            appendStr jsCode "if (window._ctx) { window._ctx.fillStyle = String("
+            get rcid rcp 1
+            get rcx rcp 2
+            get rcy rcp 3
+            get rcw rcp 4
+            get rch rcp 5
+            get rcc rcp 6
+            appendStr jsCode "{ const _c = document.getElementById('canvas-"
+            appendStr jsCode rcid
+            appendStr jsCode "'); if (_c) { const _ctx = _c.getContext('2d'); _ctx.fillStyle = String("
             appendStr jsCode rcc
-            appendStr jsCode "); window._ctx.fillRect(Number("
+            appendStr jsCode "); _ctx.fillRect(Number("
             appendStr jsCode rcx
             appendStr jsCode "), Number("
             appendStr jsCode rcy
@@ -1392,56 +1408,136 @@ each rawLine in lines
             appendStr jsCode rcw
             appendStr jsCode "), Number("
             appendStr jsCode rch
-            appendStr jsCode ")); }\n"
+            appendStr jsCode ")); } }\n"
         end
         if isCircle is true
             list crp
             splitStr crp line " "
+            let crid to ""
             let crx to ""
             let cry to ""
             let crr to ""
             let crc to ""
-            get crx crp 1
-            get cry crp 2
-            get crr crp 3
-            get crc crp 4
-            appendStr jsCode "if (window._ctx) { window._ctx.fillStyle = String("
+            get crid crp 1
+            get crx crp 2
+            get cry crp 3
+            get crr crp 4
+            get crc crp 5
+            appendStr jsCode "{ const _c = document.getElementById('canvas-"
+            appendStr jsCode crid
+            appendStr jsCode "'); if (_c) { const _ctx = _c.getContext('2d'); _ctx.fillStyle = String("
             appendStr jsCode crc
-            appendStr jsCode "); window._ctx.beginPath(); window._ctx.arc(Number("
+            appendStr jsCode "); _ctx.beginPath(); _ctx.arc(Number("
             appendStr jsCode crx
             appendStr jsCode "), Number("
             appendStr jsCode cry
             appendStr jsCode "), Number("
             appendStr jsCode crr
-            appendStr jsCode "), 0, Math.PI * 2); window._ctx.fill(); }\n"
+            appendStr jsCode "), 0, Math.PI * 2); _ctx.fill(); } }\n"
         end
         if isLine is true
             list lnp
             splitStr lnp line " "
+            let lnid to ""
             let lnx1 to ""
             let lny1 to ""
             let lnx2 to ""
             let lny2 to ""
             let lnc to ""
-            get lnx1 lnp 1
-            get lny1 lnp 2
-            get lnx2 lnp 3
-            get lny2 lnp 4
-            get lnc lnp 5
-            appendStr jsCode "if (window._ctx) { window._ctx.strokeStyle = String("
+            get lnid lnp 1
+            get lnx1 lnp 2
+            get lny1 lnp 3
+            get lnx2 lnp 4
+            get lny2 lnp 5
+            get lnc lnp 6
+            appendStr jsCode "{ const _c = document.getElementById('canvas-"
+            appendStr jsCode lnid
+            appendStr jsCode "'); if (_c) { const _ctx = _c.getContext('2d'); _ctx.strokeStyle = String("
             appendStr jsCode lnc
-            appendStr jsCode "); window._ctx.beginPath(); window._ctx.moveTo(Number("
+            appendStr jsCode "); _ctx.lineWidth = 2; _ctx.beginPath(); _ctx.moveTo(Number("
             appendStr jsCode lnx1
             appendStr jsCode "), Number("
             appendStr jsCode lny1
-            appendStr jsCode ")); window._ctx.lineTo(Number("
+            appendStr jsCode ")); _ctx.lineTo(Number("
             appendStr jsCode lnx2
             appendStr jsCode "), Number("
             appendStr jsCode lny2
-            appendStr jsCode ")); window._ctx.stroke(); }\n"
+            appendStr jsCode ")); _ctx.stroke(); } }\n"
         end
-        if line is "clearCanvas"
-            appendStr jsCode "if (window._ctx) { window._ctx.clearRect(0, 0, window._ctx.canvas.width, window._ctx.canvas.height); }\n"
+        if isPoly is true
+            list pyp
+            splitStr pyp line " "
+            let pyid to ""
+            let pyx1 to ""
+            let pyy1 to ""
+            let pyx2 to ""
+            let pyy2 to ""
+            let pyx3 to ""
+            let pyy3 to ""
+            let pyc to ""
+            get pyid pyp 1
+            get pyx1 pyp 2
+            get pyy1 pyp 3
+            get pyx2 pyp 4
+            get pyy2 pyp 5
+            get pyx3 pyp 6
+            get pyy3 pyp 7
+            get pyc pyp 8
+            appendStr jsCode "{ const _c = document.getElementById('canvas-"
+            appendStr jsCode pyid
+            appendStr jsCode "'); if (_c) { const _ctx = _c.getContext('2d'); _ctx.fillStyle = String("
+            appendStr jsCode pyc
+            appendStr jsCode "); _ctx.beginPath(); _ctx.moveTo(Number("
+            appendStr jsCode pyx1
+            appendStr jsCode "), Number("
+            appendStr jsCode pyy1
+            appendStr jsCode ")); _ctx.lineTo(Number("
+            appendStr jsCode pyx2
+            appendStr jsCode "), Number("
+            appendStr jsCode pyy2
+            appendStr jsCode ")); _ctx.lineTo(Number("
+            appendStr jsCode pyx3
+            appendStr jsCode "), Number("
+            appendStr jsCode pyy3
+            appendStr jsCode ")); _ctx.closePath(); _ctx.fill(); } }\n"
+        end
+        if isImageCanvas is true
+            list icp
+            splitStr icp line " "
+            let icid to ""
+            let icsrc to ""
+            let icx to ""
+            let icy to ""
+            let icw to ""
+            let ich to ""
+            get icid icp 1
+            get icsrc icp 2
+            get icx icp 3
+            get icy icp 4
+            get icw icp 5
+            get ich icp 6
+            appendStr jsCode "{ const _img = new Image(); _img.onload = () => { const _c = document.getElementById('canvas-"
+            appendStr jsCode icid
+            appendStr jsCode "'); if (_c) _c.getContext('2d').drawImage(_img, Number("
+            appendStr jsCode icx
+            appendStr jsCode "), Number("
+            appendStr jsCode icy
+            appendStr jsCode "), Number("
+            appendStr jsCode icw
+            appendStr jsCode "), Number("
+            appendStr jsCode ich
+            appendStr jsCode ")); }; _img.src = String("
+            appendStr jsCode icsrc
+            appendStr jsCode "); }\n"
+        end
+        if isClearCanvas is true
+            list ccp
+            splitStr ccp line " "
+            let ccid to ""
+            get ccid ccp 1
+            appendStr jsCode "{ const _c = document.getElementById('canvas-"
+            appendStr jsCode ccid
+            appendStr jsCode "'); if (_c) _c.getContext('2d').clearRect(0, 0, _c.width, _c.height); }\n"
         end
         if line is "else"
             appendStr jsCode "} else {\n"
