@@ -19,10 +19,15 @@ ln -sf "$(pwd)/bin/zunder" "$HOME/.local/bin/zunder"
 
 if [[ "$OSTYPE" == "darwin"* ]] && { [ ! -f bin/zunder-runtime ] || [ "$1" = "--rebuild" ]; }; then
     if command -v swiftc >/dev/null 2>&1; then
+        rm -f bin/zunder-runtime
         swiftc src/runtime.swift -o bin/zunder-runtime
     fi
 fi
 [ -f bin/zunder-runtime ] && chmod +x bin/zunder-runtime
+if [[ "$OSTYPE" == "darwin"* ]] && command -v codesign >/dev/null 2>&1; then
+    codesign --force --sign - bin/zunder >/dev/null 2>&1 || true
+    [ -f bin/zunder-runtime ] && codesign --force --sign - bin/zunder-runtime >/dev/null 2>&1 || true
+fi
 
 if [ -d "$HOME/.vscode/extensions" ]; then
     rm -rf "$HOME/.vscode/extensions/zunder-lang" "$HOME/.vscode/extensions/zunder-dev.zunder-lang-"*

@@ -257,6 +257,22 @@ each rawLine in lines
         startsWith isSortList line "sortList "
         startsWith isReverseList line "reverseList "
         startsWith isHasItem line "hasItem "
+        let isMod to false
+        let isPow to false
+        let isFloor to false
+        let isCeil to false
+        let isRound to false
+        startsWith isMod line "mod "
+        startsWith isPow line "pow "
+        startsWith isFloor line "floor "
+        startsWith isCeil line "ceil "
+        startsWith isRound line "round "
+        let isToNum to false
+        let isToStr to false
+        let isTypeOf to false
+        startsWith isToNum line "toNum "
+        startsWith isToStr line "toStr "
+        startsWith isTypeOf line "typeOf "
 
         if line is "card"
             push blockStack "container"
@@ -648,6 +664,120 @@ each rawLine in lines
             appendStr jsCode hival
             appendStr jsCode "); updateBindings();\n"
         end
+        if line is "try"
+            push blockStack "try"
+            appendStr jsCode "try {\n"
+        end
+        if line is "catch"
+            appendStr jsCode "} catch (_err) {\n"
+        end
+        if isMod is true
+            list mparts
+            splitStr mparts line " "
+            let mvar to ""
+            get mvar mparts 1
+            let mlen to 0
+            len mlen mparts
+            let mval to ""
+            if mlen >= 4
+                get mval mparts 3
+            else
+                get mval mparts 2
+            end
+            appendStr jsCode mvar
+            appendStr jsCode " %= Number("
+            appendStr jsCode mval
+            appendStr jsCode "); updateBindings();\n"
+        end
+        if isPow is true
+            list pwparts
+            splitStr pwparts line " "
+            let pwvar to ""
+            get pwvar pwparts 1
+            let pwlen to 0
+            len pwlen pwparts
+            let pwval to ""
+            if pwlen >= 4
+                get pwval pwparts 3
+            else
+                get pwval pwparts 2
+            end
+            appendStr jsCode pwvar
+            appendStr jsCode " **= Number("
+            appendStr jsCode pwval
+            appendStr jsCode "); updateBindings();\n"
+        end
+        if isFloor is true
+            list flparts
+            splitStr flparts line " "
+            let flvar to ""
+            get flvar flparts 1
+            appendStr jsCode flvar
+            appendStr jsCode " = Math.floor("
+            appendStr jsCode flvar
+            appendStr jsCode "); updateBindings();\n"
+        end
+        if isCeil is true
+            list ceparts
+            splitStr ceparts line " "
+            let cevar to ""
+            get cevar ceparts 1
+            appendStr jsCode cevar
+            appendStr jsCode " = Math.ceil("
+            appendStr jsCode cevar
+            appendStr jsCode "); updateBindings();\n"
+        end
+        if isRound is true
+            list rdparts
+            splitStr rdparts line " "
+            let rdvar to ""
+            get rdvar rdparts 1
+            appendStr jsCode rdvar
+            appendStr jsCode " = Math.round("
+            appendStr jsCode rdvar
+            appendStr jsCode "); updateBindings();\n"
+        end
+        if isToNum is true
+            list tnparts
+            splitStr tnparts line " "
+            let tnout to ""
+            let tnval to ""
+            get tnout tnparts 1
+            get tnval tnparts 2
+            appendStr jsCode "window."
+            appendStr jsCode tnout
+            appendStr jsCode " = Number("
+            appendStr jsCode tnval
+            appendStr jsCode "); updateBindings();\n"
+        end
+        if isToStr is true
+            list tsparts
+            splitStr tsparts line " "
+            let tsout to ""
+            let tsval to ""
+            get tsout tsparts 1
+            get tsval tsparts 2
+            appendStr jsCode "window."
+            appendStr jsCode tsout
+            appendStr jsCode " = String("
+            appendStr jsCode tsval
+            appendStr jsCode "); updateBindings();\n"
+        end
+        if isTypeOf is true
+            list toparts
+            splitStr toparts line " "
+            let toout to ""
+            let toval to ""
+            get toout toparts 1
+            get toval toparts 2
+            appendStr jsCode "window."
+            appendStr jsCode toout
+            appendStr jsCode " = Array.isArray("
+            appendStr jsCode toval
+            appendStr jsCode ") ? 'list' : typeof "
+            appendStr jsCode toval
+            appendStr jsCode "; updateBindings();\n"
+        end
         if line is "else"
             appendStr jsCode "} else {\n"
         end
@@ -683,6 +813,9 @@ each rawLine in lines
                     appendStr jsCode "}\n"
                 end
                 if topKind is "fn"
+                    appendStr jsCode "}\n"
+                end
+                if topKind is "try"
                     appendStr jsCode "}\n"
                 end
             end
