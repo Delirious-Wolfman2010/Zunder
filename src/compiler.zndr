@@ -291,6 +291,14 @@ each rawLine in lines
         startsWith isSplitStr line "splitStr "
         startsWith isJoinStr line "joinStr "
         startsWith isIndexOf line "indexOf "
+        let isCharAt to false
+        let isCharCode to false
+        let isSlice to false
+        let isReplaceStr to false
+        startsWith isCharAt line "charAt "
+        startsWith isCharCode line "charCode "
+        startsWith isSlice line "slice "
+        startsWith isReplaceStr line "replaceStr "
 
         if line is "card"
             push blockStack "container"
@@ -973,6 +981,82 @@ each rawLine in lines
             appendStr jsCode ixstr
             appendStr jsCode ").indexOf(String("
             appendStr jsCode ixneedle
+            appendStr jsCode ")); updateBindings();\n"
+        end
+        if isCharAt is true
+            list caparts
+            splitStr caparts line " "
+            let caout to ""
+            let castr to ""
+            let caidx to ""
+            get caout caparts 1
+            get castr caparts 2
+            get caidx caparts 3
+            appendStr jsCode "window."
+            appendStr jsCode caout
+            appendStr jsCode " = String("
+            appendStr jsCode castr
+            appendStr jsCode ").charAt(Number("
+            appendStr jsCode caidx
+            appendStr jsCode ")); updateBindings();\n"
+        end
+        if isCharCode is true
+            list ccparts
+            splitStr ccparts line " "
+            let ccout to ""
+            let ccstr to ""
+            let ccidx to ""
+            get ccout ccparts 1
+            get ccstr ccparts 2
+            get ccidx ccparts 3
+            appendStr jsCode "window."
+            appendStr jsCode ccout
+            appendStr jsCode " = String("
+            appendStr jsCode ccstr
+            appendStr jsCode ").charCodeAt(Number("
+            appendStr jsCode ccidx
+            appendStr jsCode ")) || 0; updateBindings();\n"
+        end
+        if isSlice is true
+            list slcparts
+            splitStr slcparts line " "
+            let slcout to ""
+            let slcstr to ""
+            let slcstart to ""
+            let slcend to ""
+            get slcout slcparts 1
+            get slcstr slcparts 2
+            get slcstart slcparts 3
+            get slcend slcparts 4
+            appendStr jsCode "window."
+            appendStr jsCode slcout
+            appendStr jsCode " = String("
+            appendStr jsCode slcstr
+            appendStr jsCode ").slice(Number("
+            appendStr jsCode slcstart
+            appendStr jsCode "), Number("
+            appendStr jsCode slcend
+            appendStr jsCode ")); updateBindings();\n"
+        end
+        if isReplaceStr is true
+            list rpparts
+            splitStr rpparts line " "
+            let rpout to ""
+            let rpstr to ""
+            let rpold to ""
+            let rpnew to ""
+            get rpout rpparts 1
+            get rpstr rpparts 2
+            get rpold rpparts 3
+            get rpnew rpparts 4
+            appendStr jsCode "window."
+            appendStr jsCode rpout
+            appendStr jsCode " = String("
+            appendStr jsCode rpstr
+            appendStr jsCode ").replaceAll(String("
+            appendStr jsCode rpold
+            appendStr jsCode "), String("
+            appendStr jsCode rpnew
             appendStr jsCode ")); updateBindings();\n"
         end
         if line is "else"
