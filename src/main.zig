@@ -695,7 +695,8 @@ pub fn main(init: std.process.Init) !void {
             .{ .name = "unclosed_fn", .code = "fn demo\n  let x = 1\n", .line = 1 },
         };
         for (bad_cases) |bc| {
-            var c = compiler.Compiler.init(alloc, bc.code);
+            const toks = try compiler.tokenize(alloc, bc.code);
+            var c = try compiler.Compiler.init(alloc, io, toks, repo_dir, repo_dir);
             var out: std.ArrayList(u8) = .empty;
             defer out.deinit(alloc);
             if (c.parseBlock(null, null, null, &out)) |_| {
