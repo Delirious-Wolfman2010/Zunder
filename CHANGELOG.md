@@ -1,3 +1,11 @@
+## v1.0.0-alpha.45 (2026-12-12)
+- Report opening line for unclosed blocks and reject stray `end`/`else`/`catch`.
+- Exit cleanly with status 1 on `zunder check` errors without a stack trace.
+- Add line-verified negative syntax tests to `zunder test` (20/20 passing).
+- Sync `zunder libs` with all built-in modules and pure-Zunder libraries.
+- Add keyword completion in the VS Code extension and fix `VSIX_URL` in `install.sh`.
+- Add `scripts/bump_version.py` for atomic alpha version bumps.
+
 # Changelog
 
 ## v1.0.0-alpha.44
