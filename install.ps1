@@ -8,7 +8,7 @@ $zExe = Join-Path $UserBin "zunder.exe"
 
 $installedPrebuilt = $false
 if (-not ($args -contains "--rebuild")) {
-    $zipUrl = "https://github.com"
+    $zipUrl = "https://github.com$Version/zunder-windows-x86_64.zip"
     $tmpDir = Join-Path ([IO.Path]::GetTempPath()) ("zunder-" + [guid]::NewGuid().ToString("N"))
     New-Item -ItemType Directory -Force -Path $tmpDir | Out-Null
     try {
