@@ -932,7 +932,7 @@ each rawLine in lines
             len clen blockStack
             if clen == 0
                 printLine "Zunder Compile Error: Unexpected block keyword (catch)"
-                exitApp 1
+                exitApp
             end
             appendStr jsCode "} catch (_err) {\n"
         end
@@ -2493,7 +2493,7 @@ each rawLine in lines
             len elen blockStack
             if elen == 0
                 printLine "Zunder Compile Error: Unexpected block keyword (else)"
-                exitApp 1
+                exitApp
             end
             appendStr jsCode "} else {\n"
         end
@@ -2502,7 +2502,7 @@ each rawLine in lines
             len slen blockStack
             if slen == 0
                 printLine "Zunder Compile Error: Unexpected block keyword (end)"
-                exitApp 1
+                exitApp
             end
             if slen > 0
                 let topIdx to slen
@@ -2579,7 +2579,7 @@ let remBlocks to 0
 len remBlocks blockStack
 if remBlocks > 0
     printLine "Zunder Compile Error: Unclosed block"
-    exitApp 1
+    exitApp
 end
 
 let html to "<!DOCTYPE html><html><head><meta charset='UTF-8'><title>"
