@@ -1,3 +1,5 @@
+# Änderungsprotokoll (Changelog)
+
 ## v1.0.0-alpha.45 (2026-12-12)
 - Offene Blöcke melden die Startzeile; überzählige `end`/`else`/`catch` werden abgewiesen.
 - `zunder check` beendet sich bei Fehlern sauber mit Status 1 ohne Stacktrace.
@@ -6,7 +8,6 @@
 - Autovervollständigung in der VS-Code-Erweiterung ergänzt und `VSIX_URL` in `install.sh` korrigiert.
 - `scripts/bump_version.py` für konsistente Alpha-Versionssprünge hinzugefügt.
 
-# Änderungsprotokoll (Changelog)
 
 ## v1.0.0-alpha.44
 - Native macOS-Dialoge zum Öffnen/Speichern (`NSOpenPanel` / `NSSavePanel`) in Zunder Studio.
