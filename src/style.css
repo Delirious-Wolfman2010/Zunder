@@ -48,6 +48,7 @@ p {
     align-items: center;
     margin-bottom: 10px;
 }
+.row button { min-width: 2.6rem; text-align: center; }
 
 button {
     background-color: #f97316;
