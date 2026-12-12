@@ -8,7 +8,7 @@ getArgs cliArgs
 let argc to 0
 len argc cliArgs
 if argc < 1
-    printLine "Zunder Self-Hosted Compiler (v1.0.0-alpha.50)"
+    printLine "Zunder Self-Hosted Compiler (v1.0.0-alpha.51)"
     printLine "Usage: zunder -rS src/compiler.zndr <input.zndr> [output.html]"
     exitApp 1
 end
@@ -2742,6 +2742,26 @@ fn interpStr raw
                             add i 1
                             let handled to true
                         end
+                    end
+                end
+            end
+        end
+        if handled is false
+            if ch is "`"
+                appendStr res "\\`"
+                add i 1
+                let handled to true
+            end
+        end
+        if handled is false
+            if ch is "$"
+                if nextIdx < n
+                    let nxt to ""
+                    charAt nxt raw nextIdx
+                    if nxt is "\{"
+                        appendStr res "\\$"
+                        add i 1
+                        let handled to true
                     end
                 end
             end

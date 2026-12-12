@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.0.0-alpha.51
+
+- Escape backticks and literal `${` sequences in `interpStr` in `src/compiler.zndr`.
+- Apply `interpStr` to quoted `printLine` literals in `src/compiler.zndr`.
+- Add an `interpStr` smoke check to `scripts/check_selfhost.sh`.
+
 ## v1.0.0-alpha.50
 
 - Reject unclosed `[` brackets in `{var}` string interpolation in `src/compiler.zig` and verify with `interp:basic`.

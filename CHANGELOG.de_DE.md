@@ -1,5 +1,11 @@
 # Änderungsprotokoll (Changelog)
 
+## v1.0.0-alpha.51
+
+- Backticks und literale `${`-Sequenzen in `interpStr` in `src/compiler.zndr` maskiert.
+- `interpStr` auf `printLine`-Literale in `src/compiler.zndr` angewendet.
+- `interpStr`-Smoke-Test zu `scripts/check_selfhost.sh` hinzugefügt.
+
 ## v1.0.0-alpha.50
 
 - Nicht geschlossene `[`-Klammern bei `{var}`-String-Interpolation in `src/compiler.zig` abgelehnt und in `interp:basic` geprüft.

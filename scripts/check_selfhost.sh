@@ -62,3 +62,13 @@ check_neg "else_in_while" $'let x = 1\nwhile x < 3\nelse\nend\n'
 check_neg "unclosed_while" $'let x = 1\nwhile x < 3\n  add x 1\n'
 rm -f /tmp/sh_neg.zndr /tmp/sh_neg.html
 echo "Self-host negative cases OK"
+
+# interpStr smoke
+cat <<'EOF' > /tmp/z_interp_smoke.zndr
+use "sys"
+use "ui"
+text "hi {user.name} {items[0]}"
+printLine "cost $5 `ok` {name}"
+EOF
+"$ZUNDER_BIN" check /tmp/z_interp_smoke.zndr
+rm -f /tmp/z_interp_smoke.zndr
