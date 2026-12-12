@@ -13,6 +13,7 @@ targets = [
     (Path("README.md"), r'`v\d+\.\d+\.\d+-alpha\.\d+`', f'`{tag}`'),
     (Path("README.de_DE.md"), r'`v\d+\.\d+\.\d+-alpha\.\d+`', f'`{tag}`'),
     (Path("vscode-extension/package.json"), r'"version": "[^"]+"', f'"version": "{bare}"'),
+    (Path("install.sh"), r'ZUNDER_VERSION="\$\{ZUNDER_VERSION:-v[^}]+\}"', f'ZUNDER_VERSION="${{ZUNDER_VERSION:-{tag}}}"'),
 ]
 
 for path, pat, repl in targets:
@@ -22,4 +23,4 @@ for path, pat, repl in targets:
         raise SystemExit(f"Expected 1 match in {path}, got {count}")
     path.write_text(updated, encoding="utf-8")
 
-print(f"Bumped all 5 files to {tag}")
+print(f"Bumped all {len(targets)} files to {tag}")
