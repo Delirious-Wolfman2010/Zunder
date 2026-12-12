@@ -689,6 +689,29 @@ pub fn main(init: std.process.Init) !void {
                 }
             }
         }
+        const bad_cases = [_]struct { name: []const u8, code: []const u8, line: usize }{
+            .{ .name = "stray_end", .code = "let x = 1\nend\n", .line = 2 },
+            .{ .name = "unclosed_if", .code = "let x = 1\nif x == 1\n  let x = 2\n", .line = 2 },
+            .{ .name = "unclosed_fn", .code = "fn demo\n  let x = 1\n", .line = 1 },
+        };
+        for (bad_cases) |bc| {
+            var c = compiler.Compiler.init(alloc, bc.code);
+            var out: std.ArrayList(u8) = .empty;
+            defer out.deinit(alloc);
+            if (c.parseBlock(null, null, null, &out)) |_| {
+                failed += 1;
+                std.debug.print("  ✗ negative:{s} (unexpectedly passed)\n", .{bc.name});
+            } else |_| {
+                const got_line = if (c.err) |e| e.line else 0;
+                if (got_line == bc.line) {
+                    passed += 1;
+                    std.debug.print("  ✓ negative:{s} (line {d})\n", .{ bc.name, got_line });
+                } else {
+                    failed += 1;
+                    std.debug.print("  ✗ negative:{s} (expected line {d}, got {d})\n", .{ bc.name, bc.line, got_line });
+                }
+            }
+        }
         std.debug.print("\n{s}Results:{s} {s}{d} passed{s}, {s}{d} failed{s}\n", .{ BOLD, RESET, GREEN, passed, RESET, RED, failed, RESET });
     } else if (std.mem.eql(u8, cmd, "doctor") or std.mem.eql(u8, cmd, "-d")) {
         std.debug.print("{s}Zunder Zig System Diagnostics:{s}\n  {s}✓{s} Native Zig Compiler ({s})\n  {s}✓{s} Repo Root: {s}\n", .{ BOLD, RESET, GREEN, RESET, VERSION, GREEN, RESET, repo_dir });
