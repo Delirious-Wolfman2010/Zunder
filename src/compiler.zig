@@ -294,6 +294,7 @@ pub const Compiler = struct {
                     return;
                 }
             }
+            if (self.used_libs.contains(lib_name)) return;
             const p1 = try std.fmt.allocPrint(self.alloc, "{s}/src/lib/{s}.zunder", .{ self.repo_dir, lib_name });
             const p2 = try std.fmt.allocPrint(self.alloc, "{s}/src/lib/{s}.zndr", .{ self.repo_dir, lib_name });
             const cwd = std.Io.Dir.cwd();
@@ -302,6 +303,7 @@ pub const Compiler = struct {
                 const msg = try std.fmt.allocPrint(self.alloc, "Unknown standard library '{s}'", .{lib_name});
                 return self.fail(tok, msg, "Run `zunder libs` to see all available libraries.");
             };
+            try self.used_libs.put(lib_name, {});
             const sub_toks = try tokenize(self.alloc, sub_src);
             var sub_comp = try Compiler.init(self.alloc, self.io, sub_toks, self.base_dir, self.repo_dir);
             sub_comp.used_libs = self.used_libs;
