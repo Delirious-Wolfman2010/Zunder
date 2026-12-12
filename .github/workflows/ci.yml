@@ -25,8 +25,9 @@ jobs:
         if: runner.os != 'Windows'
         run: |
           mkdir -p bin
-          zig build-exe src/main.zig -fllvm -ODebug --name zunder
-          mv zunder bin/zunder
+          zig build
+          rm -f bin/zunder
+          cp zig-out/bin/zunder bin/zunder
           chmod +x bin/zunder
 
       - name: Build Native Zunder Compiler (Windows)
@@ -47,6 +48,11 @@ jobs:
           for f in studio.zunder src/compiler.zndr src/lib/*.zunder examples/*.zunder examples/*.zndr; do
             "$ZUNDER" -c "$f"
           done
+
+      - name: Verify Self-Hosted Compiler Fixed Point (macOS)
+        if: runner.os == 'macOS'
+        shell: bash
+        run: sh scripts/check_selfhost.sh
 
       - name: Validate VS Code Extension JSON Files
         shell: bash
