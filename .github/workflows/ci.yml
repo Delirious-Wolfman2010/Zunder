@@ -40,10 +40,12 @@ jobs:
       - name: Run Full Zunder Test Suite & Syntax Audit
         shell: bash
         run: |
-          ./bin/zunder -v
-          ./bin/zunder -t
+          ZUNDER="./bin/zunder"
+          if [ -f "./bin/zunder.exe" ]; then ZUNDER="./bin/zunder.exe"; fi
+          "$ZUNDER" -v
+          "$ZUNDER" -t
           for f in studio.zunder src/compiler.zndr src/lib/*.zunder examples/*.zunder examples/*.zndr; do
-            ./bin/zunder -c "$f"
+            "$ZUNDER" -c "$f"
           done
 
       - name: Validate VS Code Extension JSON Files
