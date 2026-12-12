@@ -4,6 +4,17 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 const DOCS = {
+  box: "Layout container block.",
+  input: "Text field bound to a variable.",
+  editor: "Multi-line code area.",
+  frame: "Embedded preview frame.",
+  canvas: "Create a 2D drawing surface.",
+  scene: "Initialize a 3D view.",
+  fetchJson: "Load JSON over HTTP.",
+  openFileDialog: "Pick a file path.",
+  saveFileDialog: "Choose a save path.",
+  printLine: "Write text to stdout.",
+  random: "Generate a random value.",
   use: "Import a built-in module or stdlib.",
   let: "Set a variable: `let x = 10` or `let x to 10`.",
   watch: "Auto-update UI when a variable changes.",

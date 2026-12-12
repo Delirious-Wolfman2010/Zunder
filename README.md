@@ -31,6 +31,15 @@
 | `zunder version` | `-v` | Print installed Zunder version |
 | `zunder help [--lang de_DE]` | `-h` | Show CLI help (`en_US` or `de_DE`) |
 
+## Zunder Studio
+
+Launch with `zunder studio` (or `zunder -s`).
+
+- Edit `.zndr` / `.zunder` code on the left and check live output on the right.
+- Pick a starter template to bootstrap UI, 2D canvas, or 3D scenes.
+- Use **Open** / **Save** to load or write `.zndr` and `.zunder` files.
+- Shortcuts: `Cmd+C/V/X/A` on macOS, `Ctrl+C/V/X/A` on Windows/Linux.
+
 ## Core Language Commands (Always Available)
 * **Imports & Metadata:** `use "lib"`, `title "Title"`, `icon "logo.png"`
 * **Variables & Reactive UI:** `let x = 10` (or `let x to 10`), `watch x`

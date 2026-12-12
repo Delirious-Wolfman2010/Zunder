@@ -964,11 +964,11 @@ pub const Compiler = struct {
         } else if (std.mem.eql(u8, cmd, "openFileDialog")) {
             const out_code = self.next().text;
             const out_path = self.next().text;
-            try out.print(self.alloc, "try {{ const _r = await fetch('http://127.0.0.1:8420/fs/openDialog', {{ method: 'POST', body: '{{}}' }}); const _d = await _r.json(); if (_d.ok) {{ window.{s} = _d.data; window.{s} = _d.path; updateBindings(); }} }} catch(_e) {{}}\n", .{ out_code, out_path });
+            try out.print(self.alloc, "let _opened=false;try{{const _r=await fetch('http://127.0.0.1:8420/fs/openDialog',{{method:'POST',body:'{{}}'}});const _d=await _r.json();if(_d.ok){{window.{s}=_d.data;window.{s}=_d.path;updateBindings();_opened=true;}}}}catch(_e){{}}if(!_opened){{await new Promise(_res=>{{const _i=document.createElement('input');_i.type='file';_i.accept='.zndr,.zunder,.txt';_i.onchange=async()=>{{const _f=_i.files&&_i.files[0];if(_f){{window.{s}=await _f.text();window.{s}=_f.name;updateBindings();}}_res();}};_i.oncancel=_res;_i.click();}});}}\n", .{ out_code, out_path });
         } else if (std.mem.eql(u8, cmd, "saveFileDialog")) {
             const in_code = self.next().text;
             const cur_path = self.next().text;
-            try out.print(self.alloc, "try {{ const _r = await fetch('http://127.0.0.1:8420/fs/saveDialog', {{ method: 'POST', body: JSON.stringify({{ data: String({s}), path: String({s}) }}) }}); const _d = await _r.json(); if (_d.ok) {{ window.{s} = _d.path; updateBindings(); }} }} catch(_e) {{}}\n", .{ in_code, cur_path, cur_path });
+            try out.print(self.alloc, "let _saved=false;const _txt=String({s});let _nm=String({s}||'app.zndr');try{{const _r=await fetch('http://127.0.0.1:8420/fs/saveDialog',{{method:'POST',body:JSON.stringify({{data:_txt,path:_nm}})}});const _d=await _r.json();if(_d.ok){{window.{s}=_d.path;updateBindings();_saved=true;}}}}catch(_e){{}}if(!_saved){{const _b=new Blob([_txt],{{type:'text/plain'}});const _a=document.createElement('a');_a.href=URL.createObjectURL(_b);_a.download=_nm.split(/[\\/]/).pop()||'app.zndr';_a.click();setTimeout(()=>URL.revokeObjectURL(_a.href),1000);window.{s}=_a.download;updateBindings();}}\n", .{ in_code, cur_path, cur_path, cur_path });
         } else if (std.mem.eql(u8, cmd, "fileExists")) {
             const out_v = self.next().text;
             const fp = try self.parseExpr();
