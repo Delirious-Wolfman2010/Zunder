@@ -390,6 +390,28 @@ each rawLine in lines
         startsWith isOnCanvasMove line "onCanvasMove "
         startsWith isEvery line "every "
         startsWith isWait line "wait "
+        let isSave to false
+        let isLoad to false
+        let isFetchJson to false
+        let isParseJson to false
+        let isToJson to false
+        let isCopy to false
+        let isPaste to false
+        let isCompileZunder to false
+        let isOpenUrl to false
+        let isNotify to false
+        let isTime to false
+        startsWith isSave line "save "
+        startsWith isLoad line "load "
+        startsWith isFetchJson line "fetchJson "
+        startsWith isParseJson line "parseJson "
+        startsWith isToJson line "toJson "
+        startsWith isCopy line "copy "
+        startsWith isPaste line "paste "
+        startsWith isCompileZunder line "compileZunder "
+        startsWith isOpenUrl line "openUrl "
+        startsWith isNotify line "notify "
+        startsWith isTime line "time "
 
         if line is "card"
             push blockStack "container"
@@ -1864,6 +1886,160 @@ each rawLine in lines
             appendStr jsCode "await new Promise(r => setTimeout(r, Number("
             appendStr jsCode wtSec
             appendStr jsCode ") * 1000));\n"
+        end
+        if isSave is true
+            list svp
+            splitStr svp line " "
+            let svLen to 0
+            len svLen svp
+            let svLast to svLen
+            sub svLast 1
+            let svVal to ""
+            get svVal svp svLast
+            let svValLen to 0
+            len svValLen svVal
+            let svKeyEnd to lineLen
+            sub svKeyEnd svValLen
+            sub svKeyEnd 1
+            let svKey to ""
+            slice svKey line 5 svKeyEnd
+            appendStr jsCode "localStorage.setItem("
+            appendStr jsCode svKey
+            appendStr jsCode ", JSON.stringify("
+            appendStr jsCode svVal
+            appendStr jsCode "));\n"
+        end
+        if isLoad is true
+            list ldp
+            splitStr ldp line " "
+            let ldLen to 0
+            len ldLen ldp
+            let ldLast to ldLen
+            sub ldLast 1
+            let ldVar to ""
+            get ldVar ldp ldLast
+            let ldVarLen to 0
+            len ldVarLen ldVar
+            let ldKeyEnd to lineLen
+            sub ldKeyEnd ldVarLen
+            sub ldKeyEnd 1
+            let ldKey to ""
+            slice ldKey line 5 ldKeyEnd
+            appendStr jsCode "{ const _ld = localStorage.getItem("
+            appendStr jsCode ldKey
+            appendStr jsCode "); if (_ld !== null) { window."
+            appendStr jsCode ldVar
+            appendStr jsCode " = JSON.parse(_ld); updateBindings(); } }\n"
+        end
+        if isFetchJson is true
+            list fjp
+            splitStr fjp line " "
+            let fjVar to ""
+            get fjVar fjp 1
+            let fjVarLen to 0
+            len fjVarLen fjVar
+            let fjStart to 11
+            add fjStart fjVarLen
+            let fjUrl to ""
+            slice fjUrl line fjStart lineLen
+            appendStr jsCode "try { const _fr = await fetch("
+            appendStr jsCode fjUrl
+            appendStr jsCode "); window."
+            appendStr jsCode fjVar
+            appendStr jsCode " = await _fr.json(); updateBindings(); } catch(_e) {}\n"
+        end
+        if isParseJson is true
+            list pjp
+            splitStr pjp line " "
+            let pjVar to ""
+            get pjVar pjp 1
+            let pjVarLen to 0
+            len pjVarLen pjVar
+            let pjStart to 11
+            add pjStart pjVarLen
+            let pjSrc to ""
+            slice pjSrc line pjStart lineLen
+            appendStr jsCode "window."
+            appendStr jsCode pjVar
+            appendStr jsCode " = JSON.parse(String("
+            appendStr jsCode pjSrc
+            appendStr jsCode ")); updateBindings();\n"
+        end
+        if isToJson is true
+            list tjp
+            splitStr tjp line " "
+            let tjVar to ""
+            get tjVar tjp 1
+            let tjVarLen to 0
+            len tjVarLen tjVar
+            let tjStart to 8
+            add tjStart tjVarLen
+            let tjObj to ""
+            slice tjObj line tjStart lineLen
+            appendStr jsCode "window."
+            appendStr jsCode tjVar
+            appendStr jsCode " = JSON.stringify("
+            appendStr jsCode tjObj
+            appendStr jsCode "); updateBindings();\n"
+        end
+        if isCopy is true
+            let cpExpr to ""
+            slice cpExpr line 5 lineLen
+            appendStr jsCode "if (navigator.clipboard) navigator.clipboard.writeText(String("
+            appendStr jsCode cpExpr
+            appendStr jsCode ")).catch(()=>{});\n"
+        end
+        if isPaste is true
+            let psVar to ""
+            slice psVar line 6 lineLen
+            appendStr jsCode "try { window."
+            appendStr jsCode psVar
+            appendStr jsCode " = await navigator.clipboard.readText(); updateBindings(); } catch(_e) {}\n"
+        end
+        if isCompileZunder is true
+            list czp
+            splitStr czp line " "
+            let czSrc to ""
+            let czOut to ""
+            get czSrc czp 1
+            get czOut czp 2
+            let czSrcLen to 0
+            let czOutLen to 0
+            len czSrcLen czSrc
+            len czOutLen czOut
+            let czPopStart to 16
+            add czPopStart czSrcLen
+            add czPopStart czOutLen
+            let czPop to ""
+            slice czPop line czPopStart lineLen
+            appendStr jsCode "try { const _r = await fetch('http://127.0.0.1:8420', { method: 'POST', body: JSON.stringify({ code: "
+            appendStr jsCode czSrc
+            appendStr jsCode ", popup: "
+            appendStr jsCode czPop
+            appendStr jsCode " }) }); const _d = await _r.json(); window."
+            appendStr jsCode czOut
+            appendStr jsCode " = _d.html; updateBindings(); } catch(_e) {}\n"
+        end
+        if isOpenUrl is true
+            let ouExpr to ""
+            slice ouExpr line 8 lineLen
+            appendStr jsCode "window.open("
+            appendStr jsCode ouExpr
+            appendStr jsCode ", '_blank');\n"
+        end
+        if isNotify is true
+            let ntExpr to ""
+            slice ntExpr line 7 lineLen
+            appendStr jsCode "{ const _t = document.createElement('div'); _t.className = 'toast'; _t.innerText = "
+            appendStr jsCode ntExpr
+            appendStr jsCode "; document.body.appendChild(_t); setTimeout(() => _t.remove(), 2200); }\n"
+        end
+        if isTime is true
+            let tmVar to ""
+            slice tmVar line 5 lineLen
+            appendStr jsCode "window."
+            appendStr jsCode tmVar
+            appendStr jsCode " = Date.now(); updateBindings();\n"
         end
         if line is "else"
             appendStr jsCode "} else {\n"
