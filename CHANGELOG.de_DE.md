@@ -1,5 +1,9 @@
 # Änderungsprotokoll (Changelog)
 
+## v1.0.0-alpha.56
+
+- Selbstgehosteten Compiler (`src/compiler.zndr`) und `scripts/check_selfhost.sh` entfernt; `src/compiler.zig` ist jetzt der einzige Compiler.
+
 ## v1.0.0-alpha.55
 
 - Ungültige Interpolationspfade (`.foo`, `items[a]`, `items[]`) in `interpStr` in `src/compiler.zndr` abgewiesen.

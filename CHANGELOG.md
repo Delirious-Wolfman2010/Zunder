@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.0.0-alpha.56
+
+- Remove the self-hosted compiler (`src/compiler.zndr`) and `scripts/check_selfhost.sh`; `src/compiler.zig` is now the sole compiler.
+
 ## v1.0.0-alpha.55
 
 - Reject malformed interpolation paths (`.foo`, `items[a]`, `items[]`) in `interpStr` in `src/compiler.zndr`.
