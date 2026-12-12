@@ -1,45 +1,62 @@
 $ErrorActionPreference = "Stop"
-New-Item -ItemType Directory -Force -Path "bin" | Out-Null
 
-if (-not (Test-Path "bin\zunder.exe") -or ($args -contains "--rebuild")) {
+$Repo = "Delirious-Wolfman2010/Zunder"
+$Version = if ($env:ZUNDER_VERSION) { $env:ZUNDER_VERSION } else { "v1.0.0-alpha.44" }
+$UserBin = Join-Path $env:USERPROFILE ".local\bin"
+New-Item -ItemType Directory -Force -Path $UserBin | Out-Null
+$zExe = Join-Path $UserBin "zunder.exe"
+
+$installedPrebuilt = $false
+if (-not ($args -contains "--rebuild")) {
+    $zipUrl = "https://github.com"
+    $tmpDir = Join-Path ([IO.Path]::GetTempPath()) ("zunder-" + [guid]::NewGuid().ToString("N"))
+    New-Item -ItemType Directory -Force -Path $tmpDir | Out-Null
+    try {
+        $zipPath = Join-Path $tmpDir "zunder.zip"
+        Invoke-WebRequest -Uri $zipUrl -OutFile $zipPath -UseBasicParsing
+        Expand-Archive -Path $zipPath -DestinationPath $tmpDir -Force
+        $found = Get-ChildItem -Path $tmpDir -Filter "zunder.exe" -Recurse | Select-Object -First 1
+        if (-not $found) { throw "zunder.exe missing from archive" }
+        Copy-Item -Force $found.FullName $zExe
+        $installedPrebuilt = $true
+        Write-Host "Installed prebuilt Zunder (windows-x86_64)!"
+    } catch {
+        Write-Warning "Prebuilt download failed ($($_.Exception.Message)); falling back to Zig build."
+    } finally {
+        Remove-Item -Recurse -Force -ErrorAction SilentlyContinue $tmpDir
+    }
+}
+
+if (-not $installedPrebuilt) {
     if (Get-Command zig -ErrorAction SilentlyContinue) {
-        zig build-exe src/main.zig -fllvm -ODebug --name zunder
-        Move-Item -Force zunder.exe bin\zunder.exe
-        Remove-Item -Force -ErrorAction SilentlyContinue zunder.pdb
+        zig build -Doptimize=ReleaseSafe
+        Copy-Item -Force "zig-out\bin\zunder.exe" $zExe
     } else {
-        Write-Error "Precompiled bin\zunder.exe not found and Zig is not installed."
+        Write-Error "Prebuilt download failed and Zig is not installed."
         exit 1
     }
 }
 
-$UserBin = "$env:USERPROFILE\.local\bin"
-New-Item -ItemType Directory -Force -Path $UserBin | Out-Null
-Copy-Item -Force bin\zunder.exe "$UserBin\zunder.exe"
-
 $CurrentPath = [Environment]::GetEnvironmentVariable("Path", "User")
-if ($CurrentPath -notlike "*$UserBin*") {
-    [Environment]::SetEnvironmentVariable("Path", "$CurrentPath;$UserBin", "User")
+$segments = if ($CurrentPath) { $CurrentPath -split ";" } else { @() }
+if ($segments -notcontains $UserBin) {
+    $newPath = if ($CurrentPath) { "$CurrentPath;$UserBin" } else { $UserBin }
+    [Environment]::SetEnvironmentVariable("Path", $newPath, "User")
 }
 
 $CodeCmd = Get-Command code -ErrorAction SilentlyContinue
 if ($CodeCmd -and (Test-Path "vscode-extension\zunder-lang.vsix")) {
-    & $CodeCmd.Source --install-extension vscode-extension\zunder-lang.vsix --force | Out-Null
+    & $CodeCmd.Source --install-extension "vscode-extension\zunder-lang.vsix" --force | Out-Null
 }
 
-$ver = "unknown"
-if (Test-Path "src/main.zig") {
-    $m = [regex]::Match((Get-Content "src/main.zig" -Raw), "1\.0\.0-alpha\.\d+")
-    if ($m.Success) { $ver = $m.Value }
-}
-Write-Host "Installed Zunder CLI & VS Code Extension (v$ver) on Windows!"
+$ver = (& $zExe version) 2>$null
+if (-not $ver) { $ver = $Version }
+Write-Host "Installed $ver on Windows!"
 
-$zExe = Join-Path $env:USERPROFILE ".local\bin\zunder.exe"
-if (Test-Path $zExe) {
-  New-Item -Path "HKCU:\Software\Classes\Zunder.Source\shell\open\command" -Force | Out-Null
-  Set-ItemProperty -Path "HKCU:\Software\Classes\Zunder.Source" -Name "(Default)" -Value "Zunder Source"
-  Set-ItemProperty -Path "HKCU:\Software\Classes\Zunder.Source\shell\open\command" -Name "(Default)" -Value "`"$zExe`" run `"%1`""
-  foreach ($ext in @(".zndr", ".zunder")) {
+New-Item -Path "HKCU:\Software\Classes\Zunder.Source\shell\open\command" -Force | Out-Null
+Set-ItemProperty -Path "HKCU:\Software\Classes\Zunder.Source" -Name "(Default)" -Value "Zunder Source"
+Set-ItemProperty -Path "HKCU:\Software\Classes\Zunder.Source\shell\open\command" -Name "(Default)" -Value "`"$zExe`" run `"%1`""
+foreach ($ext in @(".zndr", ".zunder")) {
     New-Item -Path "HKCU:\Software\Classes\$ext" -Force | Out-Null
     Set-ItemProperty -Path "HKCU:\Software\Classes\$ext" -Name "(Default)" -Value "Zunder.Source"
-  }
 }
