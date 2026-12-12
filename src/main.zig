@@ -578,7 +578,7 @@ pub fn main(init: std.process.Init) !void {
             \\  if (url.endsWith('/fs/write')) {{ writeText(b.path, b.data || ''); return {{ json: () => ({{ ok: true }}) }}; }}
             \\  if (url.endsWith('/fs/exists')) return {{ json: () => ({{ exists: fileExists(b.path) }}) }};
             \\  if (url.endsWith('/sys/exec')) return {{ json: () => ({{ out: app.doShellScript(b.cmd) }}) }};
-            \\  if (url.endsWith('/sys/print')) {{ console.log(b.text); return {{ json: () => ({{ ok: true }}) }}; }}
+            \\  if (url.endsWith('/sys/print')) {{ return {{ json: () => ({{ ok: true }}) }}; }}
             \\  if (url.endsWith('/sys/exit')) $.exit(0);
             \\  return {{ json: () => ({{}}) }};
             \\}}

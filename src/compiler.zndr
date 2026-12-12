@@ -233,6 +233,30 @@ each rawLine in lines
         startsWith isList line "list "
         startsWith isReturn line "return "
         startsWith isCallOut line "callOut "
+        let isPush to false
+        let isGet to false
+        let isLen to false
+        let isDict to false
+        startsWith isPush line "push "
+        startsWith isGet line "get "
+        startsWith isLen line "len "
+        startsWith isDict line "dict "
+        let isSetKey to false
+        let isGetKey to false
+        let isHasKey to false
+        startsWith isSetKey line "setKey "
+        startsWith isGetKey line "getKey "
+        startsWith isHasKey line "hasKey "
+        let isRemove to false
+        let isClearList to false
+        let isSortList to false
+        let isReverseList to false
+        let isHasItem to false
+        startsWith isRemove line "remove "
+        startsWith isClearList line "clearList "
+        startsWith isSortList line "sortList "
+        startsWith isReverseList line "reverseList "
+        startsWith isHasItem line "hasItem "
 
         if line is "card"
             push blockStack "container"
@@ -449,6 +473,179 @@ each rawLine in lines
             appendStr jsCode cofn
             appendStr jsCode "("
             appendStr jsCode coargs
+            appendStr jsCode "); updateBindings();\n"
+        end
+        if isPush is true
+            list pparts
+            splitStr pparts line " "
+            let plist to ""
+            get plist pparts 1
+            let pprefix to "push "
+            appendStr pprefix plist
+            appendStr pprefix " "
+            let pprefixLen to 0
+            len pprefixLen pprefix
+            let pval to ""
+            slice pval line pprefixLen lineLen
+            appendStr jsCode plist
+            appendStr jsCode ".push("
+            appendStr jsCode pval
+            appendStr jsCode "); updateBindings();\n"
+        end
+        if isGet is true
+            list gparts
+            splitStr gparts line " "
+            let gout to ""
+            let glist to ""
+            let gidx to ""
+            get gout gparts 1
+            get glist gparts 2
+            get gidx gparts 3
+            appendStr jsCode "window."
+            appendStr jsCode gout
+            appendStr jsCode " = "
+            appendStr jsCode glist
+            appendStr jsCode "["
+            appendStr jsCode gidx
+            appendStr jsCode "]; updateBindings();\n"
+        end
+        if isLen is true
+            list lnparts
+            splitStr lnparts line " "
+            let lnout to ""
+            let lnlist to ""
+            get lnout lnparts 1
+            get lnlist lnparts 2
+            appendStr jsCode "window."
+            appendStr jsCode lnout
+            appendStr jsCode " = "
+            appendStr jsCode lnlist
+            appendStr jsCode ".length; updateBindings();\n"
+        end
+        if isDict is true
+            list dparts
+            splitStr dparts line " "
+            let dname to ""
+            get dname dparts 1
+            appendStr jsCode "window."
+            appendStr jsCode dname
+            appendStr jsCode " = {};\n"
+        end
+        if isSetKey is true
+            list skparts
+            splitStr skparts line " "
+            let skdict to ""
+            let skkey to ""
+            get skdict skparts 1
+            get skkey skparts 2
+            let skprefix to "setKey "
+            appendStr skprefix skdict
+            appendStr skprefix " "
+            appendStr skprefix skkey
+            appendStr skprefix " "
+            let skprefixLen to 0
+            len skprefixLen skprefix
+            let skval to ""
+            slice skval line skprefixLen lineLen
+            appendStr jsCode skdict
+            appendStr jsCode "["
+            appendStr jsCode skkey
+            appendStr jsCode "] = "
+            appendStr jsCode skval
+            appendStr jsCode "; updateBindings();\n"
+        end
+        if isGetKey is true
+            list gkparts
+            splitStr gkparts line " "
+            let gkout to ""
+            let gkdict to ""
+            let gkkey to ""
+            get gkout gkparts 1
+            get gkdict gkparts 2
+            get gkkey gkparts 3
+            appendStr jsCode "window."
+            appendStr jsCode gkout
+            appendStr jsCode " = "
+            appendStr jsCode gkdict
+            appendStr jsCode "["
+            appendStr jsCode gkkey
+            appendStr jsCode "]; updateBindings();\n"
+        end
+        if isHasKey is true
+            list hkparts
+            splitStr hkparts line " "
+            let hkout to ""
+            let hkdict to ""
+            let hkkey to ""
+            get hkout hkparts 1
+            get hkdict hkparts 2
+            get hkkey hkparts 3
+            appendStr jsCode "window."
+            appendStr jsCode hkout
+            appendStr jsCode " = Object.prototype.hasOwnProperty.call("
+            appendStr jsCode hkdict
+            appendStr jsCode ", "
+            appendStr jsCode hkkey
+            appendStr jsCode "); updateBindings();\n"
+        end
+        if isRemove is true
+            list rmparts
+            splitStr rmparts line " "
+            let rmlist to ""
+            let rmidx to ""
+            get rmlist rmparts 1
+            get rmidx rmparts 2
+            appendStr jsCode rmlist
+            appendStr jsCode ".splice("
+            appendStr jsCode rmidx
+            appendStr jsCode ", 1); updateBindings();\n"
+        end
+        if isClearList is true
+            list clparts
+            splitStr clparts line " "
+            let cllist to ""
+            get cllist clparts 1
+            appendStr jsCode cllist
+            appendStr jsCode ".length = 0; updateBindings();\n"
+        end
+        if isSortList is true
+            list slparts
+            splitStr slparts line " "
+            let sllist to ""
+            get sllist slparts 1
+            appendStr jsCode sllist
+            appendStr jsCode ".sort(); updateBindings();\n"
+        end
+        if isReverseList is true
+            list rvparts
+            splitStr rvparts line " "
+            let rvlist to ""
+            get rvlist rvparts 1
+            appendStr jsCode rvlist
+            appendStr jsCode ".reverse(); updateBindings();\n"
+        end
+        if isHasItem is true
+            list hiparts
+            splitStr hiparts line " "
+            let hiout to ""
+            let hilist to ""
+            get hiout hiparts 1
+            get hilist hiparts 2
+            let hiprefix to "hasItem "
+            appendStr hiprefix hiout
+            appendStr hiprefix " "
+            appendStr hiprefix hilist
+            appendStr hiprefix " "
+            let hiprefixLen to 0
+            len hiprefixLen hiprefix
+            let hival to ""
+            slice hival line hiprefixLen lineLen
+            appendStr jsCode "window."
+            appendStr jsCode hiout
+            appendStr jsCode " = "
+            appendStr jsCode hilist
+            appendStr jsCode ".includes("
+            appendStr jsCode hival
             appendStr jsCode "); updateBindings();\n"
         end
         if line is "else"
