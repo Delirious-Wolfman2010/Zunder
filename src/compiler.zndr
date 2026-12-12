@@ -124,11 +124,15 @@ each rawLine in lines
             let eqIdx to -1
             indexOf eqIdx line " to "
             if eqIdx >= 0
-                slice val line eqIdx + 4 lineLen
+                let valStart to eqIdx
+                add valStart 4
+                slice val line valStart lineLen
             else
                 indexOf eqIdx line " = "
                 if eqIdx >= 0
-                    slice val line eqIdx + 3 lineLen
+                    let valStart to eqIdx
+                    add valStart 3
+                    slice val line valStart lineLen
                 else
                     get val parts 2
                 end
@@ -1054,10 +1058,14 @@ each rawLine in lines
             let slcstr to ""
             let slcstart to ""
             let slcend to ""
+            let slclen to 0
+            len slclen slcparts
             get slcout slcparts 1
             get slcstr slcparts 2
             get slcstart slcparts 3
-            get slcend slcparts 4
+            let slcendIdx to slclen
+            sub slcendIdx 1
+            get slcend slcparts slcendIdx
             appendStr jsCode "window."
             appendStr jsCode slcout
             appendStr jsCode " = String("
@@ -1254,12 +1262,12 @@ each rawLine in lines
             slice eccmd line ecprefixLen lineLen
             appendStr jsCode "window."
             appendStr jsCode eco
-            appendStr jsCode " = (await (await fetch('http://127.0.0', { method: 'POST', body: JSON.stringify({ cmd: String("
+            appendStr jsCode " = (await (await fetch('http://127.0.0.1:8420/sys/exec', { method: 'POST', body: JSON.stringify({ cmd: String("
             appendStr jsCode eccmd
             appendStr jsCode ") }) })).json()).out || ''; updateBindings();\n"
         end
         if line is "exitApp"
-            appendStr jsCode "try { await fetch('http://127.0.0', { method: 'POST', body: '{}' }); } catch(_e) {} window.close();\n"
+            appendStr jsCode "try { await fetch('http://127.0.0.1:8420/sys/exit', { method: 'POST', body: '{}' }); } catch(_e) {} window.close();\n"
         end
         if isReadFile is true
             list rfp
@@ -1275,7 +1283,7 @@ each rawLine in lines
             slice rfpath line rfprefixLen lineLen
             appendStr jsCode "window."
             appendStr jsCode rfo
-            appendStr jsCode " = (await (await fetch('http://127.0.0', { method: 'POST', body: JSON.stringify({ path: String("
+            appendStr jsCode " = (await (await fetch('http://127.0.0.1:8420/fs/read', { method: 'POST', body: JSON.stringify({ path: String("
             appendStr jsCode rfpath
             appendStr jsCode ") }) })).json()).data || ''; updateBindings();\n"
         end
@@ -1291,7 +1299,7 @@ each rawLine in lines
             len wfprefixLen wfprefix
             let wfdata to ""
             slice wfdata line wfprefixLen lineLen
-            appendStr jsCode "await fetch('http://127.0.0', { method: 'POST', body: JSON.stringify({ path: String("
+            appendStr jsCode "await fetch('http://127.0.0.1:8420/fs/write', { method: 'POST', body: JSON.stringify({ path: String("
             appendStr jsCode wfpath
             appendStr jsCode "), data: String("
             appendStr jsCode wfdata
@@ -1311,7 +1319,7 @@ each rawLine in lines
             slice fepath line feprefixLen lineLen
             appendStr jsCode "window."
             appendStr jsCode feo
-            appendStr jsCode " = Boolean((await (await fetch('http://127.0.0', { method: 'POST', body: JSON.stringify({ path: String("
+            appendStr jsCode " = Boolean((await (await fetch('http://127.0.0.1:8420/fs/exists', { method: 'POST', body: JSON.stringify({ path: String("
             appendStr jsCode fepath
             appendStr jsCode ") }) })).json()).exists); updateBindings();\n"
         end
