@@ -705,7 +705,7 @@ pub fn main(init: std.process.Init) !void {
             }
         }
         {
-            const interp_src = "use \"sys\"\nlet name = \"Zunder\"\nprintLine \"hi {name} {user.name} {items[0]}\"\nprintLine \"esc \\{name}\"\nprintLine \"{\\\"a\\\": 1}\"\n";
+            const interp_src = "use \"sys\"\nlet name = \"Zunder\"\nprintLine \"hi {name} {user.name} {items[0]}\"\nprintLine \"bad {items[0}\"\nprintLine \"esc \\{name}\"\nprintLine \"{\\\"a\\\": 1}\"\n";
             const interp_toks = try compiler.tokenize(alloc, interp_src);
             var interp_comp = try compiler.Compiler.init(alloc, io, interp_toks, repo_dir, repo_dir);
             var interp_out: std.ArrayList(u8) = .empty;
@@ -714,6 +714,7 @@ pub fn main(init: std.process.Init) !void {
             const interp_html = interp_out.items;
             const ok = std.mem.indexOf(u8, interp_html, "`hi ${name} ${user.name} ${items[0]}`") != null and
                 std.mem.indexOf(u8, interp_html, "`esc {name}`") != null and
+                std.mem.indexOf(u8, interp_html, "`bad {items[0}`") != null and
                 std.mem.indexOf(u8, interp_html, "${a}") == null;
             if (ok) {
                 passed += 1;

@@ -322,7 +322,74 @@ each rawLine in lines
         let isFn to false
         let isCall to false
         startsWith isEach line "each "
-        startsWith isFn line "fn "
+        startsWith isFn line "fn interpStr out raw
+    let res to ""
+    let n to 0
+    len n raw
+    let i to 0
+    while i < n
+        let ch to ""
+        charAt ch raw i
+        let nextIdx to i
+        add nextIdx 1
+        if ch is "\\"
+            if nextIdx < n
+                let nxt to ""
+                charAt nxt raw nextIdx
+                if nxt is "\{"
+                    appendStr res "\{"
+                    add i 2
+                    continue
+                end
+            end
+        end
+        if ch is "\{"
+            let j to nextIdx
+            let ok to true
+            let expr to ""
+            while j < n
+                let c to ""
+                charAt c raw j
+                if c is "\}"
+                    break
+                end
+                if c is " "
+                    let ok to false
+                    break
+                end
+                if c is "\""
+                    let ok to false
+                    break
+                end
+                if c is ":"
+                    let ok to false
+                    break
+                end
+                appendStr expr c
+                add j 1
+            end
+            let elen to 0
+            len elen expr
+            if ok is true
+                if j < n
+                    if elen > 0
+                        appendStr res "${"
+                        appendStr res expr
+                        appendStr res "}"
+                        let i to j
+                        add i 1
+                        continue
+                    end
+                end
+            end
+        end
+        appendStr res ch
+        add i 1
+    end
+    return res
+end
+
+fn "
         startsWith isCall line "call "
         let isList to false
         let isReturn to false
