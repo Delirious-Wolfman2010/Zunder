@@ -67,17 +67,23 @@ echo "Self-host negative cases OK"
 cat <<'EOF' > /tmp/z_interp_smoke.zndr
 use "sys"
 use "ui"
+heading "Title {name}"
+subheading "Sub {name}"
 text "hi {user.name} {items[0]}"
 button "Go {name}"
     printLine "clicked"
 end
 printLine "cost $5 `ok` {name}"
 printLine "expr {a+b}"
+printLine "malformed {.foo} {items[a]} {items[]}"
 printLine "bad {items[0}"
 printLine "price ${10} {name}"
 EOF
 "$ZUNDER_BIN" -rS src/compiler.zndr /tmp/z_interp_smoke.zndr /tmp/z_interp_smoke.html
+grep -Eq 'Title .*\$\{name\}' /tmp/z_interp_smoke.html
+grep -Eq 'Sub .*\$\{name\}' /tmp/z_interp_smoke.html
 grep -Fq 'hi ${user.name} ${items[0]}' /tmp/z_interp_smoke.html
+grep -Fq 'malformed {.foo} {items[a]} {items[]}' /tmp/z_interp_smoke.html
 grep -Fq 'Go ${name}' /tmp/z_interp_smoke.html
 grep -Fq 'expr {a+b}' /tmp/z_interp_smoke.html
 grep -Fq 'bad {items[0}' /tmp/z_interp_smoke.html

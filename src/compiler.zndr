@@ -53,6 +53,7 @@ fn interpStr raw
                 let expr to ""
                 let done to false
                 let inBracket to false
+                let bracketDigits to 0
                 while j < n
                     if done is true
                         break
@@ -61,9 +62,6 @@ fn interpStr raw
                     charAt c raw j
                     let cc to 0
                     charCode cc c
-                    if cc is code_93
-                        let inBracket to false
-                    end
                     if cc is code_125
                         if inBracket is true
                             let ok to false
@@ -71,44 +69,103 @@ fn interpStr raw
                         let done to true
                     end
                     if done is false
-                        if cc is code_91
-                            let inBracket to true
-                        end
-                    end
-                    if done is false
-                        let charOk to false
-                        if cc >= code_65
-                            if cc <= code_90
-                                let charOk to true
+                        let elenNow to 0
+                        len elenNow expr
+                        let wasInBracket to inBracket
+                        if wasInBracket is true
+                            if cc is code_93
+                                if bracketDigits is 0
+                                    let ok to false
+                                    let done to true
+                                end
+                                let inBracket to false
+                            end
+                            if done is false
+                                if inBracket is true
+                                    let isDigit to false
+                                    if cc >= code_48
+                                        if cc <= code_57
+                                            let isDigit to true
+                                        end
+                                    end
+                                    if isDigit is false
+                                        let ok to false
+                                        let done to true
+                                    end
+                                    if isDigit is true
+                                        add bracketDigits 1
+                                    end
+                                end
                             end
                         end
-                        if cc >= code_97
-                            if cc <= code_122
-                                let charOk to true
+                        if done is false
+                            if wasInBracket is false
+                                if cc is code_91
+                                    if elenNow is 0
+                                        let ok to false
+                                        let done to true
+                                    end
+                                    let inBracket to true
+                                    let bracketDigits to 0
+                                end
+                                if done is false
+                                    if cc is code_93
+                                        let ok to false
+                                        let done to true
+                                    end
+                                end
+                                if done is false
+                                    if cc is code_46
+                                        if elenNow is 0
+                                            let ok to false
+                                            let done to true
+                                        end
+                                    end
+                                end
+                                if done is false
+                                    if cc >= code_48
+                                        if cc <= code_57
+                                            if elenNow is 0
+                                                let ok to false
+                                                let done to true
+                                            end
+                                        end
+                                    end
+                                end
+                                if done is false
+                                    let charOk to false
+                                    if cc >= code_65
+                                        if cc <= code_90
+                                            let charOk to true
+                                        end
+                                    end
+                                    if cc >= code_97
+                                        if cc <= code_122
+                                            let charOk to true
+                                        end
+                                    end
+                                    if cc >= code_48
+                                        if cc <= code_57
+                                            let charOk to true
+                                        end
+                                    end
+                                    if cc is code_95
+                                        let charOk to true
+                                    end
+                                    if cc is code_46
+                                        let charOk to true
+                                    end
+                                    if cc is code_91
+                                        let charOk to true
+                                    end
+                                    if charOk is false
+                                        let ok to false
+                                        let done to true
+                                    end
+                                end
                             end
                         end
-                        if cc >= code_48
-                            if cc <= code_57
-                                let charOk to true
-                            end
-                        end
-                        if cc is code_95
-                            let charOk to true
-                        end
-                        if cc is code_46
-                            let charOk to true
-                        end
-                        if cc is code_91
-                            let charOk to true
-                        end
-                        if cc is code_93
-                            let charOk to true
-                        end
-                        if charOk is false
-                            let ok to false
-                            let done to true
-                        end
-                        if charOk is true
+                        if done is false
                             appendStr expr c
                             add j 1
                         end
@@ -136,7 +193,10 @@ fn interpStr raw
         end
         if handled is false
             if chCode is code_96
-                appendStr res "\`"
+                let bs1 to ""
+                slice bs1 "\\x" 0 1
+                appendStr res bs1
+                appendStr res "`"
                 add i 1
                 let handled to true
             end
@@ -149,7 +209,10 @@ fn interpStr raw
                     let nxtCode to 0
                     charCode nxtCode nxt
                     if nxtCode is code_123
-                        appendStr res "\$"
+                        let bs2 to ""
+                        slice bs2 "\\x" 0 1
+                        appendStr res bs2
+                        appendStr res "$"
                         add i 1
                         let handled to true
                     end
@@ -206,7 +269,7 @@ getArgs cliArgs
 let argc to 0
 len argc cliArgs
 if argc < 1
-    printLine "Zunder Self-Hosted Compiler (v1.0.0-alpha.54)"
+    printLine "Zunder Self-Hosted Compiler (v1.0.0-alpha.55)"
     printLine "Usage: zunder -rS src/compiler.zndr <input.zndr> [output.html]"
     exitApp 1
 end
@@ -344,6 +407,7 @@ each rawLine in lines
         if isSub is true
             let arg to ""
             slice arg line 11 lineLen
+            callOut arg interpArg arg
             let isLit to false
             startsWith isLit arg "\""
             if isLit is true
@@ -356,6 +420,7 @@ each rawLine in lines
         if isText is true
             let arg to ""
             slice arg line 5 lineLen
+            callOut arg interpArg arg
             let isLit to false
             startsWith isLit arg "\""
             if isLit is true

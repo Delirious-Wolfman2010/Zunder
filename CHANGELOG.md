@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.0.0-alpha.55
+
+- Reject malformed interpolation paths (`.foo`, `items[a]`, `items[]`) in `interpStr` in `src/compiler.zndr`.
+- Wire `interpArg` into `heading`, `subheading`, and `text` in `src/compiler.zndr`.
+- Smoke-test UI command interpolation and malformed paths in `scripts/check_selfhost.sh`.
+
 ## v1.0.0-alpha.54
 
 - Escape literal `${` sequences in `interpolateString` in `src/compiler.zig` and assert `${10}` parity in `interp:basic`.

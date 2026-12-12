@@ -1,5 +1,11 @@
 # Änderungsprotokoll (Changelog)
 
+## v1.0.0-alpha.55
+
+- Ungültige Interpolationspfade (`.foo`, `items[a]`, `items[]`) in `interpStr` in `src/compiler.zndr` abgewiesen.
+- `interpArg` in `heading`, `subheading` und `text` in `src/compiler.zndr` eingebunden.
+- UI-Interpolation und ungültige Pfade in `scripts/check_selfhost.sh` geprüft.
+
 ## v1.0.0-alpha.54
 
 - Literale `${`-Sequenzen in `interpolateString` in `src/compiler.zig` maskiert und `${10}`-Parität in `interp:basic` geprüft.
