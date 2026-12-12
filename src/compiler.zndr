@@ -359,6 +359,16 @@ each rawLine in lines
         startsWith isSlider line "slider "
         startsWith isSelect line "select "
         startsWith isCheckbox line "checkbox "
+        let isEditor to false
+        let isFrame to false
+        let isImage to false
+        let isLink to false
+        let isCursor to false
+        startsWith isEditor line "editor "
+        startsWith isFrame line "frame "
+        startsWith isImage line "image "
+        startsWith isLink line "link "
+        startsWith isCursor line "cursor "
 
         if line is "card"
             push blockStack "container"
@@ -1624,6 +1634,77 @@ each rawLine in lines
             appendStr jsCode " = this.checked; updateBindings();\"> ${"
             appendStr jsCode cbLbl
             appendStr jsCode "}</label>`);\n"
+        end
+        if isEditor is true
+            list edp
+            splitStr edp line " "
+            let edv to ""
+            let edrows to ""
+            get edv edp 1
+            get edrows edp 2
+            let edvLen to 0
+            let edrLen to 0
+            len edvLen edv
+            len edrLen edrows
+            let edPhStart to 9
+            add edPhStart edvLen
+            add edPhStart edrLen
+            let edPh to ""
+            slice edPh line edPhStart lineLen
+            appendStr jsCode "_t.insertAdjacentHTML('beforeend', `<textarea id=\"ed-"
+            appendStr jsCode edv
+            appendStr jsCode "\" rows=\"${"
+            appendStr jsCode edrows
+            appendStr jsCode "}\" placeholder=\"${"
+            appendStr jsCode edPh
+            appendStr jsCode "}\" class=\"zunder-editor\" oninput=\"window."
+            appendStr jsCode edv
+            appendStr jsCode " = this.value; updateBindings();\"></textarea>`);\n"
+        end
+        if isFrame is true
+            list frp
+            splitStr frp line " "
+            let frv to ""
+            get frv frp 2
+            appendStr jsCode "_t.insertAdjacentHTML('beforeend', `<iframe id=\"frame-"
+            appendStr jsCode frv
+            appendStr jsCode "\" class=\"zunder-frame\"></iframe>`);\n"
+        end
+        if isImage is true
+            let imSrc to ""
+            slice imSrc line 6 lineLen
+            appendStr jsCode "_t.insertAdjacentHTML('beforeend', `<img src=\"${"
+            appendStr jsCode imSrc
+            appendStr jsCode "}\" style=\"max-width:100%;border-radius:8px\">`);\n"
+        end
+        if isLink is true
+            list lkp
+            splitStr lkp line " "
+            let lkLen to 0
+            len lkLen lkp
+            let lkLast to lkLen
+            sub lkLast 1
+            let lkHref to ""
+            get lkHref lkp lkLast
+            let lkHrefLen to 0
+            len lkHrefLen lkHref
+            let lkLblEnd to lineLen
+            sub lkLblEnd lkHrefLen
+            sub lkLblEnd 1
+            let lkLbl to ""
+            slice lkLbl line 5 lkLblEnd
+            appendStr jsCode "_t.insertAdjacentHTML('beforeend', `<a href=\"${"
+            appendStr jsCode lkHref
+            appendStr jsCode "}\" target=\"_blank\">${"
+            appendStr jsCode lkLbl
+            appendStr jsCode "}</a>`);\n"
+        end
+        if isCursor is true
+            let curExpr to ""
+            slice curExpr line 7 lineLen
+            appendStr jsCode "_t.style.cursor = "
+            appendStr jsCode curExpr
+            appendStr jsCode ";\n"
         end
         if line is "else"
             appendStr jsCode "} else {\n"
