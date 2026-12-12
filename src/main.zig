@@ -26,7 +26,7 @@ fn compileFileToHtml(io: std.Io, alloc: std.mem.Allocator, src_path: []const u8,
     const base_dir = std.fs.path.dirname(src_path) orelse ".";
     var comp = try compiler.Compiler.init(alloc, io, toks, base_dir, repo_dir);
     var js_body: std.ArrayList(u8) = .empty;
-    comp.parseBlock(null, null, null, &js_body) catch {
+    comp.parseBlock(null, null, null, null, &js_body) catch {
         if (comp.err) |e| {
             const hdr = if (de) "Zunder Kompilierungsfehler:" else "Zunder Compile Error:";
             const hlbl = if (de) "Hinweis:" else "Hint:";
@@ -714,7 +714,7 @@ pub fn main(init: std.process.Init) !void {
             var c = try compiler.Compiler.init(alloc, io, toks, repo_dir, repo_dir);
             var out: std.ArrayList(u8) = .empty;
             defer out.deinit(alloc);
-            if (c.parseBlock(null, null, null, &out)) |_| {
+            if (c.parseBlock(null, null, null, null, &out)) |_| {
                 failed += 1;
                 std.debug.print("  ✗ negative:{s} (unexpectedly passed)\n", .{bc.name});
             } else |_| {
