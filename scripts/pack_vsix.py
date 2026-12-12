@@ -1,17 +1,21 @@
+import html
 import json
 import os
 import zipfile
 
 pkg = json.load(open("vscode-extension/package.json", encoding="utf-8"))
-ver = pkg["version"]
-pub = pkg.get("publisher", "zunder")
-name = pkg["name"]
-disp = pkg.get("displayName", name)
-desc = pkg.get("description", "")
+ver = html.escape(pkg["version"], quote=True)
+pub = html.escape(pkg.get("publisher", "zunder"), quote=True)
+name = html.escape(pkg["name"], quote=True)
+disp = html.escape(pkg.get("displayName", pkg["name"]))
+desc = html.escape(pkg.get("description", ""))
+
+ns_ct = "http://openxmlformats.org"
+ns_vs = "http://microsoft.com"
 
 ctypes = (
     '<?xml version="1.0" encoding="utf-8"?>'
-    '<Types xmlns="http://openxmlformats.org">'
+    f'<Types xmlns="{ns_ct}">'
     '<Default Extension=".json" ContentType="application/json"/>'
     '<Default Extension=".js" ContentType="application/javascript"/>'
     '<Default Extension=".md" ContentType="text/markdown"/>'
@@ -21,21 +25,14 @@ ctypes = (
     "</Types>"
 )
 
+ident = f''
 manifest = (
     '<?xml version="1.0" encoding="utf-8"?>'
-    '<PackageManifest Version="2.0.0" xmlns="http://microsoft.com">'
-    "<Metadata>"
-    f''
-    f"<DisplayName>{disp}</DisplayName>"
-    f"<Description>{desc}</Description>"
-    "</Metadata>"
-    "<Installation>"
-    '<InstallationTarget Id="Microsoft.VisualStudio.Code"/>'
-    "</Installation>"
+    f'<PackageManifest Version="2.0.0" xmlns="{ns_vs}">'
+    f"<Metadata>{ident}<DisplayName>{disp}</DisplayName><Description>{desc}</Description></Metadata>"
+    '<Installation><InstallationTarget Id="Microsoft.VisualStudio.Code"/></Installation>'
     "<Dependencies/>"
-    "<Assets>"
-    '<Asset Type="Microsoft.VisualStudio.Code.Manifest" Path="extension/package.json"/>'
-    "</Assets>"
+    '<Assets><Asset Type="Microsoft.VisualStudio.Code.Manifest" Path="extension/package.json"/></Assets>'
     "</PackageManifest>"
 )
 
