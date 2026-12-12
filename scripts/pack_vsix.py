@@ -51,4 +51,4 @@ with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
             full = os.path.join(root, fn)
             rel = os.path.relpath(full, "vscode-extension").replace(os.sep, "/")
             z.write(full, f"extension/{rel}")
-print(f"packed {out} ({ver})")
+print(f"packed {out} ({pub}.{name}@{ver})")
