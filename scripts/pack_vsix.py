@@ -1,6 +1,12 @@
-import html, json, os, zipfile
+import html, json, os, re, zipfile
 import xml.etree.ElementTree as ET
-pkg = json.load(open("vscode-extension/package.json", encoding="utf-8"))
+m = re.search(r"1\.0\.0-alpha\.\d+", open("src/main.zig", encoding="utf-8").read())
+pkg_path = "vscode-extension/package.json"
+pkg = json.load(open(pkg_path, encoding="utf-8"))
+if m and pkg.get("version") != m.group(0):
+    pkg["version"] = m.group(0)
+    json.dump(pkg, open(pkg_path, "w", encoding="utf-8"), indent=2)
+    open(pkg_path, "a", encoding="utf-8").write("\n")
 ver = pkg["version"]
 pub = pkg.get("publisher", "zunder")
 name = pkg["name"]

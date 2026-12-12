@@ -26,4 +26,9 @@ if ($CodeCmd -and (Test-Path "vscode-extension\zunder-lang.vsix")) {
     & $CodeCmd.Source --install-extension vscode-extension\zunder-lang.vsix --force | Out-Null
 }
 
-Write-Host "Installed Zunder CLI & VS Code Extension (v1.0.0-alpha.43) on Windows!"
+$ver = "unknown"
+if (Test-Path "src/main.zig") {
+    $m = [regex]::Match((Get-Content "src/main.zig" -Raw), "1\.0\.0-alpha\.\d+")
+    if ($m.Success) { $ver = $m.Value }
+}
+Write-Host "Installed Zunder CLI & VS Code Extension (v$ver) on Windows!"
