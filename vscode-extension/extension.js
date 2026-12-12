@@ -3,111 +3,91 @@ const { spawn } = require("child_process");
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
-
-const BUILTIN_DOCS = {
-  use: "Import a built-in module (`ui`, `canvas`, `threeD`, `input`, `audio`, `net`, `str`, `fs`, `sys`, `math`) or stdlib.",
-  let: "Create or update a variable: `let x = 10` or `let x to 10`.",
-  watch: "Bind a variable so UI elements auto-update on change.",
+const DOCS = {
+  use: "Import a built-in module or stdlib.",
+  let: "Set a variable: `let x = 10` or `let x to 10`.",
+  watch: "Auto-update UI when a variable changes.",
   button: "Clickable button block ending with `end`.",
-  card: "Grouped container block ending with `end`.",
-  row: "Horizontal layout block ending with `end`.",
+  card: "Container block ending with `end`.",
+  row: "Horizontal row block ending with `end`.",
   if: "Conditional block ending with `end`.",
-  fn: "Define a function ending with `end`.",
+  fn: "Function definition ending with `end`.",
   call: "Call a function: `call name arg1 arg2`.",
-  every: "Run a repeating timer block every N seconds.",
-  beep: "Play a tone: `beep frequency duration`."
+  every: "Timer loop every N seconds.",
+  beep: "Play a tone: `beep freq duration`."
 };
-
 function resolveZunder() {
   const exe = process.platform === "win32" ? "zunder.exe" : "zunder";
-  const localBin = path.join(os.homedir(), ".local", "bin", exe);
-  return fs.existsSync(localBin) ? localBin : exe;
+  const p = path.join(os.homedir(), ".local", "bin", exe);
+  return fs.existsSync(p) ? p : exe;
 }
-
 function runZunder(args) {
   return new Promise((resolve) => {
-    const localDir = path.join(os.homedir(), ".local", "bin");
+    const bin = path.join(os.homedir(), ".local", "bin");
     const sep = process.platform === "win32" ? ";" : ":";
-    const env = { ...process.env, PATH: `${localDir}${sep}${process.env.PATH || ""}` };
-    const proc = spawn(resolveZunder(), args, { env });
+    const env = { ...process.env, PATH: `${bin}${sep}${process.env.PATH || ""}` };
+    const p = spawn(resolveZunder(), args, { env });
     let out = "";
-    proc.stdout.on("data", (d) => { out += d.toString(); });
-    proc.stderr.on("data", (d) => { out += d.toString(); });
-    proc.on("error", () => resolve({ code: 1, out: "" }));
-    proc.on("close", (code) => resolve({ code: code ?? 1, out }));
+    p.stdout.on("data", (d) => { out += d.toString(); });
+    p.stderr.on("data", (d) => { out += d.toString(); });
+    p.on("error", () => resolve({ code: 1, out: "" }));
+    p.on("close", (code) => resolve({ code: code ?? 1, out }));
   });
 }
-
 async function activate(context) {
-  const collection = vscode.languages.createDiagnosticCollection("zunder");
-  context.subscriptions.push(collection);
-  let previewPanel = null;
-
-  async function checkDocument(doc) {
+  const diags = vscode.languages.createDiagnosticCollection("zunder");
+  context.subscriptions.push(diags);
+  let panel = null;
+  async function checkDoc(doc) {
     if (doc.languageId !== "zunder" || doc.isUntitled || doc.isDirty) return;
     const { code, out } = await runZunder(["check", doc.fileName]);
-    if (code === 0) {
-      collection.delete(doc.uri);
-      return;
-    }
+    if (code === 0) { diags.delete(doc.uri); return; }
     const clean = out.replace(/\x1b\[[0-9;]*m/g, "").trim();
     const m = clean.match(/line\s+(\d+)/i) || clean.match(/:(\d+)(?::(\d+))?/);
-    const lineIdx = m ? Math.max(0, parseInt(m[1], 10) - 1) : 0;
-    const colIdx = m && m[2] ? Math.max(0, parseInt(m[2], 10) - 1) : 0;
-    const lineText = doc.lineAt(Math.min(lineIdx, doc.lineCount - 1)).text;
-    const range = new vscode.Range(lineIdx, colIdx, lineIdx, Math.max(colIdx + 1, lineText.length));
+    const ln = m ? Math.max(0, parseInt(m[1], 10) - 1) : 0;
+    const col = m && m[2] ? Math.max(0, parseInt(m[2], 10) - 1) : 0;
+    const txt = doc.lineAt(Math.min(ln, doc.lineCount - 1)).text;
+    const rng = new vscode.Range(ln, col, ln, Math.max(col + 1, txt.length));
     const msg = clean.split(/\r?\n/).find(Boolean) || "Zunder syntax error";
-    const diag = new vscode.Diagnostic(range, msg, vscode.DiagnosticSeverity.Error);
-    diag.source = "Zunder Compiler";
-    collection.set(doc.uri, [diag]);
+    const d = new vscode.Diagnostic(rng, msg, vscode.DiagnosticSeverity.Error);
+    d.source = "Zunder Compiler";
+    diags.set(doc.uri, [d]);
   }
-
-  async function updatePreview(doc) {
-    if (!previewPanel || doc.languageId !== "zunder" || doc.isUntitled) return;
-    const tmpHtml = path.join(os.tmpdir(), `zunder-preview-${process.pid}.html`);
-    const { code, out } = await runZunder(["bundle", doc.fileName, tmpHtml]);
-    if (code === 0 && fs.existsSync(tmpHtml)) {
-      previewPanel.webview.html = fs.readFileSync(tmpHtml, "utf8");
-      try { fs.unlinkSync(tmpHtml); } catch (_) {}
+  async function showPreview(doc) {
+    if (!panel || doc.languageId !== "zunder" || doc.isUntitled) return;
+    const tmp = path.join(os.tmpdir(), `zunder-preview-${process.pid}.html`);
+    const { code, out } = await runZunder(["bundle", doc.fileName, tmp]);
+    if (code === 0 && fs.existsSync(tmp)) {
+      panel.webview.html = fs.readFileSync(tmp, "utf8");
+      try { fs.unlinkSync(tmp); } catch (_) {}
     } else {
       const esc = out.replace(/[<>&]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;" }[c]));
-      previewPanel.webview.html = `<pre style="padding:16px;color:#f97316;background:#141414">${esc || "Preview failed"}</pre>`;
+      panel.webview.html = `<pre style="padding:16px;color:#f97316;background:#141414">${esc || "Preview failed"}</pre>`;
     }
   }
-
   context.subscriptions.push(
     vscode.languages.registerHoverProvider("zunder", {
-      provideHover(doc, position) {
-        const range = doc.getWordRangeAtPosition(position);
-        if (!range) return;
-        const word = doc.getText(range);
-        if (!BUILTIN_DOCS[word]) return;
-        return new vscode.Hover(new vscode.MarkdownString(`**Zunder:** \`${word}\`\n\n${BUILTIN_DOCS[word]}`), range);
+      provideHover(doc, pos) {
+        const r = doc.getWordRangeAtPosition(pos);
+        if (!r) return;
+        const w = doc.getText(r);
+        if (!DOCS[w]) return;
+        return new vscode.Hover(new vscode.MarkdownString(`**Zunder:** \`${w}\`\n\n${DOCS[w]}`), r);
       }
     }),
     vscode.commands.registerCommand("zunder.openPreview", async () => {
-      const editor = vscode.window.activeTextEditor;
-      if (!editor || editor.document.languageId !== "zunder") return;
-      if (editor.document.isDirty) await editor.document.save();
-      if (!previewPanel) {
-        previewPanel = vscode.window.createWebviewPanel(
-          "zunderPreview", "Zunder Live Preview", vscode.ViewColumn.Beside, { enableScripts: true }
-        );
-        previewPanel.onDidDispose(() => { previewPanel = null; });
+      const ed = vscode.window.activeTextEditor;
+      if (!ed || ed.document.languageId !== "zunder") return;
+      if (ed.document.isDirty) await ed.document.save();
+      if (!panel) {
+        panel = vscode.window.createWebviewPanel("zunderPreview", "Zunder Live Preview", vscode.ViewColumn.Beside, { enableScripts: true });
+        panel.onDidDispose(() => { panel = null; });
       }
-      await updatePreview(editor.document);
+      await showPreview(ed.document);
     }),
-    vscode.workspace.onDidOpenTextDocument(checkDocument),
-    vscode.workspace.onDidSaveTextDocument((doc) => {
-      checkDocument(doc);
-      updatePreview(doc);
-    })
+    vscode.workspace.onDidOpenTextDocument(checkDoc),
+    vscode.workspace.onDidSaveTextDocument((doc) => { checkDoc(doc); showPreview(doc); })
   );
-
-  if (vscode.window.activeTextEditor) {
-    checkDocument(vscode.window.activeTextEditor.document);
-  }
+  if (vscode.window.activeTextEditor) checkDoc(vscode.window.activeTextEditor.document);
 }
-
-function deactivate() {}
-module.exports = { activate, deactivate };
+module.exports = { activate, deactivate() {} };
