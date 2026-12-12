@@ -138,6 +138,11 @@ each rawLine in lines
         if isHead is true
             let arg to ""
             slice arg line 8 lineLen
+            let isLit to false
+            startsWith isLit arg "\""
+            if isLit is true
+                callOut arg interpStr arg
+            end
             appendStr jsCode "_t.insertAdjacentHTML('beforeend', `<h1>${"
             appendStr jsCode arg
             appendStr jsCode "}</h1>`);\n"
@@ -145,6 +150,11 @@ each rawLine in lines
         if isSub is true
             let arg to ""
             slice arg line 11 lineLen
+            let isLit to false
+            startsWith isLit arg "\""
+            if isLit is true
+                callOut arg interpStr arg
+            end
             appendStr jsCode "_t.insertAdjacentHTML('beforeend', `<h2>${"
             appendStr jsCode arg
             appendStr jsCode "}</h2>`);\n"
@@ -152,6 +162,11 @@ each rawLine in lines
         if isText is true
             let arg to ""
             slice arg line 5 lineLen
+            let isLit to false
+            startsWith isLit arg "\""
+            if isLit is true
+                callOut arg interpStr arg
+            end
             appendStr jsCode "_t.insertAdjacentHTML('beforeend', `<p>${"
             appendStr jsCode arg
             appendStr jsCode "}</p>`);\n"
@@ -322,74 +337,7 @@ each rawLine in lines
         let isFn to false
         let isCall to false
         startsWith isEach line "each "
-        startsWith isFn line "fn interpStr out raw
-    let res to ""
-    let n to 0
-    len n raw
-    let i to 0
-    while i < n
-        let ch to ""
-        charAt ch raw i
-        let nextIdx to i
-        add nextIdx 1
-        if ch is "\\"
-            if nextIdx < n
-                let nxt to ""
-                charAt nxt raw nextIdx
-                if nxt is "\{"
-                    appendStr res "\{"
-                    add i 2
-                    continue
-                end
-            end
-        end
-        if ch is "\{"
-            let j to nextIdx
-            let ok to true
-            let expr to ""
-            while j < n
-                let c to ""
-                charAt c raw j
-                if c is "\}"
-                    break
-                end
-                if c is " "
-                    let ok to false
-                    break
-                end
-                if c is "\""
-                    let ok to false
-                    break
-                end
-                if c is ":"
-                    let ok to false
-                    break
-                end
-                appendStr expr c
-                add j 1
-            end
-            let elen to 0
-            len elen expr
-            if ok is true
-                if j < n
-                    if elen > 0
-                        appendStr res "${"
-                        appendStr res expr
-                        appendStr res "}"
-                        let i to j
-                        add i 1
-                        continue
-                    end
-                end
-            end
-        end
-        appendStr res ch
-        add i 1
-    end
-    return res
-end
-
-fn "
+        startsWith isFn line "fn "
         startsWith isCall line "call "
         let isList to false
         let isReturn to false
@@ -2706,3 +2654,78 @@ appendStr html "})();\n</script></body></html>"
 
 writeFile outFile html
 printLine "Self-Hosted Zunder Compiler: Built HTML successfully!"
+
+fn interpStr raw
+    let res to ""
+    let n to 0
+    len n raw
+    let i to 0
+    while i < n
+        let ch to ""
+        charAt ch raw i
+        let handled to false
+        let nextIdx to i
+        add nextIdx 1
+        if ch is "\\"
+            if nextIdx < n
+                let nxt to ""
+                charAt nxt raw nextIdx
+                if nxt is "\{"
+                    appendStr res "\{"
+                    add i 2
+                    let handled to true
+                end
+            end
+        end
+        if handled is false
+            if ch is "\{"
+                let j to nextIdx
+                let ok to true
+                let expr to ""
+                let done to false
+                while j < n
+                    if done is true
+                        break
+                    end
+                    let c to ""
+                    charAt c raw j
+                    if c is "\}"
+                        let done to true
+                    elif c is " "
+                        let ok to false
+                        let done to true
+                    elif c is "\""
+                        let ok to false
+                        let done to true
+                    elif c is ":"
+                        let ok to false
+                        let done to true
+                    else
+                        appendStr expr c
+                        add j 1
+                    end
+                end
+                let elen to 0
+                len elen expr
+                if ok is true
+                    if j < n
+                        if elen > 0
+                            appendStr res "$"
+                            appendStr res "\{"
+                            appendStr res expr
+                            appendStr res "\}"
+                            let i to j
+                            add i 1
+                            let handled to true
+                        end
+                    end
+                end
+            end
+        end
+        if handled is false
+            appendStr res ch
+            add i 1
+        end
+    end
+    return res
+end
