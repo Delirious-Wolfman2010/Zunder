@@ -14,6 +14,14 @@ if [ "${ZUNDER_BUILD_FROM_SOURCE:-0}" != "1" ] && [ "$(uname -s)" = "Darwin" ] &
       xattr -dr com.apple.quarantine "$HOME/Applications/Zunder.app" 2>/dev/null || true
       /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$HOME/Applications/Zunder.app"
     fi
+    if [ -d "vscode-extension" ]; then
+      for ext_root in "$HOME/.vscode/extensions" "$HOME/.cursor/extensions"; do
+        if [ -d "$(dirname "$ext_root")" ]; then
+          mkdir -p "$ext_root/zunder-lang"
+          cp -R vscode-extension/* "$ext_root/zunder-lang/"
+        fi
+      done
+    fi
     rm -rf "$TMP_DL"
     echo "Installed prebuilt Zunder (macos-arm64)!"
     exit 0
@@ -70,7 +78,7 @@ if [ "$(uname -s)" = "Darwin" ] && command -v swiftc >/dev/null 2>&1; then
   [ -f src/assets/zunder.icns ] && cp src/assets/zunder.icns "$APP/Contents/Resources/zunder.icns"
   cat > "$APP/Contents/Info.plist" <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://apple.com">
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
   <key>CFBundleExecutable</key><string>ZunderLauncher</string>
   <key>CFBundleIdentifier</key><string>dev.zunder.launcher</string>
