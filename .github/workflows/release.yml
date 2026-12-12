@@ -18,7 +18,7 @@ jobs:
           version: 0.17.1
       - run: zig build -Doptimize=ReleaseSafe
       - run: |
-          ZBIN=$([ -x bin/zunder ] && echo bin/zunder || echo zig-out/bin/zunder)
+          ZBIN=zig-out/bin/zunder
           "$ZBIN" test
           mkdir -p dist/Zunder.app/Contents/MacOS dist/Zunder.app/Contents/Resources
           cp "$ZBIN" dist/zunder
@@ -27,11 +27,14 @@ jobs:
           swiftc src/launcher.swift -o dist/Zunder.app/Contents/MacOS/ZunderLauncher
           python3 -c 'from pathlib import Path; dtd = "http://www.apple.com" + "/DTDs/PropertyList-1.0.dtd"; Path("dist/Zunder.app/Contents/Info.plist").write_text("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"f"<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"{dtd}\">\n""<plist version=\"1.0\"><dict>""<key>CFBundleExecutable</key><string>ZunderLauncher</string>""<key>CFBundleIdentifier</key><string>dev.zunder.launcher</string>""<key>CFBundleName</key><string>Zunder</string>""<key>CFBundleIconFile</key><string>zunder</string>""<key>CFBundlePackageType</key><string>APPL</string>""<key>CFBundleDocumentTypes</key><array><dict>""<key>CFBundleTypeName</key><string>Zunder Source</string>""<key>CFBundleTypeRole</key><string>Viewer</string>""<key>LSHandlerRank</key><string>Owner</string>""<key>CFBundleTypeIconFile</key><string>zunder</string>""<key>CFBundleTypeExtensions</key><array><string>zndr</string><string>zunder</string></array>""</dict></array></dict></plist>\n", encoding="utf-8")'
           tar -czf zunder-macos-arm64.tar.gz -C dist .
+          python3 scripts/pack_vsix.py
       - uses: softprops/action-gh-release@v2
         with:
           draft: false
           prerelease: true
-          files: zunder-macos-arm64.tar.gz
+          files: |
+            zunder-macos-arm64.tar.gz
+            vscode-extension/zunder-lang.vsix
 
   windows-x86_64:
     runs-on: windows-latest
@@ -44,7 +47,7 @@ jobs:
       - shell: pwsh
         run: |
           New-Item -ItemType Directory -Force dist | Out-Null
-          $zbin = if (Test-Path bin\zunder.exe) { "bin\zunder.exe" } else { "zig-out\bin\zunder.exe" }
+          $zbin = "zig-out\bin\zunder.exe"
           Copy-Item $zbin dist\zunder.exe
           Compress-Archive -Path dist\* -DestinationPath zunder-windows-x86_64.zip -Force
       - uses: softprops/action-gh-release@v2

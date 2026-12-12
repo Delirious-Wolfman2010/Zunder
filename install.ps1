@@ -44,10 +44,33 @@ if ($segments -notcontains $UserBin) {
     [Environment]::SetEnvironmentVariable("Path", $newPath, "User")
 }
 
+$codeBins = @()
 $CodeCmd = Get-Command code -ErrorAction SilentlyContinue
-if ($CodeCmd -and (Test-Path "vscode-extension\zunder-lang.vsix")) {
-    & $CodeCmd.Source --install-extension "vscode-extension\zunder-lang.vsix" --force | Out-Null
+if ($CodeCmd) { $codeBins += $CodeCmd.Source }
+foreach ($cand in @(
+    (Join-Path $env:LOCALAPPDATA "Programs\Microsoft VS Code\bin\code.cmd"),
+    (Join-Path $env:ProgramFiles "Microsoft VS Code\bin\code.cmd")
+)) {
+    if ((Test-Path $cand) -and ($codeBins -notcontains $cand)) { $codeBins += $cand }
 }
+$vsixPath = "vscode-extension\zunder-lang.vsix"
+$tempVsix = $null
+if (-not (Test-Path $vsixPath)) {
+    $vsixUrl = (@("https:/", "github.com", $Repo, "releases", "download", $Version, "zunder-lang.vsix") -join "/")
+    $tempVsix = Join-Path ([IO.Path]::GetTempPath()) ("zunder-" + [guid]::NewGuid().ToString("N") + ".vsix")
+    try {
+        Invoke-WebRequest -Uri $vsixUrl -OutFile $tempVsix -UseBasicParsing
+        $vsixPath = $tempVsix
+    } catch {
+        $vsixPath = $null
+    }
+}
+if ($vsixPath -and (Test-Path $vsixPath)) {
+    foreach ($binPath in $codeBins) {
+        & $binPath --install-extension $vsixPath --force | Out-Null
+    }
+}
+if ($tempVsix) { Remove-Item -Force -ErrorAction SilentlyContinue $tempVsix }
 
 $ver = (& $zExe version) 2>$null
 if (-not $ver) { $ver = $Version }

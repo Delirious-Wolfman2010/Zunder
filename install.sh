@@ -14,13 +14,20 @@ if [ "${ZUNDER_BUILD_FROM_SOURCE:-0}" != "1" ] && [ "$(uname -s)" = "Darwin" ] &
       xattr -dr com.apple.quarantine "$HOME/Applications/Zunder.app" 2>/dev/null || true
       /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$HOME/Applications/Zunder.app"
     fi
-    if [ -d "vscode-extension" ]; then
-      [ -f scripts/pack_vsix.py ] && python3 scripts/pack_vsix.py >/dev/null 2>&1 || true
-      if [ -f vscode-extension/zunder-lang.vsix ]; then
-        for editor_bin in "$(command -v code || true)" "/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code" "$(command -v cursor || true)" "/Applications/Cursor.app/Contents/Resources/app/bin/cursor"; do
-          [ -n "$editor_bin" ] && [ -x "$editor_bin" ] && "$editor_bin" --install-extension vscode-extension/zunder-lang.vsix --force >/dev/null 2>&1 || true
-        done
+    VSIX_PATH="vscode-extension/zunder-lang.vsix"
+    if [ -d "vscode-extension" ] && [ -f scripts/pack_vsix.py ]; then
+      python3 scripts/pack_vsix.py >/dev/null 2>&1 || true
+    fi
+    if [ ! -f "$VSIX_PATH" ]; then
+      VSIX_URL="https://github.com{ZUNDER_VERSION}/zunder-lang.vsix"
+      if curl -fsSL "$VSIX_URL" -o "$TMP_DL/zunder-lang.vsix" 2>/dev/null; then
+        VSIX_PATH="$TMP_DL/zunder-lang.vsix"
       fi
+    fi
+    if [ -f "$VSIX_PATH" ]; then
+      for editor_bin in "$(command -v code || true)" "/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code" "$(command -v cursor || true)" "/Applications/Cursor.app/Contents/Resources/app/bin/cursor"; do
+        [ -n "$editor_bin" ] && [ -x "$editor_bin" ] && "$editor_bin" --install-extension "$VSIX_PATH" --force >/dev/null 2>&1 || true
+      done
     fi
     rm -rf "$TMP_DL"
     echo "Installed prebuilt Zunder (macos-arm64)!"
