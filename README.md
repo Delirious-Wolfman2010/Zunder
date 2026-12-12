@@ -37,7 +37,8 @@ Launch with `zunder studio` (or `zunder -s`).
 
 - Edit `.zndr` / `.zunder` code on the left and check live output on the right.
 - Pick a starter template to bootstrap UI, 2D canvas, or 3D scenes.
-- Use **Open** / **Save** to load or write `.zndr` and `.zunder` files.
+- Click **Open File** to pick a `.zndr` or `.zunder` file from the native file picker (no path typing); it loads into the editor and updates the preview.
+- Click **Save File** to choose a folder and filename in the native save dialog (defaults to the current file, or `app.zndr` for unsaved code).
 - Shortcuts: `Cmd+C/V/X/A` on macOS, `Ctrl+C/V/X/A` on Windows/Linux.
 
 ## Core Language Commands (Always Available)

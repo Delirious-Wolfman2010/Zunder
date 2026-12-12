@@ -6,7 +6,7 @@ class ZunderWindow: NSWindow {
     }
 }
 
-class ZunderAppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate {
+class ZunderAppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKScriptMessageHandler {
     var window: ZunderWindow!
     var webView: WKWebView!
     let filePath: String
@@ -50,6 +50,7 @@ class ZunderAppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate {
         let config = WKWebViewConfiguration()
         config.preferences.setValue(true, forKey: "allowFileAccessFromFileURLs")
         config.setValue(true, forKey: "allowUniversalAccessFromFileURLs")
+        config.userContentController.add(self, name: "zunderDialog")
         let rect = NSRect(x: 0, y: 0, width: 960, height: 640)
         window = ZunderWindow(
             contentRect: rect,
@@ -69,6 +70,38 @@ class ZunderAppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate {
 
         let url = URL(fileURLWithPath: filePath)
         webView.loadFileURL(url, allowingReadAccessTo: url.deletingLastPathComponent())
+    }
+
+    func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
+        guard let body = message.body as? [String: Any], let action = body["action"] as? String else { return }
+        if action == "open" {
+            let panel = NSOpenPanel()
+            panel.canChooseFiles = true
+            panel.canChooseDirectories = false
+            panel.allowsMultipleSelection = false
+            var payload: [String: Any] = ["ok": false]
+            if panel.runModal() == .OK, let url = panel.url, let text = try? String(contentsOf: url, encoding: .utf8) {
+                payload = ["ok": true, "data": text, "path": url.path]
+            }
+            if let json = try? JSONSerialization.data(withJSONObject: payload), let js = String(data: json, encoding: .utf8) {
+                webView.evaluateJavaScript("window.__zunderDialogDone && window.__zunderDialogDone(\(js))")
+            }
+        } else if action == "save" {
+            let panel = NSSavePanel()
+            let cur = (body["path"] as? String) ?? "app.zndr"
+            panel.nameFieldStringValue = URL(fileURLWithPath: cur).lastPathComponent.isEmpty ? "app.zndr" : URL(fileURLWithPath: cur).lastPathComponent
+            var payload: [String: Any] = ["ok": false]
+            if panel.runModal() == .OK, let url = panel.url {
+                let text = (body["data"] as? String) ?? ""
+                do {
+                    try text.write(to: url, atomically: true, encoding: .utf8)
+                    payload = ["ok": true, "path": url.path]
+                } catch {}
+            }
+            if let json = try? JSONSerialization.data(withJSONObject: payload), let js = String(data: json, encoding: .utf8) {
+                webView.evaluateJavaScript("window.__zunderDialogDone && window.__zunderDialogDone(\(js))")
+            }
+        }
     }
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
