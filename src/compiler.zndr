@@ -412,6 +412,30 @@ each rawLine in lines
         startsWith isOpenUrl line "openUrl "
         startsWith isNotify line "notify "
         startsWith isTime line "time "
+        let isScene to false
+        let isCube to false
+        let isSphere to false
+        let isPointLight to false
+        let isSetPos to false
+        let isMoveObj to false
+        let isRotateObj to false
+        let isScaleObj to false
+        let isCheckHit3D to false
+        let isSetCamera to false
+        let isLookAt to false
+        let isRemoveObj to false
+        startsWith isScene line "scene "
+        startsWith isCube line "cube "
+        startsWith isSphere line "sphere "
+        startsWith isPointLight line "pointLight "
+        startsWith isSetPos line "setPos "
+        startsWith isMoveObj line "moveObj "
+        startsWith isRotateObj line "rotateObj "
+        startsWith isScaleObj line "scaleObj "
+        startsWith isCheckHit3D line "checkHit3D "
+        startsWith isSetCamera line "setCamera "
+        startsWith isLookAt line "lookAt "
+        startsWith isRemoveObj line "removeObj "
 
         if line is "card"
             push blockStack "container"
@@ -2040,6 +2064,299 @@ each rawLine in lines
             appendStr jsCode "window."
             appendStr jsCode tmVar
             appendStr jsCode " = Date.now(); updateBindings();\n"
+        end
+        if line is "scene"
+            appendStr jsCode "window._zScene = new THREE.Scene(); window._zCam = new THREE.PerspectiveCamera(60, 640 / 400, 0.1, 1000); window._zCam.position.set(0, 2, 6); window._zRenderer = new THREE.WebGLRenderer({ antialias: true }); window._zRenderer.setSize(640, 400); _t.appendChild(window._zRenderer.domElement); window._zObjs = {};\n"
+        end
+        if isScene is true
+            list scp
+            splitStr scp line " "
+            let scw to ""
+            let sch to ""
+            get scw scp 1
+            get sch scp 2
+            appendStr jsCode "window._zScene = new THREE.Scene(); window._zCam = new THREE.PerspectiveCamera(60, Number("
+            appendStr jsCode scw
+            appendStr jsCode ") / Number("
+            appendStr jsCode sch
+            appendStr jsCode "), 0.1, 1000); window._zCam.position.set(0, 2, 6); window._zRenderer = new THREE.WebGLRenderer({ antialias: true }); window._zRenderer.setSize(Number("
+            appendStr jsCode scw
+            appendStr jsCode "), Number("
+            appendStr jsCode sch
+            appendStr jsCode ")); _t.appendChild(window._zRenderer.domElement); window._zObjs = {};\n"
+        end
+        if line is "fullScene"
+            appendStr jsCode "document.body.style.cssText = 'margin:0;overflow:hidden;max-width:none;padding:0;background:#020617;';\n"
+            appendStr jsCode "window._zScene = new THREE.Scene(); window._zScene.background = new THREE.Color(0x020617); window._zCam = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000); window._zCam.position.set(0, 2, 6); window._zRenderer = new THREE.WebGLRenderer({ antialias: true }); window._zRenderer.setSize(window.innerWidth, window.innerHeight); _t.appendChild(window._zRenderer.domElement); window._zObjs = {};\n"
+        end
+        if isCube is true
+            list cup
+            splitStr cup line " "
+            let cuid to ""
+            let cux to ""
+            let cuy to ""
+            let cuz to ""
+            let cusz to ""
+            let cucol to ""
+            get cuid cup 1
+            get cux cup 2
+            get cuy cup 3
+            get cuz cup 4
+            get cusz cup 5
+            get cucol cup 6
+            appendStr jsCode "{ const _m = new THREE.Mesh(new THREE.BoxGeometry(Number("
+            appendStr jsCode cusz
+            appendStr jsCode "), Number("
+            appendStr jsCode cusz
+            appendStr jsCode "), Number("
+            appendStr jsCode cusz
+            appendStr jsCode ")), new THREE.MeshStandardMaterial({ color: "
+            appendStr jsCode cucol
+            appendStr jsCode " })); _m.position.set(Number("
+            appendStr jsCode cux
+            appendStr jsCode "), Number("
+            appendStr jsCode cuy
+            appendStr jsCode "), Number("
+            appendStr jsCode cuz
+            appendStr jsCode ")); window._zScene.add(_m); window._zObjs["
+            appendStr jsCode cuid
+            appendStr jsCode "] = _m; }\n"
+        end
+        if isSphere is true
+            list spp
+            splitStr spp line " "
+            let spid to ""
+            let spx to ""
+            let spy to ""
+            let spz to ""
+            let sprad to ""
+            let spcol to ""
+            get spid spp 1
+            get spx spp 2
+            get spy spp 3
+            get spz spp 4
+            get sprad spp 5
+            get spcol spp 6
+            appendStr jsCode "{ const _m = new THREE.Mesh(new THREE.SphereGeometry(Number("
+            appendStr jsCode sprad
+            appendStr jsCode "), 24, 24), new THREE.MeshStandardMaterial({ color: "
+            appendStr jsCode spcol
+            appendStr jsCode " })); _m.position.set(Number("
+            appendStr jsCode spx
+            appendStr jsCode "), Number("
+            appendStr jsCode spy
+            appendStr jsCode "), Number("
+            appendStr jsCode spz
+            appendStr jsCode ")); window._zScene.add(_m); window._zObjs["
+            appendStr jsCode spid
+            appendStr jsCode "] = _m; }\n"
+        end
+        if isPointLight is true
+            list plp
+            splitStr plp line " "
+            let plid to ""
+            let plx to ""
+            let ply to ""
+            let plz to ""
+            let plint to ""
+            let plcol to ""
+            get plid plp 1
+            get plx plp 2
+            get ply plp 3
+            get plz plp 4
+            get plint plp 5
+            get plcol plp 6
+            appendStr jsCode "{ const _l = new THREE.PointLight("
+            appendStr jsCode plcol
+            appendStr jsCode ", Number("
+            appendStr jsCode plint
+            appendStr jsCode ")); _l.position.set(Number("
+            appendStr jsCode plx
+            appendStr jsCode "), Number("
+            appendStr jsCode ply
+            appendStr jsCode "), Number("
+            appendStr jsCode plz
+            appendStr jsCode ")); window._zScene.add(_l); window._zObjs["
+            appendStr jsCode plid
+            appendStr jsCode "] = _l; }\n"
+        end
+        if isSetPos is true
+            list posp
+            splitStr posp line " "
+            let posid to ""
+            let posa to ""
+            let posb to ""
+            let posc to ""
+            get posid posp 1
+            get posa posp 2
+            get posb posp 3
+            get posc posp 4
+            appendStr jsCode "if (window._zObjs["
+            appendStr jsCode posid
+            appendStr jsCode "]) window._zObjs["
+            appendStr jsCode posid
+            appendStr jsCode "].position.set(Number("
+            appendStr jsCode posa
+            appendStr jsCode "), Number("
+            appendStr jsCode posb
+            appendStr jsCode "), Number("
+            appendStr jsCode posc
+            appendStr jsCode "));\\n"
+        end
+        if isMoveObj is true
+            list mop
+            splitStr mop line " "
+            let moid to ""
+            let moa to ""
+            let mob to ""
+            let moc to ""
+            get moid mop 1
+            get moa mop 2
+            get mob mop 3
+            get moc mop 4
+            appendStr jsCode "if (window._zObjs["
+            appendStr jsCode moid
+            appendStr jsCode "]) { "
+            appendStr jsCode "window._zObjs["
+            appendStr jsCode moid
+            appendStr jsCode "].position.x += Number("
+            appendStr jsCode moa
+            appendStr jsCode "); "
+            appendStr jsCode "window._zObjs["
+            appendStr jsCode moid
+            appendStr jsCode "].position.y += Number("
+            appendStr jsCode mob
+            appendStr jsCode "); "
+            appendStr jsCode "window._zObjs["
+            appendStr jsCode moid
+            appendStr jsCode "].position.z += Number("
+            appendStr jsCode moc
+            appendStr jsCode "); "
+            appendStr jsCode "}\\n"
+        end
+        if isRotateObj is true
+            list rop
+            splitStr rop line " "
+            let roid to ""
+            let roa to ""
+            let rob to ""
+            let roc to ""
+            get roid rop 1
+            get roa rop 2
+            get rob rop 3
+            get roc rop 4
+            appendStr jsCode "if (window._zObjs["
+            appendStr jsCode roid
+            appendStr jsCode "]) { "
+            appendStr jsCode "window._zObjs["
+            appendStr jsCode roid
+            appendStr jsCode "].rotation.x += Number("
+            appendStr jsCode roa
+            appendStr jsCode "); "
+            appendStr jsCode "window._zObjs["
+            appendStr jsCode roid
+            appendStr jsCode "].rotation.y += Number("
+            appendStr jsCode rob
+            appendStr jsCode "); "
+            appendStr jsCode "window._zObjs["
+            appendStr jsCode roid
+            appendStr jsCode "].rotation.z += Number("
+            appendStr jsCode roc
+            appendStr jsCode "); "
+            appendStr jsCode "}\\n"
+        end
+        if isScaleObj is true
+            list sop
+            splitStr sop line " "
+            let soid to ""
+            let soa to ""
+            let sob to ""
+            let soc to ""
+            get soid sop 1
+            get soa sop 2
+            get sob sop 3
+            get soc sop 4
+            appendStr jsCode "if (window._zObjs["
+            appendStr jsCode soid
+            appendStr jsCode "]) window._zObjs["
+            appendStr jsCode soid
+            appendStr jsCode "].scale.set(Number("
+            appendStr jsCode soa
+            appendStr jsCode "), Number("
+            appendStr jsCode sob
+            appendStr jsCode "), Number("
+            appendStr jsCode soc
+            appendStr jsCode "));\\n"
+        end
+        if isCheckHit3D is true
+            list chp
+            splitStr chp line " "
+            let chv to ""
+            let cha to ""
+            let chb to ""
+            let chd to ""
+            get chv chp 1
+            get cha chp 2
+            get chb chp 3
+            get chd chp 4
+            appendStr jsCode "window."
+            appendStr jsCode chv
+            appendStr jsCode " = Boolean(window._zObjs["
+            appendStr jsCode cha
+            appendStr jsCode "] && window._zObjs["
+            appendStr jsCode chb
+            appendStr jsCode "] && window._zObjs["
+            appendStr jsCode cha
+            appendStr jsCode "].position.distanceTo(window._zObjs["
+            appendStr jsCode chb
+            appendStr jsCode "].position) < Number("
+            appendStr jsCode chd
+            appendStr jsCode "));\n"
+        end
+        if isSetCamera is true
+            list cmp
+            splitStr cmp line " "
+            let cmx to ""
+            let cmy to ""
+            let cmz to ""
+            get cmx cmp 1
+            get cmy cmp 2
+            get cmz cmp 3
+            appendStr jsCode "if (window._zCam) window._zCam.position.set(Number("
+            appendStr jsCode cmx
+            appendStr jsCode "), Number("
+            appendStr jsCode cmy
+            appendStr jsCode "), Number("
+            appendStr jsCode cmz
+            appendStr jsCode "));\n"
+        end
+        if isLookAt is true
+            list lap
+            splitStr lap line " "
+            let lax to ""
+            let lay to ""
+            let laz to ""
+            get lax lap 1
+            get lay lap 2
+            get laz lap 3
+            appendStr jsCode "if (window._zCam) window._zCam.lookAt(Number("
+            appendStr jsCode lax
+            appendStr jsCode "), Number("
+            appendStr jsCode lay
+            appendStr jsCode "), Number("
+            appendStr jsCode laz
+            appendStr jsCode "));\n"
+        end
+        if isRemoveObj is true
+            let rmId to ""
+            slice rmId line 10 lineLen
+            appendStr jsCode "if (window._zObjs["
+            appendStr jsCode rmId
+            appendStr jsCode "]) { window._zScene.remove(window._zObjs["
+            appendStr jsCode rmId
+            appendStr jsCode "]); delete window._zObjs["
+            appendStr jsCode rmId
+            appendStr jsCode "]; }\n"
         end
         if line is "else"
             appendStr jsCode "} else {\n"
