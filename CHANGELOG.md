@@ -1,8 +1,14 @@
 # Changelog
 
-All notable changes across the **Zunder** alpha releases (`v1.0.0-alpha.1` through `v1.0.0-alpha.42`) are documented in this file.
+All notable changes across the **Zunder** alpha releases (`v1.0.0-alpha.1` through `v1.0.0-alpha.43`) are documented in this file.
 
-## `v1.0.0-alpha.42` — Universal Standard Commands & Full Repo Verification
+## v1.0.0-alpha.43 (2026-12-11)
+
+- Reach 100% built-in library command coverage in self-hosted `src/compiler.zndr` (including `threeD` commands, render loop, and `openFileDialog` / `saveFileDialog`).
+- Inline `src/lib/*.zunder` modules on `use` and guard `_zKeys` listeners for headless `-rS`.
+- Sync `[data-bind]`, `#ed-*`, `[data-ph]`, and `#frame-*` targets in `updateBindings()`.
+
+## `v1.0.0-alpha.43` — Universal Standard Commands & Full Repo Verification
 * **Top-5-Language Universal Commands:** Added `mod`, `pow`, `floor`, `ceil`, `break`, `continue`, `try ... catch ... end`, `sortList`, `reverseList`, `hasItem`, `toNum`, `toStr`, `typeOf`, `toLower`, `toUpper`, `replaceStr`, `contains`, `joinStr`, `parseJson`, and `toJson`.
 * **Changelog & Full File Audit:** Added `CHANGELOG.md` and `CHANGELOG.de_DE.md` and verified every `.zunder` and `.zndr` file across the repository.
 

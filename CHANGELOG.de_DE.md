@@ -1,8 +1,14 @@
 # Änderungsprotokoll (Changelog)
 
-Alle wichtigen Änderungen der **Zunder** Alpha-Versionen (`v1.0.0-alpha.1` bis `v1.0.0-alpha.42`) sind hier dokumentiert.
+Alle wichtigen Änderungen der **Zunder** Alpha-Versionen (`v1.0.0-alpha.1` bis `v1.0.0-alpha.43`) sind hier dokumentiert.
 
-## `v1.0.0-alpha.42` — Universelle Standardbefehle & Vollständige Dateiprüfung
+## v1.0.0-alpha.43 (2026-12-11)
+
+- 100 % Abdeckung der Built-in-Bibliotheken im Self-Hosted-Compiler `src/compiler.zndr` (inkl. `threeD`-Befehlen, Render-Loop sowie `openFileDialog` / `saveFileDialog`).
+- `src/lib/*.zunder`-Module bei `use` einbetten und `_zKeys`-Listener für Headless `-rS` absichern.
+- `[data-bind]`, `#ed-*`, `[data-ph]` und `#frame-*` in `updateBindings()` synchronisieren.
+
+## `v1.0.0-alpha.43` — Universelle Standardbefehle & Vollständige Dateiprüfung
 * **Universelle Befehle der Top-5-Programmiersprachen:** `mod`, `pow`, `floor`, `ceil`, `break`, `continue`, `try ... catch ... end`, `sortList`, `reverseList`, `hasItem`, `toNum`, `toStr`, `typeOf`, `toLower`, `toUpper`, `replaceStr`, `contains`, `joinStr`, `parseJson` und `toJson` hinzugefügt.
 * **Änderungsprotokoll & Datei-Audit:** `CHANGELOG.md` und `CHANGELOG.de_DE.md` erstellt und alle `.zunder`- sowie `.zndr`-Dateien im gesamten Repository geprüft.
 
