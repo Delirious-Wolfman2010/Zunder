@@ -31,6 +31,7 @@ fi
 if [ -d "$HOME/.vscode/extensions" ]; then
     rm -rf "$HOME/.vscode/extensions/zunder-lang" "$HOME/.vscode/extensions/zunder-dev.zunder-lang-"*
     CODE_BIN="$(command -v code || echo '/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code')"
+    python3 scripts/pack_vsix.py >/dev/null 2>&1 || true
     if [ -x "$CODE_BIN" ] && [ -f vscode-extension/zunder-lang.vsix ]; then
         "$CODE_BIN" --install-extension vscode-extension/zunder-lang.vsix --force >/dev/null 2>&1 || true
     else
