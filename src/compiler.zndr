@@ -41,9 +41,16 @@ dict btnLabels
 
 list lines
 splitStr rawLines srcCode "\n"
-list lines
+reverseList rawLines
 list usedLibs
-each rawLine in rawLines
+let qLen to 0
+len qLen rawLines
+while qLen > 0
+    let lastIdx to qLen
+    sub lastIdx 1
+    let rawLine to ""
+    get rawLine rawLines lastIdx
+    remove rawLines lastIdx
     let rlTrim to ""
     trimStr rlTrim rawLine
     let isUseLine to false
@@ -83,14 +90,16 @@ each rawLine in rawLines
             if libLen > 0
                 list libLines
                 splitStr libLines libSrc "\n"
+                reverseList libLines
                 each ll in libLines
-                    push lines ll
+                    push rawLines ll
                 end
             end
         end
     else
         push lines rawLine
     end
+    len qLen rawLines
 end
 each rawLine in lines
     let line to ""
