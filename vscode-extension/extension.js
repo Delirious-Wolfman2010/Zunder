@@ -77,6 +77,16 @@ async function activate(context) {
     }
   }
   context.subscriptions.push(
+    vscode.languages.registerCompletionItemProvider("zunder", {
+      provideCompletionItems() {
+        return Object.entries(DOCS).map(([k, v]) => {
+          const item = new vscode.CompletionItem(k, vscode.CompletionItemKind.Keyword);
+          item.detail = "Zunder";
+          item.documentation = new vscode.MarkdownString(v);
+          return item;
+        });
+      }
+    }),
     vscode.languages.registerHoverProvider("zunder", {
       provideHover(doc, pos) {
         const r = doc.getWordRangeAtPosition(pos);
