@@ -337,6 +337,14 @@ each rawLine in lines
         let isColor to false
         startsWith isBg line "bg "
         startsWith isColor line "color "
+        let isCanvas to false
+        let isRect to false
+        let isCircle to false
+        let isLine to false
+        startsWith isCanvas line "canvas "
+        startsWith isRect line "rect "
+        startsWith isCircle line "circle "
+        startsWith isLine line "line "
 
         if line is "card"
             push blockStack "container"
@@ -1347,6 +1355,93 @@ each rawLine in lines
             appendStr jsCode "_t.style.color = String("
             appendStr jsCode colExpr
             appendStr jsCode ");\n"
+        end
+        if isCanvas is true
+            list cvp
+            splitStr cvp line " "
+            let cvw to ""
+            let cvh to ""
+            get cvw cvp 1
+            get cvh cvp 2
+            appendStr jsCode "{ const _c = document.createElement('canvas'); _c.width = Number("
+            appendStr jsCode cvw
+            appendStr jsCode "); _c.height = Number("
+            appendStr jsCode cvh
+            appendStr jsCode "); _t.appendChild(_c); window._ctx = _c.getContext('2d'); }\n"
+        end
+        if isRect is true
+            list rcp
+            splitStr rcp line " "
+            let rcx to ""
+            let rcy to ""
+            let rcw to ""
+            let rch to ""
+            let rcc to ""
+            get rcx rcp 1
+            get rcy rcp 2
+            get rcw rcp 3
+            get rch rcp 4
+            get rcc rcp 5
+            appendStr jsCode "if (window._ctx) { window._ctx.fillStyle = String("
+            appendStr jsCode rcc
+            appendStr jsCode "); window._ctx.fillRect(Number("
+            appendStr jsCode rcx
+            appendStr jsCode "), Number("
+            appendStr jsCode rcy
+            appendStr jsCode "), Number("
+            appendStr jsCode rcw
+            appendStr jsCode "), Number("
+            appendStr jsCode rch
+            appendStr jsCode ")); }\n"
+        end
+        if isCircle is true
+            list crp
+            splitStr crp line " "
+            let crx to ""
+            let cry to ""
+            let crr to ""
+            let crc to ""
+            get crx crp 1
+            get cry crp 2
+            get crr crp 3
+            get crc crp 4
+            appendStr jsCode "if (window._ctx) { window._ctx.fillStyle = String("
+            appendStr jsCode crc
+            appendStr jsCode "); window._ctx.beginPath(); window._ctx.arc(Number("
+            appendStr jsCode crx
+            appendStr jsCode "), Number("
+            appendStr jsCode cry
+            appendStr jsCode "), Number("
+            appendStr jsCode crr
+            appendStr jsCode "), 0, Math.PI * 2); window._ctx.fill(); }\n"
+        end
+        if isLine is true
+            list lnp
+            splitStr lnp line " "
+            let lnx1 to ""
+            let lny1 to ""
+            let lnx2 to ""
+            let lny2 to ""
+            let lnc to ""
+            get lnx1 lnp 1
+            get lny1 lnp 2
+            get lnx2 lnp 3
+            get lny2 lnp 4
+            get lnc lnp 5
+            appendStr jsCode "if (window._ctx) { window._ctx.strokeStyle = String("
+            appendStr jsCode lnc
+            appendStr jsCode "); window._ctx.beginPath(); window._ctx.moveTo(Number("
+            appendStr jsCode lnx1
+            appendStr jsCode "), Number("
+            appendStr jsCode lny1
+            appendStr jsCode ")); window._ctx.lineTo(Number("
+            appendStr jsCode lnx2
+            appendStr jsCode "), Number("
+            appendStr jsCode lny2
+            appendStr jsCode ")); window._ctx.stroke(); }\n"
+        end
+        if line is "clearCanvas"
+            appendStr jsCode "if (window._ctx) { window._ctx.clearRect(0, 0, window._ctx.canvas.width, window._ctx.canvas.height); }\n"
         end
         if line is "else"
             appendStr jsCode "} else {\n"
