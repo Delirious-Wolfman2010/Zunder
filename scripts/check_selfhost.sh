@@ -37,3 +37,24 @@ osascript -l JavaScript /tmp/z_s3.js
 cmp -s /tmp/z_s3.html /tmp/z_s4.html
 rm -f /tmp/z_s2.html /tmp/z_s3.html /tmp/z_s4.html /tmp/z_s2.js /tmp/z_s3.js
 echo "Self-host fixed point OK"
+
+ZUNDER_BIN="${ZUNDER_BIN:-./bin/zunder}"
+[ -x "$ZUNDER_BIN" ] || ZUNDER_BIN="./zig-out/bin/zunder"
+
+check_neg() {
+  local name="$1"
+  local body="$2"
+  printf "%s" "$body" > /tmp/sh_neg.zndr
+  if "$ZUNDER_BIN" -rS src/compiler.zndr /tmp/sh_neg.zndr /tmp/sh_neg.html >/dev/null 2>&1; then
+    echo "FAIL: self-host accepted $name" >&2
+    rm -f /tmp/sh_neg.zndr /tmp/sh_neg.html
+    exit 1
+  fi
+}
+
+check_neg "stray_end" $'let x = 1\nend\n'
+check_neg "stray_else" $'let x = 1\nelse\nend\n'
+check_neg "stray_elif" $'let x = 1\nelif x == 2\nend\n'
+check_neg "unclosed_while" $'let x = 1\nwhile x < 3\n  add x 1\n'
+rm -f /tmp/sh_neg.zndr /tmp/sh_neg.html
+echo "Self-host negative cases OK"
