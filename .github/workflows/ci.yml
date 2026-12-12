@@ -17,6 +17,15 @@ jobs:
           ZBIN=zig-out/bin/zunder
           "$ZBIN" -t
           "$ZBIN" check src/compiler.zndr
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mlugg/setup-zig@v2
+        with:
+          version: 0.17.1
+      - run: zig build
+      - run: ZUNDER_BIN=./zig-out/bin/zunder bash scripts/check_selfhost.sh
   release:
     needs: ubuntu
     if: startsWith(github.ref, 'refs/tags/v')

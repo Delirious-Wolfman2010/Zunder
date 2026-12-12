@@ -2506,6 +2506,14 @@ each rawLine in lines
                 printLine "Zunder Compile Error: Unexpected block keyword (elif)"
                 exitApp 1
             end
+            let elTopIdx to ellen
+            sub elTopIdx 1
+            let elTop to ""
+            get elTop blockStack elTopIdx
+            if elTop != "if"
+                printLine "Zunder Compile Error: Unexpected block keyword (elif)"
+                exitApp 1
+            end
             let elifCond to ""
             slice elifCond line 5 999
             appendStr jsCode "} else if ("

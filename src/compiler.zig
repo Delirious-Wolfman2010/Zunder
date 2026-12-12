@@ -237,9 +237,57 @@ pub const Compiler = struct {
         return left;
     }
 
+    fn interpolateString(self: *Compiler, raw: []const u8) anyerror![]const u8 {
+        if (raw.len < 2 or std.mem.indexOfScalar(u8, raw, '{') == null) return raw;
+        const quote = raw[0];
+        const inner = raw[1 .. raw.len - 1];
+        var buf: std.ArrayList(u8) = .empty;
+        try buf.append(self.alloc, '`');
+        var i: usize = 0;
+        var found = false;
+        while (i < inner.len) {
+            if (inner[i] == '\\' and i + 1 < inner.len and inner[i + 1] == '{') {
+                try buf.append(self.alloc, '{');
+                i += 2;
+                continue;
+            }
+            if (inner[i] == '{') {
+                var j = i + 1;
+                if (j < inner.len and (std.ascii.isAlphabetic(inner[j]) or inner[j] == '_')) {
+                    j += 1;
+                    while (j < inner.len and (std.ascii.isAlphanumeric(inner[j]) or inner[j] == '_')) : (j += 1) {}
+                    if (j < inner.len and inner[j] == '}') {
+                        try buf.appendSlice(self.alloc, "${");
+                        try buf.appendSlice(self.alloc, inner[i + 1 .. j]);
+                        try buf.append(self.alloc, '}');
+                        found = true;
+                        i = j + 1;
+                        continue;
+                    }
+                }
+            }
+            if (inner[i] == '`' or (inner[i] == '$' and i + 1 < inner.len and inner[i + 1] == '{')) {
+                try buf.append(self.alloc, '\\');
+            }
+            if (inner[i] == quote and quote == '"') {
+                try buf.append(self.alloc, '"');
+                i += 1;
+                continue;
+            }
+            try buf.append(self.alloc, inner[i]);
+            i += 1;
+        }
+        if (!found and std.mem.indexOf(u8, inner, "\\{") == null) return raw;
+        try buf.append(self.alloc, '`');
+        return buf.toOwnedSlice(self.alloc);
+    }
+
     fn parsePrimary(self: *Compiler) anyerror![]const u8 {
         const t = self.peek();
-        if (t.kind == .number or t.kind == .string or t.kind == .ident) {
+        if (t.kind == .string) {
+            _ = self.next();
+            return try self.interpolateString(t.text);
+        } else if (t.kind == .number or t.kind == .ident) {
             _ = self.next();
             return t.text;
         } else if (t.kind == .op and std.mem.eql(u8, t.text, "(")) {
