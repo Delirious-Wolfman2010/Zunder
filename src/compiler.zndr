@@ -36,6 +36,7 @@ let jsCode to ""
 let watchUpdates to ""
 let btnCounter to 0
 list blockStack
+list everyStack
 dict btnLabels
 
 list lines
@@ -375,6 +376,20 @@ each rawLine in lines
         startsWith isPage line "page "
         startsWith isNavLink line "navLink "
         startsWith isGoTo line "goTo "
+        let isOnKeyDown to false
+        let isOnKeyUp to false
+        let isIsKeyDown to false
+        let isOnCanvasClick to false
+        let isOnCanvasMove to false
+        let isEvery to false
+        let isWait to false
+        startsWith isOnKeyDown line "onKeyDown "
+        startsWith isOnKeyUp line "onKeyUp "
+        startsWith isIsKeyDown line "isKeyDown "
+        startsWith isOnCanvasClick line "onCanvasClick "
+        startsWith isOnCanvasMove line "onCanvasMove "
+        startsWith isEvery line "every "
+        startsWith isWait line "wait "
 
         if line is "card"
             push blockStack "container"
@@ -1755,6 +1770,101 @@ each rawLine in lines
             appendStr jsCode gtExpr
             appendStr jsCode ");\n"
         end
+        if isOnKeyDown is true
+            let kdExpr to ""
+            slice kdExpr line 10 lineLen
+            appendStr jsCode "window.addEventListener('keydown', async (e) => { if (e.key === "
+            appendStr jsCode kdExpr
+            appendStr jsCode " || e.code === "
+            appendStr jsCode kdExpr
+            appendStr jsCode ") {\n"
+            push blockStack "keyblock"
+        end
+        if isOnKeyUp is true
+            let kuExpr to ""
+            slice kuExpr line 8 lineLen
+            appendStr jsCode "window.addEventListener('keyup', async (e) => { if (e.key === "
+            appendStr jsCode kuExpr
+            appendStr jsCode " || e.code === "
+            appendStr jsCode kuExpr
+            appendStr jsCode ") {\n"
+            push blockStack "keyblock"
+        end
+        if isIsKeyDown is true
+            list ikp
+            splitStr ikp line " "
+            let ikv to ""
+            get ikv ikp 1
+            let ikvLen to 0
+            len ikvLen ikv
+            let ikStart to 11
+            add ikStart ikvLen
+            let ikExpr to ""
+            slice ikExpr line ikStart lineLen
+            appendStr jsCode "window."
+            appendStr jsCode ikv
+            appendStr jsCode " = Boolean(window._zKeys && window._zKeys[String("
+            appendStr jsCode ikExpr
+            appendStr jsCode ").toLowerCase()]);\n"
+        end
+        if line is "onClick"
+            appendStr jsCode "window.addEventListener('click', async () => {\n"
+            push blockStack "listener"
+        end
+        if line is "onMove"
+            appendStr jsCode "window.addEventListener('mousemove', async () => {\n"
+            push blockStack "listener"
+        end
+        if isOnCanvasClick is true
+            list occp
+            splitStr occp line " "
+            let occId to ""
+            let occX to ""
+            let occY to ""
+            get occId occp 1
+            get occX occp 2
+            get occY occp 3
+            appendStr jsCode "document.getElementById('canvas-"
+            appendStr jsCode occId
+            appendStr jsCode "').addEventListener('click', async function(e) { const _r = e.target.getBoundingClientRect(); window."
+            appendStr jsCode occX
+            appendStr jsCode " = Math.round(e.clientX - _r.left); window."
+            appendStr jsCode occY
+            appendStr jsCode " = Math.round(e.clientY - _r.top);\n"
+            push blockStack "listener"
+        end
+        if isOnCanvasMove is true
+            list ocmp
+            splitStr ocmp line " "
+            let ocmId to ""
+            let ocmX to ""
+            let ocmY to ""
+            get ocmId ocmp 1
+            get ocmX ocmp 2
+            get ocmY ocmp 3
+            appendStr jsCode "document.getElementById('canvas-"
+            appendStr jsCode ocmId
+            appendStr jsCode "').addEventListener('mousemove', async function(e) { const _r = e.target.getBoundingClientRect(); window."
+            appendStr jsCode ocmX
+            appendStr jsCode " = Math.round(e.clientX - _r.left); window."
+            appendStr jsCode ocmY
+            appendStr jsCode " = Math.round(e.clientY - _r.top);\n"
+            push blockStack "listener"
+        end
+        if isEvery is true
+            let evSec to ""
+            slice evSec line 6 lineLen
+            appendStr jsCode "setInterval(async function() {\n"
+            push everyStack evSec
+            push blockStack "every"
+        end
+        if isWait is true
+            let wtSec to ""
+            slice wtSec line 5 lineLen
+            appendStr jsCode "await new Promise(r => setTimeout(r, Number("
+            appendStr jsCode wtSec
+            appendStr jsCode ") * 1000));\n"
+        end
         if line is "else"
             appendStr jsCode "} else {\n"
         end
@@ -1769,6 +1879,23 @@ each rawLine in lines
                 remove blockStack topIdx
                 if topKind is "container"
                     appendStr jsCode "_t = _prev; }\n"
+                end
+                if topKind is "keyblock"
+                    appendStr jsCode "} });\n"
+                end
+                if topKind is "listener"
+                    appendStr jsCode "});\n"
+                end
+                if topKind is "every"
+                    let evLen to 0
+                    len evLen everyStack
+                    sub evLen 1
+                    let evClose to ""
+                    get evClose everyStack evLen
+                    remove everyStack evLen
+                    appendStr jsCode "}, Number("
+                    appendStr jsCode evClose
+                    appendStr jsCode ") * 1000);\n"
                 end
                 if topKind is "button"
                     let lbl to ""
