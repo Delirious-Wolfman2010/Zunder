@@ -273,6 +273,24 @@ each rawLine in lines
         startsWith isToNum line "toNum "
         startsWith isToStr line "toStr "
         startsWith isTypeOf line "typeOf "
+        let isTrimStr to false
+        let isToLower to false
+        let isToUpper to false
+        let isContains to false
+        let isStartsWith to false
+        startsWith isTrimStr line "trimStr "
+        startsWith isToLower line "toLower "
+        startsWith isToUpper line "toUpper "
+        startsWith isContains line "contains "
+        startsWith isStartsWith line "startsWith "
+        let isAppendStr to false
+        let isSplitStr to false
+        let isJoinStr to false
+        let isIndexOf to false
+        startsWith isAppendStr line "appendStr "
+        startsWith isSplitStr line "splitStr "
+        startsWith isJoinStr line "joinStr "
+        startsWith isIndexOf line "indexOf "
 
         if line is "card"
             push blockStack "container"
@@ -748,7 +766,7 @@ each rawLine in lines
             appendStr jsCode tnout
             appendStr jsCode " = Number("
             appendStr jsCode tnval
-            appendStr jsCode "); updateBindings();\n"
+            appendStr jsCode ") || 0; updateBindings();\n"
         end
         if isToStr is true
             list tsparts
@@ -777,6 +795,185 @@ each rawLine in lines
             appendStr jsCode ") ? 'list' : typeof "
             appendStr jsCode toval
             appendStr jsCode "; updateBindings();\n"
+        end
+        if isTrimStr is true
+            list trparts
+            splitStr trparts line " "
+            let trout to ""
+            let trval to ""
+            get trout trparts 1
+            get trval trparts 2
+            appendStr jsCode "window."
+            appendStr jsCode trout
+            appendStr jsCode " = String("
+            appendStr jsCode trval
+            appendStr jsCode ").trim(); updateBindings();\n"
+        end
+        if isToLower is true
+            list tlparts
+            splitStr tlparts line " "
+            let tlout to ""
+            let tlval to ""
+            get tlout tlparts 1
+            get tlval tlparts 2
+            appendStr jsCode "window."
+            appendStr jsCode tlout
+            appendStr jsCode " = String("
+            appendStr jsCode tlval
+            appendStr jsCode ").toLowerCase(); updateBindings();\n"
+        end
+        if isToUpper is true
+            list tuparts
+            splitStr tuparts line " "
+            let tuout to ""
+            let tuval to ""
+            get tuout tuparts 1
+            get tuval tuparts 2
+            appendStr jsCode "window."
+            appendStr jsCode tuout
+            appendStr jsCode " = String("
+            appendStr jsCode tuval
+            appendStr jsCode ").toUpperCase(); updateBindings();\n"
+        end
+        if isContains is true
+            list ctparts
+            splitStr ctparts line " "
+            let ctout to ""
+            let ctstr to ""
+            get ctout ctparts 1
+            get ctstr ctparts 2
+            let ctprefix to "contains "
+            appendStr ctprefix ctout
+            appendStr ctprefix " "
+            appendStr ctprefix ctstr
+            appendStr ctprefix " "
+            let ctprefixLen to 0
+            len ctprefixLen ctprefix
+            let ctneedle to ""
+            slice ctneedle line ctprefixLen lineLen
+            appendStr jsCode "window."
+            appendStr jsCode ctout
+            appendStr jsCode " = String("
+            appendStr jsCode ctstr
+            appendStr jsCode ").includes(String("
+            appendStr jsCode ctneedle
+            appendStr jsCode ")); updateBindings();\n"
+        end
+        if isStartsWith is true
+            list swparts
+            splitStr swparts line " "
+            let swout to ""
+            let swstr to ""
+            get swout swparts 1
+            get swstr swparts 2
+            let swprefix to "startsWith "
+            appendStr swprefix swout
+            appendStr swprefix " "
+            appendStr swprefix swstr
+            appendStr swprefix " "
+            let swprefixLen to 0
+            len swprefixLen swprefix
+            let swneedle to ""
+            slice swneedle line swprefixLen lineLen
+            appendStr jsCode "window."
+            appendStr jsCode swout
+            appendStr jsCode " = String("
+            appendStr jsCode swstr
+            appendStr jsCode ").startsWith(String("
+            appendStr jsCode swneedle
+            appendStr jsCode ")); updateBindings();\n"
+        end
+        if isAppendStr is true
+            list asparts
+            splitStr asparts line " "
+            let asvar to ""
+            get asvar asparts 1
+            let asprefix to "appendStr "
+            appendStr asprefix asvar
+            appendStr asprefix " "
+            let asprefixLen to 0
+            len asprefixLen asprefix
+            let asval to ""
+            slice asval line asprefixLen lineLen
+            appendStr jsCode "window."
+            appendStr jsCode asvar
+            appendStr jsCode " = String("
+            appendStr jsCode asvar
+            appendStr jsCode ") + String("
+            appendStr jsCode asval
+            appendStr jsCode "); updateBindings();\n"
+        end
+        if isSplitStr is true
+            list spparts
+            splitStr spparts line " "
+            let spout to ""
+            let spstr to ""
+            get spout spparts 1
+            get spstr spparts 2
+            let spprefix to "splitStr "
+            appendStr spprefix spout
+            appendStr spprefix " "
+            appendStr spprefix spstr
+            appendStr spprefix " "
+            let spprefixLen to 0
+            len spprefixLen spprefix
+            let spsep to ""
+            slice spsep line spprefixLen lineLen
+            appendStr jsCode "window."
+            appendStr jsCode spout
+            appendStr jsCode " = String("
+            appendStr jsCode spstr
+            appendStr jsCode ").split(String("
+            appendStr jsCode spsep
+            appendStr jsCode ")); updateBindings();\n"
+        end
+        if isJoinStr is true
+            list jnparts
+            splitStr jnparts line " "
+            let jnout to ""
+            let jnlist to ""
+            get jnout jnparts 1
+            get jnlist jnparts 2
+            let jnprefix to "joinStr "
+            appendStr jnprefix jnout
+            appendStr jnprefix " "
+            appendStr jnprefix jnlist
+            appendStr jnprefix " "
+            let jnprefixLen to 0
+            len jnprefixLen jnprefix
+            let jnsep to ""
+            slice jnsep line jnprefixLen lineLen
+            appendStr jsCode "window."
+            appendStr jsCode jnout
+            appendStr jsCode " = "
+            appendStr jsCode jnlist
+            appendStr jsCode ".join(String("
+            appendStr jsCode jnsep
+            appendStr jsCode ")); updateBindings();\n"
+        end
+        if isIndexOf is true
+            list ixparts
+            splitStr ixparts line " "
+            let ixout to ""
+            let ixstr to ""
+            get ixout ixparts 1
+            get ixstr ixparts 2
+            let ixprefix to "indexOf "
+            appendStr ixprefix ixout
+            appendStr ixprefix " "
+            appendStr ixprefix ixstr
+            appendStr ixprefix " "
+            let ixprefixLen to 0
+            len ixprefixLen ixprefix
+            let ixneedle to ""
+            slice ixneedle line ixprefixLen lineLen
+            appendStr jsCode "window."
+            appendStr jsCode ixout
+            appendStr jsCode " = String("
+            appendStr jsCode ixstr
+            appendStr jsCode ").indexOf(String("
+            appendStr jsCode ixneedle
+            appendStr jsCode ")); updateBindings();\n"
         end
         if line is "else"
             appendStr jsCode "} else {\n"
