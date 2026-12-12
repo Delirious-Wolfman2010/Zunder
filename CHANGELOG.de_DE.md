@@ -1,5 +1,14 @@
 # Änderungsprotokoll (Changelog)
 
+## v1.0.0-alpha.47
+
+- `{var}`-String-Interpolation in `src/compiler.zig` ergänzt (mit `\{`-Maskierung und JSON-sicherem Bezeichner-Abgleich).
+- Interpolation und Maskierung mit `interp:basic` in `zunder test` abgedeckt.
+- Für `elif` und `else` in `src/compiler.zndr` einen umschließenden `if`-Block voraussetzen.
+- `elif_in_while`-, `else_in_while`-Prüfungen und `ZUNDER_BIN`-Auflösung für den Fixpunkt in `scripts/check_selfhost.sh` ergänzt.
+- `scripts/check_selfhost.sh` unter `macos-latest` in `.github/workflows/ci.yml` ausführen.
+- `{var}`-Interpolation in doppelt angeführten Strings in `vscode-extension/syntaxes/zunder.tmLanguage.json` hervorheben.
+
 ## v1.0.0-alpha.46
 
 - Exit-Codes von Kindprozessen in `zunder runScript` (`-rS`) durchreichen.

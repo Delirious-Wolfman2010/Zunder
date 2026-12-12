@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.0.0-alpha.47
+
+- Add `{var}` string interpolation in `src/compiler.zig` (with `\{` escaping and JSON-safe identifier matching).
+- Cover interpolation and escaping with `interp:basic` in `zunder test`.
+- Require an enclosing `if` block for `elif` and `else` in `src/compiler.zndr`.
+- Add `elif_in_while` and `else_in_while` checks and `ZUNDER_BIN` fixed-point resolution to `scripts/check_selfhost.sh`.
+- Run `scripts/check_selfhost.sh` on `macos-latest` in `.github/workflows/ci.yml`.
+- Highlight `{var}` interpolation inside double-quoted strings in `vscode-extension/syntaxes/zunder.tmLanguage.json`.
+
 ## v1.0.0-alpha.46
 
 - Propagate child exit codes from `zunder runScript` (`-rS`).

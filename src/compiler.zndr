@@ -8,7 +8,7 @@ getArgs cliArgs
 let argc to 0
 len argc cliArgs
 if argc < 1
-    printLine "Zunder Self-Hosted Compiler (v1.0.0-alpha.46)"
+    printLine "Zunder Self-Hosted Compiler (v1.0.0-alpha.47)"
     printLine "Usage: zunder -rS src/compiler.zndr <input.zndr> [output.html]"
     exitApp 1
 end
