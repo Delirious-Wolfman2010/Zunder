@@ -1,5 +1,12 @@
 # Änderungsprotokoll (Changelog)
 
+## v1.0.0-alpha.48
+
+- Punktpfade (`{user.name}`) bei der String-Interpolation in `src/compiler.zig` unterstützt.
+- `interp:basic` in `zunder test` um Punktpfad-Interpolation erweitert.
+- `{var}`-String-Interpolation in `README.md` und `README.de_DE.md` dokumentiert.
+- Punktpfade wie `{user.name}` in `vscode-extension/syntaxes/zunder.tmLanguage.json` hervorgehoben.
+
 ## v1.0.0-alpha.47
 
 - `{var}`-String-Interpolation in `src/compiler.zig` ergänzt (mit `\{`-Maskierung und JSON-sicherem Bezeichner-Abgleich).

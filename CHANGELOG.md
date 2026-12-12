@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.0.0-alpha.48
+
+- Support dotted paths (`{user.name}`) in string interpolation in `src/compiler.zig`.
+- Expand `interp:basic` in `zunder test` to verify dotted path interpolation.
+- Document `{var}` string interpolation in `README.md` and `README.de_DE.md`.
+- Highlight dotted `{user.name}` interpolation in `vscode-extension/syntaxes/zunder.tmLanguage.json`.
+
 ## v1.0.0-alpha.47
 
 - Add `{var}` string interpolation in `src/compiler.zig` (with `\{` escaping and JSON-safe identifier matching).
