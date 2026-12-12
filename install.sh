@@ -2,7 +2,7 @@
 
 if [ "${ZUNDER_BUILD_FROM_SOURCE:-0}" != "1" ] && [ "$(uname -s)" = "Darwin" ] && [ "$(uname -m)" = "arm64" ] && command -v curl >/dev/null 2>&1; then
   TMP_DL=$(mktemp -d)
-  URL="https://github.com/Delirious-Wolfman2010/Zunder/releases/latest/download/zunder-macos-arm64.tar.gz"
+  URL="https://github.com/Delirious-Wolfman2010/Zunder/releases/download/${ZUNDER_VERSION}/zunder-macos-arm64.tar.gz"
   if curl -fsSL "$URL" -o "$TMP_DL/zunder.tar.gz" 2>/dev/null && tar -xzf "$TMP_DL/zunder.tar.gz" -C "$TMP_DL" 2>/dev/null && [ -x "$TMP_DL/zunder" ]; then
     mkdir -p "$HOME/.local/bin" "$HOME/Applications"
     cp "$TMP_DL/zunder" "$HOME/.local/bin/zunder"
