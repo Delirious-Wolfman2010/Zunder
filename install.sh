@@ -2,12 +2,17 @@
 
 if [ "${ZUNDER_BUILD_FROM_SOURCE:-0}" != "1" ] && [ "$(uname -s)" = "Darwin" ] && [ "$(uname -m)" = "arm64" ] && command -v curl >/dev/null 2>&1; then
   TMP_DL=$(mktemp -d)
-  ZUNDER_VERSION="${ZUNDER_VERSION:-v1.0.0-alpha.44}"
+  ZUNDER_VERSION="${ZUNDER_VERSION:-v1.0.0-alpha.48}"
   URL="https://github.com/Delirious-Wolfman2010/Zunder/releases/download/${ZUNDER_VERSION}/zunder-macos-arm64.tar.gz"
   if curl -fsSL "$URL" -o "$TMP_DL/zunder.tar.gz" 2>/dev/null && tar -xzf "$TMP_DL/zunder.tar.gz" -C "$TMP_DL" 2>/dev/null && chmod +x "$TMP_DL/zunder" "$TMP_DL/zunder-runtime" 2>/dev/null && [ -x "$TMP_DL/zunder" ]; then
     mkdir -p "$HOME/.local/bin" "$HOME/Applications"
     cp "$TMP_DL/zunder" "$HOME/.local/bin/zunder"
     [ -f "$TMP_DL/zunder-runtime" ] && cp "$TMP_DL/zunder-runtime" "$HOME/.local/bin/zunder-runtime"
+    xattr -cr "$HOME/.local/bin/zunder" "$HOME/.local/bin/zunder-runtime" 2>/dev/null || true
+    if command -v codesign >/dev/null 2>&1; then
+      codesign --force --sign - "$HOME/.local/bin/zunder" >/dev/null 2>&1 || true
+      [ -f "$HOME/.local/bin/zunder-runtime" ] && codesign --force --sign - "$HOME/.local/bin/zunder-runtime" >/dev/null 2>&1 || true
+    fi
     if [ -d "$TMP_DL/Zunder.app" ]; then
       rm -rf "$HOME/Applications/Zunder.app"
       cp -R "$TMP_DL/Zunder.app" "$HOME/Applications/Zunder.app"
