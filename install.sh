@@ -15,12 +15,12 @@ if [ "${ZUNDER_BUILD_FROM_SOURCE:-0}" != "1" ] && [ "$(uname -s)" = "Darwin" ] &
       /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$HOME/Applications/Zunder.app"
     fi
     if [ -d "vscode-extension" ]; then
-      for ext_root in "$HOME/.vscode/extensions" "$HOME/.cursor/extensions"; do
-        if [ -d "$(dirname "$ext_root")" ]; then
-          mkdir -p "$ext_root/zunder-lang"
-          cp -R vscode-extension/* "$ext_root/zunder-lang/"
-        fi
-      done
+      [ -f scripts/pack_vsix.py ] && python3 scripts/pack_vsix.py >/dev/null 2>&1 || true
+      if [ -f vscode-extension/zunder-lang.vsix ]; then
+        for editor_bin in "$(command -v code || true)" "/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code" "$(command -v cursor || true)" "/Applications/Cursor.app/Contents/Resources/app/bin/cursor"; do
+          [ -n "$editor_bin" ] && [ -x "$editor_bin" ] && "$editor_bin" --install-extension vscode-extension/zunder-lang.vsix --force >/dev/null 2>&1 || true
+        done
+      fi
     fi
     rm -rf "$TMP_DL"
     echo "Installed prebuilt Zunder (macos-arm64)!"
@@ -58,16 +58,13 @@ if [[ "$OSTYPE" == "darwin"* ]] && command -v codesign >/dev/null 2>&1; then
     [ -f bin/zunder-runtime ] && codesign --force --sign - bin/zunder-runtime >/dev/null 2>&1 || true
 fi
 
-if [ -d "$HOME/.vscode/extensions" ]; then
-    rm -rf "$HOME/.vscode/extensions/zunder-lang" "$HOME/.vscode/extensions/zunder-dev.zunder-lang-"*
-    CODE_BIN="$(command -v code || echo '/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code')"
-    python3 scripts/pack_vsix.py >/dev/null 2>&1 || true
-    if [ -x "$CODE_BIN" ] && [ -f vscode-extension/zunder-lang.vsix ]; then
-        "$CODE_BIN" --install-extension vscode-extension/zunder-lang.vsix --force >/dev/null 2>&1 || true
-    else
-        EXT_DIR="$HOME/.vscode/extensions/zunder-dev.zunder-lang-1.0.0-alpha.42"
-        mkdir -p "$EXT_DIR"
-        cp -R vscode-extension/* "$EXT_DIR/"
+if [ -d "vscode-extension" ]; then
+    rm -rf "$HOME/.vscode/extensions/zunder-lang" "$HOME/.vscode/extensions/zunder-lang-dev"
+    [ -f scripts/pack_vsix.py ] && python3 scripts/pack_vsix.py >/dev/null 2>&1 || true
+    if [ -f vscode-extension/zunder-lang.vsix ]; then
+        for editor_bin in "$(command -v code || true)" "/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code" "$(command -v cursor || true)" "/Applications/Cursor.app/Contents/Resources/app/bin/cursor"; do
+            [ -n "$editor_bin" ] && [ -x "$editor_bin" ] && "$editor_bin" --install-extension vscode-extension/zunder-lang.vsix --force >/dev/null 2>&1 || true
+        done
     fi
 fi
 echo "Installed Zunder CLI & VS Code Extension (v$(grep -oE "1\.0\.0-alpha\.[0-9]+" src/main.zig | head -n1))!"
