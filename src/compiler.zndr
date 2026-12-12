@@ -928,6 +928,12 @@ each rawLine in lines
             appendStr jsCode "try {\n"
         end
         if line is "catch"
+            let clen to 0
+            len clen blockStack
+            if clen == 0
+                printLine "Zunder Compile Error: Unexpected block keyword (catch)"
+                exitApp 1
+            end
             appendStr jsCode "} catch (_err) {\n"
         end
         if isMod is true
@@ -2483,11 +2489,21 @@ each rawLine in lines
             appendStr jsCode " = _d.path; updateBindings(); } } catch(_e) {}\n"
         end
         if line is "else"
+            let elen to 0
+            len elen blockStack
+            if elen == 0
+                printLine "Zunder Compile Error: Unexpected block keyword (else)"
+                exitApp 1
+            end
             appendStr jsCode "} else {\n"
         end
         if line is "end"
             let slen to 0
             len slen blockStack
+            if slen == 0
+                printLine "Zunder Compile Error: Unexpected block keyword (end)"
+                exitApp 1
+            end
             if slen > 0
                 let topIdx to slen
                 sub topIdx 1
@@ -2557,6 +2573,13 @@ each rawLine in lines
             appendStr jsCode " * 1000); }\n"
         end
     end
+end
+
+let remBlocks to 0
+len remBlocks blockStack
+if remBlocks > 0
+    printLine "Zunder Compile Error: Unclosed block"
+    exitApp 1
 end
 
 let html to "<!DOCTYPE html><html><head><meta charset='UTF-8'><title>"
