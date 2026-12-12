@@ -19,6 +19,7 @@ jobs:
       - run: zig build -Doptimize=ReleaseSafe
       - run: |
           ZBIN=$([ -x bin/zunder ] && echo bin/zunder || echo zig-out/bin/zunder)
+          "$ZBIN" test
           mkdir -p dist/Zunder.app/Contents/MacOS dist/Zunder.app/Contents/Resources
           cp "$ZBIN" dist/zunder
           swiftc src/runtime.swift -o dist/zunder-runtime
