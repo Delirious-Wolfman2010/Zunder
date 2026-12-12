@@ -8,7 +8,7 @@ getArgs cliArgs
 let argc to 0
 len argc cliArgs
 if argc < 1
-    printLine "Zunder Self-Hosted Compiler (v1.0.0-alpha.39)"
+    printLine "Zunder Self-Hosted Compiler (v1.0.0-alpha.42)"
     printLine "Usage: zunder -rS src/compiler.zndr <input.zndr> [output.html]"
     exitApp
 end
@@ -121,7 +121,18 @@ each rawLine in lines
             let vname to ""
             get vname parts 1
             let val to ""
-            get val parts 3
+            let eqIdx to -1
+            indexOf eqIdx line " to "
+            if eqIdx >= 0
+                slice val line eqIdx + 4 lineLen
+            else
+                indexOf eqIdx line " = "
+                if eqIdx >= 0
+                    slice val line eqIdx + 3 lineLen
+                else
+                    get val parts 2
+                end
+            end
             appendStr jsCode "window."
             appendStr jsCode vname
             appendStr jsCode " = "
@@ -134,7 +145,13 @@ each rawLine in lines
             let vname to ""
             get vname parts 1
             let val to ""
-            get val parts 3
+            let plen to 0
+            len plen parts
+            if plen >= 4
+                get val parts 3
+            else
+                get val parts 2
+            end
             appendStr jsCode vname
             appendStr jsCode " += Number("
             appendStr jsCode val
@@ -146,7 +163,13 @@ each rawLine in lines
             let vname to ""
             get vname parts 1
             let val to ""
-            get val parts 3
+            let plen to 0
+            len plen parts
+            if plen >= 4
+                get val parts 3
+            else
+                get val parts 2
+            end
             appendStr jsCode vname
             appendStr jsCode " -= Number("
             appendStr jsCode val
@@ -158,7 +181,13 @@ each rawLine in lines
             let vname to ""
             get vname parts 1
             let val to ""
-            get val parts 3
+            let plen to 0
+            len plen parts
+            if plen >= 4
+                get val parts 3
+            else
+                get val parts 2
+            end
             appendStr jsCode vname
             appendStr jsCode " *= Number("
             appendStr jsCode val
@@ -170,7 +199,13 @@ each rawLine in lines
             let vname to ""
             get vname parts 1
             let val to ""
-            get val parts 3
+            let plen to 0
+            len plen parts
+            if plen >= 4
+                get val parts 3
+            else
+                get val parts 2
+            end
             appendStr jsCode vname
             appendStr jsCode " /= Number("
             appendStr jsCode val
@@ -182,6 +217,22 @@ each rawLine in lines
         startsWith isBtn line "button "
         startsWith isIf line "if "
         startsWith isBeep line "beep "
+        let isRepeat to false
+        let isWhile to false
+        startsWith isRepeat line "repeat "
+        startsWith isWhile line "while "
+        let isEach to false
+        let isFn to false
+        let isCall to false
+        startsWith isEach line "each "
+        startsWith isFn line "fn "
+        startsWith isCall line "call "
+        let isList to false
+        let isReturn to false
+        let isCallOut to false
+        startsWith isList line "list "
+        startsWith isReturn line "return "
+        startsWith isCallOut line "callOut "
 
         if line is "card"
             push blockStack "container"
@@ -216,6 +267,12 @@ each rawLine in lines
                 if tok is "isNot"
                     let outTok to "!=="
                 end
+                if tok is "isnt"
+                    let outTok to "!=="
+                end
+                if tok is "equals"
+                    let outTok to "==="
+                end
                 if tok is "and"
                     let outTok to "&&"
                 end
@@ -228,6 +285,171 @@ each rawLine in lines
             appendStr jsCode "if ("
             appendStr jsCode jsCond
             appendStr jsCode ") {\n"
+        end
+        if line is "break"
+            appendStr jsCode "break;\n"
+        end
+        if line is "continue"
+            appendStr jsCode "continue;\n"
+        end
+        if isRepeat is true
+            list rparts
+            splitStr rparts line " "
+            let rcount to ""
+            get rcount rparts 1
+            let rdepth to 0
+            len rdepth blockStack
+            push blockStack "repeat"
+            appendStr jsCode "for (let _i_"
+            appendStr jsCode rdepth
+            appendStr jsCode " = 0; _i_"
+            appendStr jsCode rdepth
+            appendStr jsCode " < Number("
+            appendStr jsCode rcount
+            appendStr jsCode "); _i_"
+            appendStr jsCode rdepth
+            appendStr jsCode "++) {\n"
+        end
+        if isWhile is true
+            push blockStack "while"
+            let wcond to ""
+            slice wcond line 6 lineLen
+            list wparts
+            splitStr wparts wcond " "
+            let jsWCond to ""
+            each tok in wparts
+                let outTok to tok
+                if tok is "is"
+                    let outTok to "==="
+                end
+                if tok is "isNot"
+                    let outTok to "!=="
+                end
+                if tok is "isnt"
+                    let outTok to "!=="
+                end
+                if tok is "equals"
+                    let outTok to "==="
+                end
+                if tok is "and"
+                    let outTok to "&&"
+                end
+                if tok is "or"
+                    let outTok to "||"
+                end
+                appendStr jsWCond outTok
+                appendStr jsWCond " "
+            end
+            appendStr jsCode "while ("
+            appendStr jsCode jsWCond
+            appendStr jsCode ") {\n"
+        end
+        if isEach is true
+            list eparts
+            splitStr eparts line " "
+            let eitem to ""
+            let elist to ""
+            get eitem eparts 1
+            get elist eparts 3
+            push blockStack "each"
+            appendStr jsCode "for (const "
+            appendStr jsCode eitem
+            appendStr jsCode " of "
+            appendStr jsCode elist
+            appendStr jsCode ") {\n"
+        end
+        if isFn is true
+            list fparts
+            splitStr fparts line " "
+            let flen to 0
+            len flen fparts
+            let fname to ""
+            get fname fparts 1
+            let fargs to ""
+            let fi to 2
+            while fi < flen
+                let fa to ""
+                get fa fparts fi
+                if fi > 2
+                    appendStr fargs ", "
+                end
+                appendStr fargs fa
+                add fi by 1
+            end
+            push blockStack "fn"
+            appendStr jsCode "async function "
+            appendStr jsCode fname
+            appendStr jsCode "("
+            appendStr jsCode fargs
+            appendStr jsCode ") {\n"
+        end
+        if isCall is true
+            list cargsList
+            splitStr cargsList line " "
+            let clen to 0
+            len clen cargsList
+            let cname to ""
+            get cname cargsList 1
+            let cargs to ""
+            let ci to 2
+            while ci < clen
+                let ca to ""
+                get ca cargsList ci
+                if ci > 2
+                    appendStr cargs ", "
+                end
+                appendStr cargs ca
+                add ci by 1
+            end
+            appendStr jsCode "await "
+            appendStr jsCode cname
+            appendStr jsCode "("
+            appendStr jsCode cargs
+            appendStr jsCode "); updateBindings();\n"
+        end
+        if isList is true
+            list lparts
+            splitStr lparts line " "
+            let lname to ""
+            get lname lparts 1
+            appendStr jsCode "window."
+            appendStr jsCode lname
+            appendStr jsCode " = [];\n"
+        end
+        if isReturn is true
+            let rexpr to ""
+            slice rexpr line 7 lineLen
+            appendStr jsCode "return "
+            appendStr jsCode rexpr
+            appendStr jsCode ";\n"
+        end
+        if isCallOut is true
+            list coparts
+            splitStr coparts line " "
+            let colen to 0
+            len colen coparts
+            let cotarget to ""
+            let cofn to ""
+            get cotarget coparts 1
+            get cofn coparts 2
+            let coargs to ""
+            let coi to 3
+            while coi < colen
+                let coa to ""
+                get coa coparts coi
+                if coi > 3
+                    appendStr coargs ", "
+                end
+                appendStr coargs coa
+                add coi by 1
+            end
+            appendStr jsCode "window."
+            appendStr jsCode cotarget
+            appendStr jsCode " = await "
+            appendStr jsCode cofn
+            appendStr jsCode "("
+            appendStr jsCode coargs
+            appendStr jsCode "); updateBindings();\n"
         end
         if line is "else"
             appendStr jsCode "} else {\n"
@@ -252,6 +474,18 @@ each rawLine in lines
                     appendStr jsCode "}</button>`);\n"
                 end
                 if topKind is "if"
+                    appendStr jsCode "}\n"
+                end
+                if topKind is "repeat"
+                    appendStr jsCode "}\n"
+                end
+                if topKind is "while"
+                    appendStr jsCode "}\n"
+                end
+                if topKind is "each"
+                    appendStr jsCode "}\n"
+                end
+                if topKind is "fn"
                     appendStr jsCode "}\n"
                 end
             end

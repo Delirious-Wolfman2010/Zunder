@@ -324,8 +324,8 @@ fn runStudioBridge(io: std.Io, alloc: std.mem.Allocator, repo_dir: []const u8) !
 
 fn suggestCommand(bad: []const u8) ?[]const u8 {
     const cmds = [_][]const u8{
-        "help", "version", "new", "run", "runScript", "build", "bundle", "exportApp", "watch",
-        "check", "format", "info", "test", "libs", "examples", "studio",
+        "help", "version", "new", "run", "runScript", "build", "bundle", "exportApp",
+        "check", "test", "libs", "examples", "studio",
         "doctor", "update", "devBuild", "clean",
     };
     for (cmds) |c| {
