@@ -19,7 +19,7 @@ if [ "${ZUNDER_BUILD_FROM_SOURCE:-0}" != "1" ] && [ "$(uname -s)" = "Darwin" ] &
       python3 scripts/pack_vsix.py >/dev/null 2>&1 || true
     fi
     if [ ! -f "$VSIX_PATH" ]; then
-      VSIX_URL="https://github.com{ZUNDER_VERSION}/zunder-lang.vsix"
+VSIX_URL="https://github.com/Delirious-Wolfman2010/Zunder/releases/download/${ZUNDER_VERSION}/zunder-lang.vsix"
       if curl -fsSL "$VSIX_URL" -o "$TMP_DL/zunder-lang.vsix" 2>/dev/null; then
         VSIX_PATH="$TMP_DL/zunder-lang.vsix"
       fi
