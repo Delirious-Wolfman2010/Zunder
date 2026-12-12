@@ -704,6 +704,22 @@ pub fn main(init: std.process.Init) !void {
                 }
             }
         }
+        {
+            const interp_src = "use \"sys\"\nlet name = \"Zunder\"\nprintLine \"hi {name}\"\nprintLine \"esc \\{name}\"\nprintLine \"{\\\"a\\\": 1}\"\n";
+            const interp_toks = try compiler.tokenize(alloc, interp_src);
+            var interp_comp = compiler.Compiler.init(alloc, interp_toks, interp_src);
+            const interp_html = try interp_comp.compile();
+            const ok = std.mem.indexOf(u8, interp_html, "`hi ${name}`") != null and
+                std.mem.indexOf(u8, interp_html, "`esc {name}`") != null and
+                std.mem.indexOf(u8, interp_html, "${a}") == null;
+            if (ok) {
+                passed += 1;
+                std.debug.print("  \xe2\x9c\x93 interp:basic\n", .{});
+            } else {
+                failed += 1;
+                std.debug.print("  \xe2\x9c\x97 interp:basic\n", .{});
+            }
+        }
         const bad_cases = [_]struct { name: []const u8, code: []const u8, line: usize }{
             .{ .name = "stray_end", .code = "let x = 1\nend\n", .line = 2 },
             .{ .name = "stray_elif", .code = "let x = 1\nelif x == 2\nend\n", .line = 2 },
