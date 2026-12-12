@@ -707,8 +707,11 @@ pub fn main(init: std.process.Init) !void {
         {
             const interp_src = "use \"sys\"\nlet name = \"Zunder\"\nprintLine \"hi {name}\"\nprintLine \"esc \\{name}\"\nprintLine \"{\\\"a\\\": 1}\"\n";
             const interp_toks = try compiler.tokenize(alloc, interp_src);
-            var interp_comp = try compiler.Compiler.init(alloc, io, interp_toks, ".", ".");
-            const interp_html = try interp_comp.compile();
+            var interp_comp = try compiler.Compiler.init(alloc, io, interp_toks, repo_dir, repo_dir);
+            var interp_out: std.ArrayList(u8) = .empty;
+            defer interp_out.deinit(alloc);
+            try interp_comp.parseBlock(null, null, null, null, &interp_out);
+            const interp_html = interp_out.items;
             const ok = std.mem.indexOf(u8, interp_html, "`hi ${name}`") != null and
                 std.mem.indexOf(u8, interp_html, "`esc {name}`") != null and
                 std.mem.indexOf(u8, interp_html, "${a}") == null;
