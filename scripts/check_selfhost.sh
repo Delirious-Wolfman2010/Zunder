@@ -68,6 +68,9 @@ cat <<'EOF' > /tmp/z_interp_smoke.zndr
 use "sys"
 use "ui"
 text "hi {user.name} {items[0]}"
+button "Go {name}"
+    printLine "clicked"
+end
 printLine "cost $5 `ok` {name}"
 printLine "expr {a+b}"
 printLine "bad {items[0}"
@@ -75,6 +78,7 @@ printLine "price ${10} {name}"
 EOF
 "$ZUNDER_BIN" -rS src/compiler.zndr /tmp/z_interp_smoke.zndr /tmp/z_interp_smoke.html
 grep -Fq 'hi ${user.name} ${items[0]}' /tmp/z_interp_smoke.html
+grep -Fq 'Go ${name}' /tmp/z_interp_smoke.html
 grep -Fq 'expr {a+b}' /tmp/z_interp_smoke.html
 grep -Fq 'bad {items[0}' /tmp/z_interp_smoke.html
 grep -Eq 'price .*\$\{10\}' /tmp/z_interp_smoke.html

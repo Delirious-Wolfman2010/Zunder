@@ -1,5 +1,11 @@
 # Änderungsprotokoll (Changelog)
 
+## v1.0.0-alpha.54
+
+- Literale `${`-Sequenzen in `interpolateString` in `src/compiler.zig` maskiert und `${10}`-Parität in `interp:basic` geprüft.
+- Gemeinsame Hilfsfunktion `interpArg` in `src/compiler.zndr` extrahiert und `button`-Beschriftungen darüber geleitet.
+- `button`-Interpolation in `scripts/check_selfhost.sh` geprüft.
+
 ## v1.0.0-alpha.53
 
 - Bezeichner- und Pfadzeichen in `interpStr` in `src/compiler.zndr` geprüft, sodass Ausdrücke wie `{a+b}` literal bleiben.

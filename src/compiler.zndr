@@ -190,12 +190,23 @@ fn interpStr raw
     return res
 end
 
+fn interpArg rawArg
+    let isLit to false
+    startsWith isLit rawArg "\""
+    if isLit is true
+        let outArg to ""
+        callOut outArg interpStr rawArg
+        return outArg
+    end
+    return rawArg
+end
+
 getArgs cliArgs
 
 let argc to 0
 len argc cliArgs
 if argc < 1
-    printLine "Zunder Self-Hosted Compiler (v1.0.0-alpha.53)"
+    printLine "Zunder Self-Hosted Compiler (v1.0.0-alpha.54)"
     printLine "Usage: zunder -rS src/compiler.zndr <input.zndr> [output.html]"
     exitApp 1
 end
@@ -325,11 +336,7 @@ each rawLine in lines
         if isHead is true
             let arg to ""
             slice arg line 8 lineLen
-            let isLit to false
-            startsWith isLit arg "\""
-            if isLit is true
-                callOut arg interpStr arg
-            end
+            callOut arg interpArg arg
             appendStr jsCode "_t.insertAdjacentHTML('beforeend', `<h1>${"
             appendStr jsCode arg
             appendStr jsCode "}</h1>`);\n"
@@ -748,6 +755,7 @@ each rawLine in lines
             push blockStack "button"
             let lbl to ""
             slice lbl line 7 lineLen
+            callOut lbl interpArg lbl
             let btnLit to false
             startsWith btnLit lbl "\""
             if btnLit is true

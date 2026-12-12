@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.0.0-alpha.54
+
+- Escape literal `${` sequences in `interpolateString` in `src/compiler.zig` and assert `${10}` parity in `interp:basic`.
+- Extract a shared `interpArg` helper in `src/compiler.zndr` and wire quoted `button` labels through it.
+- Assert `button` interpolation in `scripts/check_selfhost.sh`.
+
 ## v1.0.0-alpha.53
 
 - Validate identifier/path characters in `interpStr` in `src/compiler.zndr` so expressions like `{a+b}` stay literal.
