@@ -15,8 +15,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Set up Zig (0.16+ / master)
-        uses: mlugg/setup-zig@v1
+      - name: Set up Zig
+        uses: mlugg/setup-zig@v2
         with:
           version: master
           use-cache: true
@@ -63,7 +63,7 @@ jobs:
         run: apt-get update -qq && apt-get install -y -qq curl xz-utils ca-certificates git > /dev/null
       - uses: actions/checkout@v4
       - name: Set up Zig on Debian
-        uses: mlugg/setup-zig@v1
+        uses: mlugg/setup-zig@v2
         with:
           version: master
           use-cache: true
