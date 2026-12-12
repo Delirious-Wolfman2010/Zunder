@@ -58,6 +58,7 @@ check_neg "stray_end" $'let x = 1\nend\n'
 check_neg "stray_else" $'let x = 1\nelse\nend\n'
 check_neg "stray_elif" $'let x = 1\nelif x == 2\nend\n'
 check_neg "elif_in_while" $'let x = 1\nwhile x < 3\nelif x == 2\nend\n'
+check_neg "else_in_while" $'let x = 1\nwhile x < 3\nelse\nend\n'
 check_neg "unclosed_while" $'let x = 1\nwhile x < 3\n  add x 1\n'
 rm -f /tmp/sh_neg.zndr /tmp/sh_neg.html
 echo "Self-host negative cases OK"

@@ -2521,6 +2521,20 @@ each rawLine in lines
             appendStr jsCode ") {\n"
         end
         if line is "else"
+            let elseLen to 0
+            len elseLen blockStack
+            if elseLen == 0
+                printLine "Zunder Compile Error: Unexpected block keyword (else)"
+                exitApp 1
+            end
+            let elseTopIdx to elseLen
+            sub elseTopIdx 1
+            let elseTop to ""
+            get elseTop blockStack elseTopIdx
+            if elseTop != "if"
+                printLine "Zunder Compile Error: Unexpected block keyword (else)"
+                exitApp 1
+            end
             let elen to 0
             len elen blockStack
             if elen == 0
