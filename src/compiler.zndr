@@ -2498,6 +2498,20 @@ each rawLine in lines
             appendStr jsCode sfPath
             appendStr jsCode " = _d.path; updateBindings(); } } catch(_e) {}\n"
         end
+        startsWith isElif line "elif "
+        if isElif is true
+            let ellen to 0
+            len ellen blockStack
+            if ellen == 0
+                printLine "Zunder Compile Error: Unexpected block keyword (elif)"
+                exitApp 1
+            end
+            let elifCond to ""
+            slice elifCond line 5 999
+            appendStr jsCode "} else if ("
+            appendStr jsCode elifCond
+            appendStr jsCode ") {\n"
+        end
         if line is "else"
             let elen to 0
             len elen blockStack
