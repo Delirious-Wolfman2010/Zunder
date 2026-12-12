@@ -1,5 +1,13 @@
 # Änderungsprotokoll (Changelog)
 
+## v1.0.0-alpha.46
+
+- Exit-Codes von Kindprozessen in `zunder runScript` (`-rS`) durchreichen.
+- `elif`-Zweige im Zig- und im Self-Hosted-Compiler ergänzt.
+- Alleinstehendes `elif` ablehnen und mit `negative:stray_elif` in `zunder test` prüfen.
+- `elif`-Hervorhebung in `vscode-extension/syntaxes/zunder.tmLanguage.json` ergänzt.
+- Negative Exit-Code-Tests für den Self-Hosted-Compiler in `scripts/check_selfhost.sh` ergänzt.
+
 ## v1.0.0-alpha.45 (2026-12-12)
 - Offene Blöcke melden die Startzeile; überzählige `end`/`else`/`catch` werden abgewiesen.
 - `zunder check` beendet sich bei Fehlern sauber mit Status 1 ohne Stacktrace.

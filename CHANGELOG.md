@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.0.0-alpha.46
+
+- Propagate child exit codes from `zunder runScript` (`-rS`).
+- Add `elif` branches to both the Zig and self-hosted compilers.
+- Reject stray `elif` keywords and cover them with `negative:stray_elif` in `zunder test`.
+- Add `elif` highlighting in `vscode-extension/syntaxes/zunder.tmLanguage.json`.
+- Add self-hosted negative exit-code checks to `scripts/check_selfhost.sh`.
+
 ## v1.0.0-alpha.45 (2026-12-12)
 - Report opening line for unclosed blocks and reject stray `end`/`else`/`catch`.
 - Exit cleanly with status 1 on `zunder check` errors without a stack trace.

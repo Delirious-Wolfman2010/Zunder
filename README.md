@@ -46,7 +46,7 @@ Launch with `zunder studio` (or `zunder -s`).
 * **Variables & Reactive UI:** `let x = 10` (or `let x to 10`), `watch x`
 * **Math:** `add x 5`, `sub x 2`, `mul x 3`, `div x 2`, `mod x 2`, `pow x 3`, `floor x`, `ceil x`, `round x`
 * **Lists:** `list items`, `push items val`, `get out items idx`, `remove items idx`, `len out items`, `clearList items`, `sortList items`, `reverseList items`, `hasItem out items val`, `dict d`, `setKey d k v`, `getKey out d k`, `hasKey out d k`
-* **Control Flow & Functions:** `if cond ... else ... end`, `repeat n ... end`, `while cond ... end`, `each item in list ... end`, `break`, `continue`, `try ... catch ... end`, `fn name arg1 arg2 ... end`, `call name 1 2`, `callOut out fn 1 2`, `return val`, `toNum`, `toStr`, `typeOf`
+* **Control Flow & Functions:** `if cond ... elif cond2 ... else ... end`, `repeat n ... end`, `while cond ... end`, `each item in list ... end`, `break`, `continue`, `try ... catch ... end`, `fn name arg1 arg2 ... end`, `call name 1 2`, `callOut out fn 1 2`, `return val`, `toNum`, `toStr`, `typeOf`
 
 ## Standard Libraries (`use "..."`)
 
