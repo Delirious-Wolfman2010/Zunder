@@ -4,10 +4,9 @@ mkdir -p bin "$HOME/.local/bin"
 
 if [ ! -f bin/zunder ] || [ "$1" = "--rebuild" ] || command -v zig >/dev/null 2>&1; then
     if command -v zig >/dev/null 2>&1; then
-        rm -f zunder zunder.o bin/zunder
-        zig build-exe src/main.zig -fllvm -ODebug --name zunder
-        mv zunder bin/zunder
-        rm -f zunder.o
+        zig build
+        rm -f bin/zunder
+        cp zig-out/bin/zunder bin/zunder
     else
         echo "Error: Precompiled bin/zunder not found and Zig is not installed."
         exit 1
