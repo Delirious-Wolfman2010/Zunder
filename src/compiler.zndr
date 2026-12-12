@@ -1330,9 +1330,11 @@ each rawLine in lines
             let slen to 0
             len slen blockStack
             if slen > 0
+                let topIdx to slen
+                sub topIdx 1
                 let topKind to ""
-                get topKind blockStack slen - 1
-                remove blockStack slen - 1
+                get topKind blockStack topIdx
+                remove blockStack topIdx
                 if topKind is "container"
                     appendStr jsCode "_t = _prev; }\n"
                 end
@@ -1344,9 +1346,6 @@ each rawLine in lines
                     appendStr jsCode "()'>${"
                     appendStr jsCode lbl
                     appendStr jsCode "}</button>`);\n"
-                end
-                if topKind is "if"
-                    appendStr jsCode "}\n"
                 end
                 if topKind is "repeat"
                     appendStr jsCode "}\n"
@@ -1361,6 +1360,9 @@ each rawLine in lines
                     appendStr jsCode "}\n"
                 end
                 if topKind is "try"
+                    appendStr jsCode "}\n"
+                end
+                if topKind is "if"
                     appendStr jsCode "}\n"
                 end
             end
