@@ -315,7 +315,7 @@ pub const Compiler = struct {
             const sub_toks = try tokenize(self.alloc, sub_src);
             var sub_comp = try Compiler.init(self.alloc, self.io, sub_toks, self.base_dir, self.repo_dir);
             sub_comp.used_libs = self.used_libs;
-            try sub_comp.parseBlock(null, null, null, out);
+            try sub_comp.parseBlock(null, null, null, null, out);
             self.used_libs = sub_comp.used_libs;
             if (sub_comp.has_three_d) self.has_three_d = true;
         } else if (std.mem.eql(u8, cmd, "title")) {
