@@ -333,6 +333,10 @@ each rawLine in lines
         startsWith isReadFile line "readFile "
         startsWith isWriteFile line "writeFile "
         startsWith isFileExists line "fileExists "
+        let isBg to false
+        let isColor to false
+        startsWith isBg line "bg "
+        startsWith isColor line "color "
 
         if line is "card"
             push blockStack "container"
@@ -1322,6 +1326,27 @@ each rawLine in lines
             appendStr jsCode " = Boolean((await (await fetch('http://127.0.0.1:8420/fs/exists', { method: 'POST', body: JSON.stringify({ path: String("
             appendStr jsCode fepath
             appendStr jsCode ") }) })).json()).exists); updateBindings();\n"
+        end
+        if line is "box"
+            appendStr jsCode "{ const _prev = _t; const _d = document.createElement('div'); _d.className = 'box'; _prev.appendChild(_d); _t = _d;\n"
+            push blockStack "container"
+        end
+        if line is "clear"
+            appendStr jsCode "_t.innerHTML = '';\n"
+        end
+        if isBg is true
+            let bgExpr to ""
+            slice bgExpr line 3 lineLen
+            appendStr jsCode "document.body.style.background = String("
+            appendStr jsCode bgExpr
+            appendStr jsCode ");\n"
+        end
+        if isColor is true
+            let colExpr to ""
+            slice colExpr line 6 lineLen
+            appendStr jsCode "_t.style.color = String("
+            appendStr jsCode colExpr
+            appendStr jsCode ");\n"
         end
         if line is "else"
             appendStr jsCode "} else {\n"
