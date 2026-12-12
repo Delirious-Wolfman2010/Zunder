@@ -26,4 +26,4 @@ if ($CodeCmd -and (Test-Path "vscode-extension\zunder-lang.vsix")) {
     & $CodeCmd.Source --install-extension vscode-extension\zunder-lang.vsix --force | Out-Null
 }
 
-Write-Host "Installed Zunder CLI & VS Code Extension (v1.0.0-alpha.42) on Windows!"
+Write-Host "Installed Zunder CLI & VS Code Extension (v1.0.0-alpha.43) on Windows!"

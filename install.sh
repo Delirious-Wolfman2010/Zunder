@@ -39,4 +39,4 @@ if [ -d "$HOME/.vscode/extensions" ]; then
         cp -R vscode-extension/* "$EXT_DIR/"
     fi
 fi
-echo "Installed Zunder CLI & VS Code Extension (v1.0.0-alpha.42)!"
+echo "Installed Zunder CLI & VS Code Extension (v$(grep -oE "1\.0\.0-alpha\.[0-9]+" src/main.zig | head -n1))!"
