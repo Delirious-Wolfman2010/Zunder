@@ -1,0 +1,43 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  macos-arm64:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mlugg/setup-zig@v2
+        with:
+          version: 0.17.1
+      - run: zig build -Doptimize=ReleaseSafe
+      - run: swiftc src/runtime.swift -o zig-out/bin/zunder-runtime
+      - run: |
+          mkdir -p dist/Zunder.app/Contents/MacOS dist/Zunder.app/Contents/Resources
+          cp zig-out/bin/zunder zig-out/bin/zunder-runtime dist/
+          [ -f src/assets/zunder.icns ] && cp src/assets/zunder.icns dist/Zunder.app/Contents/Resources/zunder.icns
+          swiftc src/launcher.swift -o dist/Zunder.app/Contents/MacOS/ZunderLauncher
+          cat > dist/Zunder.app/Contents/Info.plist <<'PLIST'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://apple.com">
+          <plist version="1.0"><dict>
+            <key>CFBundleExecutable</key><string>ZunderLauncher</string>
+            <key>CFBundleIdentifier</key><string>dev.zunder.launcher</string>
+            <key>CFBundleName</key><string>Zunder</string>
+            <key>CFBundleIconFile</key><string>zunder</string>
+            <key>CFBundlePackageType</key><string>APPL</string>
+            <key>CFBundleDocumentTypes</key><array><dict>
+              <key>CFBundleTypeName</key><string>Zunder Source</string>
+              <key>CFBundleTypeRole</key><string>Viewer</string>
+              <key>LSHandlerRank</key><string>Owner</string>
+              <key>CFBundleTypeIconFile</key><string>zunder</string>
+              <key>CFBundleTypeExtensions</key><array><string>zndr</string><string>zunder</string></array>
+            </dict></array>
+          </dict></plist>
+          PLIST
+          tar -czf zunder-macos-arm64.tar.gz -C dist .
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: zunder-macos-arm64.tar.gz

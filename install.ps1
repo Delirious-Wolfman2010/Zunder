@@ -32,3 +32,14 @@ if (Test-Path "src/main.zig") {
     if ($m.Success) { $ver = $m.Value }
 }
 Write-Host "Installed Zunder CLI & VS Code Extension (v$ver) on Windows!"
+
+$zExe = Join-Path $env:USERPROFILE ".local\bin\zunder.exe"
+if (Test-Path $zExe) {
+  New-Item -Path "HKCU:\Software\Classes\Zunder.Source\shell\open\command" -Force | Out-Null
+  Set-ItemProperty -Path "HKCU:\Software\Classes\Zunder.Source" -Name "(Default)" -Value "Zunder Source"
+  Set-ItemProperty -Path "HKCU:\Software\Classes\Zunder.Source\shell\open\command" -Name "(Default)" -Value "`"$zExe`" run `"%1`""
+  foreach ($ext in @(".zndr", ".zunder")) {
+    New-Item -Path "HKCU:\Software\Classes\$ext" -Force | Out-Null
+    Set-ItemProperty -Path "HKCU:\Software\Classes\$ext" -Name "(Default)" -Value "Zunder.Source"
+  }
+}
