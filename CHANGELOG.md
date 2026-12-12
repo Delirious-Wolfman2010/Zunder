@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.0.0-alpha.49
+
+- Support numeric index access (`{items[0]}`) in string interpolation in `src/compiler.zig`.
+- Highlight indexed interpolation paths in `vscode-extension/syntaxes/zunder.tmLanguage.json`.
+- Strip quarantine and ad-hoc sign prebuilt `macos-arm64` binaries in `install.sh`.
+- Keep `install.sh`'s default `ZUNDER_VERSION` in sync via `scripts/bump_version.py`.
+
 ## v1.0.0-alpha.48
 
 - Support dotted paths (`{user.name}`) in string interpolation in `src/compiler.zig`.

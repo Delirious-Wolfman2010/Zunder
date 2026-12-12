@@ -1,5 +1,12 @@
 # Änderungsprotokoll (Changelog)
 
+## v1.0.0-alpha.49
+
+- Numerischen Indexzugriff (`{items[0]}`) bei der String-Interpolation in `src/compiler.zig` unterstützt.
+- Indizierte Interpolationspfade in `vscode-extension/syntaxes/zunder.tmLanguage.json` hervorgehoben.
+- Quarantäne entfernen und vorgefertigte `macos-arm64`-Binaries in `install.sh` ad-hoc signieren.
+- Standard-`ZUNDER_VERSION` in `install.sh` über `scripts/bump_version.py` synchron halten.
+
 ## v1.0.0-alpha.48
 
 - Punktpfade (`{user.name}`) bei der String-Interpolation in `src/compiler.zig` unterstützt.
