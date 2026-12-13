@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.0.0-alpha.68
+
+- Actually land `stopAudio` (`window._zOscs`, shared `AudioContext`) and 1- or 2-arg `notify` (in-app toast + `Notification`) in `src/compiler.zig`, fixing the missed patches from `.66`/`.67`.
+
 ## v1.0.0-alpha.67
 
 - Land `stopAudio` (`window._zOscs`) and optional 2-arg `notify title body` in `src/compiler.zig`, bringing tests back to 22/22.

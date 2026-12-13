@@ -39,7 +39,7 @@ pub fn requiredLib(cmd: []const u8) ?[]const u8 {
     };
     for (input_cmds) |c| if (std.mem.eql(u8, cmd, c)) return "input";
 
-    if (std.mem.eql(u8, cmd, "beep")) return "audio";
+    if (std.mem.eql(u8, cmd, "beep") or std.mem.eql(u8, cmd, "stopAudio")) return "audio";
 
     const net_cmds = [_][]const u8{ "save", "load", "fetchJson", "parseJson", "toJson", "copy", "paste", "compileZunder", "openUrl", "notify", "time" };
     for (net_cmds) |c| if (std.mem.eql(u8, cmd, c)) return "net";
@@ -916,7 +916,9 @@ pub const Compiler = struct {
         } else if (std.mem.eql(u8, cmd, "beep")) {
             const f = try self.parseExpr();
             const d = try self.parseExpr();
-            try out.print(self.alloc, "{{ const _ac = new (window.AudioContext || window.webkitAudioContext)(); const _o = _ac.createOscillator(); _o.frequency.value = Number({s}); _o.connect(_ac.destination); _o.start(); setTimeout(() => _o.stop(), Number({s}) * 1000); }}\n", .{ f, d });
+            try out.print(self.alloc, "{{ window._zAC = window._zAC || new (window.AudioContext || window.webkitAudioContext)(); window._zOscs = window._zOscs || []; const _o = window._zAC.createOscillator(); const _g = window._zAC.createGain(); _o.frequency.value = Number({s}); _g.gain.value = 0.12; _o.connect(_g); _g.connect(window._zAC.destination); window._zOscs.push(_o); _o.onended = () => {{ window._zOscs = (window._zOscs || []).filter(x => x !== _o); }}; _o.start(); _o.stop(window._zAC.currentTime + Number({s})); }}\n", .{ f, d });
+        } else if (std.mem.eql(u8, cmd, "stopAudio")) {
+            try out.appendSlice(self.alloc, "{ for (const _o of (window._zOscs || [])) { try { _o.stop(); } catch (_) {} } window._zOscs = []; }\n");
         } else if (std.mem.eql(u8, cmd, "onCanvasClick")) {
             const cn = self.next().text;
             const xv = self.next().text;
@@ -1095,7 +1097,16 @@ pub const Compiler = struct {
             const out_v = self.next().text;
             try out.print(self.alloc, "window.{s} = Date.now(); updateBindings();\n", .{out_v});
         } else if (std.mem.eql(u8, cmd, "notify")) {
-            try out.print(self.alloc, "{{ const _t = document.createElement('div'); _t.className = 'toast'; _t.innerText = {s}; document.body.appendChild(_t); setTimeout(() => _t.remove(), 2200); }}\n", .{try self.parseExpr()});
+            const first = try self.parseExpr();
+            const nxt = self.peek();
+            const has_body = nxt.kind != .newline and nxt.kind != .eof and
+                !(nxt.kind == .ident and (std.mem.eql(u8, nxt.text, "end") or std.mem.eql(u8, nxt.text, "else") or std.mem.eql(u8, nxt.text, "elif")));
+            if (has_body) {
+                const body = try self.parseExpr();
+                try out.print(self.alloc, "{{ const _h = String({s}); const _b = String({s}); const _t = document.createElement('div'); _t.className = 'toast'; _t.innerText = _h + ': ' + _b; document.body.appendChild(_t); setTimeout(() => _t.remove(), 2200); if (window.Notification) {{ if (Notification.permission === 'granted') new Notification(_h, {{ body: _b }}); else if (Notification.permission !== 'denied') Notification.requestPermission().then(p => {{ if (p === 'granted') new Notification(_h, {{ body: _b }}); }}); }} }}\n", .{ first, body });
+            } else {
+                try out.print(self.alloc, "{{ const _m = String({s}); const _t = document.createElement('div'); _t.className = 'toast'; _t.innerText = _m; document.body.appendChild(_t); setTimeout(() => _t.remove(), 2200); if (window.Notification) {{ if (Notification.permission === 'granted') new Notification(_m); else if (Notification.permission !== 'denied') Notification.requestPermission().then(p => {{ if (p === 'granted') new Notification(_m); }}); }} }}\n", .{first});
+            }
         } else {
             const msg = try std.fmt.allocPrint(self.alloc, "Unknown command '{s}'", .{cmd});
             return self.fail(tok, msg, "Check spelling (commands use camelCase). Run `zunder libs` for available commands.");

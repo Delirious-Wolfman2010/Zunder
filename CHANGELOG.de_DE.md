@@ -1,5 +1,9 @@
 # Änderungsprotokoll (Changelog)
 
+## v1.0.0-alpha.68
+
+- `stopAudio` (`window._zOscs`, gemeinsamer `AudioContext`) und 1-/2-Argument-`notify` (In-App-Toast + `Notification`) tatsächlich in `src/compiler.zig` umgesetzt (korrigiert `.66`/`.67`).
+
 ## v1.0.0-alpha.67
 
 - `stopAudio` (`window._zOscs`) und optionales 2-Argument-`notify title body` in `src/compiler.zig` umgesetzt (22/22 Tests bestehen).

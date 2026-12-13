@@ -1,4 +1,4 @@
-# Programmiersprache Zunder (`v1.0.0-alpha.67`)
+# Programmiersprache Zunder (`v1.0.0-alpha.68`)
 
 > **Sprache / Language:** [English (`en_US`)](README.md) · [Deutsch (`de_DE`)](README.de_DE.md)
 
