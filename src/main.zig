@@ -1,7 +1,7 @@
 const std = @import("std");
 const compiler = @import("compiler.zig");
 
-const VERSION = "v1.0.0-alpha.59";
+const VERSION = "v1.0.0-alpha.60";
 const CYAN = "\x1b[96m";
 const GREEN = "\x1b[92m";
 const YELLOW = "\x1b[93m";
@@ -720,7 +720,7 @@ pub fn main(init: std.process.Init) !void {
                 std.mem.indexOf(u8, interp_html, "&&") != null and
                 std.mem.indexOf(u8, interp_html, "||") != null and
                 std.mem.indexOf(u8, interp_html, "\"a and b\"") != null and
-                std.mem.indexOf(u8, interp_html, "(!(1 === 2))") != null and
+                std.mem.indexOf(u8, interp_html, "(!((1 == 2)))") != null and
                 std.mem.indexOf(u8, interp_html, "window._zDyn") != null and
                 std.mem.indexOf(u8, interp_html, "${a}") == null;
             if (ok) {

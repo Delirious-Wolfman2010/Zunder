@@ -41,14 +41,14 @@ button "{toggleLabel}"
 end
 
 button "+5m"
-    if not running and totalSec <= 3300
+    if totalSec <= 3300
         add totalSec 300
         call syncClock
     end
 end
 
 button "-5m"
-    if not running and totalSec > 300
+    if totalSec > 300
         sub totalSec 300
         call syncClock
     end
@@ -61,7 +61,7 @@ button "Reset"
     call syncClock
 end
 
-every 1000
+every 1
     if running and totalSec > 0
         sub totalSec 1
         if totalSec is 0 or totalSec < 0

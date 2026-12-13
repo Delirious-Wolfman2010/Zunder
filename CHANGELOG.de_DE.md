@@ -1,5 +1,11 @@
 # Änderungsprotokoll (Changelog)
 
+## v1.0.0-alpha.60
+
+- `examples/focus_timer.zndr` auf `every 1` (Sekunden statt Millisekunden) korrigiert, damit der Countdown sekündlich läuft.
+- Mathematisches `floor x` ohne `use "threeD"` erlaubt.
+- `interp:basic` an `parseComp` (`is` wird zu `==`) angepasst, sodass alle 22 Tests bestehen.
+
 ## v1.0.0-alpha.59
 
 - `window._zDyn`-Updater in `updateBindings()` aufrufen, damit interpolierte `heading`-, `subheading`-, `text`- und `button`-Elemente bei Zustandsänderungen live aktualisieren.

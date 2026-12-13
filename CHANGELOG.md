@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.0.0-alpha.60
+
+- Fix `examples/focus_timer.zndr` to use `every 1` (seconds, not milliseconds) so the countdown ticks every second.
+- Allow math `floor x` without requiring `use "threeD"`.
+- Align `interp:basic` with `parseComp` (`is` lowers to `==`) so all 22 tests pass.
+
 ## v1.0.0-alpha.59
 
 - Run `window._zDyn` updaters inside `updateBindings()` so interpolated `heading`, `subheading`, `text`, and `button` elements actually refresh on state changes.
