@@ -88,29 +88,23 @@ class ZunderAppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKScript
         if message.name == "zunderNotify", let payload = message.body as? [String: Any] {
             let title = (payload["title"] as? String) ?? "Zunder"
             let text = (payload["body"] as? String) ?? ""
-            let sendOsascript = {
+            if Bundle.main.bundleIdentifier != nil {
+                let center = UNUserNotificationCenter.current()
+                center.requestAuthorization(options: [.alert, .sound]) { _, _ in
+                    let content = UNMutableNotificationContent()
+                    content.title = title
+                    content.body = text
+                    content.sound = .default
+                    let req = UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: nil)
+                    center.add(req)
+                }
+            } else {
                 let escTitle = title.replacingOccurrences(of: "\\", with: "\\\\").replacingOccurrences(of: "\"", with: "\\\"")
                 let escText = text.replacingOccurrences(of: "\\", with: "\\\\").replacingOccurrences(of: "\"", with: "\\\"")
                 let proc = Process()
                 proc.executableURL = URL(fileURLWithPath: "/usr/bin/osascript")
                 proc.arguments = ["-e", "display notification \"\(escText)\" with title \"\(escTitle)\""]
                 try? proc.run()
-            }
-            if Bundle.main.bundleIdentifier != nil {
-                UNUserNotificationCenter.current().getNotificationSettings { settings in
-                    if settings.authorizationStatus == .authorized {
-                        let content = UNMutableNotificationContent()
-                        content.title = title
-                        content.body = text
-                        content.sound = .default
-                        let req = UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: nil)
-                        UNUserNotificationCenter.current().add(req)
-                    } else {
-                        DispatchQueue.main.async { sendOsascript() }
-                    }
-                }
-            } else {
-                sendOsascript()
             }
             return
         }
@@ -154,10 +148,15 @@ class ZunderAppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKScript
     }
 }
 
-let args = CommandLine.arguments
-let htmlFile = args.count > 1 ? args[1] : "index.html"
-let title = args.count > 2 ? args[2] : "Zunder App"
-let iconFile = args.count > 3 ? args[3] : ""
+let rawArgs = CommandLine.arguments.dropFirst().filter { !$0.hasPrefix("-psn_") }
+let args = ["zunder-runtime"] + Array(rawArgs)
+let resDir = Bundle.main.resourcePath ?? ""
+let bundledHtml = resDir.isEmpty ? "index.html" : "\(resDir)/index.html"
+let bundledIcon = resDir.isEmpty ? "" : "\(resDir)/AppIcon.png"
+let bundledName = (Bundle.main.object(forInfoDictionaryKey: "CFBundleName") as? String) ?? "Zunder App"
+let htmlFile = args.count > 1 ? args[1] : bundledHtml
+let title = args.count > 2 ? args[2] : bundledName
+let iconFile = args.count > 3 ? args[3] : (FileManager.default.fileExists(atPath: bundledIcon) ? bundledIcon : "")
 
 let app = NSApplication.shared
 app.setActivationPolicy(.regular)

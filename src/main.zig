@@ -122,13 +122,15 @@ fn exportNativeApp(io: std.Io, alloc: std.mem.Allocator, src_path: []const u8, a
         \\<?xml version="1.0" encoding="UTF-8"?>
         \\<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://apple.com">
         \\<plist version="1.0"><dict>
-        \\<key>CFBundleExecutable</key><string>launch.sh</string>
+        \\<key>CFBundleExecutable</key><string>{s}</string>
         \\<key>CFBundleIdentifier</key><string>com.zunder.{s}</string>
         \\<key>CFBundleName</key><string>{s}</string>
+        \\<key>CFBundleVersion</key><string>1.0</string>
+        \\<key>CFBundleShortVersionString</key><string>1.0</string>
         \\<key>CFBundlePackageType</key><string>APPL</string>
         \\{s}
         \\</dict></plist>
-    , .{ app_name, app_name, icon_entry });
+    , .{ app_name, app_name, app_name, icon_entry });
     const plist_dst = try std.fmt.allocPrint(alloc, "{s}/Contents/Info.plist", .{app_dir});
     try cwd.writeFile(io, .{ .sub_path = plist_dst, .data = plist });
 
@@ -136,10 +138,9 @@ fn exportNativeApp(io: std.Io, alloc: std.mem.Allocator, src_path: []const u8, a
         const png_dst = try std.fmt.allocPrint(alloc, "{s}/AppIcon.png", .{res_dir});
         try cwd.copyFile(icon_png, cwd, png_dst, io, .{});
     } else |_| {}
-    const sh = try std.fmt.allocPrint(alloc, "#!/bin/zsh\nDIR=\"$(cd \"$(dirname \"$0\")\" && pwd)\"\nexec \"$DIR/{s}\" \"$DIR/../Resources/index.html\" \"{s}\" \"$DIR/../Resources/AppIcon.png\"\n", .{ app_name, app_name });
-    const sh_dst = try std.fmt.allocPrint(alloc, "{s}/launch.sh", .{macos_dir});
-    try cwd.writeFile(io, .{ .sub_path = sh_dst, .data = sh });
-    _ = try std.process.run(alloc, io, .{ .argv = &.{ "chmod", "+x", sh_dst, rt_dst } });
+    _ = try std.process.run(alloc, io, .{ .argv = &.{ "chmod", "+x", rt_dst } });
+    _ = std.process.run(alloc, io, .{ .argv = &.{ "codesign", "--force", "--deep", "--sign", "-", app_dir } }) catch {};
+    _ = std.process.run(alloc, io, .{ .argv = &.{ "/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister", "-f", app_dir } }) catch {};
     _ = try std.process.run(alloc, io, .{ .argv = &.{ "touch", app_dir } });
     std.debug.print("{s}✓{s} Exported native app bundle: {s}{s}{s}\n", .{ GREEN, RESET, CYAN, app_dir, RESET });
 }
