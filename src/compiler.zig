@@ -44,8 +44,11 @@ pub fn requiredLib(cmd: []const u8) ?[]const u8 {
     const net_cmds = [_][]const u8{ "save", "load", "fetchJson", "parseJson", "toJson", "copy", "paste", "compileZunder", "openUrl", "notify", "time" };
     for (net_cmds) |c| if (std.mem.eql(u8, cmd, c)) return "net";
 
-    const math_cmds = [_][]const u8{ "random", "min", "max", "abs", "sqrt", "sin", "cos", "tan", "atan2" };
+    const math_cmds = [_][]const u8{ "random", "min", "max", "abs", "sqrt", "sin", "cos", "tan", "atan2", "clamp", "lerp" };
     for (math_cmds) |c| if (std.mem.eql(u8, cmd, c)) return "math";
+
+    const anim_cmds = [_][]const u8{ "tween", "pulse", "spring", "shake" };
+    for (anim_cmds) |c| if (std.mem.eql(u8, cmd, c)) return "anim";
 
     const str_cmds = [_][]const u8{ "charAt", "slice", "startsWith", "indexOf", "charCode", "appendStr", "splitStr", "trimStr", "toLower", "toUpper", "replaceStr", "contains", "joinStr" };
     for (str_cmds) |c| if (std.mem.eql(u8, cmd, c)) return "str";
@@ -1032,6 +1035,28 @@ pub const Compiler = struct {
             const b = try self.parseExpr();
             const t = try self.parseExpr();
             try out.print(self.alloc, "window.{s} = Number({s}) + (Number({s}) - Number({s})) * Number({s}); updateBindings();\n", .{ v, a, b, a, t });
+        } else if (std.mem.eql(u8, cmd, "tween")) {
+            const v = self.next().text;
+            const goal = try self.parseExpr();
+            const speed = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = Number(window.{s} ?? 0) + (Number({s}) - Number(window.{s} ?? 0)) * Number({s}); updateBindings();\n", .{ v, v, goal, v, speed });
+        } else if (std.mem.eql(u8, cmd, "pulse")) {
+            const v = self.next().text;
+            const lo = try self.parseExpr();
+            const hi = try self.parseExpr();
+            const spd = try self.parseExpr();
+            try out.print(self.alloc, "{{ const _t = (Math.sin(performance.now() * 0.001 * Number({s})) + 1) * 0.5; window.{s} = Number({s}) + (Number({s}) - Number({s})) * _t; updateBindings(); }}\n", .{ spd, v, lo, hi, lo });
+        } else if (std.mem.eql(u8, cmd, "spring")) {
+            const v = self.next().text;
+            const vel = self.next().text;
+            const goal = try self.parseExpr();
+            const stiff = try self.parseExpr();
+            const damp = try self.parseExpr();
+            try out.print(self.alloc, "{{ const _f = (Number({s}) - Number(window.{s} ?? 0)) * Number({s}); window.{s} = (Number(window.{s} ?? 0) + _f) * Number({s}); window.{s} = Number(window.{s} ?? 0) + window.{s}; updateBindings(); }}\n", .{ goal, v, stiff, vel, vel, damp, v, v, vel });
+        } else if (std.mem.eql(u8, cmd, "shake")) {
+            const v = self.next().text;
+            const amt = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = (Math.random() * 2 - 1) * Number({s}); updateBindings();\n", .{ v, amt });
         } else if (std.mem.eql(u8, cmd, "save")) {
             const k = try self.parseExpr();
             const v = try self.parseExpr();
