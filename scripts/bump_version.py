@@ -9,7 +9,6 @@ tag = sys.argv[1]
 bare = tag[1:]
 targets = [
     (Path("src/main.zig"), r'const VERSION = "v[^"]+";', f'const VERSION = "{tag}";'),
-    (Path("src/compiler.zndr"), r'Zunder Self-Hosted Compiler \(v[^)]+\)', f'Zunder Self-Hosted Compiler ({tag})'),
     (Path("README.md"), r'`v\d+\.\d+\.\d+-alpha\.\d+`', f'`{tag}`'),
     (Path("README.de_DE.md"), r'`v\d+\.\d+\.\d+-alpha\.\d+`', f'`{tag}`'),
     (Path("vscode-extension/package.json"), r'"version": "[^"]+"', f'"version": "{bare}"'),
