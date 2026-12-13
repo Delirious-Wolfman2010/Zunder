@@ -4,6 +4,7 @@ use "ui"
 use "threeD"
 use "input"
 use "audio"
+use "math"
 
 fullScene
 floor "ground" 24 24 "#1e293b"
@@ -20,6 +21,8 @@ let vy2 to 0.0
 let y3 to 10.0
 let vy3 to 0.0
 
+let camAngle to 0.0
+let autoOrbit to false
 let gravity to -0.018
 let bounce to 0.84
 let bounces to 0
@@ -30,15 +33,42 @@ lookAt 0 2 0
 
 hud
     heading "3D Physics Arena"
-    text "Total Bounces: {bounces}"
+    text "Bounces: {bounces} · Keys: 1/2/3 Launch · Left/Right Orbit"
     row
-        button "Boost Up"
+        button "Launch 1"
+            let vy1 to 0.36
+            tone 260 0.07 "triangle"
+        end
+        button "Launch 2"
+            let vy2 to 0.36
+            tone 340 0.07 "triangle"
+        end
+        button "Launch 3"
+            let vy3 to 0.36
+            tone 420 0.07 "triangle"
+        end
+        button "Boost All"
             let vy1 to 0.34
             let vy2 to 0.40
             let vy3 to 0.46
             tone 520 0.08 "triangle"
         end
-        button "Reset Drop"
+    end
+    row
+        button "Orbit Left"
+            sub camAngle 0.25
+        end
+        button "Orbit Right"
+            add camAngle 0.25
+        end
+        button "Auto Orbit"
+            if autoOrbit
+                let autoOrbit to false
+            else
+                let autoOrbit to true
+            end
+        end
+        button "Reset"
             let y1 to 5.5
             let vy1 to 0.0
             let y2 to 8.0
@@ -46,19 +76,41 @@ hud
             let y3 to 10.5
             let vy3 to 0.0
             let bounces to 0
-            windowTitle "3D Physics Arena - Reset"
-        end
-        button "Pause / Resume"
-            if paused
-                let paused to false
-            else
-                let paused to true
-            end
+            let camAngle to 0.0
         end
     end
 end
 
+onKeyDown "1"
+    let vy1 to 0.36
+    tone 260 0.07 "triangle"
+end
+onKeyDown "2"
+    let vy2 to 0.36
+    tone 340 0.07 "triangle"
+end
+onKeyDown "3"
+    let vy3 to 0.36
+    tone 420 0.07 "triangle"
+end
+onKeyDown "ArrowLeft"
+    sub camAngle 0.18
+end
+onKeyDown "ArrowRight"
+    add camAngle 0.18
+end
+
 every 0.016
+    if autoOrbit
+        add camAngle 0.012
+    end
+    sin sx camAngle
+    cos cz camAngle
+    let cx to sx * 14
+    let cz2 to cz * 14
+    setCamera cx 5 cz2
+    lookAt 0 2 0
+
     if paused is false
         add vy1 gravity
         add y1 vy1
@@ -69,7 +121,6 @@ every 0.016
                 add bounces 1
                 setColor3D "orb1" "#fbbf24"
                 tone 240 0.05 "sine"
-                windowTitle "3D Physics Arena - {bounces} Bounces"
             else
                 let vy1 to 0.0
                 setColor3D "orb1" "#f97316"
@@ -88,7 +139,6 @@ every 0.016
                 add bounces 1
                 setColor3D "orb2" "#67e8f9"
                 tone 320 0.05 "sine"
-                windowTitle "3D Physics Arena - {bounces} Bounces"
             else
                 let vy2 to 0.0
                 setColor3D "orb2" "#38bdf8"
@@ -107,7 +157,6 @@ every 0.016
                 add bounces 1
                 setColor3D "orb3" "#e879f9"
                 tone 400 0.05 "sine"
-                windowTitle "3D Physics Arena - {bounces} Bounces"
             else
                 let vy3 to 0.0
                 setColor3D "orb3" "#a855f7"

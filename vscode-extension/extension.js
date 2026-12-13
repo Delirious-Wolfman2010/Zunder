@@ -39,7 +39,11 @@ const DOCS = {
   setColor3D: "Change the material color of a 3D object: `setColor3D id color`.",
   getPos3D: "Read a 3D object's position into variables: `getPos3D outX outY outZ id`.",
   clamp: "Clamp a number between min and max: `clamp out val min max`.",
-  lerp: "Linearly interpolate between two numbers: `lerp out a b t`."
+  lerp: "Linearly interpolate between two numbers: `lerp out a b t`.",
+  tween: "Smoothly approach a target value: `tween var target speed`.",
+  pulse: "Oscillate a variable between min and max: `pulse var min max speed`.",
+  spring: "Spring physics interpolation: `spring var vel target stiffness damping`.",
+  shake: "Apply random shake offset: `shake var amount`."
 };
 function resolveZunder() {
   const exe = process.platform === "win32" ? "zunder.exe" : "zunder";

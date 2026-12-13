@@ -52,6 +52,7 @@
 | `fs` | Integriert | `readFile`, `writeFile`, `fileExists`, `openFileDialog`, `saveFileDialog` |
 | `sys` | Integriert | `getArgs`, `execCmd`, `printLine`, `exitApp` |
 | `math` | Integriert | `random`, `min`, `max`, `abs`, `sqrt`, `sin`, `cos`, `tan`, `atan2`, `clamp`, `lerp` |
+| `anim` | Built-in | `tween`, `pulse`, `spring`, `shake` |
 | `colors` | Zunder-Lib | `colorSky`, `colorEmerald`, `colorRose`, `colorAmber`, `colorViolet`, `colorSlate`, `colorGold`, `colorOrange` |
 | `physics` | Zunder-Lib | `checkBoxHit`, `checkCircleHit`, `keepInBounds` |
 | `sfx` | Zunder-Lib | `sfxCoin`, `sfxHit`, `sfxJump`, `sfxPowerup`, `sfxWin` |

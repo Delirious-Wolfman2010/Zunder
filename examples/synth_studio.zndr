@@ -56,37 +56,37 @@ card
 end
 
 card
-    subheading "Chromatic Keyboard (C4 - C5)"
+    subheading "Chromatic Keyboard (Keys: A S D F G H J K)"
     row
-        button "C4"
+        button "C4 (A)"
             call playNote "C4" 261.63
         end
-        button "D4"
+        button "D4 (S)"
             call playNote "D4" 293.66
         end
-        button "E4"
+        button "E4 (D)"
             call playNote "E4" 329.63
         end
-        button "F4"
+        button "F4 (F)"
             call playNote "F4" 349.23
         end
-        button "G4"
+        button "G4 (G)"
             call playNote "G4" 392.00
         end
-        button "A4"
+        button "A4 (H)"
             call playNote "A4" 440.00
         end
-        button "B4"
+        button "B4 (J)"
             call playNote "B4" 493.88
         end
-        button "C5"
+        button "C5 (K)"
             call playNote "C5" 523.25
         end
     end
 end
 
 card
-    subheading "8-Step Arpeggiator"
+    subheading "8-Step Arpeggiator (Space: Toggle)"
     progress seqStep 8
     row
         button "Start Loop"
@@ -98,6 +98,50 @@ card
             let seqStep to 0
             stopAudio
         end
+    end
+end
+
+onKeyDown "a"
+    call playNote "C4" 261.63
+end
+onKeyDown "s"
+    call playNote "D4" 293.66
+end
+onKeyDown "d"
+    call playNote "E4" 329.63
+end
+onKeyDown "f"
+    call playNote "F4" 349.23
+end
+onKeyDown "g"
+    call playNote "G4" 392.00
+end
+onKeyDown "h"
+    call playNote "A4" 440.00
+end
+onKeyDown "j"
+    call playNote "B4" 493.88
+end
+onKeyDown "k"
+    call playNote "C5" 523.25
+end
+onKeyDown "z"
+    let octave to 0.5
+end
+onKeyDown "x"
+    let octave to 1
+end
+onKeyDown "c"
+    let octave to 2
+end
+onKeyDown " "
+    if seqPlaying
+        let seqPlaying to false
+        let seqStep to 0
+        stopAudio
+    else
+        let seqPlaying to true
+        let seqStep to 0
     end
 end
 
