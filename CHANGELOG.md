@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.0.0-alpha.70
+
+- Add `buzz freq duration` (square wave with 55 Hz AM rattle) to `audio` and use 4x `880 Hz` `0.15s` bursts for `Breach` in `examples/focus_timer.zndr`.
+- Fix `.toast` visibility (`toast show`) and bridge `zunderNotify` to macOS `UNUserNotificationCenter` in `src/runtime.swift`.
+
 ## v1.0.0-alpha.69
 
 - Position `notify` `.toast` fixed top-right in Zunder Dark colors (`3.5s`) and emit `webkit.messageHandlers.zunderNotify` hook.

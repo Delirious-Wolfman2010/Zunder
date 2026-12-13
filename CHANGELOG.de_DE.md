@@ -1,5 +1,10 @@
 # Änderungsprotokoll (Changelog)
 
+## v1.0.0-alpha.70
+
+- `buzz freq duration` (Rechteckwelle mit 55-Hz-AM-Rattern) zu `audio` hinzugefügt und `Breach` in `examples/focus_timer.zndr` auf 4x `880 Hz` (`0.15s`) umgestellt.
+- Sichtbarkeit von `.toast` (`toast show`) korrigiert und `zunderNotify` in `src/runtime.swift` an macOS `UNUserNotificationCenter` angebunden.
+
 ## v1.0.0-alpha.69
 
 - `notify`-`.toast` fest oben rechts in Zunder-Dark-Farben positioniert (`3.5s`) und `webkit.messageHandlers.zunderNotify`-Hook ergänzt.
