@@ -1,5 +1,10 @@
 # Änderungsprotokoll (Changelog)
 
+## v1.0.0-alpha.69
+
+- `notify`-`.toast` fest oben rechts in Zunder-Dark-Farben positioniert (`3.5s`) und `webkit.messageHandlers.zunderNotify`-Hook ergänzt.
+- Schnelles, hohes Alarm-Preset `Breach` (insgesamt 8) zu `examples/focus_timer.zndr` hinzugefügt.
+
 ## v1.0.0-alpha.68
 
 - `stopAudio` (`window._zOscs`, gemeinsamer `AudioContext`) und 1-/2-Argument-`notify` (In-App-Toast + `Notification`) tatsächlich in `src/compiler.zig` umgesetzt (korrigiert `.66`/`.67`).

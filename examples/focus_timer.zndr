@@ -127,6 +127,28 @@ fn playRingtone
         if alarming or previewing
             beep 1047 0.3
         end
+    elif soundName is "Breach"
+        beep 2637 0.07
+        wait 0.09
+        if alarming or previewing
+            beep 2637 0.07
+            wait 0.09
+        end
+        if alarming or previewing
+            beep 2637 0.07
+            wait 0.09
+        end
+        if alarming or previewing
+            beep 2794 0.07
+            wait 0.14
+        end
+        if alarming or previewing
+            beep 2637 0.07
+            wait 0.09
+        end
+        if alarming or previewing
+            beep 2637 0.07
+        end
     else
         beep 392 0.22
         wait 0.28
@@ -202,6 +224,10 @@ card
 
         button "Fanfare"
             let soundName to "Fanfare"
+        end
+
+        button "Breach"
+            let soundName to "Breach"
         end
 
         button "Preview"
