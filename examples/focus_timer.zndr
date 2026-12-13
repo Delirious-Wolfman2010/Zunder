@@ -38,6 +38,7 @@ fn syncClock
     else
         let toggleLabel to "Start"
     end
+    windowTitle "{minPad}{mins}:{secPad}{secs} — Focus Timer"
 end
 
 fn silenceAlarm
