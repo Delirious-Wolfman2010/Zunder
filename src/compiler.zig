@@ -302,6 +302,10 @@ pub const Compiler = struct {
 
     fn parsePrimary(self: *Compiler) anyerror![]const u8 {
         const t = self.peek();
+        if (t.kind == .ident and std.mem.eql(u8, t.text, "not")) {
+            _ = self.next();
+            return try std.fmt.allocPrint(self.alloc, "(!({s}))", .{try self.parsePrimary()});
+        }
         if (t.kind == .string) {
             _ = self.next();
             return try self.interpolateString(t.text);
@@ -634,12 +638,16 @@ pub const Compiler = struct {
             try out.appendSlice(self.alloc, ");\n");
         } else if (std.mem.eql(u8, cmd, "return")) {
             try out.print(self.alloc, "return {s};\n", .{try self.parseExpr()});
-        } else if (std.mem.eql(u8, cmd, "heading")) {
-            try out.print(self.alloc, "{s}.insertAdjacentHTML(\"beforeend\", `<h1>${{{s}}}</h1>`);\n", .{ tgt, try self.parseExpr() });
-        } else if (std.mem.eql(u8, cmd, "subheading")) {
-            try out.print(self.alloc, "{s}.insertAdjacentHTML(\"beforeend\", `<h2>${{{s}}}</h2>`);\n", .{ tgt, try self.parseExpr() });
-        } else if (std.mem.eql(u8, cmd, "text")) {
-            try out.print(self.alloc, "{s}.insertAdjacentHTML(\"beforeend\", `<p>${{{s}}}</p>`);\n", .{ tgt, try self.parseExpr() });
+        } else if (std.mem.eql(u8, cmd, "heading") or std.mem.eql(u8, cmd, "subheading") or std.mem.eql(u8, cmd, "text")) {
+            const expr = try self.parseExpr();
+            const tag = if (std.mem.eql(u8, cmd, "heading")) "h1" else if (std.mem.eql(u8, cmd, "subheading")) "h2" else "p";
+            self.counter += 1;
+            const evar = try std.fmt.allocPrint(self.alloc, "_el_{d}", .{self.counter});
+            try out.print(
+                self.alloc,
+                "const {s} = document.createElement('{s}'); {s}.textContent = String({s}); {s}.appendChild({s}); (window._zDyn = window._zDyn || []).push(() => {{ {s}.textContent = String({s}); }});\n",
+                .{ evar, tag, evar, expr, tgt, evar, evar, expr },
+            );
         } else if (std.mem.eql(u8, cmd, "box")) {
             try out.print(self.alloc, "{s}.insertAdjacentHTML(\"beforeend\", `<div class=\"box\">${{{s}}}</div>`);\n", .{ tgt, try self.parseExpr() });
         } else if (std.mem.eql(u8, cmd, "card") or std.mem.eql(u8, cmd, "row") or std.mem.eql(u8, cmd, "hud")) {
@@ -673,12 +681,16 @@ pub const Compiler = struct {
             const lbl = try self.parseExpr();
             self.counter += 1;
             const bfn = try std.fmt.allocPrint(self.alloc, "_btn_{d}", .{self.counter});
-            if (lbl.len > 0 and lbl[0] != '"') try self.bound_vars.put(lbl, {});
+            const bvar = try std.fmt.allocPrint(self.alloc, "_el_{d}", .{self.counter});
             self.skipNewlines();
             try out.print(self.alloc, "window.{s} = async function() {{\n", .{bfn});
             try self.parseBlock("end", null, null, tok, out);
             if (self.peek().kind == .ident and std.mem.eql(u8, self.peek().text, "end")) _ = self.next();
-            try out.print(self.alloc, "}};\n{s}.insertAdjacentHTML(\"beforeend\", `<button data-bind=\"{s}\" onclick=\"{s}()\">${{{s}}}</button>`);\n", .{ tgt, lbl, bfn, lbl });
+            try out.print(
+                self.alloc,
+                "}};\nconst {s} = document.createElement('button'); {s}.textContent = String({s}); {s}.onclick = window.{s}; {s}.appendChild({s}); (window._zDyn = window._zDyn || []).push(() => {{ {s}.textContent = String({s}); }});\n",
+                .{ bvar, bvar, lbl, bvar, bfn, tgt, bvar, bvar, lbl },
+            );
         } else if (std.mem.eql(u8, cmd, "input")) {
             const v = self.next().text;
             const ph = try self.parseExpr();

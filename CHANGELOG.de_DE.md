@@ -1,5 +1,11 @@
 # Änderungsprotokoll (Changelog)
 
+## v1.0.0-alpha.58
+
+- `SyntaxError` (leeres Fenster) bei interpolierten `button`-Beschriftungen behoben, indem `heading`, `subheading`, `text` und `button` per DOM-API erzeugt werden.
+- `window._zDyn`-Updater in `updateBindings()` eingebunden, damit interpolierte `heading`-, `subheading`-, `text`- und `button`-Texte live aktualisiert werden.
+- Unäres `not` in `parseFactor` ergänzt und `examples/focus_timer.zndr` entsprechend aktualisiert.
+
 ## v1.0.0-alpha.57
 
 - `examples/focus_timer.zndr` für `and`/`or`-Bedingungen, interpolierte UI-Elemente und `watch` ergänzt.

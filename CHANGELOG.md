@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.0.0-alpha.58
+
+- Fix blank-window `SyntaxError` on interpolated `button` labels by creating `heading`, `subheading`, `text`, and `button` via DOM APIs instead of nested template strings.
+- Register `window._zDyn` updaters in `updateBindings()` so interpolated `heading`, `subheading`, `text`, and `button` labels update live.
+- Add unary `not` in `parseFactor` and update `examples/focus_timer.zndr` to use it.
+
 ## v1.0.0-alpha.57
 
 - Add `examples/focus_timer.zndr` exercising `and`/`or` conditions, interpolated UI elements, and `watch`.
