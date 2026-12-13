@@ -23,29 +23,29 @@ card
     badge "Octave: {octave}x" "#f97316"
     text "Last note: {lastNote}"
     divider
-    subheading "Waveform & Octave"
+    subheading "Waveform (Keys: 1 2 3 4) & Octave (G / H / Space)"
     row
-        button "Sine"
+        button "Sine (1)"
             let wave to "sine"
         end
-        button "Square"
+        button "Square (2)"
             let wave to "square"
         end
-        button "Sawtooth"
+        button "Sawtooth (3)"
             let wave to "sawtooth"
         end
-        button "Triangle"
+        button "Triangle (4)"
             let wave to "triangle"
         end
     end
     row
-        button "Octave Down"
+        button "Octave Down (G)"
             let octave to 0.5
         end
-        button "Normal Octave"
+        button "Normal Octave (Space)"
             let octave to 1
         end
-        button "Octave Up"
+        button "Octave Up (H)"
             let octave to 2
         end
         button "Panic / Stop"
@@ -56,7 +56,7 @@ card
 end
 
 card
-    subheading "Chromatic Keyboard (Keys: A S D F G H J K)"
+    subheading "Chromatic Keyboard (Keys: A S D F  J K L ;)"
     row
         button "C4 (A)"
             call playNote "C4" 261.63
@@ -70,23 +70,23 @@ card
         button "F4 (F)"
             call playNote "F4" 349.23
         end
-        button "G4 (G)"
+        button "G4 (J)"
             call playNote "G4" 392.00
         end
-        button "A4 (H)"
+        button "A4 (K)"
             call playNote "A4" 440.00
         end
-        button "B4 (J)"
+        button "B4 (L)"
             call playNote "B4" 493.88
         end
-        button "C5 (K)"
+        button "C5 (;)"
             call playNote "C5" 523.25
         end
     end
 end
 
 card
-    subheading "8-Step Arpeggiator (Space: Toggle)"
+    subheading "8-Step Arpeggiator"
     progress seqStep 8
     row
         button "Start Loop"
@@ -101,6 +101,19 @@ card
     end
 end
 
+onKeyDown "1"
+    let wave to "sine"
+end
+onKeyDown "2"
+    let wave to "square"
+end
+onKeyDown "3"
+    let wave to "sawtooth"
+end
+onKeyDown "4"
+    let wave to "triangle"
+end
+
 onKeyDown "a"
     call playNote "C4" 261.63
 end
@@ -113,36 +126,27 @@ end
 onKeyDown "f"
     call playNote "F4" 349.23
 end
-onKeyDown "g"
+onKeyDown "j"
     call playNote "G4" 392.00
 end
-onKeyDown "h"
+onKeyDown "k"
     call playNote "A4" 440.00
 end
-onKeyDown "j"
+onKeyDown "l"
     call playNote "B4" 493.88
 end
-onKeyDown "k"
+onKeyDown ";"
     call playNote "C5" 523.25
 end
-onKeyDown "z"
+
+onKeyDown "g"
     let octave to 0.5
 end
-onKeyDown "x"
-    let octave to 1
-end
-onKeyDown "c"
+onKeyDown "h"
     let octave to 2
 end
 onKeyDown " "
-    if seqPlaying
-        let seqPlaying to false
-        let seqStep to 0
-        stopAudio
-    else
-        let seqPlaying to true
-        let seqStep to 0
-    end
+    let octave to 1
 end
 
 every 0.22
