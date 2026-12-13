@@ -1,16 +1,16 @@
 use "canvas"
 use "math"
 
-fn drawSprite x y size bodyColor trimColor
-    rect x y size size bodyColor
+fn drawSprite cn x y size bodyColor trimColor
+    rect cn x y size size bodyColor
     let _in = size * 0.2
     let _inner = size * 0.6
     let _ix = x + _in
     let _iy = y + _in
-    rect _ix _iy _inner _inner trimColor
+    rect cn _ix _iy _inner _inner trimColor
 end
 
-fn drawTileMap cols rows tileSize colorA colorB
+fn drawTileMap cn cols rows tileSize colorA colorB
     let _r = 0
     while _r < rows
         let _c = 0
@@ -20,9 +20,9 @@ fn drawTileMap cols rows tileSize colorA colorB
             let _sum = _c + _r
             mod _sum 2
             if _sum is 0
-                rect _x _y tileSize tileSize colorA
+                rect cn _x _y tileSize tileSize colorA
             else
-                rect _x _y tileSize tileSize colorB
+                rect cn _x _y tileSize tileSize colorB
             end
             add _c 1
         end

@@ -28,7 +28,7 @@ pub fn requiredLib(cmd: []const u8) ?[]const u8 {
     for (canvas_cmds) |c| if (std.mem.eql(u8, cmd, c)) return "canvas";
 
     const three_cmds = [_][]const u8{
-        "scene", "fullScene", "cube", "sphere", "floor", "pointLight", "ambientLight", "dirLight",
+        "scene", "fullScene", "cube", "sphere", "pointLight", "ambientLight", "dirLight",
         "setPos", "moveObj", "rotateObj", "scaleObj", "checkHit3D", "setCamera", "lookAt", "removeObj", "setColor3D", "getPos3D", "setShadow", "setTexture3D",
     };
     for (three_cmds) |c| if (std.mem.eql(u8, cmd, c)) return "threeD";
