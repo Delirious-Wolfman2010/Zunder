@@ -1,5 +1,9 @@
 # Änderungsprotokoll (Changelog)
 
+## v1.0.0-alpha.67
+
+- `stopAudio` (`window._zOscs`) und optionales 2-Argument-`notify title body` in `src/compiler.zig` umgesetzt (22/22 Tests bestehen).
+
 ## v1.0.0-alpha.66
 
 - Aktive Oszillatoren in `window._zOscs` verfolgen und `stopAudio` zu `audio` hinzugefügt, damit Alarme mitten im Ton stoppen.

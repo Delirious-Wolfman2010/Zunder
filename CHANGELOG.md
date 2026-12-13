@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.0.0-alpha.67
+
+- Land `stopAudio` (`window._zOscs`) and optional 2-arg `notify title body` in `src/compiler.zig`, bringing tests back to 22/22.
+
 ## v1.0.0-alpha.66
 
 - Track active oscillators in `window._zOscs` and add `stopAudio` to `audio` so alarms stop mid-note.
