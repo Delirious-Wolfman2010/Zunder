@@ -670,7 +670,13 @@ pub fn main(init: std.process.Init) !void {
             const p1 = try std.fmt.allocPrint(alloc, "{s}/{s}.zunder", .{ ex_dir, args[2] });
             const p2 = try std.fmt.allocPrint(alloc, "{s}/{s}.zndr", .{ ex_dir, args[2] });
             const ex_path = if (cwd.access(io, p1, .{})) |_| p1 else |_| p2;
-            const html = try compileFileToHtml(io, alloc, ex_path, repo_dir, de);
+            const html = compileFileToHtml(io, alloc, ex_path, repo_dir, de) catch |err| {
+                if (err == error.FileNotFound) {
+                    std.debug.print("Error: Example '{s}' not found. Run 'zunder examples' to list available examples.\n", .{args[2]});
+                    return;
+                }
+                return err;
+            };
             try cwd.writeFile(io, .{ .sub_path = "index.html", .data = html });
             const cur_dir = try std.process.currentPathAlloc(io, alloc);
             const abs_html = try std.fmt.allocPrint(alloc, "{s}/index.html", .{cur_dir});
