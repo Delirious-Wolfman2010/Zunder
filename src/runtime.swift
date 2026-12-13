@@ -1,5 +1,6 @@
 import Cocoa
 import WebKit
+import UserNotifications
 
 class ZunderWindow: NSWindow {
     override func keyDown(with event: NSEvent) {
@@ -51,6 +52,10 @@ class ZunderAppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKScript
         config.preferences.setValue(true, forKey: "allowFileAccessFromFileURLs")
         config.setValue(true, forKey: "allowUniversalAccessFromFileURLs")
         config.userContentController.add(self, name: "zunderDialog")
+        config.userContentController.add(self, name: "zunderNotify")
+        if Bundle.main.bundleIdentifier != nil {
+            UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in }
+        }
         let rect = NSRect(x: 0, y: 0, width: 960, height: 640)
         window = ZunderWindow(
             contentRect: rect,
@@ -73,6 +78,26 @@ class ZunderAppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKScript
     }
 
     func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
+        if message.name == "zunderNotify", let payload = message.body as? [String: Any] {
+            let title = (payload["title"] as? String) ?? "Zunder"
+            let text = (payload["body"] as? String) ?? ""
+            if Bundle.main.bundleIdentifier != nil {
+                let content = UNMutableNotificationContent()
+                content.title = title
+                content.body = text
+                content.sound = .default
+                let req = UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: nil)
+                UNUserNotificationCenter.current().add(req)
+            } else {
+                let escTitle = title.replacingOccurrences(of: "\\", with: "\\\\").replacingOccurrences(of: "\"", with: "\\\"")
+                let escText = text.replacingOccurrences(of: "\\", with: "\\\\").replacingOccurrences(of: "\"", with: "\\\"")
+                let proc = Process()
+                proc.executableURL = URL(fileURLWithPath: "/usr/bin/osascript")
+                proc.arguments = ["-e", "display notification \"\(escText)\" with title \"\(escTitle)\""]
+                try? proc.run()
+            }
+            return
+        }
         guard let body = message.body as? [String: Any], let action = body["action"] as? String else { return }
         if action == "open" {
             let panel = NSOpenPanel()

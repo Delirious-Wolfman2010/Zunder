@@ -1,5 +1,10 @@
 # Änderungsprotokoll (Changelog)
 
+## v1.0.0-alpha.71
+
+- `!important`-Sichtbarkeit für In-App-Toasts bei `notify` erzwungen, damit `.toast`-CSS-Übergänge sie nicht ausblenden.
+- `zunderNotify` in `src/runtime.swift` registriert (`UNUserNotificationCenter` für `.app`-Bundles und `osascript` `display notification` für ungebündelte `zunder run`-Binaries).
+
 ## v1.0.0-alpha.70
 
 - `buzz freq duration` (Rechteckwelle mit 55-Hz-AM-Rattern) zu `audio` hinzugefügt und `Breach` in `examples/focus_timer.zndr` auf 4x `880 Hz` (`0.15s`) umgestellt.
