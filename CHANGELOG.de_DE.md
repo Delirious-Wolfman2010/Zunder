@@ -1,5 +1,9 @@
 # Änderungsprotokoll (Changelog)
 
+## v1.0.0-alpha.62
+
+- `toNum`-Anweisungssyntax in `examples/focus_timer.zndr` korrigiert (`toNum parsed customMins`), sodass alle 22 Tests bestehen.
+
 ## v1.0.0-alpha.61
 
 - `"floor"` aus `three_cmds` in `src/compiler.zig` entfernt, damit mathematisches `floor x` ohne `use "threeD"` funktioniert, während 3D-`floor "id" ...` erhalten bleibt.

@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.0.0-alpha.62
+
+- Fix `toNum` statement syntax in `examples/focus_timer.zndr` (`toNum parsed customMins`) so all 22 tests pass.
+
 ## v1.0.0-alpha.61
 
 - Remove `"floor"` from `three_cmds` in `src/compiler.zig` so math `floor x` works without `use "threeD"` while 3D `floor "id" ...` keeps working.

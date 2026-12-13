@@ -114,7 +114,8 @@ card
     row
         input customMins "Minutes (1-180)"
         button "Set"
-            let parsed to toNum customMins
+            let parsed to 0
+            toNum parsed customMins
             if parsed >= 1 and parsed <= 180
                 let running to false
                 let totalSec to parsed * 60
