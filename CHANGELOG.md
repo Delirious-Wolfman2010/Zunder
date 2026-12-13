@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.0.0-alpha.63
+
+- Pass frequency and duration (`beep 880 250`) in `examples/focus_timer.zndr` so `beep` does not consume the following `end`, bringing tests back to 22/22.
+
 ## v1.0.0-alpha.62
 
 - Fix `toNum` statement syntax in `examples/focus_timer.zndr` (`toNum parsed customMins`) so all 22 tests pass.

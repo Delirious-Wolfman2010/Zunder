@@ -1,5 +1,9 @@
 # Änderungsprotokoll (Changelog)
 
+## v1.0.0-alpha.63
+
+- Frequenz und Dauer (`beep 880 250`) in `examples/focus_timer.zndr` übergeben, damit `beep` nicht das folgende `end` liest (22/22 Tests bestehen).
+
 ## v1.0.0-alpha.62
 
 - `toNum`-Anweisungssyntax in `examples/focus_timer.zndr` korrigiert (`toNum parsed customMins`), sodass alle 22 Tests bestehen.

@@ -136,7 +136,7 @@ every 1
             let totalSec to 0
             let running to false
             let status to "Done"
-            beep
+            beep 880 250
         end
         call syncClock
     end
