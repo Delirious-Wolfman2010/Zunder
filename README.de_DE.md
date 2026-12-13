@@ -44,7 +44,7 @@
 | :--- | :--- | :--- |
 | `ui` | Integriert | `heading`, `subheading`, `text`, `box`, `card`, `row`, `hud`, `page`, `navLink`, `goTo`, `button`, `input`, `editor`, `frame`, `slider`, `select`, `checkbox`, `image`, `link`, `color`, `bg`, `cursor`, `clear`, `windowTitle`, `progress`, `divider`, `badge`, `theme` |
 | `canvas` | Integriert | `canvas`, `rect`, `circle`, `imageCanvas`, `line`, `poly`, `clearCanvas`, `textCanvas`, `strokeRect` |
-| `threeD` | Integriert | `scene`, `fullScene`, `cube`, `sphere`, `floor`, `pointLight`, `setPos`, `moveObj`, `rotateObj`, `scaleObj`, `checkHit3D`, `setCamera`, `lookAt`, `removeObj`, `setColor3D`, `getPos3D` |
+| `threeD` | Integriert | `scene`, `fullScene`, `cube`, `sphere`, `floor`, `pointLight`, `setPos`, `moveObj`, `rotateObj`, `scaleObj`, `checkHit3D`, `setCamera`, `lookAt`, `removeObj`, `setColor3D`, `getPos3D`, `ambientLight`, `dirLight`, `setShadow`, `setTexture3D` |
 | `input` | Integriert | `onKeyDown`, `onKeyUp`, `isKeyDown`, `onClick`, `onMove`, `onCanvasClick`, `onCanvasMove`, `every`, `wait` |
 | `audio` | Integriert | `beep`, `buzz`, `tone`, `stopAudio` |
 | `net` | Integriert | `save`, `load`, `fetchJson`, `parseJson`, `toJson`, `copy`, `paste`, `compileZunder`, `openUrl`, `notify`, `time` |
@@ -62,3 +62,4 @@
 | `mathPlus` | Zunder-Lib | `clampNum`, `lerpNum` |
 | `easing` | Zunder-Lib | `easeInQuad`, `easeOutQuad` |
 | `particles` | Zunder-Lib | `burst` |
+| `sprites` | Zunder Lib | `drawSprite`, `drawTileMap`, `checkTileHit` |

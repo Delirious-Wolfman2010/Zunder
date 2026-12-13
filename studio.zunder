@@ -10,6 +10,8 @@ let lblOpen to "Open File"
 let lblSave to "Save File"
 let lblRun to "Run"
 let lblPop to "Pop Out"
+let lblInspect to "Inspect HTML/JS"
+let inspectMode to false
 let lblCopy to "Copy"
 let lblPaste to "Paste"
 let lblClear to "Clear All"
@@ -31,6 +33,11 @@ fn applyLocale
         let lblSave to "Speichern"
         let lblRun to "Starten"
         let lblPop to "Fenster"
+        if inspectMode
+            let lblInspect to "Vorschau"
+        else
+            let lblInspect to "HTML/JS prüfen"
+        end
         let lblCopy to "Kopieren"
         let lblPaste to "Einfügen"
         let lblClear to "Leeren"
@@ -47,6 +54,11 @@ fn applyLocale
         let lblSave to "Save File"
         let lblRun to "Run"
         let lblPop to "Pop Out"
+        if inspectMode
+            let lblInspect to "Live Preview"
+        else
+            let lblInspect to "Inspect HTML/JS"
+        end
         let lblCopy to "Copy"
         let lblPaste to "Paste"
         let lblClear to "Clear All"
@@ -82,6 +94,15 @@ row
     end
     button lblPop
         compileZunder code previewHtml true
+    end
+    button lblInspect
+        compileZunder code previewHtml false
+        if inspectMode
+            let inspectMode to false
+        else
+            let inspectMode to true
+        end
+        call applyLocale
     end
     button lblCopy
         copy code
@@ -127,7 +148,11 @@ end
 
 row
     editor code 22 phEditor
-    frame preview previewHtml
+    if inspectMode
+        editor previewHtml 22 "Compiled HTML & JS output..."
+    else
+        frame preview previewHtml
+    end
 end
 
 watch statusText

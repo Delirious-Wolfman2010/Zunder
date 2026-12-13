@@ -28,8 +28,8 @@ pub fn requiredLib(cmd: []const u8) ?[]const u8 {
     for (canvas_cmds) |c| if (std.mem.eql(u8, cmd, c)) return "canvas";
 
     const three_cmds = [_][]const u8{
-        "scene", "fullScene", "cube", "sphere", "pointLight",
-        "setPos", "moveObj", "rotateObj", "scaleObj", "checkHit3D", "setCamera", "lookAt", "removeObj", "setColor3D", "getPos3D",
+        "scene", "fullScene", "cube", "sphere", "floor", "pointLight", "ambientLight", "dirLight",
+        "setPos", "moveObj", "rotateObj", "scaleObj", "checkHit3D", "setCamera", "lookAt", "removeObj", "setColor3D", "getPos3D", "setShadow", "setTexture3D",
     };
     for (three_cmds) |c| if (std.mem.eql(u8, cmd, c)) return "threeD";
 
@@ -937,6 +937,28 @@ pub const Compiler = struct {
             const oz = self.next().text;
             const oid = try self.parseExpr();
             try out.print(self.alloc, "if (window._zObjs[{s}]) {{ window.{s} = window._zObjs[{s}].position.x; window.{s} = window._zObjs[{s}].position.y; window.{s} = window._zObjs[{s}].position.z; updateBindings(); }}\n", .{ oid, ox, oid, oy, oid, oz, oid });
+        } else if (std.mem.eql(u8, cmd, "ambientLight")) {
+            const col = try self.parseExpr();
+            const inten = try self.parseExpr();
+            try out.print(self.alloc, "if (window._zScene) {{ if (window._zAmb) window._zScene.remove(window._zAmb); window._zAmb = new THREE.AmbientLight({s}, Number({s})); window._zScene.add(window._zAmb); }}\n", .{ col, inten });
+        } else if (std.mem.eql(u8, cmd, "dirLight")) {
+            const lid = try self.parseExpr();
+            const x = try self.parseExpr();
+            const y = try self.parseExpr();
+            const z = try self.parseExpr();
+            const col = try self.parseExpr();
+            const inten = try self.parseExpr();
+            try out.print(self.alloc, "if (window._zScene && window._zRen) {{ window._zRen.shadowMap.enabled = true; window._zRen.shadowMap.type = THREE.PCFSoftShadowMap; const _dl = new THREE.DirectionalLight({s}, Number({s})); _dl.position.set(Number({s}), Number({s}), Number({s})); _dl.castShadow = true; _dl.shadow.mapSize.set(1024, 1024); window._zScene.add(_dl); window._zObjs[{s}] = _dl; }}\n", .{ col, inten, x, y, z, lid });
+        } else if (std.mem.eql(u8, cmd, "setShadow")) {
+            const oid = try self.parseExpr();
+            const en = try self.parseExpr();
+            try out.print(self.alloc, "if (window._zObjs[{s}]) {{ const _sh = Boolean({s}); window._zObjs[{s}].castShadow = _sh; window._zObjs[{s}].receiveShadow = _sh; }}\n", .{ oid, en, oid, oid });
+        } else if (std.mem.eql(u8, cmd, "setTexture3D")) {
+            const oid = try self.parseExpr();
+            const style = try self.parseExpr();
+            const c1 = try self.parseExpr();
+            const c2 = try self.parseExpr();
+            try out.print(self.alloc, "if (window._zObjs[{s}] && window._zObjs[{s}].material) {{ const _cv = document.createElement('canvas'); _cv.width = 128; _cv.height = 128; const _cx = _cv.getContext('2d'); const _st = String({s}); _cx.fillStyle = String({s}); _cx.fillRect(0, 0, 128, 128); _cx.fillStyle = String({s}); if (_st === 'checker') {{ _cx.fillRect(0, 0, 64, 64); _cx.fillRect(64, 64, 64, 64); }} else if (_st === 'grid') {{ _cx.fillRect(0, 0, 128, 8); _cx.fillRect(0, 0, 8, 128); }} else if (_st === 'stripes') {{ for (let _i = 0; _i < 128; _i += 32) _cx.fillRect(_i, 0, 16, 128); }} else {{ for (let _y = 0; _y < 128; _y += 16) for (let _x = 0; _x < 128; _x += 16) if (((_x + _y) >> 4) % 2) _cx.fillRect(_x, _y, 16, 16); }} const _tx = new THREE.CanvasTexture(_cv); _tx.wrapS = _tx.wrapT = THREE.RepeatWrapping; _tx.repeat.set(4, 4); window._zObjs[{s}].material.map = _tx; window._zObjs[{s}].material.needsUpdate = true; }}\n", .{ oid, oid, style, c1, c2, oid, oid });
         } else if (std.mem.eql(u8, cmd, "onKeyDown")) {
             const k = try self.parseExpr();
             self.skipNewlines();

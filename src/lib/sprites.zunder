@@ -1,0 +1,43 @@
+use "canvas"
+use "math"
+
+fn drawSprite x y size bodyColor trimColor
+    rect x y size size bodyColor
+    let _in = size * 0.2
+    let _inner = size * 0.6
+    let _ix = x + _in
+    let _iy = y + _in
+    rect _ix _iy _inner _inner trimColor
+end
+
+fn drawTileMap cols rows tileSize colorA colorB
+    let _r = 0
+    while _r < rows
+        let _c = 0
+        while _c < cols
+            let _x = _c * tileSize
+            let _y = _r * tileSize
+            let _sum = _c + _r
+            mod _sum 2
+            if _sum is 0
+                rect _x _y tileSize tileSize colorA
+            else
+                rect _x _y tileSize tileSize colorB
+            end
+            add _c 1
+        end
+        add _r 1
+    end
+end
+
+fn checkTileHit hitVar x y tileSize targetCol targetRow
+    let _cx = x / tileSize
+    floor _cx
+    let _cy = y / tileSize
+    floor _cy
+    if _cx is targetCol and _cy is targetRow
+        let hitVar = true
+    else
+        let hitVar = false
+    end
+end
