@@ -1,5 +1,10 @@
 # Änderungsprotokoll (Changelog)
 
+## v1.0.0-alpha.57
+
+- `examples/focus_timer.zndr` für `and`/`or`-Bedingungen, interpolierte UI-Elemente und `watch` ergänzt.
+- `interp:basic` in `src/main.zig` um `${`-Maskierung, Abweisung ungültiger Pfade (`.foo`, `items[a]`, `items[]`, `user.`, `user..name`) sowie `and`/`or` außerhalb von Anführungszeichen erweitert.
+
 ## v1.0.0-alpha.56
 
 - Selbstgehosteten Compiler (`src/compiler.zndr`) und `scripts/check_selfhost.sh` entfernt; `src/compiler.zig` ist jetzt der einzige Compiler.

@@ -705,7 +705,7 @@ pub fn main(init: std.process.Init) !void {
             }
         }
         {
-            const interp_src = "use \"sys\"\nlet name = \"Zunder\"\nprintLine \"hi {name} {user.name} {items[0]}\"\nprintLine \"bad {items[0}\"\nprintLine \"esc \\{name}\"\nprintLine \"{\\\"a\\\": 1}\"\n";
+            const interp_src = "use \"sys\"\nlet name = \"Zunder\"\nprintLine \"hi {name} {user.name} {items[0]}\"\nprintLine \"bad {items[0}\"\nprintLine \"price ${10} {name}\"\nprintLine \"malformed {.foo} {items[a]} {items[]} {user.} {user..name}\"\nif 1 < 2 and 2 < 3 or 4 is 5\n    printLine \"a and b\"\nend\nprintLine \"esc \\{name}\"\nprintLine \"{\\\"a\\\": 1}\"\n";
             const interp_toks = try compiler.tokenize(alloc, interp_src);
             var interp_comp = try compiler.Compiler.init(alloc, io, interp_toks, repo_dir, repo_dir);
             var interp_out: std.ArrayList(u8) = .empty;
@@ -715,6 +715,11 @@ pub fn main(init: std.process.Init) !void {
             const ok = std.mem.indexOf(u8, interp_html, "`hi ${name} ${user.name} ${items[0]}`") != null and
                 std.mem.indexOf(u8, interp_html, "`esc {name}`") != null and
                 std.mem.indexOf(u8, interp_html, "bad {items[0}") != null and std.mem.indexOf(u8, interp_html, "${items[0}") == null and
+                std.mem.indexOf(u8, interp_html, "\\${10}") != null and
+                std.mem.indexOf(u8, interp_html, "{.foo} {items[a]} {items[]} {user.} {user..name}") != null and
+                std.mem.indexOf(u8, interp_html, "&&") != null and
+                std.mem.indexOf(u8, interp_html, "||") != null and
+                std.mem.indexOf(u8, interp_html, "\"a and b\"") != null and
                 std.mem.indexOf(u8, interp_html, "${a}") == null;
             if (ok) {
                 passed += 1;

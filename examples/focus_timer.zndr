@@ -1,0 +1,49 @@
+use "ui"
+use "input"
+
+title "Focus Timer"
+
+let minutes to 25
+let running to false
+let done to false
+
+watch minutes
+
+heading "Focus: {minutes}m"
+text "Adjust minutes, then start."
+
+button "Start {minutes}m"
+    if running is false and minutes > 0
+        let running to true
+        let done to false
+    end
+end
+
+button "+5m"
+    if running is false and minutes < 60
+        add minutes 5
+    end
+end
+
+button "-5m"
+    if running is false and minutes > 5
+        sub minutes 5
+    end
+end
+
+button "Reset"
+    let running to false
+    let done to false
+    let minutes to 25
+end
+
+every 1000
+    if running is true and minutes > 0
+        sub minutes 1
+        if minutes is 0 or minutes < 0
+            let minutes to 0
+            let running to false
+            let done to true
+        end
+    end
+end

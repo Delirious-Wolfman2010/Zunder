@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.0.0-alpha.57
+
+- Add `examples/focus_timer.zndr` exercising `and`/`or` conditions, interpolated UI elements, and `watch`.
+- Expand `interp:basic` in `src/main.zig` to verify `${` escaping, malformed path rejection (`.foo`, `items[a]`, `items[]`, `user.`, `user..name`), and `and`/`or` lowering outside quotes.
+
 ## v1.0.0-alpha.56
 
 - Remove the self-hosted compiler (`src/compiler.zndr`) and `scripts/check_selfhost.sh`; `src/compiler.zig` is now the sole compiler.
