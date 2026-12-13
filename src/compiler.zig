@@ -29,7 +29,7 @@ pub fn requiredLib(cmd: []const u8) ?[]const u8 {
 
     const three_cmds = [_][]const u8{
         "scene", "fullScene", "cube", "sphere", "pointLight", "ambientLight", "dirLight",
-        "setPos", "moveObj", "rotateObj", "scaleObj", "checkHit3D", "setCamera", "lookAt", "removeObj", "setColor3D", "getPos3D", "setShadow", "setTexture3D",
+        "setPos", "moveObj", "rotateObj", "scaleObj", "checkHit3D", "setCamera", "lookAt", "removeObj", "setColor3D", "getPos3D", "setShadow", "setTexture3D", "setFog", "setSky", "setGlow",
     };
     for (three_cmds) |c| if (std.mem.eql(u8, cmd, c)) return "threeD";
 
@@ -41,7 +41,7 @@ pub fn requiredLib(cmd: []const u8) ?[]const u8 {
 
     if (std.mem.eql(u8, cmd, "beep") or std.mem.eql(u8, cmd, "buzz") or std.mem.eql(u8, cmd, "tone") or std.mem.eql(u8, cmd, "stopAudio")) return "audio";
 
-    const net_cmds = [_][]const u8{ "save", "load", "fetchJson", "parseJson", "toJson", "copy", "paste", "compileZunder", "openUrl", "notify", "time" };
+    const net_cmds = [_][]const u8{ "save", "load", "fetchJson", "parseJson", "toJson", "copy", "paste", "compileZunder", "openUrl", "notify", "time", "onRoute", "apiReply", "callRoute" };
     for (net_cmds) |c| if (std.mem.eql(u8, cmd, c)) return "net";
 
     const math_cmds = [_][]const u8{ "random", "min", "max", "abs", "sqrt", "sin", "cos", "tan", "atan2", "clamp", "lerp" };
@@ -959,6 +959,20 @@ pub const Compiler = struct {
             const c1 = try self.parseExpr();
             const c2 = try self.parseExpr();
             try out.print(self.alloc, "if (window._zObjs[{s}] && window._zObjs[{s}].material) {{ const _cv = document.createElement('canvas'); _cv.width = 128; _cv.height = 128; const _cx = _cv.getContext('2d'); const _st = String({s}); _cx.fillStyle = String({s}); _cx.fillRect(0, 0, 128, 128); _cx.fillStyle = String({s}); if (_st === 'checker') {{ _cx.fillRect(0, 0, 64, 64); _cx.fillRect(64, 64, 64, 64); }} else if (_st === 'grid') {{ _cx.fillRect(0, 0, 128, 8); _cx.fillRect(0, 0, 8, 128); }} else if (_st === 'stripes') {{ for (let _i = 0; _i < 128; _i += 32) _cx.fillRect(_i, 0, 16, 128); }} else {{ for (let _y = 0; _y < 128; _y += 16) for (let _x = 0; _x < 128; _x += 16) if (((_x + _y) >> 4) % 2) _cx.fillRect(_x, _y, 16, 16); }} const _tx = new THREE.CanvasTexture(_cv); _tx.wrapS = _tx.wrapT = THREE.RepeatWrapping; _tx.repeat.set(4, 4); window._zObjs[{s}].material.map = _tx; window._zObjs[{s}].material.needsUpdate = true; }}\n", .{ oid, oid, style, c1, c2, oid, oid });
+        } else if (std.mem.eql(u8, cmd, "setFog")) {
+            const col = try self.parseExpr();
+            const near = try self.parseExpr();
+            const far = try self.parseExpr();
+            try out.print(self.alloc, "if (window._zScene) {{ window._zScene.fog = new THREE.Fog({s}, Number({s}), Number({s})); window._zScene.background = new THREE.Color({s}); }}\n", .{ col, near, far, col });
+        } else if (std.mem.eql(u8, cmd, "setSky")) {
+            const top = try self.parseExpr();
+            const bot = try self.parseExpr();
+            try out.print(self.alloc, "if (window._zScene) {{ if (window._zSky) window._zScene.remove(window._zSky); const _sc = document.createElement('canvas'); _sc.width = 16; _sc.height = 256; const _sx = _sc.getContext('2d'); const _gr = _sx.createLinearGradient(0, 0, 0, 256); _gr.addColorStop(0, String({s})); _gr.addColorStop(1, String({s})); _sx.fillStyle = _gr; _sx.fillRect(0, 0, 16, 256); const _stx = new THREE.CanvasTexture(_sc); window._zSky = new THREE.Mesh(new THREE.SphereGeometry(240, 24, 16), new THREE.MeshBasicMaterial({{ map: _stx, side: THREE.BackSide, depthWrite: false }})); window._zScene.add(window._zSky); }}\n", .{ top, bot });
+        } else if (std.mem.eql(u8, cmd, "setGlow")) {
+            const oid = try self.parseExpr();
+            const col = try self.parseExpr();
+            const inten = try self.parseExpr();
+            try out.print(self.alloc, "if (window._zObjs[{s}] && window._zObjs[{s}].material) {{ window._zObjs[{s}].material.emissive = new THREE.Color({s}); window._zObjs[{s}].material.emissiveIntensity = Number({s}); window._zObjs[{s}].material.needsUpdate = true; }}\n", .{ oid, oid, oid, col, oid, inten, oid });
         } else if (std.mem.eql(u8, cmd, "onKeyDown")) {
             const k = try self.parseExpr();
             self.skipNewlines();
@@ -1208,6 +1222,22 @@ pub const Compiler = struct {
         } else if (std.mem.eql(u8, cmd, "openUrl")) {
             const url_e = try self.parseExpr();
             try out.print(self.alloc, "window.open({s}, '_blank');\n", .{url_e});
+        } else if (std.mem.eql(u8, cmd, "onRoute")) {
+            const path_e = try self.parseExpr();
+            const req_v = self.next().text;
+            self.skipNewlines();
+            try out.print(self.alloc, "window._zRoutes = window._zRoutes || {{}}; window._zRoutes[String({s})] = async function(_payload) {{ window.{s} = _payload; window._zApiRes = {{ ok: true }};\n", .{ path_e, req_v });
+            try self.parseBlock("end", null, null, tok, out);
+            if (self.peek().kind == .ident and std.mem.eql(u8, self.peek().text, "end")) _ = self.next();
+            try out.appendSlice(self.alloc, "return window._zApiRes; };\n");
+        } else if (std.mem.eql(u8, cmd, "apiReply")) {
+            const res_e = try self.parseExpr();
+            try out.print(self.alloc, "window._zApiRes = {s};\n", .{res_e});
+        } else if (std.mem.eql(u8, cmd, "callRoute")) {
+            const out_v = self.next().text;
+            const path_e = try self.parseExpr();
+            const pay_e = if (self.peek().kind != .newline and self.peek().kind != .eof) try self.parseExpr() else "{}";
+            try out.print(self.alloc, "{{ const _rp = String({s}); if (window._zRoutes && window._zRoutes[_rp]) {{ window.{s} = await window._zRoutes[_rp]({s}); }} else {{ try {{ const _rr = await fetch('http://127.0.0.1:8420' + _rp, {{ method: 'POST', body: JSON.stringify({s}) }}); window.{s} = await _rr.json(); }} catch(_e) {{ window.{s} = {{ ok: false }}; }} }} updateBindings(); }}\n", .{ path_e, out_v, pay_e, pay_e, out_v, out_v });
         } else if (std.mem.eql(u8, cmd, "time")) {
             const out_v = self.next().text;
             try out.print(self.alloc, "window.{s} = Date.now(); updateBindings();\n", .{out_v});

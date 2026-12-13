@@ -10,6 +10,27 @@ fn drawSprite cn x y size bodyColor trimColor
     rect cn _ix _iy _inner _inner trimColor
 end
 
+fn drawAnimSprite cn x y size frameIdx colorA colorB colorC
+    let _f = frameIdx
+    floor _f
+    mod _f 4
+    let _bob = 0
+    if _f is 1 or _f is 3
+        let _bob = 0 - (size * 0.1)
+    end
+    let _sy = y + _bob
+    rect cn x _sy size size colorA
+    let _in = size * 0.2
+    let _inner = size * 0.6
+    let _ix = x + _in
+    let _iy = _sy + _in
+    if _f is 0 or _f is 2
+        rect cn _ix _iy _inner _inner colorB
+    else
+        rect cn _ix _iy _inner _inner colorC
+    end
+end
+
 fn drawTileMap cn cols rows tileSize colorA colorB
     let _r = 0
     while _r < rows

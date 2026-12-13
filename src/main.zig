@@ -251,7 +251,20 @@ fn runStudioBridge(io: std.Io, alloc: std.mem.Allocator, repo_dir: []const u8) !
         const body = req[he..];
         const cwd = std.Io.Dir.cwd();
 
-        if (std.mem.indexOf(u8, req[0..he], "POST /fs/read")) |_| {
+        if (std.mem.indexOf(u8, req[0..he], "/api/ping")) |_| {
+            const jr = "{\"ok\":true,\"pong\":true,\"runtime\":\"zunder\"}";
+            const hr = try std.fmt.allocPrint(alloc, "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nAccess-Control-Allow-Origin: *\r\nContent-Length: {d}\r\n\r\n{s}", .{ jr.len, jr });
+            sw.interface.writeAll(hr) catch {};
+            sw.interface.flush() catch {};
+            continue;
+        } else if (std.mem.indexOf(u8, req[0..he], "/api/echo")) |_| {
+            const esc = try jsonEscape(alloc, body);
+            const jr = try std.fmt.allocPrint(alloc, "{{\"ok\":true,\"echo\":\"{s}\"}}", .{esc});
+            const hr = try std.fmt.allocPrint(alloc, "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nAccess-Control-Allow-Origin: *\r\nContent-Length: {d}\r\n\r\n{s}", .{ jr.len, jr });
+            sw.interface.writeAll(hr) catch {};
+            sw.interface.flush() catch {};
+            continue;
+        } else if (std.mem.indexOf(u8, req[0..he], "POST /fs/read")) |_| {
             const p = try extractJsonField(alloc, body, "path");
             const data = cwd.readFileAlloc(io, p, alloc, .limited(8 * 1024 * 1024)) catch "";
             const esc = try jsonEscape(alloc, data);

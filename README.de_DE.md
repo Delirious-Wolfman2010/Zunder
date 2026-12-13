@@ -44,10 +44,10 @@
 | :--- | :--- | :--- |
 | `ui` | Integriert | `heading`, `subheading`, `text`, `box`, `card`, `row`, `hud`, `page`, `navLink`, `goTo`, `button`, `input`, `editor`, `frame`, `slider`, `select`, `checkbox`, `image`, `link`, `color`, `bg`, `cursor`, `clear`, `windowTitle`, `progress`, `divider`, `badge`, `theme` |
 | `canvas` | Integriert | `canvas`, `rect`, `circle`, `imageCanvas`, `line`, `poly`, `clearCanvas`, `textCanvas`, `strokeRect` |
-| `threeD` | Integriert | `scene`, `fullScene`, `cube`, `sphere`, `floor`, `pointLight`, `setPos`, `moveObj`, `rotateObj`, `scaleObj`, `checkHit3D`, `setCamera`, `lookAt`, `removeObj`, `setColor3D`, `getPos3D`, `ambientLight`, `dirLight`, `setShadow`, `setTexture3D` |
+| `threeD` | Integriert | `scene`, `fullScene`, `cube`, `sphere`, `floor`, `pointLight`, `setPos`, `moveObj`, `rotateObj`, `scaleObj`, `checkHit3D`, `setCamera`, `lookAt`, `removeObj`, `setColor3D`, `getPos3D`, `ambientLight`, `dirLight`, `setShadow`, `setTexture3D`, `setFog`, `setSky`, `setGlow` |
 | `input` | Integriert | `onKeyDown`, `onKeyUp`, `isKeyDown`, `onClick`, `onMove`, `onCanvasClick`, `onCanvasMove`, `every`, `wait` |
 | `audio` | Integriert | `beep`, `buzz`, `tone`, `stopAudio` |
-| `net` | Integriert | `save`, `load`, `fetchJson`, `parseJson`, `toJson`, `copy`, `paste`, `compileZunder`, `openUrl`, `notify`, `time` |
+| `net` | Integriert | `save`, `load`, `fetchJson`, `parseJson`, `toJson`, `copy`, `paste`, `compileZunder`, `openUrl`, `notify`, `time`, `onRoute`, `apiReply`, `callRoute` |
 | `str` | Integriert | `charAt`, `slice`, `startsWith`, `indexOf`, `charCode`, `appendStr`, `splitStr`, `trimStr`, `toLower`, `toUpper`, `replaceStr`, `contains`, `joinStr` |
 | `fs` | Integriert | `readFile`, `writeFile`, `fileExists`, `openFileDialog`, `saveFileDialog` |
 | `sys` | Integriert | `getArgs`, `execCmd`, `printLine`, `exitApp` |
@@ -62,4 +62,4 @@
 | `mathPlus` | Zunder-Lib | `clampNum`, `lerpNum` |
 | `easing` | Zunder-Lib | `easeInQuad`, `easeOutQuad` |
 | `particles` | Zunder-Lib | `burst` |
-| `sprites` | Zunder Lib | `drawSprite`, `drawTileMap`, `checkTileHit` |
+| `sprites` | Zunder Lib | `drawSprite`, `drawAnimSprite`, `drawTileMap`, `checkTileHit` |
