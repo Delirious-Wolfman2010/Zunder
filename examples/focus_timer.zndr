@@ -212,7 +212,7 @@ every 1
             let alarming to true
             let alarmStep to 0
             let status to "Done"
-            notify "Focus Timer" "Time is up!"
+            notify "Focus Timer: Time is up!"
             call playRingtone
         end
         call syncClock

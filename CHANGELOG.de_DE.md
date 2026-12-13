@@ -1,5 +1,9 @@
 # Änderungsprotokoll (Changelog)
 
+## v1.0.0-alpha.65
+
+- Einzelne Nachricht an `notify` in `examples/focus_timer.zndr` übergeben, sodass alle 22 Tests bestehen.
+
 ## v1.0.0-alpha.64
 
 - `beep`-Dauer in `examples/focus_timer.zndr` korrigiert (Sekunden statt Millisekunden), damit der Alarm nicht über 4 Minuten hängt.

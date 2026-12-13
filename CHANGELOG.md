@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.0.0-alpha.65
+
+- Pass a single message string to `notify` in `examples/focus_timer.zndr` so all 22 tests pass.
+
 ## v1.0.0-alpha.64
 
 - Fix `beep` duration in `examples/focus_timer.zndr` (seconds, not milliseconds) so alarms don't hang for 4+ minutes.
