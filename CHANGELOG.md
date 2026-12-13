@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.0.0-alpha.76
+
+- Add `ambientLight`, `dirLight` (soft shadows), `setShadow`, and procedural `setTexture3D` (`checker`, `grid`, `stripes`, `noise`) to `threeD`.
+- Add `sprites` standard library (`drawSprite`, `drawTileMap`, `checkTileHit`) and dynamic string canvas resolution in helper functions.
+- Add **Inspect HTML/JS** toggle to Zunder Studio (`studio.zunder`) for live compiled output inspection.
+
 ## v1.0.0-alpha.75
 
 - Make `badge` and `progress` reactive to `{var}` bindings via `window._zDyn` in `src/compiler.zig`.

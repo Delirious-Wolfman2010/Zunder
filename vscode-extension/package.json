@@ -2,7 +2,7 @@
   "name": "zunder-lang",
   "displayName": "Zunder Language",
   "description": "Syntax highlighting, live preview, themes, hover docs, and file icons for Zunder (.zunder, .zndr)",
-  "version": "1.0.0-alpha.75",
+  "version": "1.0.0-alpha.76",
   "publisher": "zunder-dev",
   "icon": "icon.png",
   "engines": {

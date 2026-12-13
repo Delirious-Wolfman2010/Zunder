@@ -1,5 +1,11 @@
 # Änderungsprotokoll (Changelog)
 
+## v1.0.0-alpha.76
+
+- `ambientLight`, `dirLight` (Weiche Schatten), `setShadow` und prozedurales `setTexture3D` (`checker`, `grid`, `stripes`, `noise`) zu `threeD` hinzugefügt.
+- Standardbibliothek `sprites` (`drawSprite`, `drawTileMap`, `checkTileHit`) und dynamische Canvas-Auflösung in Hilfsfunktionen hinzugefügt.
+- **HTML/JS prüfen**-Umschalter in Zunder Studio (`studio.zunder`) für Live-Inspektion der kompilierten Ausgabe hinzugefügt.
+
 ## v1.0.0-alpha.75
 
 - `badge` und `progress` in `src/compiler.zig` reaktiv für `{var}`-Bindungen gemacht.
