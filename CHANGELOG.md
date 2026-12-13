@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.0.0-alpha.75
+
+- Make `badge` and `progress` reactive to `{var}` bindings via `window._zDyn` in `src/compiler.zig`.
+- Update `examples/synth_studio.zndr` with live `Wave` and `Octave` badges plus an 8-step sequencer progress bar.
+- Fix floor resting velocity threshold in `examples/physics_3d.zndr` so orbs settle cleanly at rest.
+
 ## v1.0.0-alpha.74
 
 - Major stdlib overhaul: `progress`, `divider`, `badge`, `theme` (`ui`); `textCanvas`, `strokeRect` (`canvas`); `setColor3D`, `getPos3D` (`threeD`); `clamp`, `lerp` (`math`).

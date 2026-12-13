@@ -1,5 +1,11 @@
 # Änderungsprotokoll (Changelog)
 
+## v1.0.0-alpha.75
+
+- `badge` und `progress` in `src/compiler.zig` reaktiv für `{var}`-Bindungen gemacht.
+- `examples/synth_studio.zndr` mit Live-Badges für Welle & Oktave sowie 8-Step-Fortschrittsbalken aktualisiert.
+- Ruhegeschwindigkeits-Schwelle in `examples/physics_3d.zndr` korrigiert, damit Kugeln sauber zur Ruhe kommen.
+
 ## v1.0.0-alpha.74
 
 - Großes Standardbibliotheks-Update: `progress`, `divider`, `badge`, `theme` (`ui`); `textCanvas`, `strokeRect` (`canvas`); `setColor3D`, `getPos3D` (`threeD`); `clamp`, `lerp` (`math`).
