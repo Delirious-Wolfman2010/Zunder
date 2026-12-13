@@ -8,6 +8,7 @@ use "net"
 let totalSec to 1800
 let running to false
 let alarming to false
+let previewing to false
 let alarmStep to 0
 let soundName to "Chime"
 let status to "Ready"
@@ -39,31 +40,99 @@ fn syncClock
     end
 end
 
+fn silenceAlarm
+    let alarming to false
+    let previewing to false
+    stopAudio
+end
+
 fn playRingtone
     if soundName is "Chime"
         beep 523 0.14
         wait 0.16
-        beep 659 0.14
-        wait 0.16
-        beep 784 0.24
+        if alarming or previewing
+            beep 659 0.14
+            wait 0.16
+        end
+        if alarming or previewing
+            beep 784 0.24
+        end
     elif soundName is "Pulse"
         beep 880 0.1
         wait 0.14
-        beep 880 0.1
-        wait 0.14
-        beep 1175 0.18
+        if alarming or previewing
+            beep 880 0.1
+            wait 0.14
+        end
+        if alarming or previewing
+            beep 1175 0.18
+        end
     elif soundName is "Arcade"
         beep 587 0.09
         wait 0.11
-        beep 784 0.09
-        wait 0.11
-        beep 988 0.09
-        wait 0.11
-        beep 1319 0.22
+        if alarming or previewing
+            beep 784 0.09
+            wait 0.11
+        end
+        if alarming or previewing
+            beep 988 0.09
+            wait 0.11
+        end
+        if alarming or previewing
+            beep 1319 0.22
+        end
+    elif soundName is "Marimba"
+        beep 440 0.08
+        wait 0.1
+        if alarming or previewing
+            beep 554 0.08
+            wait 0.1
+        end
+        if alarming or previewing
+            beep 659 0.08
+            wait 0.1
+        end
+        if alarming or previewing
+            beep 554 0.08
+            wait 0.1
+        end
+        if alarming or previewing
+            beep 880 0.2
+        end
+    elif soundName is "Radar"
+        beep 1047 0.07
+        wait 0.09
+        if alarming or previewing
+            beep 784 0.07
+            wait 0.16
+        end
+        if alarming or previewing
+            beep 1047 0.07
+            wait 0.09
+        end
+        if alarming or previewing
+            beep 784 0.12
+        end
+    elif soundName is "Fanfare"
+        beep 523 0.1
+        wait 0.12
+        if alarming or previewing
+            beep 659 0.1
+            wait 0.12
+        end
+        if alarming or previewing
+            beep 784 0.1
+            wait 0.12
+        end
+        if alarming or previewing
+            beep 1047 0.3
+        end
     else
         beep 392 0.22
         wait 0.28
-        beep 494 0.28
+        if alarming or previewing
+            beep 494 0.28
+        end
     end
 end
 
@@ -73,7 +142,7 @@ card
 
     row
         button "{toggleLabel}"
-            let alarming to false
+            call silenceAlarm
             if running
                 let running to false
                 let status to "Paused"
@@ -85,7 +154,7 @@ card
         end
 
         button "Stop Alarm"
-            let alarming to false
+            call silenceAlarm
             if status is "Done"
                 let status to "Ready"
             end
@@ -93,7 +162,7 @@ card
 
         button "Reset"
             let running to false
-            let alarming to false
+            call silenceAlarm
             let totalSec to 1800
             let status to "Ready"
             call syncClock
@@ -120,9 +189,26 @@ card
         button "Gentle"
             let soundName to "Gentle"
         end
+    end
+
+    row
+        button "Marimba"
+            let soundName to "Marimba"
+        end
+
+        button "Radar"
+            let soundName to "Radar"
+        end
+
+        button "Fanfare"
+            let soundName to "Fanfare"
+        end
 
         button "Preview"
+            stopAudio
+            let previewing to true
             call playRingtone
+            let previewing to false
         end
     end
 end
@@ -133,7 +219,7 @@ card
     row
         button "15m"
             let running to false
-            let alarming to false
+            call silenceAlarm
             let totalSec to 900
             let status to "Ready"
             call syncClock
@@ -141,7 +227,7 @@ card
 
         button "30m"
             let running to false
-            let alarming to false
+            call silenceAlarm
             let totalSec to 1800
             let status to "Ready"
             call syncClock
@@ -149,7 +235,7 @@ card
 
         button "45m"
             let running to false
-            let alarming to false
+            call silenceAlarm
             let totalSec to 2700
             let status to "Ready"
             call syncClock
@@ -157,7 +243,7 @@ card
 
         button "5s"
             let running to false
-            let alarming to false
+            call silenceAlarm
             let totalSec to 5
             let status to "Ready"
             call syncClock
@@ -166,7 +252,7 @@ card
 
     row
         button "-1m"
-            let alarming to false
+            call silenceAlarm
             if totalSec >= 60
                 sub totalSec 60
             else
@@ -176,7 +262,7 @@ card
         end
 
         button "+1m"
-            let alarming to false
+            call silenceAlarm
             if totalSec <= 10740
                 add totalSec 60
             end
@@ -191,7 +277,7 @@ card
             toNum parsed customMins
             if parsed >= 1 and parsed <= 180
                 let running to false
-                let alarming to false
+                call silenceAlarm
                 let totalSec to parsed * 60
                 floor totalSec
                 let status to "Ready"
@@ -212,7 +298,7 @@ every 1
             let alarming to true
             let alarmStep to 0
             let status to "Done"
-            notify "Focus Timer: Time is up!"
+            notify "Focus Timer" "Time is up!"
             call playRingtone
         end
         call syncClock

@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.0.0-alpha.66
+
+- Track active oscillators in `window._zOscs` and add `stopAudio` to `audio` so alarms stop mid-note.
+- Support optional 2-arg `notify title body` alongside single-arg `notify message`.
+- Add `Marimba`, `Radar`, and `Fanfare` ringtones (7 total) in `examples/focus_timer.zndr` using `stopAudio` and 2-arg `notify`.
+
 ## v1.0.0-alpha.65
 
 - Pass a single message string to `notify` in `examples/focus_timer.zndr` so all 22 tests pass.

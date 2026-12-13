@@ -1,5 +1,11 @@
 # Änderungsprotokoll (Changelog)
 
+## v1.0.0-alpha.66
+
+- Aktive Oszillatoren in `window._zOscs` verfolgen und `stopAudio` zu `audio` hinzugefügt, damit Alarme mitten im Ton stoppen.
+- Optionales `notify title body` mit 2 Argumenten zusätzlich zu `notify message` unterstützt.
+- `Marimba`, `Radar` und `Fanfare` (insgesamt 7 Klingeltöne) in `examples/focus_timer.zndr` mit `stopAudio` und 2-Argument-`notify` ergänzt.
+
 ## v1.0.0-alpha.65
 
 - Einzelne Nachricht an `notify` in `examples/focus_timer.zndr` übergeben, sodass alle 22 Tests bestehen.
