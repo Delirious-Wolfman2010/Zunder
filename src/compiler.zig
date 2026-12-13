@@ -20,7 +20,7 @@ pub fn requiredLib(cmd: []const u8) ?[]const u8 {
     const ui_cmds = [_][]const u8{
         "heading", "subheading", "text", "box", "card", "row", "hud", "page",
         "navLink", "goTo", "button", "input", "editor", "frame", "slider",
-        "select", "checkbox", "image", "link", "color", "bg", "cursor", "clear",
+        "select", "checkbox", "image", "link", "color", "bg", "cursor", "clear", "windowTitle",
     };
     for (ui_cmds) |c| if (std.mem.eql(u8, cmd, c)) return "ui";
 
@@ -39,7 +39,7 @@ pub fn requiredLib(cmd: []const u8) ?[]const u8 {
     };
     for (input_cmds) |c| if (std.mem.eql(u8, cmd, c)) return "input";
 
-    if (std.mem.eql(u8, cmd, "beep") or std.mem.eql(u8, cmd, "buzz") or std.mem.eql(u8, cmd, "stopAudio")) return "audio";
+    if (std.mem.eql(u8, cmd, "beep") or std.mem.eql(u8, cmd, "buzz") or std.mem.eql(u8, cmd, "tone") or std.mem.eql(u8, cmd, "stopAudio")) return "audio";
 
     const net_cmds = [_][]const u8{ "save", "load", "fetchJson", "parseJson", "toJson", "copy", "paste", "compileZunder", "openUrl", "notify", "time" };
     for (net_cmds) |c| if (std.mem.eql(u8, cmd, c)) return "net";
@@ -395,6 +395,9 @@ pub const Compiler = struct {
             if (sub_comp.has_three_d) self.has_three_d = true;
         } else if (std.mem.eql(u8, cmd, "title")) {
             self.title = unquote(self.next().text);
+        } else if (std.mem.eql(u8, cmd, "windowTitle")) {
+            const wt = try self.parseExpr();
+            try out.print(self.alloc, "{{ const _wt = String({s}); document.title = _wt; try {{ window.webkit?.messageHandlers?.zunderTitle?.postMessage(_wt); }} catch (_) {{}} }}\n", .{wt});
         } else if (std.mem.eql(u8, cmd, "icon")) {
             self.icon = unquote(self.next().text);
         } else if (std.mem.eql(u8, cmd, "let")) {
@@ -921,6 +924,11 @@ pub const Compiler = struct {
             const f = try self.parseExpr();
             const d = try self.parseExpr();
             try out.print(self.alloc, "{{ window._zAC = window._zAC || new (window.AudioContext || window.webkitAudioContext)(); window._zOscs = window._zOscs || []; const _now = window._zAC.currentTime; const _dur = Number({s}); const _o = window._zAC.createOscillator(); _o.type = 'square'; _o.frequency.value = Number({s}); const _lfo = window._zAC.createOscillator(); _lfo.type = 'square'; _lfo.frequency.value = 55; const _lfoG = window._zAC.createGain(); _lfoG.gain.value = 0.14; const _g = window._zAC.createGain(); _g.gain.value = 0.14; _lfo.connect(_lfoG); _lfoG.connect(_g.gain); _o.connect(_g); _g.connect(window._zAC.destination); window._zOscs.push(_o, _lfo); _o.onended = () => {{ window._zOscs = (window._zOscs || []).filter(x => x !== _o && x !== _lfo); }}; _o.start(_now); _lfo.start(_now); _o.stop(_now + _dur); _lfo.stop(_now + _dur); }}\n", .{ d, f });
+        } else if (std.mem.eql(u8, cmd, "tone")) {
+            const f = try self.parseExpr();
+            const d = try self.parseExpr();
+            const w = try self.parseExpr();
+            try out.print(self.alloc, "{{ window._zAC = window._zAC || new (window.AudioContext || window.webkitAudioContext)(); window._zOscs = window._zOscs || []; const _o = window._zAC.createOscillator(); const _g = window._zAC.createGain(); _o.type = String({s}) || 'sine'; _o.frequency.value = Number({s}); _g.gain.value = 0.12; _o.connect(_g); _g.connect(window._zAC.destination); window._zOscs.push(_o); _o.onended = () => {{ window._zOscs = (window._zOscs || []).filter(x => x !== _o); }}; _o.start(); _o.stop(window._zAC.currentTime + Number({s})); }}\n", .{ w, f, d });
         } else if (std.mem.eql(u8, cmd, "stopAudio")) {
             try out.appendSlice(self.alloc, "{ for (const _o of (window._zOscs || [])) { try { _o.stop(); } catch (_) {} } window._zOscs = []; }\n");
         } else if (std.mem.eql(u8, cmd, "onCanvasClick")) {

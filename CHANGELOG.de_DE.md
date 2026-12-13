@@ -1,5 +1,11 @@
 # Änderungsprotokoll (Changelog)
 
+## v1.0.0-alpha.73
+
+- `tone freq duration wave` (`sine`, `square`, `sawtooth`, `triangle`) zu `audio` und `windowTitle text` zu `ui` hinzugefügt (aktualisiert Tab-Titel und natives macOS-`NSWindow.title`).
+- Live-Restzeit (`{display} — Focus Timer`) in `examples/focus_timer.zndr` in Fenster- und Dock-Titel eingeblendet.
+- `windowTitle`, `tone`, `buzz` und `stopAudio` in `README.md`, `README.de_DE.md` und der VS-Code-Erweiterung dokumentiert.
+
 ## v1.0.0-alpha.72
 
 - `bin/ZunderRuntime.app` (`dev.zunder.runtime`) in `install.sh` gebündelt (inkl. automatischem Neubau bei Änderungen an `src/runtime.swift`) und aus `zunder run` / `zunder studio` gestartet, damit macOS-Mitteilungen über anderen Apps und minimierten Fenstern erscheinen.

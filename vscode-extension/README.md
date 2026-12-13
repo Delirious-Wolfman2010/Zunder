@@ -42,11 +42,11 @@
 
 | Library | Type | Commands & Constants Included |
 | :--- | :--- | :--- |
-| `ui` | Built-in | `heading`, `subheading`, `text`, `box`, `card`, `row`, `hud`, `page`, `navLink`, `goTo`, `button`, `input`, `editor`, `frame`, `slider`, `select`, `checkbox`, `image`, `link`, `color`, `bg`, `cursor`, `clear` |
+| `ui` | Built-in | `heading`, `subheading`, `text`, `box`, `card`, `row`, `hud`, `page`, `navLink`, `goTo`, `button`, `input`, `editor`, `frame`, `slider`, `select`, `checkbox`, `image`, `link`, `color`, `bg`, `cursor`, `clear`, `windowTitle` |
 | `canvas` | Built-in | `canvas`, `rect`, `circle`, `imageCanvas`, `line`, `poly`, `clearCanvas` |
 | `threeD` | Built-in | `scene`, `fullScene`, `cube`, `sphere`, `floor`, `pointLight`, `setPos`, `moveObj`, `rotateObj`, `scaleObj`, `checkHit3D`, `setCamera`, `lookAt`, `removeObj` |
 | `input` | Built-in | `onKeyDown`, `onKeyUp`, `isKeyDown`, `onClick`, `onMove`, `onCanvasClick`, `onCanvasMove`, `every`, `wait` |
-| `audio` | Built-in | `beep` |
+| `audio` | Built-in | `beep`, `buzz`, `tone`, `stopAudio` |
 | `net` | Built-in | `save`, `load`, `fetchJson`, `parseJson`, `toJson`, `copy`, `paste`, `compileZunder`, `openUrl`, `notify`, `time` |
 | `str` | Built-in | `charAt`, `slice`, `startsWith`, `indexOf`, `charCode`, `appendStr`, `splitStr`, `trimStr`, `toLower`, `toUpper`, `replaceStr`, `contains`, `joinStr` |
 | `fs` | Built-in | `readFile`, `writeFile`, `fileExists`, `openFileDialog`, `saveFileDialog` |

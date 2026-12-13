@@ -53,6 +53,7 @@ class ZunderAppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKScript
         config.setValue(true, forKey: "allowUniversalAccessFromFileURLs")
         config.userContentController.add(self, name: "zunderDialog")
         config.userContentController.add(self, name: "zunderNotify")
+        config.userContentController.add(self, name: "zunderTitle")
         if Bundle.main.bundleIdentifier != nil {
             let center = UNUserNotificationCenter.current()
             center.delegate = self
@@ -80,6 +81,10 @@ class ZunderAppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKScript
     }
 
     func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
+        if message.name == "zunderTitle", let t = message.body as? String {
+            window.title = t
+            return
+        }
         if message.name == "zunderNotify", let payload = message.body as? [String: Any] {
             let title = (payload["title"] as? String) ?? "Zunder"
             let text = (payload["body"] as? String) ?? ""
