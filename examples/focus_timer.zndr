@@ -38,7 +38,11 @@ fn syncClock
     else
         let toggleLabel to "Start"
     end
-    windowTitle "{minPad}{mins}:{secPad}{secs} — Focus Timer"
+    if totalSec is 0 and alarming
+        windowTitle "Focus Timer - Done!"
+    else
+        windowTitle "Focus Timer - {minPad}{mins}:{secPad}{secs}"
+    end
 end
 
 fn silenceAlarm
