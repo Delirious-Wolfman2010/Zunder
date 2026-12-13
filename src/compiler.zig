@@ -779,7 +779,7 @@ pub const Compiler = struct {
             try out.print(self.alloc, "{s}.insertAdjacentHTML(\"beforeend\", `<canvas id=\"canvas-{s}\" width=\"${{{s}}}\" height=\"${{{s}}}\"></canvas>`);\n", .{ tgt, cn, cw, ch });
         } else if (std.mem.eql(u8, cmd, "clearCanvas")) {
             const cn = self.next().text;
-            try out.print(self.alloc, "{{ const _c = document.getElementById('canvas-{s}'); if (_c) _c.getContext('2d').clearRect(0, 0, _c.width, _c.height); }}\n", .{cn});
+            try out.print(self.alloc, "{{ const _c = document.getElementById('canvas-' + (typeof {s} === 'string' ? {s} : '{s}')); if (_c) _c.getContext('2d').clearRect(0, 0, _c.width, _c.height); }}\n", .{ cn, cn, cn });
         } else if (std.mem.eql(u8, cmd, "textCanvas")) {
             const cn = self.next().text;
             const txt = try self.parseExpr();
@@ -787,7 +787,7 @@ pub const Compiler = struct {
             const y = try self.parseExpr();
             const sz = try self.parseExpr();
             const col = try self.parseExpr();
-            try out.print(self.alloc, "{{ const _ctx = document.getElementById('canvas-{s}').getContext('2d'); _ctx.fillStyle = {s}; _ctx.font = `600 ${{{s}}}px -apple-system, sans-serif`; _ctx.fillText(String({s}), {s}, {s}); }}\n", .{ cn, col, sz, txt, x, y });
+            try out.print(self.alloc, "{{ const _ctx = document.getElementById('canvas-' + (typeof {s} === 'string' ? {s} : '{s}')).getContext('2d'); _ctx.fillStyle = {s}; _ctx.font = `600 ${{{s}}}px -apple-system, sans-serif`; _ctx.fillText(String({s}), {s}, {s}); }}\n", .{ cn, cn, cn, col, sz, txt, x, y });
         } else if (std.mem.eql(u8, cmd, "strokeRect")) {
             const cn = self.next().text;
             const x = try self.parseExpr();
@@ -796,7 +796,7 @@ pub const Compiler = struct {
             const rh = try self.parseExpr();
             const col = try self.parseExpr();
             const lw = try self.parseExpr();
-            try out.print(self.alloc, "{{ const _ctx = document.getElementById('canvas-{s}').getContext('2d'); _ctx.strokeStyle = {s}; _ctx.lineWidth = Number({s}); _ctx.strokeRect({s}, {s}, {s}, {s}); }}\n", .{ cn, col, lw, x, y, rw, rh });
+            try out.print(self.alloc, "{{ const _ctx = document.getElementById('canvas-' + (typeof {s} === 'string' ? {s} : '{s}')).getContext('2d'); _ctx.strokeStyle = {s}; _ctx.lineWidth = Number({s}); _ctx.strokeRect({s}, {s}, {s}, {s}); }}\n", .{ cn, cn, cn, col, lw, x, y, rw, rh });
         } else if (std.mem.eql(u8, cmd, "rect")) {
             const cn = self.next().text;
             const x = try self.parseExpr();
@@ -804,14 +804,14 @@ pub const Compiler = struct {
             const rw = try self.parseExpr();
             const rh = try self.parseExpr();
             const col = try self.parseExpr();
-            try out.print(self.alloc, "{{ const _ctx = document.getElementById('canvas-{s}').getContext('2d'); _ctx.fillStyle = {s}; _ctx.fillRect({s}, {s}, {s}, {s}); }}\n", .{ cn, col, x, y, rw, rh });
+            try out.print(self.alloc, "{{ const _ctx = document.getElementById('canvas-' + (typeof {s} === 'string' ? {s} : '{s}')).getContext('2d'); _ctx.fillStyle = {s}; _ctx.fillRect({s}, {s}, {s}, {s}); }}\n", .{ cn, cn, cn, col, x, y, rw, rh });
         } else if (std.mem.eql(u8, cmd, "circle")) {
             const cn = self.next().text;
             const x = try self.parseExpr();
             const y = try self.parseExpr();
             const r = try self.parseExpr();
             const col = try self.parseExpr();
-            try out.print(self.alloc, "{{ const _ctx = document.getElementById('canvas-{s}').getContext('2d'); _ctx.fillStyle = {s}; _ctx.beginPath(); _ctx.arc({s}, {s}, {s}, 0, Math.PI * 2); _ctx.fill(); }}\n", .{ cn, col, x, y, r });
+            try out.print(self.alloc, "{{ const _ctx = document.getElementById('canvas-' + (typeof {s} === 'string' ? {s} : '{s}')).getContext('2d'); _ctx.fillStyle = {s}; _ctx.beginPath(); _ctx.arc({s}, {s}, {s}, 0, Math.PI * 2); _ctx.fill(); }}\n", .{ cn, cn, cn, col, x, y, r });
         } else if (std.mem.eql(u8, cmd, "line")) {
             const id = self.next().text;
             const x1 = try self.parseExpr();
@@ -898,7 +898,7 @@ pub const Compiler = struct {
             const y = try self.parseExpr();
             const iw = try self.parseExpr();
             const ih = try self.parseExpr();
-            try out.print(self.alloc, "{{ const _img = new Image(); _img.onload = () => document.getElementById('canvas-{s}').getContext('2d').drawImage(_img, {s}, {s}, {s}, {s}); _img.src = {s}; }}\n", .{ cn, x, y, iw, ih, src_e });
+            try out.print(self.alloc, "{{ const _img = new Image(); _img.onload = () => document.getElementById('canvas-' + (typeof {s} === 'string' ? {s} : '{s}')).getContext('2d').drawImage(_img, {s}, {s}, {s}, {s}); _img.src = {s}; }}\n", .{ cn, cn, cn, x, y, iw, ih, src_e });
         } else if (std.mem.eql(u8, cmd, "scaleObj")) {
             const oid = try self.parseExpr();
             const sx = try self.parseExpr();
