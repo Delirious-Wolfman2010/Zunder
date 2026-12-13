@@ -1,7 +1,7 @@
 const std = @import("std");
 const compiler = @import("compiler.zig");
 
-const VERSION = "v1.0.0-alpha.71";
+const VERSION = "v1.0.0-alpha.72";
 const CYAN = "\x1b[96m";
 const GREEN = "\x1b[92m";
 const YELLOW = "\x1b[93m";
@@ -73,8 +73,14 @@ fn compileFileToHtml(io: std.Io, alloc: std.mem.Allocator, src_path: []const u8,
     , .{ comp.title, three_tag, css, if (de) "de_DE" else "en_US", updates.items, js_body.items });
 }
 
+fn resolveRuntimeBin(io: std.Io, alloc: std.mem.Allocator, repo_dir: []const u8) ![]const u8 {
+    const app_bin = try std.fmt.allocPrint(alloc, "{s}/bin/ZunderRuntime.app/Contents/MacOS/zunder-runtime", .{repo_dir});
+    std.Io.Dir.cwd().access(io, app_bin, .{}) catch return std.fmt.allocPrint(alloc, "{s}/bin/zunder-runtime", .{repo_dir});
+    return app_bin;
+}
+
 fn launchAppWindow(io: std.Io, alloc: std.mem.Allocator, html_path: []const u8, title: []const u8, repo_dir: []const u8) !void {
-    const rt = try std.fmt.allocPrint(alloc, "{s}/bin/zunder-runtime", .{repo_dir});
+    const rt = try resolveRuntimeBin(io, alloc, repo_dir);
     const ico = try std.fmt.allocPrint(alloc, "{s}/src/assets/default-icon.png", .{repo_dir});
     _ = try std.process.spawn(io, .{ .argv = &.{ rt, html_path, title, ico }, .stdin = .ignore, .stdout = .ignore, .stderr = .ignore });
 }
@@ -617,7 +623,7 @@ pub fn main(init: std.process.Init) !void {
         try cwd.writeFile(io, .{ .sub_path = "index.html", .data = html });
         const cur_dir = try std.process.currentPathAlloc(io, alloc);
         const abs_html = try std.fmt.allocPrint(alloc, "{s}/index.html", .{cur_dir});
-        const rt = try std.fmt.allocPrint(alloc, "{s}/bin/zunder-runtime", .{repo_dir});
+        const rt = try resolveRuntimeBin(io, alloc, repo_dir);
         const ico = try std.fmt.allocPrint(alloc, "{s}/src/assets/default-icon.png", .{repo_dir});
         _ = try std.process.spawn(io, .{ .argv = &.{ rt, abs_html, "Zunder App", ico } });
     } else if (std.mem.eql(u8, cmd, "bundle") or std.mem.eql(u8, cmd, "-B")) {

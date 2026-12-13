@@ -1,5 +1,10 @@
 # Änderungsprotokoll (Changelog)
 
+## v1.0.0-alpha.72
+
+- `bin/ZunderRuntime.app` (`dev.zunder.runtime`) in `install.sh` gebündelt (inkl. automatischem Neubau bei Änderungen an `src/runtime.swift`) und aus `zunder run` / `zunder studio` gestartet, damit macOS-Mitteilungen über anderen Apps und minimierten Fenstern erscheinen.
+- `ZunderAppDelegate` um `UNUserNotificationCenterDelegate` (`willPresent` -> `[.banner, .sound]`) erweitert.
+
 ## v1.0.0-alpha.71
 
 - `!important`-Sichtbarkeit für In-App-Toasts bei `notify` erzwungen, damit `.toast`-CSS-Übergänge sie nicht ausblenden.

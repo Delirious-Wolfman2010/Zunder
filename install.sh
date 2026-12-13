@@ -2,7 +2,7 @@
 
 if [ "${ZUNDER_BUILD_FROM_SOURCE:-0}" != "1" ] && [ "$(uname -s)" = "Darwin" ] && [ "$(uname -m)" = "arm64" ] && command -v curl >/dev/null 2>&1; then
   TMP_DL=$(mktemp -d)
-  ZUNDER_VERSION="${ZUNDER_VERSION:-v1.0.0-alpha.71}"
+  ZUNDER_VERSION="${ZUNDER_VERSION:-v1.0.0-alpha.72}"
   URL="https://github.com/Delirious-Wolfman2010/Zunder/releases/download/${ZUNDER_VERSION}/zunder-macos-arm64.tar.gz"
   if curl -fsSL "$URL" -o "$TMP_DL/zunder.tar.gz" 2>/dev/null && tar -xzf "$TMP_DL/zunder.tar.gz" -C "$TMP_DL" 2>/dev/null && chmod +x "$TMP_DL/zunder" "$TMP_DL/zunder-runtime" 2>/dev/null && [ -x "$TMP_DL/zunder" ]; then
     mkdir -p "$HOME/.local/bin" "$HOME/Applications"
@@ -58,16 +58,36 @@ fi
 chmod +x bin/zunder
 ln -sf "$(pwd)/bin/zunder" "$HOME/.local/bin/zunder"
 
-if [[ "$OSTYPE" == "darwin"* ]] && { [ ! -f bin/zunder-runtime ] || [ "$1" = "--rebuild" ]; }; then
+if [[ "$OSTYPE" == "darwin"* ]] && { [ ! -f bin/zunder-runtime ] || [ src/runtime.swift -nt bin/zunder-runtime ] || [ "$1" = "--rebuild" ]; }; then
     if command -v swiftc >/dev/null 2>&1; then
         rm -f bin/zunder-runtime
         swiftc src/runtime.swift -o bin/zunder-runtime
     fi
 fi
 [ -f bin/zunder-runtime ] && chmod +x bin/zunder-runtime
-if [[ "$OSTYPE" == "darwin"* ]] && command -v codesign >/dev/null 2>&1; then
-    codesign --force --sign - bin/zunder >/dev/null 2>&1 || true
-    [ -f bin/zunder-runtime ] && codesign --force --sign - bin/zunder-runtime >/dev/null 2>&1 || true
+if [[ "$OSTYPE" == "darwin"* ]] && [ -f bin/zunder-runtime ]; then
+    RT_APP="bin/ZunderRuntime.app"
+    mkdir -p "$RT_APP/Contents/MacOS" "$RT_APP/Contents/Resources"
+    cp bin/zunder-runtime "$RT_APP/Contents/MacOS/zunder-runtime"
+    chmod +x "$RT_APP/Contents/MacOS/zunder-runtime"
+    [ -f src/assets/zunder.icns ] && cp src/assets/zunder.icns "$RT_APP/Contents/Resources/zunder.icns"
+    cat > "$RT_APP/Contents/Info.plist" <<'PLIST'
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>CFBundleExecutable</key><string>zunder-runtime</string>
+  <key>CFBundleIdentifier</key><string>dev.zunder.runtime</string>
+  <key>CFBundleIconFile</key><string>zunder</string>
+  <key>CFBundleName</key><string>Zunder</string>
+  <key>CFBundlePackageType</key><string>APPL</string>
+</dict></plist>
+PLIST
+    if command -v codesign >/dev/null 2>&1; then
+        codesign --force --sign - bin/zunder >/dev/null 2>&1 || true
+        codesign --force --sign - bin/zunder-runtime >/dev/null 2>&1 || true
+        codesign --force --deep --sign - "$RT_APP" >/dev/null 2>&1 || true
+    fi
+    /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$RT_APP" >/dev/null 2>&1 || true
 fi
 
 if [ -d "vscode-extension" ]; then

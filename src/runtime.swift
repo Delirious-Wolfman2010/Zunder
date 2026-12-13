@@ -7,7 +7,7 @@ class ZunderWindow: NSWindow {
     }
 }
 
-class ZunderAppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKScriptMessageHandler {
+class ZunderAppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKScriptMessageHandler, UNUserNotificationCenterDelegate {
     var window: ZunderWindow!
     var webView: WKWebView!
     let filePath: String
@@ -54,7 +54,9 @@ class ZunderAppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKScript
         config.userContentController.add(self, name: "zunderDialog")
         config.userContentController.add(self, name: "zunderNotify")
         if Bundle.main.bundleIdentifier != nil {
-            UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in }
+            let center = UNUserNotificationCenter.current()
+            center.delegate = self
+            center.requestAuthorization(options: [.alert, .sound]) { _, _ in }
         }
         let rect = NSRect(x: 0, y: 0, width: 960, height: 640)
         window = ZunderWindow(
@@ -127,6 +129,10 @@ class ZunderAppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKScript
                 webView.evaluateJavaScript("window.__zunderDialogDone && window.__zunderDialogDone(\(js))")
             }
         }
+    }
+
+    func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification, withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
+        completionHandler([.banner, .sound])
     }
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {

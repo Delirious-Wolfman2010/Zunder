@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.0.0-alpha.72
+
+- Bundle `bin/ZunderRuntime.app` (`dev.zunder.runtime`) in `install.sh` (auto-rebuilding when `src/runtime.swift` changes) and launch it from `zunder run` / `zunder studio` so macOS Notification Center delivers real system banners over other apps and minimized windows.
+- Conform `ZunderAppDelegate` to `UNUserNotificationCenterDelegate` (`willPresent` -> `[.banner, .sound]`).
+
 ## v1.0.0-alpha.71
 
 - Force `!important` visibility on `notify` in-app toasts so `.toast` CSS transitions never hide them.
