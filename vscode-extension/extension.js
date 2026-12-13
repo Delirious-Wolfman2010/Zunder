@@ -29,7 +29,17 @@ const DOCS = {
   buzz: "Play a rattled 80s alarm buzz: `buzz freq duration`.",
   tone: "Play a custom waveform (`sine`, `square`, `sawtooth`, `triangle`): `tone freq duration wave`.",
   stopAudio: "Immediately stop all active `beep`, `buzz`, and `tone` sounds.",
-  windowTitle: "Update the app window and tab title dynamically: `windowTitle text`."
+  windowTitle: "Update the app window and tab title dynamically: `windowTitle text`.",
+  progress: "Render a styled progress bar: `progress val max`.",
+  divider: "Render a horizontal separator line: `divider`.",
+  badge: "Render a colored pill badge: `badge text color`.",
+  theme: "Switch runtime theme (`dark` or `light`): `theme mode`.",
+  textCanvas: "Draw text on a 2D canvas: `textCanvas id text x y size color`.",
+  strokeRect: "Draw an outlined rectangle on a 2D canvas: `strokeRect id x y w h color width`.",
+  setColor3D: "Change the material color of a 3D object: `setColor3D id color`.",
+  getPos3D: "Read a 3D object's position into variables: `getPos3D outX outY outZ id`.",
+  clamp: "Clamp a number between min and max: `clamp out val min max`.",
+  lerp: "Linearly interpolate between two numbers: `lerp out a b t`."
 };
 function resolveZunder() {
   const exe = process.platform === "win32" ? "zunder.exe" : "zunder";

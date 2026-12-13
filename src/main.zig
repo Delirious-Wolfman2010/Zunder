@@ -1,7 +1,7 @@
 const std = @import("std");
 const compiler = @import("compiler.zig");
 
-const VERSION = "v1.0.0-alpha.73";
+const VERSION = "v1.0.0-alpha.74";
 const CYAN = "\x1b[96m";
 const GREEN = "\x1b[92m";
 const YELLOW = "\x1b[93m";
@@ -132,10 +132,15 @@ fn exportNativeApp(io: std.Io, alloc: std.mem.Allocator, src_path: []const u8, a
     const plist_dst = try std.fmt.allocPrint(alloc, "{s}/Contents/Info.plist", .{app_dir});
     try cwd.writeFile(io, .{ .sub_path = plist_dst, .data = plist });
 
-    const sh = try std.fmt.allocPrint(alloc, "#!/bin/zsh\nDIR=\"$(cd \"$(dirname \"$0\")\" && pwd)\"\nexec \"$DIR/{s}\" \"$DIR/../Resources/index.html\" \"{s}\"\n", .{ app_name, app_name });
+    if (cwd.access(io, icon_png, .{})) |_| {
+        const png_dst = try std.fmt.allocPrint(alloc, "{s}/AppIcon.png", .{res_dir});
+        try cwd.copyFile(icon_png, cwd, png_dst, io, .{});
+    } else |_| {}
+    const sh = try std.fmt.allocPrint(alloc, "#!/bin/zsh\nDIR=\"$(cd \"$(dirname \"$0\")\" && pwd)\"\nexec \"$DIR/{s}\" \"$DIR/../Resources/index.html\" \"{s}\" \"$DIR/../Resources/AppIcon.png\"\n", .{ app_name, app_name });
     const sh_dst = try std.fmt.allocPrint(alloc, "{s}/launch.sh", .{macos_dir});
     try cwd.writeFile(io, .{ .sub_path = sh_dst, .data = sh });
     _ = try std.process.run(alloc, io, .{ .argv = &.{ "chmod", "+x", sh_dst, rt_dst } });
+    _ = try std.process.run(alloc, io, .{ .argv = &.{ "touch", app_dir } });
     std.debug.print("{s}✓{s} Exported native app bundle: {s}{s}{s}\n", .{ GREEN, RESET, CYAN, app_dir, RESET });
 }
 

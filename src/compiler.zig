@@ -20,7 +20,7 @@ pub fn requiredLib(cmd: []const u8) ?[]const u8 {
     const ui_cmds = [_][]const u8{
         "heading", "subheading", "text", "box", "card", "row", "hud", "page",
         "navLink", "goTo", "button", "input", "editor", "frame", "slider",
-        "select", "checkbox", "image", "link", "color", "bg", "cursor", "clear", "windowTitle",
+        "select", "checkbox", "image", "link", "color", "bg", "cursor", "clear", "windowTitle", "progress", "divider", "badge", "theme",
     };
     for (ui_cmds) |c| if (std.mem.eql(u8, cmd, c)) return "ui";
 
@@ -398,6 +398,19 @@ pub const Compiler = struct {
         } else if (std.mem.eql(u8, cmd, "windowTitle")) {
             const wt = try self.parseExpr();
             try out.print(self.alloc, "{{ const _wt = String({s}); document.title = _wt; try {{ window.webkit?.messageHandlers?.zunderTitle?.postMessage(_wt); }} catch (_) {{}} }}\n", .{wt});
+        } else if (std.mem.eql(u8, cmd, "progress")) {
+            const val = try self.parseExpr();
+            const mx = try self.parseExpr();
+            try out.print(self.alloc, "{s}.insertAdjacentHTML(\"beforeend\", `<progress value=\"${{{s}}}\" max=\"${{{s}}}\" style=\"width:100%;height:10px;accent-color:#f97316;border-radius:999px;display:block;margin:8px 0\"></progress>`);\n", .{ tgt, val, mx });
+        } else if (std.mem.eql(u8, cmd, "divider")) {
+            try out.print(self.alloc, "{s}.insertAdjacentHTML(\"beforeend\", `<hr style=\"border:none;border-top:1px solid rgba(255,255,255,0.12);margin:14px 0\">`);\n", .{tgt});
+        } else if (std.mem.eql(u8, cmd, "badge")) {
+            const txt = try self.parseExpr();
+            const col = try self.parseExpr();
+            try out.print(self.alloc, "{s}.insertAdjacentHTML(\"beforeend\", `<span style=\"display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;background:${{{s}}};color:#111;margin-right:6px\">${{{s}}}</span>`);\n", .{ tgt, col, txt });
+        } else if (std.mem.eql(u8, cmd, "theme")) {
+            const mode = try self.parseExpr();
+            try out.print(self.alloc, "{{ const _m = String({s}).toLowerCase(); if (_m === 'light') {{ document.body.style.background = '#f8fafc'; document.body.style.color = '#0f172a'; }} else {{ document.body.style.background = '#111318'; document.body.style.color = '#f1f5f9'; }} }}\n", .{mode});
         } else if (std.mem.eql(u8, cmd, "icon")) {
             self.icon = unquote(self.next().text);
         } else if (std.mem.eql(u8, cmd, "let")) {
@@ -760,6 +773,23 @@ pub const Compiler = struct {
         } else if (std.mem.eql(u8, cmd, "clearCanvas")) {
             const cn = self.next().text;
             try out.print(self.alloc, "{{ const _c = document.getElementById('canvas-{s}'); if (_c) _c.getContext('2d').clearRect(0, 0, _c.width, _c.height); }}\n", .{cn});
+        } else if (std.mem.eql(u8, cmd, "textCanvas")) {
+            const cn = self.next().text;
+            const txt = try self.parseExpr();
+            const x = try self.parseExpr();
+            const y = try self.parseExpr();
+            const sz = try self.parseExpr();
+            const col = try self.parseExpr();
+            try out.print(self.alloc, "{{ const _ctx = document.getElementById('canvas-{s}').getContext('2d'); _ctx.fillStyle = {s}; _ctx.font = `600 ${{{s}}}px -apple-system, sans-serif`; _ctx.fillText(String({s}), {s}, {s}); }}\n", .{ cn, col, sz, txt, x, y });
+        } else if (std.mem.eql(u8, cmd, "strokeRect")) {
+            const cn = self.next().text;
+            const x = try self.parseExpr();
+            const y = try self.parseExpr();
+            const rw = try self.parseExpr();
+            const rh = try self.parseExpr();
+            const col = try self.parseExpr();
+            const lw = try self.parseExpr();
+            try out.print(self.alloc, "{{ const _ctx = document.getElementById('canvas-{s}').getContext('2d'); _ctx.strokeStyle = {s}; _ctx.lineWidth = Number({s}); _ctx.strokeRect({s}, {s}, {s}, {s}); }}\n", .{ cn, col, lw, x, y, rw, rh });
         } else if (std.mem.eql(u8, cmd, "rect")) {
             const cn = self.next().text;
             const x = try self.parseExpr();
@@ -890,6 +920,16 @@ pub const Compiler = struct {
             const y = try self.parseExpr();
             const z = try self.parseExpr();
             try out.print(self.alloc, "if (window._zCam) window._zCam.lookAt(Number({s}), Number({s}), Number({s}));\n", .{ x, y, z });
+        } else if (std.mem.eql(u8, cmd, "setColor3D")) {
+            const oid = try self.parseExpr();
+            const col = try self.parseExpr();
+            try out.print(self.alloc, "if (window._zObjs[{s}] && window._zObjs[{s}].material) window._zObjs[{s}].material.color.set({s});\n", .{ oid, oid, oid, col });
+        } else if (std.mem.eql(u8, cmd, "getPos3D")) {
+            const ox = self.next().text;
+            const oy = self.next().text;
+            const oz = self.next().text;
+            const oid = try self.parseExpr();
+            try out.print(self.alloc, "if (window._zObjs[{s}]) {{ window.{s} = window._zObjs[{s}].position.x; window.{s} = window._zObjs[{s}].position.y; window.{s} = window._zObjs[{s}].position.z; updateBindings(); }}\n", .{ oid, ox, oid, oy, oid, oz, oid });
         } else if (std.mem.eql(u8, cmd, "onKeyDown")) {
             const k = try self.parseExpr();
             self.skipNewlines();
@@ -976,6 +1016,18 @@ pub const Compiler = struct {
             const v = self.next().text;
             const a = try self.parseExpr();
             try out.print(self.alloc, "window.{s} = Math.{s}(Number({s})); updateBindings();\n", .{ v, cmd, a });
+        } else if (std.mem.eql(u8, cmd, "clamp")) {
+            const v = self.next().text;
+            const x = try self.parseExpr();
+            const mn = try self.parseExpr();
+            const mx = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = Math.min(Math.max(Number({s}), Number({s})), Number({s})); updateBindings();\n", .{ v, x, mn, mx });
+        } else if (std.mem.eql(u8, cmd, "lerp")) {
+            const v = self.next().text;
+            const a = try self.parseExpr();
+            const b = try self.parseExpr();
+            const t = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = Number({s}) + (Number({s}) - Number({s})) * Number({s}); updateBindings();\n", .{ v, a, b, a, t });
         } else if (std.mem.eql(u8, cmd, "save")) {
             const k = try self.parseExpr();
             const v = try self.parseExpr();

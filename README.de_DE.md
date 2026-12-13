@@ -1,4 +1,4 @@
-# Programmiersprache Zunder (`v1.0.0-alpha.73`)
+# Programmiersprache Zunder (`v1.0.0-alpha.74`)
 
 > **Sprache / Language:** [English (`en_US`)](README.md) · [Deutsch (`de_DE`)](README.de_DE.md)
 
@@ -42,16 +42,16 @@
 
 | Bibliothek | Typ | Enthaltene Befehle & Konstanten |
 | :--- | :--- | :--- |
-| `ui` | Integriert | `heading`, `subheading`, `text`, `box`, `card`, `row`, `hud`, `page`, `navLink`, `goTo`, `button`, `input`, `editor`, `frame`, `slider`, `select`, `checkbox`, `image`, `link`, `color`, `bg`, `cursor`, `clear`, `windowTitle` |
-| `canvas` | Integriert | `canvas`, `rect`, `circle`, `imageCanvas`, `line`, `poly`, `clearCanvas` |
-| `threeD` | Integriert | `scene`, `fullScene`, `cube`, `sphere`, `floor`, `pointLight`, `setPos`, `moveObj`, `rotateObj`, `scaleObj`, `checkHit3D`, `setCamera`, `lookAt`, `removeObj` |
+| `ui` | Integriert | `heading`, `subheading`, `text`, `box`, `card`, `row`, `hud`, `page`, `navLink`, `goTo`, `button`, `input`, `editor`, `frame`, `slider`, `select`, `checkbox`, `image`, `link`, `color`, `bg`, `cursor`, `clear`, `windowTitle`, `progress`, `divider`, `badge`, `theme` |
+| `canvas` | Integriert | `canvas`, `rect`, `circle`, `imageCanvas`, `line`, `poly`, `clearCanvas`, `textCanvas`, `strokeRect` |
+| `threeD` | Integriert | `scene`, `fullScene`, `cube`, `sphere`, `floor`, `pointLight`, `setPos`, `moveObj`, `rotateObj`, `scaleObj`, `checkHit3D`, `setCamera`, `lookAt`, `removeObj`, `setColor3D`, `getPos3D` |
 | `input` | Integriert | `onKeyDown`, `onKeyUp`, `isKeyDown`, `onClick`, `onMove`, `onCanvasClick`, `onCanvasMove`, `every`, `wait` |
 | `audio` | Integriert | `beep`, `buzz`, `tone`, `stopAudio` |
 | `net` | Integriert | `save`, `load`, `fetchJson`, `parseJson`, `toJson`, `copy`, `paste`, `compileZunder`, `openUrl`, `notify`, `time` |
 | `str` | Integriert | `charAt`, `slice`, `startsWith`, `indexOf`, `charCode`, `appendStr`, `splitStr`, `trimStr`, `toLower`, `toUpper`, `replaceStr`, `contains`, `joinStr` |
 | `fs` | Integriert | `readFile`, `writeFile`, `fileExists`, `openFileDialog`, `saveFileDialog` |
 | `sys` | Integriert | `getArgs`, `execCmd`, `printLine`, `exitApp` |
-| `math` | Integriert | `random`, `min`, `max`, `abs`, `sqrt`, `sin`, `cos`, `tan`, `atan2` |
+| `math` | Integriert | `random`, `min`, `max`, `abs`, `sqrt`, `sin`, `cos`, `tan`, `atan2`, `clamp`, `lerp` |
 | `colors` | Zunder-Lib | `colorSky`, `colorEmerald`, `colorRose`, `colorAmber`, `colorViolet`, `colorSlate`, `colorGold`, `colorOrange` |
 | `physics` | Zunder-Lib | `checkBoxHit`, `checkCircleHit`, `keepInBounds` |
 | `sfx` | Zunder-Lib | `sfxCoin`, `sfxHit`, `sfxJump`, `sfxPowerup`, `sfxWin` |

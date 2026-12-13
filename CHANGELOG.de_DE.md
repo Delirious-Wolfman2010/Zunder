@@ -1,5 +1,11 @@
 # Änderungsprotokoll (Changelog)
 
+## v1.0.0-alpha.74
+
+- Großes Standardbibliotheks-Update: `progress`, `divider`, `badge`, `theme` (`ui`); `textCanvas`, `strokeRect` (`canvas`); `setColor3D`, `getPos3D` (`threeD`); `clamp`, `lerp` (`math`).
+- `zunder exportApp` mit einheitlichen Dock- und Finder-Icons sowie `NSHighResolutionCapable` verbessert.
+- Neue Beispiele `examples/synth_studio.zndr` und `examples/physics_3d.zndr` hinzugefügt.
+
 ## v1.0.0-alpha.73
 
 - `tone freq duration wave` (`sine`, `square`, `sawtooth`, `triangle`) zu `audio` und `windowTitle text` zu `ui` hinzugefügt (aktualisiert Tab-Titel und natives macOS-`NSWindow.title`).

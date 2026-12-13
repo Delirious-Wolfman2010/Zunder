@@ -1,0 +1,108 @@
+title "3D Physics Arena"
+
+use "ui"
+use "threeD"
+use "input"
+use "audio"
+use "camera3D"
+
+fullScene "#0b1120"
+floor 24 "#1e293b"
+pointLight "l1" 8 14 8 "#ffffff" 2.2
+
+sphere "orb1" 0.7 "#f97316"
+sphere "orb2" 0.7 "#38bdf8"
+sphere "orb3" 0.7 "#a855f7"
+
+let y1 to 5.0
+let vy1 to 0.0
+let y2 to 7.5
+let vy2 to 0.0
+let y3 to 10.0
+let vy3 to 0.0
+
+let gravity to -0.018
+let bounce to 0.86
+let bounces to 0
+let paused to false
+
+setPos "orb1" -2.6 5.0 0
+setPos "orb2" 0.0 7.5 0
+setPos "orb3" 2.6 10.0 0
+call orbitCamera3D 0 4 13
+
+hud
+    heading "3D Physics Arena"
+    text "Total Bounces: {bounces}"
+    row
+        button "Boost Up"
+            let vy1 to 0.34
+            let vy2 to 0.40
+            let vy3 to 0.46
+            tone 520 0.08 "triangle"
+        end
+        button "Reset Drop"
+            let y1 to 5.5
+            let vy1 to 0.0
+            let y2 to 8.0
+            let vy2 to 0.0
+            let y3 to 10.5
+            let vy3 to 0.0
+            let bounces to 0
+            windowTitle "3D Physics Arena - Reset"
+        end
+        button "Pause / Resume"
+            if paused
+                let paused to false
+            else
+                let paused to true
+            end
+        end
+    end
+end
+
+every 0.016
+    if paused is false
+        add vy1 gravity
+        add y1 vy1
+        if y1 < 0.7
+            let y1 to 0.7
+            let vy1 to vy1 * -1 * bounce
+            add bounces 1
+            setColor3D "orb1" "#fbbf24"
+            tone 240 0.05 "sine"
+            windowTitle "3D Physics Arena - {bounces} Bounces"
+        else
+            setColor3D "orb1" "#f97316"
+        end
+        setPos "orb1" -2.6 y1 0
+
+        add vy2 gravity
+        add y2 vy2
+        if y2 < 0.7
+            let y2 to 0.7
+            let vy2 to vy2 * -1 * bounce
+            add bounces 1
+            setColor3D "orb2" "#67e8f9"
+            tone 320 0.05 "sine"
+            windowTitle "3D Physics Arena - {bounces} Bounces"
+        else
+            setColor3D "orb2" "#38bdf8"
+        end
+        setPos "orb2" 0.0 y2 0
+
+        add vy3 gravity
+        add y3 vy3
+        if y3 < 0.7
+            let y3 to 0.7
+            let vy3 to vy3 * -1 * bounce
+            add bounces 1
+            setColor3D "orb3" "#e879f9"
+            tone 400 0.05 "sine"
+            windowTitle "3D Physics Arena - {bounces} Bounces"
+        else
+            setColor3D "orb3" "#a855f7"
+        end
+        setPos "orb3" 2.6 y3 0
+    end
+end

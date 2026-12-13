@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.0.0-alpha.74
+
+- Major stdlib overhaul: `progress`, `divider`, `badge`, `theme` (`ui`); `textCanvas`, `strokeRect` (`canvas`); `setColor3D`, `getPos3D` (`threeD`); `clamp`, `lerp` (`math`).
+- Upgrade `zunder exportApp` with matching Dock + Finder icons and `NSHighResolutionCapable`.
+- Add `examples/synth_studio.zndr` and `examples/physics_3d.zndr`.
+
 ## v1.0.0-alpha.73
 
 - Add `tone freq duration wave` (`sine`, `square`, `sawtooth`, `triangle`) to `audio` and `windowTitle text` to `ui` (updating both browser tab title and native macOS `NSWindow.title`).

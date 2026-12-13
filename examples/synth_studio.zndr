@@ -1,0 +1,126 @@
+title "Synth Studio"
+
+use "ui"
+use "audio"
+use "input"
+
+let wave to "sawtooth"
+let octave to 1
+let lastNote to "Ready"
+let seqPlaying to false
+let seqStep to 0
+
+fn playNote label freq
+    let f to freq * octave
+    let lastNote to "{label} ({f} Hz · {wave})"
+    windowTitle "Synth Studio - {label}"
+    tone f 0.28 wave
+end
+
+card
+    heading "Synth Studio"
+    badge "Web Audio" "#f97316"
+    badge "{wave}" "#38bdf8"
+    text "Last note: {lastNote}"
+    divider
+    subheading "Waveform & Octave"
+    row
+        button "Sine"
+            let wave to "sine"
+        end
+        button "Square"
+            let wave to "square"
+        end
+        button "Sawtooth"
+            let wave to "sawtooth"
+        end
+        button "Triangle"
+            let wave to "triangle"
+        end
+    end
+    row
+        button "Octave Down"
+            let octave to 0.5
+        end
+        button "Normal Octave"
+            let octave to 1
+        end
+        button "Octave Up"
+            let octave to 2
+        end
+        button "Panic / Stop"
+            let seqPlaying to false
+            stopAudio
+        end
+    end
+end
+
+card
+    subheading "Chromatic Keyboard (C4 - C5)"
+    row
+        button "C4"
+            call playNote "C4" 261.63
+        end
+        button "D4"
+            call playNote "D4" 293.66
+        end
+        button "E4"
+            call playNote "E4" 329.63
+        end
+        button "F4"
+            call playNote "F4" 349.23
+        end
+        button "G4"
+            call playNote "G4" 392.00
+        end
+        button "A4"
+            call playNote "A4" 440.00
+        end
+        button "B4"
+            call playNote "B4" 493.88
+        end
+        button "C5"
+            call playNote "C5" 523.25
+        end
+    end
+end
+
+card
+    subheading "8-Step Arpeggiator"
+    row
+        button "Start Loop"
+            let seqPlaying to true
+            let seqStep to 0
+        end
+        button "Stop Loop"
+            let seqPlaying to false
+            stopAudio
+        end
+    end
+end
+
+every 0.22
+    if seqPlaying
+        add seqStep 1
+        if seqStep > 8
+            let seqStep to 1
+        end
+        if seqStep is 1
+            call playNote "C4" 261.63
+        elif seqStep is 2
+            call playNote "E4" 329.63
+        elif seqStep is 3
+            call playNote "G4" 392.00
+        elif seqStep is 4
+            call playNote "B4" 493.88
+        elif seqStep is 5
+            call playNote "C5" 523.25
+        elif seqStep is 6
+            call playNote "B4" 493.88
+        elif seqStep is 7
+            call playNote "G4" 392.00
+        else
+            call playNote "E4" 329.63
+        end
+    end
+end

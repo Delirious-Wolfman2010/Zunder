@@ -66,11 +66,11 @@
     },
     {
       "name": "support.function.ui.zunder",
-      "match": "\\b(heading|subheading|text|box|card|row|hud|page|navLink|goTo|button|input|editor|frame|slider|select|checkbox|image|link|color|bg|cursor|clear|windowTitle)\\b"
+      "match": "\\b(heading|subheading|text|box|card|row|hud|page|navLink|goTo|button|input|editor|frame|slider|select|checkbox|image|link|color|bg|cursor|clear|windowTitle|progress|divider|badge|theme)\\b"
     },
     {
       "name": "support.function.graphics.zunder",
-      "match": "\\b(canvas|rect|circle|imageCanvas|line|poly|clearCanvas|scene|fullScene|cube|sphere|floor|pointLight|setPos|moveObj|rotateObj|scaleObj|checkHit3D|setCamera|lookAt|removeObj|orbitCamera3D|burst)\\b"
+      "match": "\\b(canvas|rect|circle|imageCanvas|line|poly|clearCanvas|textCanvas|strokeRect|scene|fullScene|cube|sphere|floor|pointLight|setPos|moveObj|rotateObj|scaleObj|checkHit3D|setCamera|lookAt|removeObj|setColor3D|getPos3D|orbitCamera3D|burst)\\b"
     },
     {
       "name": "support.function.data.zunder",
@@ -78,7 +78,7 @@
     },
     {
       "name": "support.function.math.zunder",
-      "match": "\\b(add|sub|mul|div|mod|pow|floor|ceil|round|random|min|max|abs|sqrt|sin|cos|tan|atan2|toNum|toStr|typeOf|cToF|fToC|clampNum|lerpNum|easeInQuad|easeOutQuad|checkBoxHit|checkCircleHit|keepInBounds|hasMinLength)\\b"
+      "match": "\\b(add|sub|mul|div|mod|pow|floor|ceil|round|random|min|max|abs|sqrt|sin|cos|tan|atan2|clamp|lerp|toNum|toStr|typeOf|cToF|fToC|clampNum|lerpNum|easeInQuad|easeOutQuad|checkBoxHit|checkCircleHit|keepInBounds|hasMinLength)\\b"
     },
     {
       "name": "support.function.system.zunder",
