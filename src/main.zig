@@ -1,7 +1,7 @@
 const std = @import("std");
 const compiler = @import("compiler.zig");
 
-const VERSION = "v1.0.0-alpha.58";
+const VERSION = "v1.0.0-alpha.59";
 const CYAN = "\x1b[96m";
 const GREEN = "\x1b[92m";
 const YELLOW = "\x1b[93m";
@@ -65,7 +65,7 @@ fn compileFileToHtml(io: std.Io, alloc: std.mem.Allocator, src_path: []const u8,
         \\<body><script>
         \\window.zunderGoTo=function(id){{window.location.hash=id;document.querySelectorAll('.zunder-page').forEach(p=>p.classList.remove('active'));const el=document.getElementById('page-'+id);if(el)el.classList.add('active');}};
         \\window.zunderLang='{s}';window._zKeys={{}};window.addEventListener('keydown',e=>{{window._zKeys[e.key.toLowerCase()]=true;}});window.addEventListener('keyup',e=>{{window._zKeys[e.key.toLowerCase()]=false;}});
-        \\function updateBindings(){{{s}}}
+        \\function updateBindings(){{ if (window._zDyn) {{ for (const _f of window._zDyn) _f(); }}{s}}}
         \\(async function(){{
         \\{s}
         \\}})();
@@ -705,7 +705,7 @@ pub fn main(init: std.process.Init) !void {
             }
         }
         {
-            const interp_src = "use \"sys\"\nlet name = \"Zunder\"\nprintLine \"hi {name} {user.name} {items[0]}\"\nprintLine \"bad {items[0}\"\nprintLine \"price ${10} {name}\"\nprintLine \"malformed {.foo} {items[a]} {items[]} {user.} {user..name}\"\nif not false and 1 < 2 or 4 is 5\n    printLine \"a and b\"\nend\nprintLine \"esc \\{name}\"\nprintLine \"{\\\"a\\\": 1}\"\n";
+            const interp_src = "use \"sys\"\nlet name = \"Zunder\"\nprintLine \"hi {name} {user.name} {items[0]}\"\nprintLine \"bad {items[0}\"\nprintLine \"price ${10} {name}\"\nprintLine \"malformed {.foo} {items[a]} {items[]} {user.} {user..name}\"\nuse \"ui\"\nheading \"hi {name}\"\nif not 1 is 2 and 1 < 2 or 4 is 5\n    printLine \"a and b\"\nend\nprintLine \"esc \\{name}\"\nprintLine \"{\\\"a\\\": 1}\"\n";
             const interp_toks = try compiler.tokenize(alloc, interp_src);
             var interp_comp = try compiler.Compiler.init(alloc, io, interp_toks, repo_dir, repo_dir);
             var interp_out: std.ArrayList(u8) = .empty;
@@ -720,7 +720,7 @@ pub fn main(init: std.process.Init) !void {
                 std.mem.indexOf(u8, interp_html, "&&") != null and
                 std.mem.indexOf(u8, interp_html, "||") != null and
                 std.mem.indexOf(u8, interp_html, "\"a and b\"") != null and
-                std.mem.indexOf(u8, interp_html, "(!(false))") != null and
+                std.mem.indexOf(u8, interp_html, "(!(1 === 2))") != null and
                 std.mem.indexOf(u8, interp_html, "window._zDyn") != null and
                 std.mem.indexOf(u8, interp_html, "${a}") == null;
             if (ok) {

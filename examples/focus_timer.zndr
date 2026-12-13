@@ -3,45 +3,72 @@ title "Focus Timer"
 use "ui"
 use "input"
 
-let minutes to 25
+let totalSec to 1500
 let running to false
 let status to "Ready"
+let mins to 25
+let secs to 0
+let secPad to "0"
+let toggleLabel to "Start"
 
-heading "Focus: {minutes}m"
-text "Status: {status}"
-
-button "Start {minutes}m"
-    if not running and minutes > 0
-        let running to true
-        let status to "Running"
+fn syncClock
+    let secs to totalSec % 60
+    let mins to (totalSec - secs) / 60
+    if secs < 10
+        let secPad to "0"
+    else
+        let secPad to ""
+    end
+    if running
+        let toggleLabel to "Pause"
+    else
+        let toggleLabel to "Start"
     end
 end
 
+heading "Focus {mins}:{secPad}{secs}"
+text "Status: {status}"
+
+button "{toggleLabel}"
+    if running
+        let running to false
+        let status to "Paused"
+    elif totalSec > 0
+        let running to true
+        let status to "Running"
+    end
+    call syncClock
+end
+
 button "+5m"
-    if not running and minutes < 60
-        add minutes 5
+    if not running and totalSec <= 3300
+        add totalSec 300
+        call syncClock
     end
 end
 
 button "-5m"
-    if not running and minutes > 5
-        sub minutes 5
+    if not running and totalSec > 300
+        sub totalSec 300
+        call syncClock
     end
 end
 
 button "Reset"
     let running to false
-    let minutes to 25
+    let totalSec to 1500
     let status to "Ready"
+    call syncClock
 end
 
 every 1000
-    if running and minutes > 0
-        sub minutes 1
-        if minutes is 0 or minutes < 0
-            let minutes to 0
+    if running and totalSec > 0
+        sub totalSec 1
+        if totalSec is 0 or totalSec < 0
+            let totalSec to 0
             let running to false
             let status to "Done"
         end
+        call syncClock
     end
 end

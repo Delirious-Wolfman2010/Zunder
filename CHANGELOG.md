@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.0.0-alpha.59
+
+- Run `window._zDyn` updaters inside `updateBindings()` so interpolated `heading`, `subheading`, `text`, and `button` elements actually refresh on state changes.
+- Move unary `not` into `parseNot` above comparisons so `not a is b` lowers to `(!(a === b))`.
+- Upgrade `examples/focus_timer.zndr` to `mm:ss` countdown with a Start/Pause toggle.
+
 ## v1.0.0-alpha.58
 
 - Fix blank-window `SyntaxError` on interpolated `button` labels by creating `heading`, `subheading`, `text`, and `button` via DOM APIs instead of nested template strings.

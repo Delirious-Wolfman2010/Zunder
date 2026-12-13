@@ -1,5 +1,11 @@
 # Änderungsprotokoll (Changelog)
 
+## v1.0.0-alpha.59
+
+- `window._zDyn`-Updater in `updateBindings()` aufrufen, damit interpolierte `heading`-, `subheading`-, `text`- und `button`-Elemente bei Zustandsänderungen live aktualisieren.
+- Unäres `not` in `parseNot` über Vergleiche verschoben, sodass `not a is b` zu `(!(a === b))` wird.
+- `examples/focus_timer.zndr` auf `mm:ss`-Countdown mit Start/Pause-Umschalter umgestellt.
+
 ## v1.0.0-alpha.58
 
 - `SyntaxError` (leeres Fenster) bei interpolierten `button`-Beschriftungen behoben, indem `heading`, `subheading`, `text` und `button` per DOM-API erzeugt werden.

@@ -189,11 +189,20 @@ pub const Compiler = struct {
         return left;
     }
 
+    fn parseNot(self: *Compiler) anyerror![]const u8 {
+        const t = self.peek();
+        if (t.kind == .ident and std.mem.eql(u8, t.text, "not")) {
+            _ = self.next();
+            return try std.fmt.allocPrint(self.alloc, "(!({s}))", .{try self.parseNot()});
+        }
+        return try self.parseComp();
+    }
+
     fn parseAnd(self: *Compiler) anyerror![]const u8 {
-        var left = try self.parseComp();
+        var left = try self.parseNot();
         while (self.peek().kind == .ident and std.mem.eql(u8, self.peek().text, "and")) {
             _ = self.next();
-            const right = try self.parseComp();
+            const right = try self.parseNot();
             left = try std.fmt.allocPrint(self.alloc, "({s} && {s})", .{ left, right });
         }
         return left;
@@ -302,10 +311,6 @@ pub const Compiler = struct {
 
     fn parsePrimary(self: *Compiler) anyerror![]const u8 {
         const t = self.peek();
-        if (t.kind == .ident and std.mem.eql(u8, t.text, "not")) {
-            _ = self.next();
-            return try std.fmt.allocPrint(self.alloc, "(!({s}))", .{try self.parsePrimary()});
-        }
         if (t.kind == .string) {
             _ = self.next();
             return try self.interpolateString(t.text);
