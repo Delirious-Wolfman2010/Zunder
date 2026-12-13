@@ -25,7 +25,11 @@ const DOCS = {
   fn: "Function definition ending with `end`.",
   call: "Call a function: `call name arg1 arg2`.",
   every: "Timer loop every N seconds.",
-  beep: "Play a tone: `beep freq duration`."
+  beep: "Play a sine tone: `beep freq duration`.",
+  buzz: "Play a rattled 80s alarm buzz: `buzz freq duration`.",
+  tone: "Play a custom waveform (`sine`, `square`, `sawtooth`, `triangle`): `tone freq duration wave`.",
+  stopAudio: "Immediately stop all active `beep`, `buzz`, and `tone` sounds.",
+  windowTitle: "Update the app window and tab title dynamically: `windowTitle text`."
 };
 function resolveZunder() {
   const exe = process.platform === "win32" ? "zunder.exe" : "zunder";

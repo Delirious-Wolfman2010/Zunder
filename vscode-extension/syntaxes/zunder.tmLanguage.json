@@ -66,7 +66,7 @@
     },
     {
       "name": "support.function.ui.zunder",
-      "match": "\\b(heading|subheading|text|box|card|row|hud|page|navLink|goTo|button|input|editor|frame|slider|select|checkbox|image|link|color|bg|cursor|clear)\\b"
+      "match": "\\b(heading|subheading|text|box|card|row|hud|page|navLink|goTo|button|input|editor|frame|slider|select|checkbox|image|link|color|bg|cursor|clear|windowTitle)\\b"
     },
     {
       "name": "support.function.graphics.zunder",
@@ -82,7 +82,7 @@
     },
     {
       "name": "support.function.system.zunder",
-      "match": "\\b(onKeyDown|onKeyUp|isKeyDown|onClick|onMove|onCanvasClick|onCanvasMove|beep|sfxCoin|sfxHit|sfxJump|sfxPowerup|sfxWin|save|load|fetchJson|parseJson|toJson|copy|paste|compileZunder|openUrl|notify|time|readFile|writeFile|fileExists|openFileDialog|saveFileDialog|getArgs|execCmd|printLine|exitApp)\\b"
+      "match": "\\b(onKeyDown|onKeyUp|isKeyDown|onClick|onMove|onCanvasClick|onCanvasMove|beep|buzz|tone|stopAudio|sfxCoin|sfxHit|sfxJump|sfxPowerup|sfxWin|save|load|fetchJson|parseJson|toJson|copy|paste|compileZunder|openUrl|notify|time|readFile|writeFile|fileExists|openFileDialog|saveFileDialog|getArgs|execCmd|printLine|exitApp)\\b"
     },
     {
       "name": "variable.other.zunder",
