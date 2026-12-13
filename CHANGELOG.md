@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.0.0-alpha.61
+
+- Remove `"floor"` from `three_cmds` in `src/compiler.zig` so math `floor x` works without `use "threeD"` while 3D `floor "id" ...` keeps working.
+- Redesign `examples/focus_timer.zndr` with a `30:00` default, `card`/`row` layout, presets (`15m`, `30m`, `45m`, `5s`), `+/-1m` nudges, custom-minutes input, `00:00` padding, and completion `beep`.
+
 ## v1.0.0-alpha.60
 
 - Fix `examples/focus_timer.zndr` to use `every 1` (seconds, not milliseconds) so the countdown ticks every second.

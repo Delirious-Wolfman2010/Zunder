@@ -2,18 +2,27 @@ title "Focus Timer"
 
 use "ui"
 use "input"
+use "audio"
 
-let totalSec to 1500
+let totalSec to 1800
 let running to false
 let status to "Ready"
-let mins to 25
+let customMins to "30"
+let mins to 30
 let secs to 0
+let minPad to ""
 let secPad to "0"
 let toggleLabel to "Start"
 
 fn syncClock
+    let mins to totalSec / 60
+    floor mins
     let secs to totalSec % 60
-    let mins to (totalSec - secs) / 60
+    if mins < 10
+        let minPad to "0"
+    else
+        let minPad to ""
+    end
     if secs < 10
         let secPad to "0"
     else
@@ -26,39 +35,97 @@ fn syncClock
     end
 end
 
-heading "Focus {mins}:{secPad}{secs}"
-text "Status: {status}"
+card
+    heading "{minPad}{mins}:{secPad}{secs}"
+    text "Status: {status}"
 
-button "{toggleLabel}"
-    if running
-        let running to false
-        let status to "Paused"
-    elif totalSec > 0
-        let running to true
-        let status to "Running"
-    end
-    call syncClock
-end
+    row
+        button "{toggleLabel}"
+            if running
+                let running to false
+                let status to "Paused"
+            elif totalSec > 0
+                let running to true
+                let status to "Running"
+            end
+            call syncClock
+        end
 
-button "+5m"
-    if totalSec <= 3300
-        add totalSec 300
-        call syncClock
-    end
-end
-
-button "-5m"
-    if totalSec > 300
-        sub totalSec 300
-        call syncClock
+        button "Reset"
+            let running to false
+            let totalSec to 1800
+            let status to "Ready"
+            call syncClock
+        end
     end
 end
 
-button "Reset"
-    let running to false
-    let totalSec to 1500
-    let status to "Ready"
-    call syncClock
+card
+    subheading "Set Time"
+
+    row
+        button "15m"
+            let running to false
+            let totalSec to 900
+            let status to "Ready"
+            call syncClock
+        end
+
+        button "30m"
+            let running to false
+            let totalSec to 1800
+            let status to "Ready"
+            call syncClock
+        end
+
+        button "45m"
+            let running to false
+            let totalSec to 2700
+            let status to "Ready"
+            call syncClock
+        end
+
+        button "5s"
+            let running to false
+            let totalSec to 5
+            let status to "Ready"
+            call syncClock
+        end
+    end
+
+    row
+        button "-1m"
+            if totalSec >= 60
+                sub totalSec 60
+            else
+                let totalSec to 0
+            end
+            call syncClock
+        end
+
+        button "+1m"
+            if totalSec <= 10740
+                add totalSec 60
+            end
+            call syncClock
+        end
+    end
+
+    row
+        input customMins "Minutes (1-180)"
+        button "Set"
+            let parsed to toNum customMins
+            if parsed >= 1 and parsed <= 180
+                let running to false
+                let totalSec to parsed * 60
+                floor totalSec
+                let status to "Ready"
+                call syncClock
+            else
+                let status to "Enter 1-180"
+            end
+        end
+    end
 end
 
 every 1
@@ -68,6 +135,7 @@ every 1
             let totalSec to 0
             let running to false
             let status to "Done"
+            beep
         end
         call syncClock
     end

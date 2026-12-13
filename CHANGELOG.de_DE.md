@@ -1,5 +1,10 @@
 # Änderungsprotokoll (Changelog)
 
+## v1.0.0-alpha.61
+
+- `"floor"` aus `three_cmds` in `src/compiler.zig` entfernt, damit mathematisches `floor x` ohne `use "threeD"` funktioniert, während 3D-`floor "id" ...` erhalten bleibt.
+- `examples/focus_timer.zndr` mit `30:00`-Standard, `card`/`row`-Layout, Presets (`15m`, `30m`, `45m`, `5s`), `+/-1m`-Schritten, Minuten-Eingabe, `00:00`-Formatierung und Abschluss-`beep` neu aufgebaut.
+
 ## v1.0.0-alpha.60
 
 - `examples/focus_timer.zndr` auf `every 1` (Sekunden statt Millisekunden) korrigiert, damit der Countdown sekündlich läuft.
