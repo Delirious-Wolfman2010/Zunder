@@ -24,12 +24,12 @@ pub fn requiredLib(cmd: []const u8) ?[]const u8 {
     };
     for (ui_cmds) |c| if (std.mem.eql(u8, cmd, c)) return "ui";
 
-    const canvas_cmds = [_][]const u8{ "canvas", "rect", "circle", "imageCanvas", "line", "poly", "clearCanvas" };
+    const canvas_cmds = [_][]const u8{ "canvas", "rect", "circle", "imageCanvas", "line", "poly", "clearCanvas", "textCanvas", "strokeRect" };
     for (canvas_cmds) |c| if (std.mem.eql(u8, cmd, c)) return "canvas";
 
     const three_cmds = [_][]const u8{
         "scene", "fullScene", "cube", "sphere", "pointLight",
-        "setPos", "moveObj", "rotateObj", "scaleObj", "checkHit3D", "setCamera", "lookAt", "removeObj",
+        "setPos", "moveObj", "rotateObj", "scaleObj", "checkHit3D", "setCamera", "lookAt", "removeObj", "setColor3D", "getPos3D",
     };
     for (three_cmds) |c| if (std.mem.eql(u8, cmd, c)) return "threeD";
 
@@ -401,13 +401,17 @@ pub const Compiler = struct {
         } else if (std.mem.eql(u8, cmd, "progress")) {
             const val = try self.parseExpr();
             const mx = try self.parseExpr();
-            try out.print(self.alloc, "{s}.insertAdjacentHTML(\"beforeend\", `<progress value=\"${{{s}}}\" max=\"${{{s}}}\" style=\"width:100%;height:10px;accent-color:#f97316;border-radius:999px;display:block;margin:8px 0\"></progress>`);\n", .{ tgt, val, mx });
+            self.counter += 1;
+            const evar = try std.fmt.allocPrint(self.alloc, "_el_{d}", .{self.counter});
+            try out.print(self.alloc, "const {s} = document.createElement('progress'); {s}.value = Number({s}); {s}.max = Number({s}); {s}.style.cssText = 'width:100%;height:10px;accent-color:#f97316;border-radius:999px;display:block;margin:8px 0'; {s}.appendChild({s}); (window._zDyn = window._zDyn || []).push(() => {{ {s}.value = Number({s}); {s}.max = Number({s}); }});\n", .{ evar, evar, val, evar, mx, evar, tgt, evar, evar, val, evar, mx });
         } else if (std.mem.eql(u8, cmd, "divider")) {
             try out.print(self.alloc, "{s}.insertAdjacentHTML(\"beforeend\", `<hr style=\"border:none;border-top:1px solid rgba(255,255,255,0.12);margin:14px 0\">`);\n", .{tgt});
         } else if (std.mem.eql(u8, cmd, "badge")) {
             const txt = try self.parseExpr();
             const col = try self.parseExpr();
-            try out.print(self.alloc, "{s}.insertAdjacentHTML(\"beforeend\", `<span style=\"display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;background:${{{s}}};color:#111;margin-right:6px\">${{{s}}}</span>`);\n", .{ tgt, col, txt });
+            self.counter += 1;
+            const evar = try std.fmt.allocPrint(self.alloc, "_el_{d}", .{self.counter});
+            try out.print(self.alloc, "const {s} = document.createElement('span'); {s}.textContent = String({s}); {s}.style.cssText = 'display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;color:#111;margin-right:6px'; {s}.style.background = String({s}); {s}.appendChild({s}); (window._zDyn = window._zDyn || []).push(() => {{ {s}.textContent = String({s}); {s}.style.background = String({s}); }});\n", .{ evar, evar, txt, evar, evar, col, tgt, evar, evar, txt, evar, col });
         } else if (std.mem.eql(u8, cmd, "theme")) {
             const mode = try self.parseExpr();
             try out.print(self.alloc, "{{ const _m = String({s}).toLowerCase(); if (_m === 'light') {{ document.body.style.background = '#f8fafc'; document.body.style.color = '#0f172a'; }} else {{ document.body.style.background = '#111318'; document.body.style.color = '#f1f5f9'; }} }}\n", .{mode});

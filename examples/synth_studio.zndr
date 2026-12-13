@@ -12,15 +12,15 @@ let seqStep to 0
 
 fn playNote label freq
     let f to freq * octave
-    let lastNote to "{label} ({f} Hz · {wave})"
+    let lastNote to "{label} ({f} Hz)"
     windowTitle "Synth Studio - {label}"
     tone f 0.28 wave
 end
 
 card
     heading "Synth Studio"
-    badge "Web Audio" "#f97316"
-    badge "{wave}" "#38bdf8"
+    badge "Wave: {wave}" "#38bdf8"
+    badge "Octave: {octave}x" "#f97316"
     text "Last note: {lastNote}"
     divider
     subheading "Waveform & Octave"
@@ -87,6 +87,7 @@ end
 
 card
     subheading "8-Step Arpeggiator"
+    progress seqStep 8
     row
         button "Start Loop"
             let seqPlaying to true
@@ -94,6 +95,7 @@ card
         end
         button "Stop Loop"
             let seqPlaying to false
+            let seqStep to 0
             stopAudio
         end
     end
