@@ -1,5 +1,10 @@
 # Änderungsprotokoll (Changelog)
 
+## v1.0.0-alpha.64
+
+- `beep`-Dauer in `examples/focus_timer.zndr` korrigiert (Sekunden statt Millisekunden), damit der Alarm nicht über 4 Minuten hängt.
+- 4 mehrtönige Klingelton-Presets (`Chime`, `Pulse`, `Arcade`, `Gentle`), `Preview`, stoppbare Wiederholung (`Stop Alarm`) und Desktop-`notify` bei Ablauf ergänzt.
+
 ## v1.0.0-alpha.63
 
 - Frequenz und Dauer (`beep 880 250`) in `examples/focus_timer.zndr` übergeben, damit `beep` nicht das folgende `end` liest (22/22 Tests bestehen).

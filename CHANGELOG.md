@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.0.0-alpha.64
+
+- Fix `beep` duration in `examples/focus_timer.zndr` (seconds, not milliseconds) so alarms don't hang for 4+ minutes.
+- Add 4 multi-note alarm ringtone presets (`Chime`, `Pulse`, `Arcade`, `Gentle`), `Preview`, stoppable repeating playback (`Stop Alarm`), and desktop `notify` on completion.
+
 ## v1.0.0-alpha.63
 
 - Pass frequency and duration (`beep 880 250`) in `examples/focus_timer.zndr` so `beep` does not consume the following `end`, bringing tests back to 22/22.
