@@ -3,45 +3,13 @@ title "Soundboard"
 use "ui"
 use "audio"
 use "input"
+use "str"
 
-let wave to "triangle"
-let oct to 1
-let key to "-"
-let nP to "{key}{oct}"
+let oct to 4
+let nP to "Ready (Press S-L)"
 let isPlaying to false
-let step to 0
 
-//! START CONTROLS
-// NUMBER ROW
-let tilde to false
-let num1 to false
-let num2 to false
-let num3 to false
-let num4 to false
-let num5 to false
-let num6 to false
-let num7 to false
-let num8 to false
-let num9 to false
-let num0 to false
-let minus to false
-let plus to false
-// TOP ROW
-let qKey to false
-let wKey to false
-let eKey to false
-let rKey to false
-let tKey to false
-let yKey to false
-let uKey to false
-let iKey to false
-let oKey to false
-let pKey to false
-let brackL to false
-let brackR to false
-let backslash to false
-// HOME ROW
-let aKey to false
+// Key states & edge-detection latches
 let sKey to false
 let dKey to false
 let fKey to false
@@ -50,53 +18,47 @@ let hKey to false
 let jKey to false
 let kKey to false
 let lKey to false
-let semicolon to false
-let quote to false
-// BOTTOM ROW
-let zKey to false
-let xKey to false
-let cKey to false
-let vKey to false
-let bKey to false
-let nKey to false
-let mKey to false
-let comma to false
-let period to false
-let slash to false
-//! END CONTROLS
 
-fn pN hz note octOffset
-    let key to note
-    let isPlaying to true
-    let dispOct to oct + octOffset
-    let f to hz + (oct * 1000)
-    let nP to "{key}{dispOct} ({f}Hz)"
-    windowTitle "Now Playing - {key}{dispOct}"
-    tone f 0.05 wave
+let prevS to false
+let prevD to false
+let prevF to false
+let prevG to false
+let prevH to false
+let prevJ to false
+let prevK to false
+let prevL to false
+
+fn triggerNote baseHz
+    let dispOct to oct
+    let mult to 2
+    pow mult (dispOct - 1)
+    let f to baseHz * mult
+    piano f 1.35
 end
 
 card
-    heading "Settings:"
+    heading "Grand Piano Soundboard"
     badge "Octave: {oct}" "#f97316"
     badge "Now Playing: {nP}" "#ba3934"
     divider
+    text "Keys: S = C, D = D, F = E, G = F, H = G, J = A, K = B, L = High C  |  - / = Octave  |  ; Stop"
     row
-        button "Decrease Octave"
+        button "Decrease Octave (-)"
             let oct -= 1
             if oct < 1
                 let oct to 1
             end
         end
-        button "Increase Octave"
+        button "Increase Octave (=)"
             let oct += 1
-            if oct > 8
-                let oct to 8
+            if oct > 7
+                let oct to 7
             end
         end
-        button "Reset Octave"
-            let oct to 1
+        button "Reset Octave (4)"
+            let oct to 4
         end
-        button "Stop"
+        button "Stop (;)"
             let isPlaying to false
             let nP to "Stopped"
             stopAudio
@@ -104,62 +66,109 @@ card
     end
 end
 
-// Octave Controls
 onKeyDown ";"
     let isPlaying to false
     let nP to "Stopped"
     stopAudio
 end
+
 onKeyDown "-"
     let oct -= 1
     if oct < 1
         let oct to 1
     end
 end
+
 onKeyDown "="
     let oct += 1
-    if oct > 8
-        let oct to 8
+    if oct > 7
+        let oct to 7
     end
 end
 
-// Piano Controls
+// Polyphonic Piano Engine (plays chords & shows all active keys)
 every 0.016
     isKeyDown sKey "s"
-    if sKey
-        call pN 142.85 "C" 0
-    end
     isKeyDown dKey "d"
-    if dKey
-        call pN 285.7 "D" 0
-    end
     isKeyDown fKey "f"
-    if fKey
-        call pN 428.55 "E" 0
-    end
     isKeyDown gKey "g"
-    if gKey
-        call pN 571.4 "F" 0
-    end
     isKeyDown hKey "h"
-    if hKey
-        call pN 714.25 "G" 0
-    end
     isKeyDown jKey "j"
-    if jKey
-        call pN 857.1 "A" 0
-    end
     isKeyDown kKey "k"
-    if kKey
-        call pN 1000 "B" 0
-    end
     isKeyDown lKey "l"
-    if lKey
-        call pN 1142.85 "C" 1
+
+    if sKey and !prevS
+        call triggerNote 32.703
     end
-    if !sKey and !dKey and !fKey and !gKey and !hKey and !jKey and !kKey and !lKey
+    if dKey and !prevD
+        call triggerNote 36.708
+    end
+    if fKey and !prevF
+        call triggerNote 41.203
+    end
+    if gKey and !prevG
+        call triggerNote 43.654
+    end
+    if hKey and !prevH
+        call triggerNote 48.999
+    end
+    if jKey and !prevJ
+        call triggerNote 55.0
+    end
+    if kKey and !prevK
+        call triggerNote 61.735
+    end
+    if lKey and !prevL
+        call triggerNote 65.406
+    end
+
+    let prevS to sKey
+    let prevD to dKey
+    let prevF to fKey
+    let prevG to gKey
+    let prevH to hKey
+    let prevJ to jKey
+    let prevK to kKey
+    let prevL to lKey
+
+    list activeNotes
+    let highOct to oct + 1
+    if sKey
+        push activeNotes "C{oct}"
+    end
+    if dKey
+        push activeNotes "D{oct}"
+    end
+    if fKey
+        push activeNotes "E{oct}"
+    end
+    if gKey
+        push activeNotes "F{oct}"
+    end
+    if hKey
+        push activeNotes "G{oct}"
+    end
+    if jKey
+        push activeNotes "A{oct}"
+    end
+    if kKey
+        push activeNotes "B{oct}"
+    end
+    if lKey
+        push activeNotes "C{highOct}"
+    end
+
+    len noteCount activeNotes
+    if noteCount > 0
+        let isPlaying to true
+        joinStr joinedNotes activeNotes " + "
+        let nP to joinedNotes
+        windowTitle "Now Playing - {joinedNotes}"
+    else
         if isPlaying
             let isPlaying to false
+            let nP to "None"
+            windowTitle "Soundboard"
         end
     end
 end
