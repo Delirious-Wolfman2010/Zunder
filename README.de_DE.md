@@ -36,7 +36,7 @@
 * **Variablen & Reaktive UI:** `let x = 10` (oder `let x to 10`), `watch x`, `"hallo {x}"` (`\{` zum Maskieren)
 * **Mathematik:** `add x 5`, `sub x 2`, `mul x 3`, `div x 2`, `mod x 2`, `pow x 3`, `floor x`, `ceil x`, `round x`
 * **Listen:** `list items`, `push items wert`, `get out items idx`, `remove items idx`, `len out items`, `clearList items`
-* **Kontrollfluss & Funktionen:** `if bed ... elif bed2 ... else ... end`, `repeat n ... end`, `while bed ... end`, `each item in list ... end`, `fn name arg1 arg2 ... end`, `call name 1 2`, `return wert`
+* **Kontrollfluss & Funktionen:** `if bed` / `if !flag` `... elif bed2 ... else ... end`, `repeat n ... end`, `while bed ... end`, `each item in list ... end`, `fn name arg1 arg2 ... end`, `call name 1 2`, `return wert`
 
 ## Standardbibliotheken (`use "..."`)
 

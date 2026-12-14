@@ -762,6 +762,26 @@ pub fn main(init: std.process.Init) !void {
                 std.debug.print("  \xe2\x9c\x97 interp:basic\n", .{});
             }
         }
+        {
+            const syn_src = "let flag = true\nlet r = 10 % 3\nlet r %= 2\nif flag and !false\n  mod r % 2\nend\nif !flag\n  let r = 0\nend\n";
+            const syn_toks = try compiler.tokenize(alloc, syn_src);
+            var syn_comp = try compiler.Compiler.init(alloc, io, syn_toks, repo_dir, repo_dir);
+            var syn_out: std.ArrayList(u8) = .empty;
+            defer syn_out.deinit(alloc);
+            try syn_comp.parseBlock(null, null, null, null, &syn_out);
+            const sh = syn_out.items;
+            const ok2 = std.mem.indexOf(u8, sh, "(10 % 3)") != null and
+                std.mem.indexOf(u8, sh, "r = Number(r) % Number(2)") != null and
+                std.mem.indexOf(u8, sh, "if ((flag && (!(false))))") != null and
+                std.mem.indexOf(u8, sh, "if ((!(flag)))") != null;
+            if (ok2) {
+                passed += 1;
+                std.debug.print("  \xe2\x9c\x93 syntax:not_and_mod\n", .{});
+            } else {
+                failed += 1;
+                std.debug.print("  \xe2\x9c\x97 syntax:not_and_mod\n", .{});
+            }
+        }
         const bad_cases = [_]struct { name: []const u8, code: []const u8, line: usize }{
             .{ .name = "stray_end", .code = "let x = 1\nend\n", .line = 2 },
             .{ .name = "stray_elif", .code = "let x = 1\nelif x == 2\nend\n", .line = 2 },

@@ -100,7 +100,7 @@ pub fn tokenize(alloc: std.mem.Allocator, src: []const u8) ![]Token {
             try tokens.append(alloc, .{ .kind = .ident, .text = src[start..i], .line = line, .col = col });
         } else {
             const start = i;
-            if (i + 1 < src.len and ((c == '=' and src[i + 1] == '=') or (c == '!' and src[i + 1] == '=') or (c == '>' and src[i + 1] == '=') or (c == '<' and src[i + 1] == '='))) {
+            if (i + 1 < src.len and ((c == '=' and src[i + 1] == '=') or (c == '!' and src[i + 1] == '=') or (c == '>' and src[i + 1] == '=') or (c == '<' and src[i + 1] == '=') or (c == '+' and src[i + 1] == '=') or (c == '-' and src[i + 1] == '=') or (c == '*' and src[i + 1] == '=') or (c == '/' and src[i + 1] == '=') or (c == '%' and src[i + 1] == '='))) {
                 i += 2;
             } else {
                 i += 1;
@@ -194,7 +194,7 @@ pub const Compiler = struct {
 
     fn parseNot(self: *Compiler) anyerror![]const u8 {
         const t = self.peek();
-        if (t.kind == .ident and std.mem.eql(u8, t.text, "not")) {
+        if ((t.kind == .ident and std.mem.eql(u8, t.text, "not")) or (t.kind == .op and std.mem.eql(u8, t.text, "!"))) {
             _ = self.next();
             return try std.fmt.allocPrint(self.alloc, "(!({s}))", .{try self.parseNot()});
         }
@@ -422,13 +422,20 @@ pub const Compiler = struct {
             self.icon = unquote(self.next().text);
         } else if (std.mem.eql(u8, cmd, "let")) {
             const v = self.next().text;
+            var compound_op: ?u8 = null;
             if (self.peek().kind == .ident and (std.mem.eql(u8, self.peek().text, "to") or std.mem.eql(u8, self.peek().text, "as"))) {
                 _ = self.next();
             } else if (self.peek().kind == .op and std.mem.eql(u8, self.peek().text, "=")) {
                 _ = self.next();
+            } else if (self.peek().kind == .op and self.peek().text.len == 2 and self.peek().text[1] == '=' and (self.peek().text[0] == '+' or self.peek().text[0] == '-' or self.peek().text[0] == '*' or self.peek().text[0] == '/' or self.peek().text[0] == '%')) {
+                compound_op = self.next().text[0];
             }
             const expr = try self.parseExpr();
-            try out.print(self.alloc, "if (typeof {s} === 'undefined') {{ window.{s} = {s}; }} else {{ {s} = {s}; }} updateBindings();\n", .{ v, v, expr, v, expr });
+            if (compound_op) |cop| {
+                try out.print(self.alloc, "{s} = Number({s}) {c} Number({s}); updateBindings();\n", .{ v, v, cop, expr });
+            } else {
+                try out.print(self.alloc, "if (typeof {s} === 'undefined') {{ window.{s} = {s}; }} else {{ {s} = {s}; }} updateBindings();\n", .{ v, v, expr, v, expr });
+            }
         } else if (std.mem.eql(u8, cmd, "watch")) {
             const v = self.next().text;
             try self.bound_vars.put(v, {});
@@ -442,6 +449,7 @@ pub const Compiler = struct {
         } else if (std.mem.eql(u8, cmd, "mod")) {
             const v = self.next().text;
             self.skipFiller();
+            if (self.peek().kind == .op and std.mem.eql(u8, self.peek().text, "%")) _ = self.next();
             try out.print(self.alloc, "{s} %= Number({s}); updateBindings();\n", .{ v, try self.parseExpr() });
         } else if (std.mem.eql(u8, cmd, "pow")) {
             const v = self.next().text;

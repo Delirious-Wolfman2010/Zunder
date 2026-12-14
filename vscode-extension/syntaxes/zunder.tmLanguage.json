@@ -62,7 +62,7 @@
     },
     {
       "name": "keyword.operator.symbol.zunder",
-      "match": "(==|!=|<=|>=|<|>|=|\\+|\\-|\\*|/)"
+      "match": "(==|!=|<=|>=|\\+=|\\-=|\\*=|/=|%=|<|>|=|!|\\+|\\-|\\*|/|%)"
     },
     {
       "name": "support.function.ui.zunder",
