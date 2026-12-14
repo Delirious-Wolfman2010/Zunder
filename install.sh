@@ -1,5 +1,18 @@
 #!/usr/bin/env bash
 
+ensure_local_bin_path() {
+  local line="export PATH=\"\$HOME/.local/bin:\$PATH\""
+  for rc in "$HOME/.zshrc" "$HOME/.bash_profile" "$HOME/.bashrc"; do
+    if [ -f "$rc" ] || [ "$rc" = "$HOME/.zshrc" ]; then
+      grep -qxF "$line" "$rc" 2>/dev/null || printf "\n%s\n" "$line" >> "$rc"
+    fi
+  done
+  case ":$PATH:" in
+    *":$HOME/.local/bin:"*) ;;
+    *) echo "Note: Run 'source ~/.zshrc' (or open a new Terminal tab) to use 'zunder'." ;;
+  esac
+}
+
 if [ "${ZUNDER_BUILD_FROM_SOURCE:-0}" != "1" ] && [ "$(uname -s)" = "Darwin" ] && [ "$(uname -m)" = "arm64" ] && command -v curl >/dev/null 2>&1; then
   TMP_DL=$(mktemp -d)
   ZUNDER_VERSION="${ZUNDER_VERSION:-v1.0.0-alpha.76}"
@@ -132,16 +145,5 @@ PLIST
   /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$APP"
 fi
 
-ensure_local_bin_path() {
-  local line="export PATH=\"\$HOME/.local/bin:\$PATH\""
-  for rc in "$HOME/.zshrc" "$HOME/.bash_profile" "$HOME/.bashrc"; do
-    if [ -f "$rc" ] || [ "$rc" = "$HOME/.zshrc" ]; then
-      grep -qxF "$line" "$rc" 2>/dev/null || printf "\n%s\n" "$line" >> "$rc"
-    fi
-  done
-  case ":$PATH:" in
-    *":$HOME/.local/bin:"*) ;;
-    *) echo "Note: Run 'source ~/.zshrc' (or open a new Terminal tab) to use 'zunder'." ;;
-  esac
-}
+
 ensure_local_bin_path
