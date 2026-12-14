@@ -65,12 +65,13 @@ let period to false
 let slash to false
 //! END CONTROLS
 
-fn pN hz note
+fn pN hz note octOffset
     let key to note
     let isPlaying to true
+    let dispOct to oct + octOffset
     let f to hz + (oct * 1000)
-    let nP to "{key}{oct} ({f}Hz)"
-    windowTitle "Now Playing - {key}{oct}"
+    let nP to "{key}{dispOct} ({f}Hz)"
+    windowTitle "Now Playing - {key}{dispOct}"
     tone f 0.05 wave
 end
 
@@ -126,35 +127,35 @@ end
 every 0.016
     isKeyDown sKey "s"
     if sKey
-        call pN 142.85 "C"
+        call pN 142.85 "C" 0
     end
     isKeyDown dKey "d"
     if dKey
-        call pN 285.7 "D"
+        call pN 285.7 "D" 0
     end
     isKeyDown fKey "f"
     if fKey
-        call pN 428.55 "E"
+        call pN 428.55 "E" 0
     end
     isKeyDown gKey "g"
     if gKey
-        call pN 571.4 "F"
+        call pN 571.4 "F" 0
     end
     isKeyDown hKey "h"
     if hKey
-        call pN 714.25 "G"
+        call pN 714.25 "G" 0
     end
     isKeyDown jKey "j"
     if jKey
-        call pN 857.1 "A"
+        call pN 857.1 "A" 0
     end
     isKeyDown kKey "k"
     if kKey
-        call pN 1000 "B"
+        call pN 1000 "B" 0
     end
     isKeyDown lKey "l"
     if lKey
-        call pN 1142.85 "C"
+        call pN 1142.85 "C" 1
     end
     if !sKey and !dKey and !fKey and !gKey and !hKey and !jKey and !kKey and !lKey
         if isPlaying
