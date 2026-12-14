@@ -16,6 +16,18 @@ fn getRepoDir(io: std.Io, alloc: std.mem.Allocator) ![]const u8 {
     if (std.mem.endsWith(u8, parent, "zig-out")) {
         return std.fs.path.dirname(parent) orelse ".";
     }
+    const style_check = try std.fmt.allocPrint(alloc, "{s}/src/style.css", .{parent});
+    if (std.Io.Dir.cwd().access(io, style_check, .{})) |_| {
+        return parent;
+    } else |_| {}
+    if (std.c.getenv("HOME")) |home_ptr| {
+        const home = std.mem.span(home_ptr);
+        const share_dir = try std.fmt.allocPrint(alloc, "{s}/.local/share/zunder", .{home});
+        const share_style = try std.fmt.allocPrint(alloc, "{s}/src/style.css", .{share_dir});
+        if (std.Io.Dir.cwd().access(io, share_style, .{})) |_| {
+            return share_dir;
+        } else |_| {}
+    }
     return parent;
 }
 

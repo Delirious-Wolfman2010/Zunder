@@ -5,7 +5,11 @@ if [ "${ZUNDER_BUILD_FROM_SOURCE:-0}" != "1" ] && [ "$(uname -s)" = "Darwin" ] &
   ZUNDER_VERSION="${ZUNDER_VERSION:-v1.0.0-alpha.76}"
   URL="https://github.com/Delirious-Wolfman2010/Zunder/releases/download/${ZUNDER_VERSION}/zunder-macos-arm64.tar.gz"
   if curl -fsSL "$URL" -o "$TMP_DL/zunder.tar.gz" 2>/dev/null && tar -xzf "$TMP_DL/zunder.tar.gz" -C "$TMP_DL" 2>/dev/null && chmod +x "$TMP_DL/zunder" "$TMP_DL/zunder-runtime" 2>/dev/null && [ -x "$TMP_DL/zunder" ]; then
-    mkdir -p "$HOME/.local/bin" "$HOME/Applications"
+    mkdir -p "$HOME/.local/bin" "$HOME/.local/share/zunder" "$HOME/Applications"
+    if [ -d "src" ]; then
+      rm -rf "$HOME/.local/share/zunder/src"
+      cp -R "src" "$HOME/.local/share/zunder/src"
+    fi
     cp "$TMP_DL/zunder" "$HOME/.local/bin/zunder"
     [ -f "$TMP_DL/zunder-runtime" ] && cp "$TMP_DL/zunder-runtime" "$HOME/.local/bin/zunder-runtime"
     xattr -cr "$HOME/.local/bin/zunder" "$HOME/.local/bin/zunder-runtime" 2>/dev/null || true
@@ -35,6 +39,7 @@ VSIX_URL="https://github.com/Delirious-Wolfman2010/Zunder/releases/download/${ZU
       done
     fi
     rm -rf "$TMP_DL"
+    ensure_local_bin_path
     echo "Installed prebuilt Zunder (macos-arm64)!"
     exit 0
   fi
@@ -126,3 +131,17 @@ PLIST
   swiftc src/launcher.swift -o "$APP/Contents/MacOS/ZunderLauncher"
   /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$APP"
 fi
+
+ensure_local_bin_path() {
+  local line="export PATH=\"\$HOME/.local/bin:\$PATH\""
+  for rc in "$HOME/.zshrc" "$HOME/.bash_profile" "$HOME/.bashrc"; do
+    if [ -f "$rc" ] || [ "$rc" = "$HOME/.zshrc" ]; then
+      grep -qxF "$line" "$rc" 2>/dev/null || printf "\n%s\n" "$line" >> "$rc"
+    fi
+  done
+  case ":$PATH:" in
+    *":$HOME/.local/bin:"*) ;;
+    *) echo "Note: Run 'source ~/.zshrc' (or open a new Terminal tab) to use 'zunder'." ;;
+  esac
+}
+ensure_local_bin_path
