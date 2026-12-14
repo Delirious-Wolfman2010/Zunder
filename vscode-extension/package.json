@@ -2,8 +2,8 @@
   "name": "zunder-lang",
   "displayName": "Zunder Language",
   "description": "Syntax highlighting, live preview, themes, hover docs, and file icons for Zunder (.zunder, .zndr)",
-  "version": "1.0.0-alpha.76",
-  "publisher": "zunder-dev",
+  "version": "0.1.76",
+  "publisher": "Zunder-Studios",
   "icon": "icon.png",
   "engines": {
     "vscode": "^1.75.0"
@@ -72,5 +72,18 @@
       }
     ]
   },
-  "author": "StriderTheLiar (Delirious-Wolfman2010)"
+  "author": "StriderTheLiar (Delirious-Wolfman2010)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com"
+  },
+  "keywords": [
+    "zunder",
+    "zndr",
+    "language",
+    "theme",
+    "webgl",
+    "canvas"
+  ]
 }

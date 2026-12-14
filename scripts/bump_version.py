@@ -11,7 +11,7 @@ targets = [
     (Path("src/main.zig"), r'const VERSION = "v[^"]+";', f'const VERSION = "{tag}";'),
     (Path("README.md"), r'`v\d+\.\d+\.\d+-alpha\.\d+`', f'`{tag}`'),
     (Path("README.de_DE.md"), r'`v\d+\.\d+\.\d+-alpha\.\d+`', f'`{tag}`'),
-    (Path("vscode-extension/package.json"), r'"version": "[^"]+"', f'"version": "{bare}"'),
+    (Path("vscode-extension/package.json"), r'"version": "[^"]+"', f'"version": "0.1.{tag.split(".")[-1]}"'),
     (Path("install.sh"), r'ZUNDER_VERSION="\$\{ZUNDER_VERSION:-v[^}]+\}"', f'ZUNDER_VERSION="${{ZUNDER_VERSION:-{tag}}}"'),
 ]
 
