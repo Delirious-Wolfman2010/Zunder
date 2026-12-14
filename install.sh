@@ -19,10 +19,13 @@ if [ "${ZUNDER_BUILD_FROM_SOURCE:-0}" != "1" ] && [ "$(uname -s)" = "Darwin" ] &
   URL="https://github.com/Delirious-Wolfman2010/Zunder/releases/download/${ZUNDER_VERSION}/zunder-macos-arm64.tar.gz"
   if curl -fsSL "$URL" -o "$TMP_DL/zunder.tar.gz" 2>/dev/null && tar -xzf "$TMP_DL/zunder.tar.gz" -C "$TMP_DL" 2>/dev/null && chmod +x "$TMP_DL/zunder" "$TMP_DL/zunder-runtime" 2>/dev/null && [ -x "$TMP_DL/zunder" ]; then
     mkdir -p "$HOME/.local/bin" "$HOME/.local/share/zunder" "$HOME/Applications"
-    if [ -d "src" ]; then
-      rm -rf "$HOME/.local/share/zunder/src"
-      cp -R "src" "$HOME/.local/share/zunder/src"
-    fi
+    for item in src examples studio.zunder; do
+      if [ -e "$item" ]; then
+        rm -rf "$HOME/.local/$item" "$HOME/.local/share/zunder/$item"
+        cp -R "$item" "$HOME/.local/$item"
+        cp -R "$item" "$HOME/.local/share/zunder/$item"
+      fi
+    done
     cp "$TMP_DL/zunder" "$HOME/.local/bin/zunder"
     [ -f "$TMP_DL/zunder-runtime" ] && cp "$TMP_DL/zunder-runtime" "$HOME/.local/bin/zunder-runtime"
     xattr -cr "$HOME/.local/bin/zunder" "$HOME/.local/bin/zunder-runtime" 2>/dev/null || true
