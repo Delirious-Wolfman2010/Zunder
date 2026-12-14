@@ -342,8 +342,16 @@ fn runStudioBridge(io: std.Io, alloc: std.mem.Allocator, repo_dir: []const u8) !
         }
 
         try cwd.writeFile(io, .{ .sub_path = "/tmp/zunder_studio_buf.zunder", .data = src_code });
-        const html = compileFileToHtml(io, alloc, "/tmp/zunder_studio_buf.zunder", repo_dir, false) catch
-            "<pre style='color:#f97316;background:#141414;padding:16px;font-family:monospace;'>Compile error - check syntax.</pre>";
+        const html = compileFileToHtml(io, alloc, "/tmp/zunder_studio_buf.zunder", repo_dir, false) catch blk: {
+            const toks = compiler.tokenize(alloc, src_code) catch break :blk "<pre style='color:#f97316;background:#141414;padding:16px;font-family:monospace;'>Compile error - check syntax.</pre>";
+            var ec = compiler.Compiler.init(alloc, io, toks, repo_dir, repo_dir) catch break :blk "<pre style='color:#f97316;background:#141414;padding:16px;font-family:monospace;'>Compile error - check syntax.</pre>";
+            var eb: std.ArrayList(u8) = .empty;
+            ec.parseBlock(null, null, null, null, &eb) catch {};
+            if (ec.err) |ce| {
+                break :blk try std.fmt.allocPrint(alloc, "<pre style='color:#f97316;background:#141414;padding:16px;font-family:monospace;white-space:pre-wrap;'>Zunder Compile Error (line {d}:{d}): {s}\nHint: {s}</pre>", .{ ce.line, ce.col, ce.message, ce.hint });
+            }
+            break :blk "<pre style='color:#f97316;background:#141414;padding:16px;font-family:monospace;'>Compile error - check syntax.</pre>";
+        };
 
         if (popup) {
             try cwd.writeFile(io, .{ .sub_path = "/tmp/zunder_studio_pop.html", .data = html });
@@ -686,6 +694,8 @@ pub fn main(init: std.process.Init) !void {
     } else if (std.mem.eql(u8, cmd, "--studio-bridge")) {
         try runStudioBridge(io, alloc, repo_dir);
     } else if (std.mem.eql(u8, cmd, "studio") or std.mem.eql(u8, cmd, "-s")) {
+        _ = std.process.run(alloc, io, .{ .argv = &.{ "pkill", "-f", "--", "--studio-bridge" } }) catch {};
+        _ = try std.process.run(alloc, io, .{ .argv = &.{ "sleep", "0.08" } });
         const self_exe = try std.process.executablePathAlloc(io, alloc);
         _ = try std.process.spawn(io, .{ .argv = &.{ self_exe, "--studio-bridge" }, .stdin = .ignore, .stdout = .ignore, .stderr = .ignore });
         _ = try std.process.run(alloc, io, .{ .argv = &.{ "sleep", "0.25" } });

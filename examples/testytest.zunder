@@ -1,0 +1,164 @@
+title "Soundboard"
+
+use "ui"
+use "audio"
+use "input"
+
+let wave to "triangle"
+let oct to 1
+let key to "-"
+let nP to "{key}{oct}"
+let isPlaying to false
+let step to 0
+
+//! START CONTROLS
+// NUMBER ROW
+let tilde to false
+let num1 to false
+let num2 to false
+let num3 to false
+let num4 to false
+let num5 to false
+let num6 to false
+let num7 to false
+let num8 to false
+let num9 to false
+let num0 to false
+let minus to false
+let plus to false
+// TOP ROW
+let qKey to false
+let wKey to false
+let eKey to false
+let rKey to false
+let tKey to false
+let yKey to false
+let uKey to false
+let iKey to false
+let oKey to false
+let pKey to false
+let brackL to false
+let brackR to false
+let backslash to false
+// HOME ROW
+let aKey to false
+let sKey to false
+let dKey to false
+let fKey to false
+let gKey to false
+let hKey to false
+let jKey to false
+let kKey to false
+let lKey to false
+let semicolon to false
+let quote to false
+// BOTTOM ROW
+let zKey to false
+let xKey to false
+let cKey to false
+let vKey to false
+let bKey to false
+let nKey to false
+let mKey to false
+let comma to false
+let period to false
+let slash to false
+//! END CONTROLS
+
+fn pN hz note
+    let key to note
+    let isPlaying to true
+    let f to hz + (oct * 1000)
+    let nP to "{key}{oct} ({f}Hz)"
+    windowTitle "Now Playing - {key}{oct}"
+    tone f 0.05 wave
+end
+
+card
+    heading "Settings:"
+    badge "Octave: {oct}" "#f97316"
+    badge "Now Playing: {nP}" "#ba3934"
+    divider
+    row
+        button "Decrease Octave"
+            let oct -= 1
+            if oct < 1
+                let oct to 1
+            end
+        end
+        button "Increase Octave"
+            let oct += 1
+            if oct > 8
+                let oct to 8
+            end
+        end
+        button "Reset Octave"
+            let oct to 1
+        end
+        button "Stop"
+            let isPlaying to false
+            let nP to "Stopped"
+            stopAudio
+        end
+    end
+end
+
+// Octave Controls
+onKeyDown ";"
+    let isPlaying to false
+    let nP to "Stopped"
+    stopAudio
+end
+onKeyDown "-"
+    let oct -= 1
+    if oct < 1
+        let oct to 1
+    end
+end
+onKeyDown "="
+    let oct += 1
+    if oct > 8
+        let oct to 8
+    end
+end
+
+// Piano Controls
+every 0.016
+    isKeyDown sKey "s"
+    if sKey
+        call pN 142.85 "C"
+    end
+    isKeyDown dKey "d"
+    if dKey
+        call pN 285.7 "D"
+    end
+    isKeyDown fKey "f"
+    if fKey
+        call pN 428.55 "E"
+    end
+    isKeyDown gKey "g"
+    if gKey
+        call pN 571.4 "F"
+    end
+    isKeyDown hKey "h"
+    if hKey
+        call pN 714.25 "G"
+    end
+    isKeyDown jKey "j"
+    if jKey
+        call pN 857.1 "A"
+    end
+    isKeyDown kKey "k"
+    if kKey
+        call pN 1000 "B"
+    end
+    isKeyDown lKey "l"
+    if lKey
+        call pN 1142.85 "C"
+    end
+    if !sKey and !dKey and !fKey and !gKey and !hKey and !jKey and !kKey and !lKey
+        if isPlaying
+            let isPlaying to false
+        end
+    end
+end
