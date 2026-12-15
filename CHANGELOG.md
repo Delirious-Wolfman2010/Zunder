@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.0.0-alpha.80 (2026-12-15)
+- Released `v1.0.0-alpha.80` (VS Code Marketplace `0.1.80`) with context-aware argument autofill, Tab-stop snippets, and 192-command syntax docs.
+
 ## v1.0.0-alpha.79 (2026-12-15)
 - Added one-command zero-dependency VS Code Marketplace publisher (`scripts/publish_marketplace.py`).
 

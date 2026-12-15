@@ -1,3 +1,6 @@
+## v1.0.0-alpha.80 (2026-12-15)
+- `v1.0.0-alpha.80` (VS Code Marketplace `0.1.80`) mit kontextbezogener Argument-Autovervollständigung, Tab-Stopp-Snippets und 192-Befehle-Syntaxdokumentation veröffentlicht.
+
 ## v1.0.0-alpha.79 (2026-12-15)
 - Ein-Befehl-Publisher für den VS Code Marketplace ohne externe Abhängigkeiten (`scripts/publish_marketplace.py`) hinzugefügt.
 
