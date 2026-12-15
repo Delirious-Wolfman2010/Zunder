@@ -3,48 +3,13 @@ const { spawn } = require("child_process");
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
-const DOCS = {
-  box: "Layout container block.",
-  input: "Text field bound to a variable.",
-  editor: "Multi-line code area.",
-  frame: "Embedded preview frame.",
-  canvas: "Create a 2D drawing surface.",
-  scene: "Initialize a 3D view.",
-  fetchJson: "Load JSON over HTTP.",
-  openFileDialog: "Pick a file path.",
-  saveFileDialog: "Choose a save path.",
-  printLine: "Write text to stdout.",
-  random: "Generate a random value.",
-  use: "Import a built-in module or stdlib.",
-  let: "Set a variable: `let x = 10` or `let x to 10`.",
-  watch: "Auto-update UI when a variable changes.",
-  button: "Clickable button block ending with `end`.",
-  card: "Container block ending with `end`.",
-  row: "Horizontal row block ending with `end`.",
-  if: "Conditional block ending with `end`.",
-  fn: "Function definition ending with `end`.",
-  call: "Call a function: `call name arg1 arg2`.",
-  every: "Timer loop every N seconds.",
-  beep: "Play a sine tone: `beep freq duration`.",
-  buzz: "Play a rattled 80s alarm buzz: `buzz freq duration`.",
-  tone: "Play a custom waveform (`sine`, `square`, `sawtooth`, `triangle`): `tone freq duration wave`.",
-  stopAudio: "Immediately stop all active `beep`, `buzz`, and `tone` sounds.",
-  windowTitle: "Update the app window and tab title dynamically: `windowTitle text`.",
-  progress: "Render a styled progress bar: `progress val max`.",
-  divider: "Render a horizontal separator line: `divider`.",
-  badge: "Render a colored pill badge: `badge text color`.",
-  theme: "Switch runtime theme (`dark` or `light`): `theme mode`.",
-  textCanvas: "Draw text on a 2D canvas: `textCanvas id text x y size color`.",
-  strokeRect: "Draw an outlined rectangle on a 2D canvas: `strokeRect id x y w h color width`.",
-  setColor3D: "Change the material color of a 3D object: `setColor3D id color`.",
-  getPos3D: "Read a 3D object's position into variables: `getPos3D outX outY outZ id`.",
-  clamp: "Clamp a number between min and max: `clamp out val min max`.",
-  lerp: "Linearly interpolate between two numbers: `lerp out a b t`.",
-  tween: "Smoothly approach a target value: `tween var target speed`.",
-  pulse: "Oscillate a variable between min and max: `pulse var min max speed`.",
-  spring: "Spring physics interpolation: `spring var vel target stiffness damping`.",
-  shake: "Apply random shake offset: `shake var amount`."
-};
+const DOCS = JSON.parse(fs.readFileSync(path.join(__dirname, "command_docs.json"), "utf8"));
+function formatDoc(k, d) {
+  if (!d) return "";
+  if (typeof d === "string") return d;
+  const imp = d.lib && d.lib !== "core" ? `\`use "${d.lib}"\`` : "Core (always available)";
+  return `**Syntax:** \`${d.syntax || k}\`\n\n**Library:** ${imp}\n\n${d.desc || ""}\n\n\`\`\`zunder\n${d.example || k}\n\`\`\``;
+}
 function resolveZunder() {
   const exe = process.platform === "win32" ? "zunder.exe" : "zunder";
   const p = path.join(os.homedir(), ".local", "bin", exe);
@@ -99,8 +64,8 @@ async function activate(context) {
       provideCompletionItems() {
         return Object.entries(DOCS).map(([k, v]) => {
           const item = new vscode.CompletionItem(k, vscode.CompletionItemKind.Keyword);
-          item.detail = "Zunder";
-          item.documentation = new vscode.MarkdownString(v);
+          item.detail = typeof v === "object" ? v.syntax : "Zunder";
+          item.documentation = new vscode.MarkdownString(formatDoc(k, v));
           return item;
         });
       }
@@ -111,7 +76,7 @@ async function activate(context) {
         if (!r) return;
         const w = doc.getText(r);
         if (!DOCS[w]) return;
-        return new vscode.Hover(new vscode.MarkdownString(`**Zunder:** \`${w}\`\n\n${DOCS[w]}`), r);
+        return new vscode.Hover(new vscode.MarkdownString(`### \`${w}\`\n\n${formatDoc(w, DOCS[w])}`), r);
       }
     }),
     vscode.commands.registerCommand("zunder.openPreview", async () => {

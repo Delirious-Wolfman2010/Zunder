@@ -12,6 +12,10 @@ let lblRun to "Run"
 let lblPop to "Pop Out"
 let lblInspect to "Inspect HTML/JS"
 let inspectMode to false
+let docsMode to false
+let lblDocs to "Command Docs"
+let docsRef to ""
+readFile docsRef "COMMANDS.md"
 let lblCopy to "Copy"
 let lblPaste to "Paste"
 let lblClear to "Clear All"
@@ -116,6 +120,13 @@ row
         let previewHtml to ""
         let currentFile to ""
     end
+    button lblDocs
+        if docsMode
+            let docsMode to false
+        else
+            let docsMode to true
+        end
+    end
     button lblLangBtn
         if lang is "en_US"
             let lang to "de_DE"
@@ -148,7 +159,9 @@ end
 
 row
     editor code 22 phEditor
-    if inspectMode
+    if docsMode
+        editor docsRef 22 "Command Syntax Reference..."
+    elif inspectMode
         editor previewHtml 22 "Compiled HTML & JS output..."
     else
         frame preview previewHtml

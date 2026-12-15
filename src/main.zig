@@ -1,3 +1,4 @@
+const cmd_docs = @import("command_docs.zig");
 const std = @import("std");
 const compiler = @import("compiler.zig");
 
@@ -381,7 +382,7 @@ fn runStudioBridge(io: std.Io, alloc: std.mem.Allocator, repo_dir: []const u8) !
 fn suggestCommand(bad: []const u8) ?[]const u8 {
     const cmds = [_][]const u8{
         "help", "version", "new", "run", "runScript", "build", "bundle", "exportApp",
-        "check", "test", "libs", "examples", "studio",
+        "check", "test", "libs", "docs", "examples", "studio",
         "doctor", "update", "devBuild", "clean",
     };
     for (cmds) |c| {
@@ -731,6 +732,20 @@ pub fn main(init: std.process.Init) !void {
         if (r2.term == .exited and r2.term.exited == 0) {
             _ = try std.process.spawn(io, .{ .argv = &.{ self_exe, "studio" }, .stdin = .ignore, .stdout = .ignore, .stderr = .ignore });
         }
+    } else if (std.mem.eql(u8, cmd, "docs") or std.mem.eql(u8, cmd, "-D")) {
+        const filter = if (args.len >= 3) args[2] else "";
+        var found: usize = 0;
+        for (cmd_docs.ALL_DOCS) |d| {
+            if (filter.len == 0 or std.ascii.eqlIgnoreCase(d.name, filter) or std.ascii.eqlIgnoreCase(d.lib, filter)) {
+                found += 1;
+                if (filter.len > 0 and std.ascii.eqlIgnoreCase(d.name, filter)) {
+                    std.debug.print("{s}{s}{s} ({s})\n  Syntax:  {s}\n  About:   {s}\n  Example:\n{s}\n", .{ BOLD, d.name, RESET, d.lib, d.syntax, d.desc, d.example });
+                } else {
+                    std.debug.print("  {s}{s:<16}{s} [{s:<9}]  {s}\n", .{ BOLD, d.name, RESET, d.lib, d.syntax });
+                }
+            }
+        }
+        if (found == 0) std.debug.print("No command or library matching '{s}'. Run `zunder docs` to list all.\n", .{filter});
     } else if (std.mem.eql(u8, cmd, "libs") or std.mem.eql(u8, cmd, "-l")) {
         std.debug.print("{s}Built-in Zig Modules:{s} ui, canvas, threeD, input, audio, net, str, fs, sys, math\n", .{ BOLD, RESET });
         std.debug.print("{s}Pure-Zunder Libraries:{s} colors, physics, sfx, camera3D, convert, validate, mathPlus, easing, particles\n", .{ BOLD, RESET });
