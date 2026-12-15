@@ -29,8 +29,4 @@ jobs:
         run: python3 scripts/package_vsix.py
 
       - name: Publish to VS Code Marketplace via Trusted Publishing (OIDC)
-        run: |
-          npx --yes @vscode/vsce@latest publish --help
-          OIDC_JWT=$(curl -sS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
-            "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=api://AzureADTokenExchange" | jq -r '.value')
-          npx --yes @vscode/vsce@latest publish -p "$OIDC_JWT" --packagePath vscode-extension/zunder-lang.vsix
+        run: npx --yes @vscode/vsce@latest publish --oidc --packagePath vscode-extension/zunder-lang.vsix
