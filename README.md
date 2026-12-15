@@ -22,6 +22,7 @@
 | `zunder studio` | `-s` | Launch native Zunder Studio with live preview |
 | `zunder examples [name]` | `-e` | List or run built-in example apps |
 | `zunder libs` | `-l` | List all built-in and standard library modules |
+| `zunder docs [cmd\|lib]` | `-D` | Show exact syntax usage, library, and examples for any command (see [COMMANDS.md](COMMANDS.md)) |
 | `zunder check [file]` | `-c` | Validate syntax without writing HTML |
 | `zunder test` | `-t` | Run automated tests across all libraries & examples |
 | `zunder doctor` | `-d` | Verify compiler, runtime, and VS Code health |

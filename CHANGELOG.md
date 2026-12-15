@@ -4,6 +4,10 @@
 - Added universal 192-command syntax usage, library tags, and examples across VS Code Hover, SignatureHelp, IntelliSense, Zunder Studio (`Command Docs`), `zunder docs` (`-D`), and `COMMANDS.md`.
 - Added harmonic multi-note `chord` audio command, `spacer` UI layout command, and native macOS menu bar (`Edit`, `Reload`, `Quit`).
 
+## v1.0.0-alpha.77 (2026-12-15)
+- Added universal 192-command syntax usage, library tags, and examples across VS Code Hover, SignatureHelp, IntelliSense, Zunder Studio (`Command Docs`), `zunder docs` (`-D`), and `COMMANDS.md`.
+- Added harmonic multi-note `chord` audio command, `spacer` UI layout command, and native macOS menu bar (`Edit`, `Reload`, `Quit`).
+
 ## v1.0.0-alpha.76
 
 - Add `ambientLight`, `dirLight` (soft shadows), `setShadow`, and procedural `setTexture3D` (`checker`, `grid`, `stripes`, `noise`) to `threeD`.

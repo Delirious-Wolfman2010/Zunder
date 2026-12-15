@@ -2,6 +2,10 @@
 - Vollständige Syntax-Dokumentation für alle 192 Befehle in VS Code (Hover, SignatureHelp, IntelliSense), Zunder Studio (`Command Docs`), `zunder docs` (`-D`) und `COMMANDS.md` hinzugefügt.
 - Mehrstimmigen `chord`-Audio-Befehl, `spacer`-UI-Befehl und native macOS-Menüleiste hinzugefügt.
 
+## v1.0.0-alpha.77 (2026-12-15)
+- Vollständige Syntax-Dokumentation für alle 192 Befehle in VS Code (Hover, SignatureHelp, IntelliSense), Zunder Studio (`Command Docs`), `zunder docs` (`-D`) und `COMMANDS.md` hinzugefügt.
+- Mehrstimmigen `chord`-Audio-Befehl, `spacer`-UI-Befehl und native macOS-Menüleiste hinzugefügt.
+
 # Änderungsprotokoll (Changelog)
 
 ## v1.0.0-alpha.76
