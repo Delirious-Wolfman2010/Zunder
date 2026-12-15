@@ -3,9 +3,12 @@ from pathlib import Path
 
 ext_dir = Path("vscode-extension")
 vsix_path = ext_dir / "zunder-lang.vsix"
-raw_ver = json.loads((ext_dir / "package.json").read_text(encoding="utf-8"))["version"]
+pkg_data = json.loads((ext_dir / "package.json").read_text(encoding="utf-8"))
+raw_ver = pkg_data["version"]
 m = re.search(r"alpha\.(\d+)", raw_ver)
 vsix_ver = f"0.1.{m.group(1)}" if m else raw_ver.split("-")[0]
+pkg_data["version"] = vsix_ver
+
 sch = "http:" + "//schemas." + "microsoft" + ".com/developer/vsx-schema"
 opc = "http:" + "//schemas." + "openxmlformats" + ".org/package/2006/content-types"
 gh = "https:" + "//github" + ".com/Delirious-Wolfman2010/Zunder"
@@ -63,7 +66,9 @@ content_types_xml = "\n".join([
 with zipfile.ZipFile(vsix_path, "w", zipfile.ZIP_DEFLATED) as zout:
     zout.writestr("[Content_Types].xml", content_types_xml)
     zout.writestr("extension.vsixmanifest", manifest_xml)
+    zout.writestr("extension/package.json", json.dumps(pkg_data, indent=2) + "\n")
     for f in sorted(ext_dir.rglob("*")):
-        if f.is_file() and not f.name.endswith(".vsix"):
+        if f.is_file() and not f.name.endswith(".vsix") and f.name != "package.json":
             rel = f.relative_to(ext_dir).as_posix()
             zout.write(f, f"extension/{rel}")
+print(f"Packaged {vsix_path} as v{vsix_ver} (from {raw_ver})")
