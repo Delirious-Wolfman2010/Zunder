@@ -39,7 +39,7 @@ pub fn requiredLib(cmd: []const u8) ?[]const u8 {
     };
     for (input_cmds) |c| if (std.mem.eql(u8, cmd, c)) return "input";
 
-    if (std.mem.eql(u8, cmd, "beep") or std.mem.eql(u8, cmd, "buzz") or std.mem.eql(u8, cmd, "tone") or std.mem.eql(u8, cmd, "piano") or std.mem.eql(u8, cmd, "stopAudio")) return "audio";
+    if (std.mem.eql(u8, cmd, "beep") or std.mem.eql(u8, cmd, "buzz") or std.mem.eql(u8, cmd, "tone") or std.mem.eql(u8, cmd, "piano") or std.mem.eql(u8, cmd, "chord") or std.mem.eql(u8, cmd, "stopAudio")) return "audio";
 
     const net_cmds = [_][]const u8{ "save", "load", "fetchJson", "parseJson", "toJson", "copy", "paste", "compileZunder", "openUrl", "notify", "time", "onRoute", "apiReply", "callRoute" };
     for (net_cmds) |c| if (std.mem.eql(u8, cmd, c)) return "net";
@@ -1020,6 +1020,13 @@ pub const Compiler = struct {
             const d = try self.parseExpr();
             const w = try self.parseExpr();
             try out.print(self.alloc, "{{ window._zAC = window._zAC || new (window.AudioContext || window.webkitAudioContext)(); window._zOscs = window._zOscs || []; const _o = window._zAC.createOscillator(); const _g = window._zAC.createGain(); _o.type = String({s}) || 'sine'; _o.frequency.value = Number({s}); _g.gain.value = 0.12; _o.connect(_g); _g.connect(window._zAC.destination); window._zOscs.push(_o); _o.onended = () => {{ window._zOscs = (window._zOscs || []).filter(x => x !== _o); }}; _o.start(); _o.stop(window._zAC.currentTime + Number({s})); }}\n", .{ w, f, d });
+        } else if (std.mem.eql(u8, cmd, "spacer")) {
+            const h = try self.parseExpr();
+            try out.print(self.alloc, "{{ const _sp = document.createElement('div'); _sp.style.height = (Number({s}) || 12) + 'px'; _parent.appendChild(_sp); }}\n", .{h});
+        } else if (std.mem.eql(u8, cmd, "chord")) {
+            const freqs = try self.parseExpr();
+            const d = try self.parseExpr();
+            try out.print(self.alloc, "{{ const _parts = String({s}).split(',').map(x => Number(x.trim())).filter(n => !isNaN(n) && n > 0); window._zAC = window._zAC || new (window.AudioContext || window.webkitAudioContext)(); window._zOscs = window._zOscs || []; const _ac = window._zAC; const _now = _ac.currentTime; const _dur = Math.max(0.15, Number({s})); for (const _freq of _parts) {{ const _flt = _ac.createBiquadFilter(); _flt.type = 'lowpass'; _flt.frequency.setValueAtTime(Math.min(14000, _freq * 6), _now); _flt.frequency.exponentialRampToValueAtTime(Math.max(220, _freq * 1.8), _now + _dur); _flt.connect(_ac.destination); for (const [_mult, _type, _amp] of [[1, 'triangle', 0.14], [2, 'sine', 0.05]]) {{ const _o = _ac.createOscillator(); const _g = _ac.createGain(); _o.type = _type; _o.frequency.setValueAtTime(_freq * _mult, _now); _g.gain.setValueAtTime(0.0001, _now); _g.gain.linearRampToValueAtTime(_amp, _now + 0.008); _g.gain.exponentialRampToValueAtTime(0.0001, _now + _dur); _o.connect(_g); _g.connect(_flt); window._zOscs.push(_o); _o.onended = () => {{ window._zOscs = (window._zOscs || []).filter(x => x !== _o); }}; _o.start(_now); _o.stop(_now + _dur + 0.02); }} }} }}\n", .{ freqs, d });
         } else if (std.mem.eql(u8, cmd, "piano")) {
             const f = try self.parseExpr();
             const d = try self.parseExpr();

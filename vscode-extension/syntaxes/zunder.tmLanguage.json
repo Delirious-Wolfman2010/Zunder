@@ -66,7 +66,7 @@
     },
     {
       "name": "support.function.ui.zunder",
-      "match": "\\b(heading|subheading|text|box|card|row|hud|page|navLink|goTo|button|input|editor|frame|slider|select|checkbox|image|link|color|bg|cursor|clear|windowTitle|progress|divider|badge|theme)\\b"
+      "match": "\\b(heading|subheading|text|box|card|row|hud|page|navLink|goTo|button|input|editor|frame|slider|select|checkbox|image|link|color|bg|cursor|clear|windowTitle|progress|divider|spacer|spacer|badge|theme)\\b"
     },
     {
       "name": "support.function.graphics.zunder",
