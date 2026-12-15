@@ -1,3 +1,6 @@
+## v1.0.0-alpha.81 (2026-12-15)
+- `vscode-extension/README.md` (`0.1.81`) mit `v1.0.0-alpha.81` synchronisiert und kontextbezogene Autovervollständigung, Tab-Stopp-Snippets sowie Live-Signaturhilfe dokumentiert.
+
 ## v1.0.0-alpha.80 (2026-12-15)
 - `v1.0.0-alpha.80` (VS Code Marketplace `0.1.80`) mit kontextbezogener Argument-Autovervollständigung, Tab-Stopp-Snippets und 192-Befehle-Syntaxdokumentation veröffentlicht.
 
