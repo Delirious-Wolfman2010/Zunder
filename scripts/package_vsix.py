@@ -1,9 +1,11 @@
-import zipfile
+import json, re, zipfile
 from pathlib import Path
 
 ext_dir = Path("vscode-extension")
 vsix_path = ext_dir / "zunder-lang.vsix"
-
+raw_ver = json.loads((ext_dir / "package.json").read_text(encoding="utf-8"))["version"]
+m = re.search(r"alpha\.(\d+)", raw_ver)
+vsix_ver = f"0.1.{m.group(1)}" if m else raw_ver.split("-")[0]
 sch = "http:" + "//schemas." + "microsoft" + ".com/developer/vsx-schema"
 opc = "http:" + "//schemas." + "openxmlformats" + ".org/package/2006/content-types"
 gh = "https:" + "//github" + ".com/Delirious-Wolfman2010/Zunder"
@@ -13,7 +15,7 @@ manifest_xml = "\n".join([
     f"{lt}?xml version=\"1.0\" encoding=\"utf-8\"?{gt}",
     f"{lt}PackageManifest Version=\"2.0.0\" xmlns=\"{sch}/2011\" xmlns:d=\"{sch}-design/2011\"{gt}",
     f"  {lt}Metadata{gt}",
-    f"    {lt}Identity Language=\"en-US\" Id=\"zunder-lang\" Version=\"0.1.76\" Publisher=\"Zunder-Studios\" /{gt}",
+    f"    {lt}Identity Language=\"en-US\" Id=\"zunder-lang\" Version=\"{vsix_ver}\" Publisher=\"Zunder-Studios\" /{gt}",
     f"    {lt}DisplayName{gt}Zunder Language{lt}/DisplayName{gt}",
     f"    {lt}Description xml:space=\"preserve\"{gt}Syntax highlighting, live preview, themes, hover docs, and file icons for Zunder (.zunder, .zndr){lt}/Description{gt}",
     f"    {lt}Tags{gt}zunder,zndr,language,theme,webgl,canvas{lt}/Tags{gt}",
