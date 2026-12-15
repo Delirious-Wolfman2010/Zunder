@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.0.0-alpha.82 (2026-12-15)
+- Added GitHub Actions OIDC Trusted Publishing workflow (`.github/workflows/publish-marketplace.yml`) for automatic VS Code Marketplace updates on `main`.
+- Upgraded Zunder Studio `Command Docs` with live keyword search and one-click category filter pills (`All`, `Core`, `UI`, `Canvas`, `3D`, `Input`, `Audio`, `Net`, `Str/FS/Sys`, `Math/Anim`).
+
 ## v1.0.0-alpha.81 (2026-12-15)
 - Added smart VS Code syntax diagnostics with actionable explanations and one-click Quick Fixes (`Cmd+.`) for typos, missing `use` imports, argument count mismatches, unclosed quotes, and unclosed/stray blocks.
 - Synced `vscode-extension/README.md` (`0.1.81`) with `v1.0.0-alpha.81`.

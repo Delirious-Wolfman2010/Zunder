@@ -1,6 +1,7 @@
 use "ui"
 use "net"
 use "fs"
+use "str"
 
 title "Zunder Studio"
 
@@ -14,8 +15,90 @@ let lblInspect to "Inspect HTML/JS"
 let inspectMode to false
 let docsMode to false
 let lblDocs to "Command Docs"
+let docsAll to ""
 let docsRef to ""
-readFile docsRef "COMMANDS.md"
+let docsQuery to ""
+let docsCat to "ALL"
+let docsCountText to "All 192 commands"
+readFile docsAll "COMMANDS.md"
+let docsRef to docsAll
+
+fn filterDocs
+    if docsCat == "ALL"
+        if docsQuery == ""
+            let docsRef to docsAll
+            let docsCountText to "Showing all 192 commands"
+            return 0
+        end
+    end
+    list docLines
+    splitStr docLines docsAll "\n"
+    let outDocs to ""
+    let matchCount to 0
+    let qLower to ""
+    toLower qLower docsQuery
+    each ln in docLines
+        let lnLower to ""
+        toLower lnLower ln
+        let catOk to false
+        if docsCat == "ALL"
+            let catOk to true
+        elif docsCat == "CORE"
+            contains catOk ln "(core)"
+        elif docsCat == "UI"
+            contains catOk ln "(ui)"
+        elif docsCat == "CANVAS"
+            contains catOk ln "(canvas)"
+        elif docsCat == "3D"
+            contains catOk ln "(threeD)"
+        elif docsCat == "INPUT"
+            contains catOk ln "(input)"
+        elif docsCat == "AUDIO"
+            contains catOk ln "(audio)"
+        elif docsCat == "NET"
+            contains catOk ln "(net)"
+        elif docsCat == "STRFS"
+            let h1 to false
+            let h2 to false
+            let h3 to false
+            contains h1 ln "(str)"
+            contains h2 ln "(fs)"
+            contains h3 ln "(sys)"
+            if h1
+                let catOk to true
+            elif h2
+                let catOk to true
+            elif h3
+                let catOk to true
+            end
+        elif docsCat == "MATHANIM"
+            let m1 to false
+            let m2 to false
+            contains m1 ln "(math)"
+            contains m2 ln "(anim)"
+            if m1
+                let catOk to true
+            elif m2
+                let catOk to true
+            end
+        end
+        if catOk
+            let qOk to false
+            if qLower == ""
+                let qOk to true
+            else
+                contains qOk lnLower qLower
+            end
+            if qOk
+                appendStr outDocs ln
+                appendStr outDocs "\n"
+                add matchCount by 1
+            end
+        end
+    end
+    let docsRef to outDocs
+    let docsCountText to "Matches: {matchCount}"
+end
 let lblCopy to "Copy"
 let lblPaste to "Paste"
 let lblClear to "Clear All"
@@ -160,7 +243,63 @@ end
 row
     editor code 22 phEditor
     if docsMode
-        editor docsRef 22 "Command Syntax Reference..."
+        card
+            row
+                input docsQuery "Search 192 commands (e.g. cube, tone, save, if)..."
+                button "Search"
+                    call filterDocs
+                end
+                button "Reset"
+                    let docsQuery to ""
+                    let docsCat to "ALL"
+                    call filterDocs
+                end
+            end
+            row
+                button "All"
+                    let docsCat to "ALL"
+                    call filterDocs
+                end
+                button "Core"
+                    let docsCat to "CORE"
+                    call filterDocs
+                end
+                button "UI"
+                    let docsCat to "UI"
+                    call filterDocs
+                end
+                button "Canvas"
+                    let docsCat to "CANVAS"
+                    call filterDocs
+                end
+                button "3D"
+                    let docsCat to "3D"
+                    call filterDocs
+                end
+                button "Input"
+                    let docsCat to "INPUT"
+                    call filterDocs
+                end
+                button "Audio"
+                    let docsCat to "AUDIO"
+                    call filterDocs
+                end
+                button "Net"
+                    let docsCat to "NET"
+                    call filterDocs
+                end
+                button "Str/FS/Sys"
+                    let docsCat to "STRFS"
+                    call filterDocs
+                end
+                button "Math/Anim"
+                    let docsCat to "MATHANIM"
+                    call filterDocs
+                end
+            end
+            watch docsCountText
+            editor docsRef 18 "Command Syntax Reference..."
+        end
     elif inspectMode
         editor previewHtml 22 "Compiled HTML & JS output..."
     else

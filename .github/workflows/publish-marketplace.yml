@@ -1,0 +1,32 @@
+name: Publish VS Code Extension (Trusted Publishing)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "vscode-extension/**"
+      - "scripts/package_vsix.py"
+      - ".github/workflows/publish-marketplace.yml"
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Package VSIX
+        run: python3 scripts/package_vsix.py
+
+      - name: Publish to VS Code Marketplace via Trusted Publishing (OIDC)
+        run: npx --yes @vscode/vsce publish --packagePath vscode-extension/zunder-lang.vsix

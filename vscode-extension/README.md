@@ -1,4 +1,4 @@
-# Zunder Language for VS Code (`v1.0.0-alpha.81` / Extension `0.1.81`)
+# Zunder Language for VS Code (`v1.0.0-alpha.82` / Extension `0.1.82`)
 
 Official VS Code extension for the **Zunder Programming Language** (`.zunder` & `.zndr`) — featuring:
 - **Smart Syntax Diagnostics & One-Click Quick Fixes (`Cmd+.`)**: Explains *why* a line is broken (misspelled commands with typo suggestions, missing `use "..."` imports, wrong argument counts, unclosed `if`/`fn`/`card` blocks, stray `end`, unclosed quotes) and offers instant auto-fixes.
@@ -8,7 +8,7 @@ Official VS Code extension for the **Zunder Programming Language** (`.zunder` & 
 
 ---
 
-# Zunder Programming Language (`v1.0.0-alpha.81`)
+# Zunder Programming Language (`v1.0.0-alpha.82`)
 
 > **Sprache / Language:** [English (`en_US`)](README.md) · [Deutsch (`de_DE`)](README.de_DE.md)
 

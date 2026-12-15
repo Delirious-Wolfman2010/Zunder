@@ -1,3 +1,7 @@
+## v1.0.0-alpha.82 (2026-12-15)
+- GitHub Actions Trusted Publishing-Workflow (`.github/workflows/publish-marketplace.yml`) für automatische VS Code Marketplace-Releases auf `main` hinzugefügt.
+- Zunder Studio `Command Docs` um Live-Suchleiste und Kategorie-Filterbuttons (`All`, `Core`, `UI`, `Canvas`, `3D`, `Input`, `Audio`, `Net`, `Str/FS/Sys`, `Math/Anim`) erweitert.
+
 ## v1.0.0-alpha.81 (2026-12-15)
 - Intelligente VS Code-Syntaxdiagnose mit konkreten Erklärungen und Ein-Klick-Quick-Fixes (`Cmd+.`) für Tippfehler, fehlende `use`-Importe, falsche Argumentanzahl und offene Blöcke hinzugefügt.
 - `vscode-extension/README.md` (`0.1.81`) mit `v1.0.0-alpha.81` synchronisiert.
