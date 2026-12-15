@@ -70,6 +70,22 @@ async function activate(context) {
         });
       }
     }),
+    vscode.languages.registerSignatureHelpProvider("zunder", {
+      provideSignatureHelp(doc, pos) {
+        const line = doc.lineAt(pos).text.slice(0, pos.character).trim();
+        const cmd = (line.split(/\s+/)[0] || "");
+        const d = DOCS[cmd];
+        if (!d || !d.syntax) return;
+        const help = new vscode.SignatureHelp();
+        const sig = new vscode.SignatureInformation(d.syntax, new vscode.MarkdownString(formatDoc(cmd, d)));
+        const parts = d.syntax.split(/\s+/).slice(1);
+        sig.parameters = parts.map(p => new vscode.ParameterInformation(p));
+        help.signatures = [sig];
+        help.activeSignature = 0;
+        help.activeParameter = Math.min(Math.max(0, line.split(/\s+/).length - 2), Math.max(0, parts.length - 1));
+        return help;
+      }
+    }, " "),
     vscode.languages.registerHoverProvider("zunder", {
       provideHover(doc, pos) {
         const r = doc.getWordRangeAtPosition(pos);

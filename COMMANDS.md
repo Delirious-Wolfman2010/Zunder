@@ -2,195 +2,195 @@
 
 | Command | Library | Syntax | Description |
 |---|---|---|---|
-| `abs` | Core | `abs val` | Zunder `core` command: `abs val`. |
-| `add` | Core | `add` | Zunder `core` command: `add`. |
-| `ambientLight` | Core | `ambientLight col inten` | Zunder `core` command: `ambientLight col inten`. |
-| `apiReply` | Core | `apiReply res_e` | Zunder `core` command: `apiReply res_e`. |
-| `appendStr` | Core | `appendStr add_s` | Zunder `core` command: `appendStr add_s`. |
-| `atan2` | Core | `atan2 y x` | Zunder `core` command: `atan2 y x`. |
-| `badge` | Core | `badge txt col` | Zunder `core` command: `badge txt col`. |
-| `beep` | `use "audio"` | `beep freq duration` | Play a clean sine wave beep. |
-| `bg` | Core | `bg col` | Zunder `core` command: `bg col`. |
-| `box` | Core | `box` | Zunder `core` command: `box`. |
-| `break` | Core | `break` | Zunder `core` command: `break`. |
-| `burst` | `use "particles"` | `burst canvasName cx cy count radius col` | Standard library `particles` function `burst`. |
-| `button` | Core | `button lbl` | Zunder `core` command: `button lbl`. |
-| `buzz` | `use "audio"` | `buzz freq duration` | Play a retro square/sawtooth buzzer tone. |
-| `cToF` | `use "convert"` | `cToF outVar cVal` | Standard library `convert` function `cToF`. |
-| `call` | Core | `call fnName arg1 arg2` | Invoke a function. |
-| `callOut` | Core | `callOut outVar fnName arg1 arg2` | Invoke a function and store its return value. |
-| `callRoute` | Core | `callRoute path_e` | Zunder `core` command: `callRoute path_e`. |
-| `canvas` | Core | `canvas cw ch` | Zunder `core` command: `canvas cw ch`. |
-| `card` | Core | `card` | Zunder `core` command: `card`. |
-| `catch` | Core | `catch` | Zunder `core` command: `catch`. |
-| `ceil` | Core | `ceil` | Zunder `core` command: `ceil`. |
-| `charAt` | Core | `charAt s idx` | Zunder `core` command: `charAt s idx`. |
-| `charCode` | Core | `charCode s` | Zunder `core` command: `charCode s`. |
-| `checkBoxHit` | `use "physics"` | `checkBoxHit hitVar x1 y1 w1 h1 x2 y2 w2 h2` | Standard library `physics` function `checkBoxHit`. |
-| `checkCircleHit` | `use "physics"` | `checkCircleHit hitVar x1 y1 r1 x2 y2 r2` | Standard library `physics` function `checkCircleHit`. |
-| `checkHit3D` | Core | `checkHit3D ida idb md` | Zunder `core` command: `checkHit3D ida idb md`. |
-| `checkTileHit` | `use "sprites"` | `checkTileHit hitVar x y tileSize targetCol targetRow` | Standard library `sprites` function `checkTileHit`. |
-| `checkbox` | Core | `checkbox lbl` | Zunder `core` command: `checkbox lbl`. |
-| `chord` | `use "audio"` | `chord "f1,f2,f3" duration` | Play multiple simultaneous harmonic notes. |
-| `circle` | Core | `circle x y r col` | Zunder `core` command: `circle x y r col`. |
-| `clamp` | Core | `clamp x mn mx` | Zunder `core` command: `clamp x mn mx`. |
-| `clampNum` | `use "mathPlus"` | `clampNum outVar val minVal maxVal` | Standard library `mathPlus` function `clampNum`. |
-| `clear` | Core | `clear` | Zunder `core` command: `clear`. |
-| `clearCanvas` | Core | `clearCanvas` | Zunder `core` command: `clearCanvas`. |
-| `clearList` | Core | `clearList` | Zunder `core` command: `clearList`. |
-| `color` | Core | `color col` | Zunder `core` command: `color col`. |
-| `compileZunder` | Core | `compileZunder pop` | Zunder `core` command: `compileZunder pop`. |
-| `contains` | Core | `contains s sub` | Zunder `core` command: `contains s sub`. |
-| `continue` | Core | `continue` | Zunder `core` command: `continue`. |
-| `copy` | Core | `copy` | Zunder `core` command: `copy`. |
-| `cos` | Core | `cos val` | Zunder `core` command: `cos val`. |
-| `cube` | Core | `cube oid x y z sz col` | Zunder `core` command: `cube oid x y z sz col`. |
-| `cursor` | Core | `cursor cur` | Zunder `core` command: `cursor cur`. |
-| `dict` | Core | `dict` | Zunder `core` command: `dict`. |
-| `dirLight` | Core | `dirLight lid x y z col inten` | Zunder `core` command: `dirLight lid x y z col inten`. |
-| `div` | Core | `div` | Zunder `core` command: `div`. |
-| `divider` | Core | `divider` | Zunder `core` command: `divider`. |
-| `drawAnimSprite` | `use "sprites"` | `drawAnimSprite cn x y size frameIdx colorA colorB colorC` | Standard library `sprites` function `drawAnimSprite`. |
-| `drawSprite` | `use "sprites"` | `drawSprite cn x y size bodyColor trimColor` | Standard library `sprites` function `drawSprite`. |
-| `drawTileMap` | `use "sprites"` | `drawTileMap cn cols rows tileSize colorA colorB` | Standard library `sprites` function `drawTileMap`. |
-| `each` | Core | `each item in listName ... end` | Iterate over every item in a list. |
-| `easeInQuad` | `use "easing"` | `easeInQuad outVar t` | Standard library `easing` function `easeInQuad`. |
-| `easeOutQuad` | `use "easing"` | `easeOutQuad outVar t` | Standard library `easing` function `easeOutQuad`. |
-| `editor` | Core | `editor rows ph` | Zunder `core` command: `editor rows ph`. |
-| `elif` | Core | `elif` | Zunder `core` command: `elif`. |
-| `else` | Core | `else` | Zunder `core` command: `else`. |
-| `end` | Core | `end` | Zunder `core` command: `end`. |
-| `every` | Core | `every sec` | Zunder `core` command: `every sec`. |
-| `execCmd` | Core | `execCmd cmd_s` | Zunder `core` command: `execCmd cmd_s`. |
-| `exitApp` | Core | `exitApp` | Zunder `core` command: `exitApp`. |
-| `fToC` | `use "convert"` | `fToC outVar fVal` | Standard library `convert` function `fToC`. |
-| `fetchJson` | Core | `fetchJson url_e` | Zunder `core` command: `fetchJson url_e`. |
-| `fileExists` | Core | `fileExists fp` | Zunder `core` command: `fileExists fp`. |
-| `floor` | Core | `floor oid fw fd col` | Zunder `core` command: `floor oid fw fd col`. |
-| `fn` | Core | `fn name arg1 arg2 ... end` | Define a reusable function. |
-| `frame` | Core | `frame` | Zunder `core` command: `frame`. |
-| `fullScene` | Core | `fullScene` | Zunder `core` command: `fullScene`. |
-| `get` | Core | `get` | Zunder `core` command: `get`. |
-| `getArgs` | Core | `getArgs` | Zunder `core` command: `getArgs`. |
-| `getKey` | Core | `getKey k` | Zunder `core` command: `getKey k`. |
-| `getPos3D` | Core | `getPos3D oid` | Zunder `core` command: `getPos3D oid`. |
-| `goTo` | Core | `goTo` | Zunder `core` command: `goTo`. |
-| `hasItem` | Core | `hasItem val` | Zunder `core` command: `hasItem val`. |
-| `hasKey` | Core | `hasKey k` | Zunder `core` command: `hasKey k`. |
-| `hasMinLength` | `use "validate"` | `hasMinLength outVar textVal minLen` | Standard library `validate` function `hasMinLength`. |
-| `heading` | Core | `heading` | Zunder `core` command: `heading`. |
-| `hud` | Core | `hud` | Zunder `core` command: `hud`. |
-| `icon` | Core | `icon "path.png"` | Set the desktop application icon. |
+| `abs` | `use "math"` | `abs outVar value` | Store the absolute value in outVar. |
+| `add` | Core | `add varName amount` | Add amount to varName. |
+| `ambientLight` | `use "threeD"` | `ambientLight color intensity` | Set global ambient lighting in the 3D scene. |
+| `apiReply` | `use "net"` | `apiReply responseText` | Send response data from an onRoute handler. |
+| `appendStr` | `use "str"` | `appendStr varName suffix` | Append suffix onto string variable varName. |
+| `atan2` | `use "math"` | `atan2 outVar y x` | Store angle in radians from (x, y) in outVar. |
+| `badge` | `use "ui"` | `badge text color` | Render a colored status badge pill. |
+| `beep` | `use "audio"` | `beep freqHz durationSec` | Play a clean sine wave beep. |
+| `bg` | `use "ui"` | `bg cssColor` | Set the page or container background color. |
+| `box` | `use "ui"` | `box ... end` | Group UI elements in a vertical container block. |
+| `break` | Core | `break` | Exit the innermost loop immediately. |
+| `burst` | `use "particles"` | `burst canvasName cx cy count radius col` | Standard library `particles` function. |
+| `button` | `use "ui"` | `button label ... end` | Render a clickable button with an action block. |
+| `buzz` | `use "audio"` | `buzz freqHz durationSec` | Play a retro square/sawtooth buzzer tone. |
+| `cToF` | `use "convert"` | `cToF outVar cVal` | Standard library `convert` function. |
+| `call` | Core | `call functionName arg1 arg2` | Call a function by name. |
+| `callOut` | Core | `callOut outVar functionName arg1 arg2` | Call a function and store its return value in outVar. |
+| `callRoute` | `use "net"` | `callRoute outVar path` | Call a registered route handler and store its reply. |
+| `canvas` | `use "canvas"` | `canvas canvasId width height` | Create a 2D drawing canvas. |
+| `card` | `use "ui"` | `card ... end` | Render a styled elevated card container block. |
+| `catch` | Core | `catch` | Handle errors thrown in a try block. |
+| `ceil` | Core | `ceil varName` | Round varName up to the nearest integer. |
+| `charAt` | `use "str"` | `charAt outVar str index` | Get the single character at index. |
+| `charCode` | `use "str"` | `charCode outVar str` | Get numeric character code of first character. |
+| `checkBoxHit` | `use "physics"` | `checkBoxHit hitVar x1 y1 w1 h1 x2 y2 w2 h2` | Standard library `physics` function. |
+| `checkCircleHit` | `use "physics"` | `checkCircleHit hitVar x1 y1 r1 x2 y2 r2` | Standard library `physics` function. |
+| `checkHit3D` | `use "threeD"` | `checkHit3D outVar idA idB maxDist` | Set outVar to true if idA and idB are within maxDist. |
+| `checkTileHit` | `use "sprites"` | `checkTileHit hitVar x y tileSize targetCol targetRow` | Standard library `sprites` function. |
+| `checkbox` | `use "ui"` | `checkbox varName label` | Render a boolean toggle checkbox. |
+| `chord` | `use "audio"` | `chord "f1,f2,f3" durationSec` | Play multiple simultaneous harmonic notes. |
+| `circle` | `use "canvas"` | `circle canvasId x y radius color` | Draw a filled circle on canvasId. |
+| `clamp` | `use "math"` | `clamp outVar value min max` | Clamp value between min and max into outVar. |
+| `clampNum` | `use "mathPlus"` | `clampNum outVar val minVal maxVal` | Standard library `mathPlus` function. |
+| `clear` | `use "ui"` | `clear` | Clear dynamic UI elements. |
+| `clearCanvas` | `use "canvas"` | `clearCanvas canvasId` | Clear all drawings on canvasId. |
+| `clearList` | Core | `clearList listName` | Remove all elements from listName. |
+| `color` | `use "ui"` | `color cssColor` | Set the active foreground text color. |
+| `compileZunder` | `use "net"` | `compileZunder codeVar htmlOutVar showErrors` | Compile Zunder source code dynamically into HTML. |
+| `contains` | `use "str"` | `contains outVar str search` | Set outVar to true if str contains search. |
+| `continue` | Core | `continue` | Skip to the next iteration of the current loop. |
+| `copy` | `use "net"` | `copy text` | Copy text to the system clipboard. |
+| `cos` | `use "math"` | `cos outVar radians` | Store cosine of radians in outVar. |
+| `cube` | `use "threeD"` | `cube objId x y z size color` | Add a 3D cube to the scene. |
+| `cursor` | `use "ui"` | `cursor cssCursor` | Set the mouse cursor style (pointer, crosshair, etc.). |
+| `dict` | Core | `dict dictName` | Initialize an empty key-value dictionary. |
+| `dirLight` | `use "threeD"` | `dirLight lightId x y z color intensity` | Add a directional sun light to the 3D scene. |
+| `div` | Core | `div varName divisor` | Divide varName by divisor. |
+| `divider` | `use "ui"` | `divider` | Render a horizontal divider line. |
+| `drawAnimSprite` | `use "sprites"` | `drawAnimSprite cn x y size frameIdx colorA colorB colorC` | Standard library `sprites` function. |
+| `drawSprite` | `use "sprites"` | `drawSprite cn x y size bodyColor trimColor` | Standard library `sprites` function. |
+| `drawTileMap` | `use "sprites"` | `drawTileMap cn cols rows tileSize colorA colorB` | Standard library `sprites` function. |
+| `each` | Core | `each item in listName ... end` | Iterate over every element in a list. |
+| `easeInQuad` | `use "easing"` | `easeInQuad outVar t` | Standard library `easing` function. |
+| `easeOutQuad` | `use "easing"` | `easeOutQuad outVar t` | Standard library `easing` function. |
+| `editor` | `use "ui"` | `editor varName rows placeholder` | Render a multi-line code or text editor. |
+| `elif` | Core | `elif condition` | Else-if branch inside an if block. |
+| `else` | Core | `else` | Fallback branch inside an if block. |
+| `end` | Core | `end` | Close a block (if, repeat, while, each, fn, card, row, box, button, page, try). |
+| `every` | `use "input"` | `every seconds ... end` | Run a repeating timer loop every N seconds. |
+| `execCmd` | `use "sys"` | `execCmd outVar command` | Run a shell command and capture stdout. |
+| `exitApp` | `use "sys"` | `exitApp` | Terminate the running application immediately. |
+| `fToC` | `use "convert"` | `fToC outVar fVal` | Standard library `convert` function. |
+| `fetchJson` | `use "net"` | `fetchJson outVar url` | Fetch and parse JSON from an HTTP URL. |
+| `fileExists` | `use "fs"` | `fileExists outVar filePath` | Set outVar to true if filePath exists. |
+| `floor` | `use "threeD"` | `floor objId width depth color` | Add a 3D ground plane to the scene. |
+| `fn` | Core | `fn functionName arg1 arg2 ... end` | Define a reusable function with optional parameters. |
+| `frame` | `use "ui"` | `frame frameId htmlVar` | Render an isolated live HTML preview frame. |
+| `fullScene` | `use "threeD"` | `fullScene` | Initialize a full-window 3D WebGL scene. |
+| `get` | Core | `get outVar listName index` | Read element at index from listName into outVar. |
+| `getArgs` | `use "sys"` | `getArgs outList` | Read command-line arguments into outList. |
+| `getKey` | Core | `getKey outVar dictName key` | Read value for key from dictName into outVar. |
+| `getPos3D` | `use "threeD"` | `getPos3D outX outY outZ objId` | Read objId's 3D coordinates into outX, outY, outZ. |
+| `goTo` | `use "ui"` | `goTo pageId` | Navigate programmatically to pageId. |
+| `hasItem` | Core | `hasItem outVar listName value` | Set outVar to true if listName contains value. |
+| `hasKey` | Core | `hasKey outVar dictName key` | Set outVar to true if dictName has key. |
+| `hasMinLength` | `use "validate"` | `hasMinLength outVar textVal minLen` | Standard library `validate` function. |
+| `heading` | `use "ui"` | `heading text` | Render a large page heading. |
+| `hud` | `use "ui"` | `hud ... end` | Render a floating heads-up display overlay. |
+| `icon` | Core | `icon "path.png"` | Set the native desktop application icon. |
 | `if` | Core | `if condition ... elif cond ... else ... end` | Conditional branch block. |
-| `image` | Core | `image src_e` | Zunder `core` command: `image src_e`. |
-| `imageCanvas` | Core | `imageCanvas src_e x y iw ih` | Zunder `core` command: `imageCanvas src_e x y iw ih`. |
-| `indexOf` | Core | `indexOf s sub` | Zunder `core` command: `indexOf s sub`. |
-| `input` | Core | `input ph` | Zunder `core` command: `input ph`. |
-| `isKeyDown` | Core | `isKeyDown ke` | Zunder `core` command: `isKeyDown ke`. |
-| `joinStr` | Core | `joinStr sep` | Zunder `core` command: `joinStr sep`. |
-| `keepInBounds` | `use "physics"` | `keepInBounds posVar minVal maxVal` | Standard library `physics` function `keepInBounds`. |
-| `len` | Core | `len` | Zunder `core` command: `len`. |
-| `lerp` | Core | `lerp a b t` | Zunder `core` command: `lerp a b t`. |
-| `lerpNum` | `use "mathPlus"` | `lerpNum outVar a b t` | Standard library `mathPlus` function `lerpNum`. |
-| `let` | Core | `let name = expr  |  let name to expr` | Create or assign a variable. |
-| `line` | Core | `line x1 y1 x2 y2 col` | Zunder `core` command: `line x1 y1 x2 y2 col`. |
-| `link` | Core | `link lbl href` | Zunder `core` command: `link lbl href`. |
-| `list` | Core | `list` | Zunder `core` command: `list`. |
-| `load` | Core | `load k` | Zunder `core` command: `load k`. |
-| `lookAt` | Core | `lookAt x y z` | Zunder `core` command: `lookAt x y z`. |
-| `max` | Core | `max` | Zunder `core` command: `max`. |
-| `min` | Core | `min` | Zunder `core` command: `min`. |
-| `mod` | Core | `mod` | Zunder `core` command: `mod`. |
-| `moveObj` | Core | `moveObj name dx dy dz` | Zunder `core` command: `moveObj name dx dy dz`. |
-| `mul` | Core | `mul` | Zunder `core` command: `mul`. |
-| `navLink` | Core | `navLink lbl pid` | Zunder `core` command: `navLink lbl pid`. |
-| `notify` | Core | `notify first body` | Zunder `core` command: `notify first body`. |
-| `onCanvasClick` | Core | `onCanvasClick` | Zunder `core` command: `onCanvasClick`. |
-| `onCanvasMove` | Core | `onCanvasMove` | Zunder `core` command: `onCanvasMove`. |
-| `onClick` | Core | `onClick` | Zunder `core` command: `onClick`. |
-| `onKeyDown` | Core | `onKeyDown k` | Zunder `core` command: `onKeyDown k`. |
-| `onKeyUp` | Core | `onKeyUp k` | Zunder `core` command: `onKeyUp k`. |
-| `onMove` | Core | `onMove` | Zunder `core` command: `onMove`. |
-| `onRoute` | Core | `onRoute path_e` | Zunder `core` command: `onRoute path_e`. |
-| `openFileDialog` | Core | `openFileDialog` | Zunder `core` command: `openFileDialog`. |
-| `openUrl` | Core | `openUrl url_e` | Zunder `core` command: `openUrl url_e`. |
-| `orbitCamera3D` | `use "camera3D"` | `orbitCamera3D angleRad radius height` | Standard library `camera3D` function `orbitCamera3D`. |
-| `page` | Core | `page` | Zunder `core` command: `page`. |
-| `parseJson` | Core | `parseJson js_s` | Zunder `core` command: `parseJson js_s`. |
-| `paste` | Core | `paste` | Zunder `core` command: `paste`. |
-| `piano` | `use "audio"` | `piano freq duration` | Play a warm multi-harmonic piano tone at freq Hz. |
-| `pointLight` | Core | `pointLight oid x y z inten col` | Zunder `core` command: `pointLight oid x y z inten col`. |
-| `poly` | Core | `poly x1 y1 x2 y2 x3 y3 col` | Zunder `core` command: `poly x1 y1 x2 y2 x3 y3 col`. |
-| `pow` | Core | `pow` | Zunder `core` command: `pow`. |
-| `printLine` | Core | `printLine msg` | Zunder `core` command: `printLine msg`. |
-| `progress` | Core | `progress val mx` | Zunder `core` command: `progress val mx`. |
-| `pulse` | Core | `pulse lo hi spd` | Zunder `core` command: `pulse lo hi spd`. |
-| `push` | Core | `push` | Zunder `core` command: `push`. |
-| `random` | Core | `random mn mx a b a` | Zunder `core` command: `random mn mx a b a`. |
-| `readFile` | Core | `readFile fp` | Zunder `core` command: `readFile fp`. |
-| `rect` | Core | `rect x y rw rh col` | Zunder `core` command: `rect x y rw rh col`. |
-| `remove` | Core | `remove` | Zunder `core` command: `remove`. |
-| `removeObj` | Core | `removeObj name` | Zunder `core` command: `removeObj name`. |
-| `repeat` | Core | `repeat count ... end` | Repeat a block N times. |
-| `replaceStr` | Core | `replaceStr s old_s new_s` | Zunder `core` command: `replaceStr s old_s new_s`. |
-| `return` | Core | `return expr` | Return a value from a function. |
-| `reverseList` | Core | `reverseList` | Zunder `core` command: `reverseList`. |
-| `rotateObj` | Core | `rotateObj oid rx ry rz` | Zunder `core` command: `rotateObj oid rx ry rz`. |
-| `round` | Core | `round` | Zunder `core` command: `round`. |
-| `row` | Core | `row` | Zunder `core` command: `row`. |
-| `save` | Core | `save k v` | Zunder `core` command: `save k v`. |
-| `saveFileDialog` | Core | `saveFileDialog` | Zunder `core` command: `saveFileDialog`. |
-| `scaleObj` | Core | `scaleObj oid sx sy sz` | Zunder `core` command: `scaleObj oid sx sy sz`. |
-| `scene` | Core | `scene` | Zunder `core` command: `scene`. |
-| `select` | Core | `select opt_expr` | Zunder `core` command: `select opt_expr`. |
-| `setCamera` | Core | `setCamera x y z` | Zunder `core` command: `setCamera x y z`. |
-| `setColor3D` | Core | `setColor3D oid col` | Zunder `core` command: `setColor3D oid col`. |
-| `setFog` | Core | `setFog col near far` | Zunder `core` command: `setFog col near far`. |
-| `setGlow` | Core | `setGlow oid col inten` | Zunder `core` command: `setGlow oid col inten`. |
-| `setKey` | Core | `setKey k v` | Zunder `core` command: `setKey k v`. |
-| `setPos` | Core | `setPos oid x y z` | Zunder `core` command: `setPos oid x y z`. |
-| `setShadow` | Core | `setShadow oid en` | Zunder `core` command: `setShadow oid en`. |
-| `setSky` | Core | `setSky top bot` | Zunder `core` command: `setSky top bot`. |
-| `setTexture3D` | Core | `setTexture3D oid style c1 c2` | Zunder `core` command: `setTexture3D oid style c1 c2`. |
-| `sfxCoin` | `use "sfx"` | `sfxCoin` | Standard library `sfx` function `sfxCoin`. |
-| `sfxHit` | `use "sfx"` | `sfxHit` | Standard library `sfx` function `sfxHit`. |
-| `sfxJump` | `use "sfx"` | `sfxJump` | Standard library `sfx` function `sfxJump`. |
-| `sfxPowerup` | `use "sfx"` | `sfxPowerup` | Standard library `sfx` function `sfxPowerup`. |
-| `sfxWin` | `use "sfx"` | `sfxWin` | Standard library `sfx` function `sfxWin`. |
-| `shake` | Core | `shake amt` | Zunder `core` command: `shake amt`. |
-| `sin` | Core | `sin val` | Zunder `core` command: `sin val`. |
-| `slice` | Core | `slice s a b` | Zunder `core` command: `slice s a b`. |
-| `slider` | Core | `slider mn mx` | Zunder `core` command: `slider mn mx`. |
-| `sortList` | Core | `sortList` | Zunder `core` command: `sortList`. |
-| `spacer` | `use "ui"` | `spacer heightPx` | Insert vertical empty space in pixels. |
-| `sphere` | Core | `sphere oid x y z rad col` | Zunder `core` command: `sphere oid x y z rad col`. |
-| `splitStr` | Core | `splitStr s sep` | Zunder `core` command: `splitStr s sep`. |
-| `spring` | Core | `spring goal stiff damp` | Zunder `core` command: `spring goal stiff damp`. |
-| `sqrt` | Core | `sqrt val` | Zunder `core` command: `sqrt val`. |
-| `startsWith` | Core | `startsWith s pfx` | Zunder `core` command: `startsWith s pfx`. |
-| `stopAudio` | `use "audio"` | `stopAudio` | Stop all currently playing audio oscillators. |
-| `strokeRect` | Core | `strokeRect x y rw rh col lw` | Zunder `core` command: `strokeRect x y rw rh col lw`. |
-| `sub` | Core | `sub` | Zunder `core` command: `sub`. |
-| `subheading` | Core | `subheading` | Zunder `core` command: `subheading`. |
-| `tan` | Core | `tan val` | Zunder `core` command: `tan val`. |
-| `text` | Core | `text` | Zunder `core` command: `text`. |
-| `textCanvas` | Core | `textCanvas txt x y sz col` | Zunder `core` command: `textCanvas txt x y sz col`. |
-| `theme` | Core | `theme mode` | Zunder `core` command: `theme mode`. |
-| `time` | Core | `time` | Zunder `core` command: `time`. |
+| `image` | `use "ui"` | `image srcOrUrl` | Display an image from a local path or URL. |
+| `imageCanvas` | `use "canvas"` | `imageCanvas canvasId src x y width height` | Draw an image onto canvasId. |
+| `indexOf` | `use "str"` | `indexOf outVar str search` | Find first index of search in str (-1 if missing). |
+| `input` | `use "ui"` | `input varName placeholder` | Render a two-way bound text input field. |
+| `isKeyDown` | `use "input"` | `isKeyDown outVar keyName` | Set outVar to true while keyName is held down. |
+| `joinStr` | `use "str"` | `joinStr outVar listName separator` | Join list elements into a string with separator. |
+| `keepInBounds` | `use "physics"` | `keepInBounds posVar minVal maxVal` | Standard library `physics` function. |
+| `len` | Core | `len outVar listOrString` | Store the length of a list or string in outVar. |
+| `lerp` | `use "math"` | `lerp outVar a b t` | Linearly interpolate between a and b by t (0..1). |
+| `lerpNum` | `use "mathPlus"` | `lerpNum outVar a b t` | Standard library `mathPlus` function. |
+| `let` | Core | `let varName = value  |  let varName to value` | Create or update a variable. |
+| `line` | `use "canvas"` | `line canvasId x1 y1 x2 y2 color` | Draw a line segment on canvasId. |
+| `link` | `use "ui"` | `link label url` | Render an external clickable hyperlink. |
+| `list` | Core | `list listName` | Initialize an empty list. |
+| `load` | `use "net"` | `load outVar key` | Load a saved value from local app storage into outVar. |
+| `lookAt` | `use "threeD"` | `lookAt x y z` | Aim the 3D camera at (x, y, z). |
+| `max` | `use "math"` | `max outVar a b` | Store the larger of a and b in outVar. |
+| `min` | `use "math"` | `min outVar a b` | Store the smaller of a and b in outVar. |
+| `mod` | Core | `mod varName divisor` | Set varName to varName modulo divisor. |
+| `moveObj` | `use "threeD"` | `moveObj objId dx dy dz` | Translate objId by (dx, dy, dz). |
+| `mul` | Core | `mul varName factor` | Multiply varName by factor. |
+| `navLink` | `use "ui"` | `navLink label pageId` | Render a navigation link to switch pages. |
+| `notify` | `use "net"` | `notify title message` | Show a desktop notification banner. |
+| `onCanvasClick` | `use "input"` | `onCanvasClick canvasId outX outY ... end` | Handle click coordinates inside canvasId. |
+| `onCanvasMove` | `use "input"` | `onCanvasMove canvasId outX outY ... end` | Track pointer movement inside canvasId. |
+| `onClick` | `use "input"` | `onClick ... end` | Run a block on global pointer click. |
+| `onKeyDown` | `use "input"` | `onKeyDown keyName ... end` | Run a block when keyName is pressed. |
+| `onKeyUp` | `use "input"` | `onKeyUp keyName ... end` | Run a block when keyName is released. |
+| `onMove` | `use "input"` | `onMove outX outY ... end` | Run a block on global pointer move with coordinates. |
+| `onRoute` | `use "net"` | `onRoute path ... end` | Register a local HTTP route handler. |
+| `openFileDialog` | `use "fs"` | `openFileDialog outPathVar` | Open native file picker and store chosen path. |
+| `openUrl` | `use "net"` | `openUrl url` | Open a URL in the default browser. |
+| `orbitCamera3D` | `use "camera3D"` | `orbitCamera3D angleRad radius height` | Standard library `camera3D` function. |
+| `page` | `use "ui"` | `page pageId ... end` | Define a navigable multi-page view. |
+| `parseJson` | `use "net"` | `parseJson outVar jsonString` | Parse a JSON string into a Zunder dict/list. |
+| `paste` | `use "net"` | `paste outVar` | Read text from the system clipboard into outVar. |
+| `piano` | `use "audio"` | `piano freqHz durationSec` | Play a warm multi-harmonic piano note. |
+| `pointLight` | `use "threeD"` | `pointLight lightId x y z intensity color` | Add a point light source to the 3D scene. |
+| `poly` | `use "canvas"` | `poly canvasId x1 y1 x2 y2 x3 y3 color` | Draw a filled triangle/polygon on canvasId. |
+| `pow` | Core | `pow varName exponent` | Raise varName to exponent. |
+| `printLine` | `use "sys"` | `printLine value` | Print a line to standard output. |
+| `progress` | `use "ui"` | `progress value max` | Render a horizontal progress bar. |
+| `pulse` | `use "anim"` | `pulse varName min max speed` | Oscillate varName smoothly between min and max. |
+| `push` | Core | `push listName value` | Append value to the end of listName. |
+| `random` | `use "math"` | `random outVar min max` | Generate a random number between min and max. |
+| `readFile` | `use "fs"` | `readFile outVar filePath` | Read file contents into outVar. |
+| `rect` | `use "canvas"` | `rect canvasId x y width height color` | Draw a filled rectangle on canvasId. |
+| `remove` | Core | `remove listName index` | Remove element at index from listName. |
+| `removeObj` | `use "threeD"` | `removeObj objId` | Remove objId from the 3D scene. |
+| `repeat` | Core | `repeat count ... end` | Repeat a block a fixed number of times. |
+| `replaceStr` | `use "str"` | `replaceStr outVar str oldSub newSub` | Replace occurrences of oldSub with newSub. |
+| `return` | Core | `return value` | Return a value from the current function. |
+| `reverseList` | Core | `reverseList listName` | Reverse the order of elements in listName. |
+| `rotateObj` | `use "threeD"` | `rotateObj objId rx ry rz` | Rotate objId by (rx, ry, rz) radians. |
+| `round` | Core | `round varName` | Round varName to the nearest integer. |
+| `row` | `use "ui"` | `row ... end` | Arrange child UI elements horizontally in a row. |
+| `save` | `use "net"` | `save key value` | Persist a key-value entry in local app storage. |
+| `saveFileDialog` | `use "fs"` | `saveFileDialog outPathVar defaultName` | Open native save dialog and store chosen path. |
+| `scaleObj` | `use "threeD"` | `scaleObj objId sx sy sz` | Scale objId along X, Y, Z. |
+| `scene` | `use "threeD"` | `scene width height` | Initialize an embedded 3D WebGL scene. |
+| `select` | `use "ui"` | `select varName optionsList` | Render a dropdown selector bound to varName. |
+| `setCamera` | `use "threeD"` | `setCamera x y z` | Set the 3D camera position. |
+| `setColor3D` | `use "threeD"` | `setColor3D objId color` | Update the material color of objId. |
+| `setFog` | `use "threeD"` | `setFog color near far` | Add distance fog to the 3D scene. |
+| `setGlow` | `use "threeD"` | `setGlow objId color intensity` | Add emissive glow to objId. |
+| `setKey` | Core | `setKey dictName key value` | Set key to value in dictName. |
+| `setPos` | `use "threeD"` | `setPos objId x y z` | Set the absolute 3D position of objId. |
+| `setShadow` | `use "threeD"` | `setShadow objId enabled` | Enable or disable shadow casting on objId. |
+| `setSky` | `use "threeD"` | `setSky topColor bottomColor` | Set a vertical gradient sky dome. |
+| `setTexture3D` | `use "threeD"` | `setTexture3D objId style color1 color2` | Apply procedural texture ("checker", "grid", "stripes") to objId. |
+| `sfxCoin` | `use "sfx"` | `sfxCoin` | Standard library `sfx` function. |
+| `sfxHit` | `use "sfx"` | `sfxHit` | Standard library `sfx` function. |
+| `sfxJump` | `use "sfx"` | `sfxJump` | Standard library `sfx` function. |
+| `sfxPowerup` | `use "sfx"` | `sfxPowerup` | Standard library `sfx` function. |
+| `sfxWin` | `use "sfx"` | `sfxWin` | Standard library `sfx` function. |
+| `shake` | `use "anim"` | `shake varName amount` | Apply random screen-shake offset to varName. |
+| `sin` | `use "math"` | `sin outVar radians` | Store sine of radians in outVar. |
+| `slice` | `use "str"` | `slice outVar str start end` | Extract substring from start to end. |
+| `slider` | `use "ui"` | `slider varName min max` | Render an interactive numeric range slider. |
+| `sortList` | Core | `sortList listName` | Sort listName in ascending order. |
+| `spacer` | `use "ui"` | `spacer heightPx` | Insert vertical spacing in pixels. |
+| `sphere` | `use "threeD"` | `sphere objId x y z radius color` | Add a 3D sphere to the scene. |
+| `splitStr` | `use "str"` | `splitStr outList str delimiter` | Split str by delimiter into outList. |
+| `spring` | `use "anim"` | `spring varName velVar target stiffness damping` | Advance spring physics simulation on varName. |
+| `sqrt` | `use "math"` | `sqrt outVar value` | Store the square root of value in outVar. |
+| `startsWith` | `use "str"` | `startsWith outVar str prefix` | Set outVar to true if str starts with prefix. |
+| `stopAudio` | `use "audio"` | `stopAudio` | Immediately stop all active audio oscillators. |
+| `strokeRect` | `use "canvas"` | `strokeRect canvasId x y width height color lineWidth` | Draw an outlined rectangle on canvasId. |
+| `sub` | Core | `sub varName amount` | Subtract amount from varName. |
+| `subheading` | `use "ui"` | `subheading text` | Render a section subheading. |
+| `tan` | `use "math"` | `tan outVar radians` | Store tangent of radians in outVar. |
+| `text` | `use "ui"` | `text content` | Render body text. |
+| `textCanvas` | `use "canvas"` | `textCanvas canvasId text x y fontSize color` | Draw text at (x, y) on canvasId. |
+| `theme` | `use "ui"` | `theme mode` | Switch UI theme ("dark" or "light"). |
+| `time` | `use "net"` | `time outVar` | Get current Unix timestamp in milliseconds. |
 | `title` | Core | `title "App Title"` | Set the application window and page title. |
-| `toJson` | Core | `toJson obj_v` | Zunder `core` command: `toJson obj_v`. |
-| `toLower` | Core | `toLower s` | Zunder `core` command: `toLower s`. |
-| `toNum` | Core | `toNum val` | Zunder `core` command: `toNum val`. |
-| `toStr` | Core | `toStr val` | Zunder `core` command: `toStr val`. |
-| `toUpper` | Core | `toUpper s` | Zunder `core` command: `toUpper s`. |
-| `tone` | `use "audio"` | `tone freq duration wave` | Play a tone with wave (sine, square, sawtooth, triangle). |
-| `trimStr` | Core | `trimStr s` | Zunder `core` command: `trimStr s`. |
-| `try` | Core | `try` | Zunder `core` command: `try`. |
-| `tween` | Core | `tween goal speed` | Zunder `core` command: `tween goal speed`. |
-| `typeOf` | Core | `typeOf val` | Zunder `core` command: `typeOf val`. |
-| `use` | Core | `use "lib"` | Import a built-in module or standard library. |
-| `wait` | Core | `wait` | Zunder `core` command: `wait`. |
+| `toJson` | `use "net"` | `toJson outVar value` | Serialize a Zunder value to a JSON string. |
+| `toLower` | `use "str"` | `toLower outVar str` | Convert str to lowercase. |
+| `toNum` | Core | `toNum outVar value` | Convert a string or value to a number. |
+| `toStr` | Core | `toStr outVar value` | Convert a number or value to a string. |
+| `toUpper` | `use "str"` | `toUpper outVar str` | Convert str to uppercase. |
+| `tone` | `use "audio"` | `tone freqHz durationSec waveType` | Play a custom waveform ("sine", "square", "sawtooth", "triangle"). |
+| `trimStr` | `use "str"` | `trimStr outVar str` | Trim leading and trailing whitespace. |
+| `try` | Core | `try ... catch ... end` | Execute code and catch runtime errors. |
+| `tween` | `use "anim"` | `tween varName target speed` | Smoothly move varName toward target. |
+| `typeOf` | Core | `typeOf outVar value` | Store the runtime type name of value in outVar. |
+| `use` | Core | `use "library"` | Import a built-in module or standard library. |
+| `wait` | `use "input"` | `wait seconds ... end` | Run a block once after delaying N seconds. |
 | `watch` | Core | `watch varName` | Render reactive text that updates automatically when varName changes. |
-| `while` | Core | `while condition ... end` | Loop while condition is true. |
-| `windowTitle` | Core | `windowTitle wt` | Zunder `core` command: `windowTitle wt`. |
-| `writeFile` | Core | `writeFile fp data` | Zunder `core` command: `writeFile fp data`. |
+| `while` | Core | `while condition ... end` | Loop while condition evaluates to true. |
+| `windowTitle` | `use "ui"` | `windowTitle text` | Dynamically update the window and tab title. |
+| `writeFile` | `use "fs"` | `writeFile filePath content` | Write content to filePath. |

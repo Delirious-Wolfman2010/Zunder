@@ -1,68 +1,216 @@
 import json, re
-sig_map = {'title': 'title', 'windowTitle': 'windowTitle wt', 'progress': 'progress val mx', 'divider': 'divider', 'badge': 'badge txt col', 'theme': 'theme mode', 'icon': 'icon', 'let': 'let expr', 'watch': 'watch e', 'sub': 'sub', 'mod': 'mod', 'pow': 'pow', 'ceil': 'ceil', 'break': 'break', 'continue': 'continue', 'try': 'try', 'sortList': 'sortList', 'reverseList': 'reverseList', 'hasItem': 'hasItem val', 'toNum': 'toNum val', 'toStr': 'toStr val', 'typeOf': 'typeOf val', 'abs': 'abs val', 'sqrt': 'sqrt val', 'sin': 'sin val', 'cos': 'cos val', 'tan': 'tan val', 'atan2': 'atan2 y x', 'round': 'round', 'list': 'list', 'push': 'push', 'get': 'get', 'remove': 'remove', 'len': 'len', 'clearList': 'clearList', 'if': 'if cond elif_cond', 'repeat': 'repeat cnt', 'while': 'while cond', 'each': 'each', 'fn': 'fn', 'dict': 'dict', 'setKey': 'setKey k v', 'getKey': 'getKey k', 'hasKey': 'hasKey k', 'callOut': 'callOut', 'call': 'call', 'return': 'return expr', 'subheading': 'subheading', 'box': 'box', 'row': 'row', 'page': 'page', 'navLink': 'navLink lbl pid', 'goTo': 'goTo', 'button': 'button lbl', 'input': 'input ph', 'editor': 'editor rows ph', 'frame': 'frame', 'slider': 'slider mn mx', 'select': 'select opt_expr', 'checkbox': 'checkbox lbl', 'image': 'image src_e', 'link': 'link lbl href', 'clear': 'clear', 'color': 'color col', 'bg': 'bg col', 'cursor': 'cursor cur', 'canvas': 'canvas cw ch', 'clearCanvas': 'clearCanvas', 'textCanvas': 'textCanvas txt x y sz col', 'strokeRect': 'strokeRect x y rw rh col lw', 'rect': 'rect x y rw rh col', 'circle': 'circle x y r col', 'line': 'line x1 y1 x2 y2 col', 'poly': 'poly x1 y1 x2 y2 x3 y3 col', 'scene': 'scene', 'removeObj': 'removeObj name', 'fullScene': 'fullScene', 'floor': 'floor oid fw fd col', 'cube': 'cube oid x y z sz col', 'sphere': 'sphere oid x y z rad col', 'pointLight': 'pointLight oid x y z inten col', 'setPos': 'setPos oid x y z', 'moveObj': 'moveObj name dx dy dz', 'imageCanvas': 'imageCanvas src_e x y iw ih', 'scaleObj': 'scaleObj oid sx sy sz', 'rotateObj': 'rotateObj oid rx ry rz', 'checkHit3D': 'checkHit3D ida idb md', 'setCamera': 'setCamera x y z', 'lookAt': 'lookAt x y z', 'setColor3D': 'setColor3D oid col', 'getPos3D': 'getPos3D oid', 'ambientLight': 'ambientLight col inten', 'dirLight': 'dirLight lid x y z col inten', 'setShadow': 'setShadow oid en', 'setTexture3D': 'setTexture3D oid style c1 c2', 'setFog': 'setFog col near far', 'setSky': 'setSky top bot', 'setGlow': 'setGlow oid col inten', 'onKeyDown': 'onKeyDown k', 'onKeyUp': 'onKeyUp k', 'onClick': 'onClick', 'onMove': 'onMove', 'beep': 'beep f d', 'buzz': 'buzz f d', 'tone': 'tone f d w', 'spacer': 'spacer h', 'chord': 'chord freqs d', 'piano': 'piano f d', 'stopAudio': 'stopAudio', 'onCanvasClick': 'onCanvasClick', 'onCanvasMove': 'onCanvasMove', 'isKeyDown': 'isKeyDown ke', 'every': 'every sec', 'wait': 'wait', 'random': 'random mn mx a b a', 'clamp': 'clamp x mn mx', 'lerp': 'lerp a b t', 'tween': 'tween goal speed', 'pulse': 'pulse lo hi spd', 'spring': 'spring goal stiff damp', 'shake': 'shake amt', 'save': 'save k v', 'load': 'load k', 'copy': 'copy', 'paste': 'paste', 'compileZunder': 'compileZunder pop', 'charAt': 'charAt s idx', 'slice': 'slice s a b', 'startsWith': 'startsWith s pfx', 'indexOf': 'indexOf s sub', 'charCode': 'charCode s', 'appendStr': 'appendStr add_s', 'splitStr': 'splitStr s sep', 'toLower': 'toLower s', 'toUpper': 'toUpper s', 'replaceStr': 'replaceStr s old_s new_s', 'contains': 'contains s sub', 'joinStr': 'joinStr sep', 'parseJson': 'parseJson js_s', 'toJson': 'toJson obj_v', 'trimStr': 'trimStr s', 'readFile': 'readFile fp', 'writeFile': 'writeFile fp data', 'openFileDialog': 'openFileDialog', 'saveFileDialog': 'saveFileDialog', 'fileExists': 'fileExists fp', 'getArgs': 'getArgs', 'execCmd': 'execCmd cmd_s', 'printLine': 'printLine msg', 'exitApp': 'exitApp', 'fetchJson': 'fetchJson url_e', 'openUrl': 'openUrl url_e', 'onRoute': 'onRoute path_e', 'apiReply': 'apiReply res_e', 'callRoute': 'callRoute path_e', 'time': 'time', 'notify': 'notify first body'}
 from pathlib import Path
 
-MANUAL = {
-    "use": ("core", 'use "lib"', "Import a built-in module or standard library.", 'use "ui"'),
+DOCS = {
+    # Core
+    "use": ("core", 'use "library"', "Import a built-in module or standard library.", 'use "ui"'),
     "title": ("core", 'title "App Title"', "Set the application window and page title.", 'title "My App"'),
-    "icon": ("core", 'icon "path.png"', "Set the desktop application icon.", 'icon "assets/logo.png"'),
-    "let": ("core", "let name = expr  |  let name to expr", "Create or assign a variable.", 'let score = 0'),
+    "icon": ("core", 'icon "path.png"', "Set the native desktop application icon.", 'icon "assets/logo.png"'),
+    "let": ("core", "let varName = value  |  let varName to value", "Create or update a variable.", "let score = 0"),
     "watch": ("core", "watch varName", "Render reactive text that updates automatically when varName changes.", "watch score"),
-    "if": ("core", "if condition ... elif cond ... else ... end", "Conditional branch block.", "if score > 10\n    printLine \"Win\"\nend"),
-    "repeat": ("core", "repeat count ... end", "Repeat a block N times.", "repeat 5\n    beep 440 0.1\nend"),
-    "while": ("core", "while condition ... end", "Loop while condition is true.", "while x < 10\n    add x 1\nend"),
-    "each": ("core", "each item in listName ... end", "Iterate over every item in a list.", "each item in items\n    printLine item\nend"),
-    "fn": ("core", "fn name arg1 arg2 ... end", "Define a reusable function.", "fn greet who\n    printLine who\nend"),
-    "call": ("core", "call fnName arg1 arg2", "Invoke a function.", 'call greet "World"'),
-    "callOut": ("core", "callOut outVar fnName arg1 arg2", "Invoke a function and store its return value.", "callOut res addTwo 3 4"),
-    "return": ("core", "return expr", "Return a value from a function.", "return total"),
-    "piano": ("audio", "piano freq duration", "Play a warm multi-harmonic piano tone at freq Hz.", "piano 440 0.6"),
-    "chord": ("audio", 'chord "f1,f2,f3" duration', "Play multiple simultaneous harmonic notes.", 'chord "261.63,329.63,392.00" 0.7'),
-    "beep": ("audio", "beep freq duration", "Play a clean sine wave beep.", "beep 523.25 0.2"),
-    "buzz": ("audio", "buzz freq duration", "Play a retro square/sawtooth buzzer tone.", "buzz 140 0.3"),
-    "tone": ("audio", "tone freq duration wave", "Play a tone with wave (sine, square, sawtooth, triangle).", 'tone 440 0.3 "triangle"'),
-    "stopAudio": ("audio", "stopAudio", "Stop all currently playing audio oscillators.", "stopAudio"),
-    "spacer": ("ui", "spacer heightPx", "Insert vertical empty space in pixels.", "spacer 16"),
+    "if": ("core", "if condition ... elif cond ... else ... end", "Conditional branch block.", 'if score > 10\n    printLine "Win"\nend'),
+    "elif": ("core", "elif condition", "Else-if branch inside an if block.", "elif score == 10"),
+    "else": ("core", "else", "Fallback branch inside an if block.", "else"),
+    "end": ("core", "end", "Close a block (if, repeat, while, each, fn, card, row, box, button, page, try).", "end"),
+    "repeat": ("core", "repeat count ... end", "Repeat a block a fixed number of times.", "repeat 5\n    beep 440 0.1\nend"),
+    "while": ("core", "while condition ... end", "Loop while condition evaluates to true.", "while x < 10\n    add x 1\nend"),
+    "each": ("core", "each item in listName ... end", "Iterate over every element in a list.", "each item in items\n    printLine item\nend"),
+    "break": ("core", "break", "Exit the innermost loop immediately.", "break"),
+    "continue": ("core", "continue", "Skip to the next iteration of the current loop.", "continue"),
+    "try": ("core", "try ... catch ... end", "Execute code and catch runtime errors.", "try\n    readFile txt \"data.txt\"\ncatch\n    let txt = \"\"\nend"),
+    "catch": ("core", "catch", "Handle errors thrown in a try block.", "catch"),
+    "fn": ("core", "fn functionName arg1 arg2 ... end", "Define a reusable function with optional parameters.", "fn greet person\n    printLine person\nend"),
+    "call": ("core", "call functionName arg1 arg2", "Call a function by name.", 'call greet "World"'),
+    "callOut": ("core", "callOut outVar functionName arg1 arg2", "Call a function and store its return value in outVar.", "callOut total addNums 4 5"),
+    "return": ("core", "return value", "Return a value from the current function.", "return total"),
+    "toNum": ("core", "toNum outVar value", "Convert a string or value to a number.", 'toNum n "42"'),
+    "toStr": ("core", "toStr outVar value", "Convert a number or value to a string.", "toStr s 42"),
+    "typeOf": ("core", "typeOf outVar value", "Store the runtime type name of value in outVar.", "typeOf t score"),
+    "add": ("core", "add varName amount", "Add amount to varName.", "add score 10"),
+    "sub": ("core", "sub varName amount", "Subtract amount from varName.", "sub hp 5"),
+    "mul": ("core", "mul varName factor", "Multiply varName by factor.", "mul score 2"),
+    "div": ("core", "div varName divisor", "Divide varName by divisor.", "div total 2"),
+    "mod": ("core", "mod varName divisor", "Set varName to varName modulo divisor.", "mod idx 4"),
+    "pow": ("core", "pow varName exponent", "Raise varName to exponent.", "pow n 2"),
+    "floor": ("core", "floor varName", "Round varName down to the nearest integer.", "floor x"),
+    "ceil": ("core", "ceil varName", "Round varName up to the nearest integer.", "ceil x"),
+    "round": ("core", "round varName", "Round varName to the nearest integer.", "round x"),
+    "list": ("core", "list listName", "Initialize an empty list.", "list items"),
+    "push": ("core", "push listName value", "Append value to the end of listName.", 'push items "Apple"'),
+    "get": ("core", "get outVar listName index", "Read element at index from listName into outVar.", "get first items 0"),
+    "remove": ("core", "remove listName index", "Remove element at index from listName.", "remove items 0"),
+    "len": ("core", "len outVar listOrString", "Store the length of a list or string in outVar.", "len count items"),
+    "clearList": ("core", "clearList listName", "Remove all elements from listName.", "clearList items"),
+    "sortList": ("core", "sortList listName", "Sort listName in ascending order.", "sortList items"),
+    "reverseList": ("core", "reverseList listName", "Reverse the order of elements in listName.", "reverseList items"),
+    "hasItem": ("core", "hasItem outVar listName value", "Set outVar to true if listName contains value.", 'hasItem found items "Apple"'),
+    "dict": ("core", "dict dictName", "Initialize an empty key-value dictionary.", "dict user"),
+    "setKey": ("core", "setKey dictName key value", "Set key to value in dictName.", 'setKey user "name" "Ada"'),
+    "getKey": ("core", "getKey outVar dictName key", "Read value for key from dictName into outVar.", 'getKey name user "name"'),
+    "hasKey": ("core", "hasKey outVar dictName key", "Set outVar to true if dictName has key.", 'hasKey ok user "name"'),
+    # ui
+    "heading": ("ui", "heading text", "Render a large page heading.", 'heading "Welcome"'),
+    "subheading": ("ui", "subheading text", "Render a section subheading.", 'subheading "Settings"'),
+    "text": ("ui", "text content", "Render body text.", 'text "Hello Zunder"'),
+    "box": ("ui", "box ... end", "Group UI elements in a vertical container block.", "box\n    text \"Inside box\"\nend"),
+    "card": ("ui", "card ... end", "Render a styled elevated card container block.", "card\n    subheading \"Card Title\"\nend"),
+    "row": ("ui", "row ... end", "Arrange child UI elements horizontally in a row.", 'row\n    button "A"\n    end\n    button "B"\n    end\nend'),
+    "hud": ("ui", "hud ... end", "Render a floating heads-up display overlay.", "hud\n    watch score\nend"),
+    "page": ("ui", "page pageId ... end", "Define a navigable multi-page view.", 'page "home"\n    heading "Home"\nend'),
+    "navLink": ("ui", "navLink label pageId", "Render a navigation link to switch pages.", 'navLink "Home" "home"'),
+    "goTo": ("ui", "goTo pageId", "Navigate programmatically to pageId.", 'goTo "home"'),
+    "button": ("ui", "button label ... end", "Render a clickable button with an action block.", 'button "Click Me"\n    beep 520 0.1\nend'),
+    "input": ("ui", "input varName placeholder", "Render a two-way bound text input field.", 'input userName "Enter name..."'),
+    "editor": ("ui", "editor varName rows placeholder", "Render a multi-line code or text editor.", 'editor code 16 "Write code..."'),
+    "frame": ("ui", "frame frameId htmlVar", "Render an isolated live HTML preview frame.", "frame preview htmlOut"),
+    "slider": ("ui", "slider varName min max", "Render an interactive numeric range slider.", "slider volume 0 100"),
+    "select": ("ui", "select varName optionsList", "Render a dropdown selector bound to varName.", "select choice options"),
+    "checkbox": ("ui", "checkbox varName label", "Render a boolean toggle checkbox.", 'checkbox darkMode "Dark Mode"'),
+    "image": ("ui", "image srcOrUrl", "Display an image from a local path or URL.", 'image "logo.png"'),
+    "link": ("ui", "link label url", "Render an external clickable hyperlink.", 'link "GitHub" "https://github.com"'),
+    "color": ("ui", "color cssColor", "Set the active foreground text color.", 'color "#f97316"'),
+    "bg": ("ui", "bg cssColor", "Set the page or container background color.", 'bg "#0f172a"'),
+    "cursor": ("ui", "cursor cssCursor", "Set the mouse cursor style (pointer, crosshair, etc.).", 'cursor "pointer"'),
+    "clear": ("ui", "clear", "Clear dynamic UI elements.", "clear"),
+    "windowTitle": ("ui", "windowTitle text", "Dynamically update the window and tab title.", 'windowTitle "Level 2"'),
+    "progress": ("ui", "progress value max", "Render a horizontal progress bar.", "progress hp 100"),
+    "divider": ("ui", "divider", "Render a horizontal divider line.", "divider"),
+    "spacer": ("ui", "spacer heightPx", "Insert vertical spacing in pixels.", "spacer 16"),
+    "badge": ("ui", "badge text color", "Render a colored status badge pill.", 'badge "ALPHA" "#f97316"'),
+    "theme": ("ui", "theme mode", 'Switch UI theme ("dark" or "light").', 'theme "dark"'),
+    # canvas
+    "canvas": ("canvas", "canvas canvasId width height", "Create a 2D drawing canvas.", "canvas game 480 320"),
+    "rect": ("canvas", "rect canvasId x y width height color", "Draw a filled rectangle on canvasId.", 'rect game 10 10 80 40 "#38bdf8"'),
+    "strokeRect": ("canvas", "strokeRect canvasId x y width height color lineWidth", "Draw an outlined rectangle on canvasId.", 'strokeRect game 10 10 80 40 "#fff" 2'),
+    "circle": ("canvas", "circle canvasId x y radius color", "Draw a filled circle on canvasId.", 'circle game 240 160 20 "#f97316"'),
+    "line": ("canvas", "line canvasId x1 y1 x2 y2 color", "Draw a line segment on canvasId.", 'line game 0 0 100 100 "#22c55e"'),
+    "poly": ("canvas", "poly canvasId x1 y1 x2 y2 x3 y3 color", "Draw a filled triangle/polygon on canvasId.", 'poly game 50 10 90 80 10 80 "#eab308"'),
+    "textCanvas": ("canvas", "textCanvas canvasId text x y fontSize color", "Draw text at (x, y) on canvasId.", 'textCanvas game "Score: 10" 16 28 18 "#fff"'),
+    "imageCanvas": ("canvas", "imageCanvas canvasId src x y width height", "Draw an image onto canvasId.", 'imageCanvas game "hero.png" 50 50 32 32'),
+    "clearCanvas": ("canvas", "clearCanvas canvasId", "Clear all drawings on canvasId.", "clearCanvas game"),
+    # threeD
+    "scene": ("threeD", "scene width height", "Initialize an embedded 3D WebGL scene.", "scene 640 400"),
+    "fullScene": ("threeD", "fullScene", "Initialize a full-window 3D WebGL scene.", "fullScene"),
+    "cube": ("threeD", "cube objId x y z size color", "Add a 3D cube to the scene.", 'cube "box1" 0 1 0 1.5 "#f97316"'),
+    "sphere": ("threeD", "sphere objId x y z radius color", "Add a 3D sphere to the scene.", 'sphere "ball" 2 1 0 0.7 "#38bdf8"'),
+    "floor": ("threeD", "floor objId width depth color", "Add a 3D ground plane to the scene.", 'floor "ground" 20 20 "#1e293b"'),
+    "pointLight": ("threeD", "pointLight lightId x y z intensity color", "Add a point light source to the 3D scene.", 'pointLight "lamp" 0 4 0 2.5 "#fff"'),
+    "ambientLight": ("threeD", "ambientLight color intensity", "Set global ambient lighting in the 3D scene.", 'ambientLight "#ffffff" 0.6'),
+    "dirLight": ("threeD", "dirLight lightId x y z color intensity", "Add a directional sun light to the 3D scene.", 'dirLight "sun" 5 10 5 "#fff" 1.2'),
+    "setPos": ("threeD", "setPos objId x y z", "Set the absolute 3D position of objId.", 'setPos "box1" 0 2 0'),
+    "moveObj": ("threeD", "moveObj objId dx dy dz", "Translate objId by (dx, dy, dz).", 'moveObj "box1" 0.1 0 0'),
+    "rotateObj": ("threeD", "rotateObj objId rx ry rz", "Rotate objId by (rx, ry, rz) radians.", 'rotateObj "box1" 0 0.02 0'),
+    "scaleObj": ("threeD", "scaleObj objId sx sy sz", "Scale objId along X, Y, Z.", 'scaleObj "box1" 1.5 1.5 1.5'),
+    "getPos3D": ("threeD", "getPos3D outX outY outZ objId", "Read objId's 3D coordinates into outX, outY, outZ.", 'getPos3D px py pz "box1"'),
+    "checkHit3D": ("threeD", "checkHit3D outVar idA idB maxDist", "Set outVar to true if idA and idB are within maxDist.", 'checkHit3D hit "player" "coin" 1.2'),
+    "setCamera": ("threeD", "setCamera x y z", "Set the 3D camera position.", "setCamera 0 5 10"),
+    "lookAt": ("threeD", "lookAt x y z", "Aim the 3D camera at (x, y, z).", "lookAt 0 1 0"),
+    "removeObj": ("threeD", "removeObj objId", "Remove objId from the 3D scene.", 'removeObj "coin"'),
+    "setColor3D": ("threeD", "setColor3D objId color", "Update the material color of objId.", 'setColor3D "box1" "#22c55e"'),
+    "setShadow": ("threeD", "setShadow objId enabled", "Enable or disable shadow casting on objId.", 'setShadow "box1" true'),
+    "setTexture3D": ("threeD", "setTexture3D objId style color1 color2", 'Apply procedural texture ("checker", "grid", "stripes") to objId.', 'setTexture3D "ground" "checker" "#1e293b" "#334155"'),
+    "setFog": ("threeD", "setFog color near far", "Add distance fog to the 3D scene.", 'setFog "#0f172a" 10 40'),
+    "setSky": ("threeD", "setSky topColor bottomColor", "Set a vertical gradient sky dome.", 'setSky "#0284c7" "#bae6fd"'),
+    "setGlow": ("threeD", "setGlow objId color intensity", "Add emissive glow to objId.", 'setGlow "sun" "#f97316" 1.5'),
+    # input
+    "onKeyDown": ("input", "onKeyDown keyName ... end", "Run a block when keyName is pressed.", 'onKeyDown "Space"\n    beep 520 0.1\nend'),
+    "onKeyUp": ("input", "onKeyUp keyName ... end", "Run a block when keyName is released.", 'onKeyUp "Space"\n    stopAudio\nend'),
+    "isKeyDown": ("input", "isKeyDown outVar keyName", "Set outVar to true while keyName is held down.", 'isKeyDown moving "ArrowRight"'),
+    "onClick": ("input", "onClick ... end", "Run a block on global pointer click.", "onClick\n    add clicks 1\nend"),
+    "onMove": ("input", "onMove outX outY ... end", "Run a block on global pointer move with coordinates.", "onMove mx my\nend"),
+    "onCanvasClick": ("input", "onCanvasClick canvasId outX outY ... end", "Handle click coordinates inside canvasId.", "onCanvasClick game cx cy\n    circle game cx cy 10 \"#f97316\"\nend"),
+    "onCanvasMove": ("input", "onCanvasMove canvasId outX outY ... end", "Track pointer movement inside canvasId.", "onCanvasMove game cx cy\nend"),
+    "every": ("input", "every seconds ... end", "Run a repeating timer loop every N seconds.", "every 0.016\n    add t 0.016\nend"),
+    "wait": ("input", "wait seconds ... end", "Run a block once after delaying N seconds.", 'wait 1.5\n    printLine "Done"\nend'),
+    # audio
+    "beep": ("audio", "beep freqHz durationSec", "Play a clean sine wave beep.", "beep 440 0.25"),
+    "buzz": ("audio", "buzz freqHz durationSec", "Play a retro square/sawtooth buzzer tone.", "buzz 140 0.3"),
+    "tone": ("audio", "tone freqHz durationSec waveType", 'Play a custom waveform ("sine", "square", "sawtooth", "triangle").', 'tone 440 0.3 "triangle"'),
+    "piano": ("audio", "piano freqHz durationSec", "Play a warm multi-harmonic piano note.", "piano 523.25 0.6"),
+    "chord": ("audio", 'chord "f1,f2,f3" durationSec', "Play multiple simultaneous harmonic notes.", 'chord "261.63,329.63,392.00" 0.7'),
+    "stopAudio": ("audio", "stopAudio", "Immediately stop all active audio oscillators.", "stopAudio"),
+    # net
+    "save": ("net", "save key value", "Persist a key-value entry in local app storage.", 'save "highScore" score'),
+    "load": ("net", "load outVar key", "Load a saved value from local app storage into outVar.", 'load highScore "highScore"'),
+    "fetchJson": ("net", "fetchJson outVar url", "Fetch and parse JSON from an HTTP URL.", 'fetchJson data "https://example.com"'),
+    "parseJson": ("net", "parseJson outVar jsonString", "Parse a JSON string into a Zunder dict/list.", "parseJson obj rawJson"),
+    "toJson": ("net", "toJson outVar value", "Serialize a Zunder value to a JSON string.", "toJson rawJson user"),
+    "copy": ("net", "copy text", "Copy text to the system clipboard.", "copy code"),
+    "paste": ("net", "paste outVar", "Read text from the system clipboard into outVar.", "paste code"),
+    "compileZunder": ("net", "compileZunder codeVar htmlOutVar showErrors", "Compile Zunder source code dynamically into HTML.", "compileZunder code previewHtml false"),
+    "openUrl": ("net", "openUrl url", "Open a URL in the default browser.", 'openUrl "https://github.com"'),
+    "notify": ("net", "notify title message", "Show a desktop notification banner.", 'notify "Zunder" "Build complete!"'),
+    "time": ("net", "time outVar", "Get current Unix timestamp in milliseconds.", "time now"),
+    "onRoute": ("net", "onRoute path ... end", "Register a local HTTP route handler.", 'onRoute "/ping"\n    apiReply "pong"\nend'),
+    "apiReply": ("net", "apiReply responseText", "Send response data from an onRoute handler.", 'apiReply "ok"'),
+    "callRoute": ("net", "callRoute outVar path", "Call a registered route handler and store its reply.", 'callRoute res "/ping"'),
+    # str
+    "charAt": ("str", "charAt outVar str index", "Get the single character at index.", 'charAt ch "Zunder" 0'),
+    "slice": ("str", "slice outVar str start end", "Extract substring from start to end.", 'slice sub "Zunder" 0 3'),
+    "startsWith": ("str", "startsWith outVar str prefix", "Set outVar to true if str starts with prefix.", 'startsWith ok name "Zu"'),
+    "indexOf": ("str", "indexOf outVar str search", "Find first index of search in str (-1 if missing).", 'indexOf idx text "needle"'),
+    "charCode": ("str", "charCode outVar str", "Get numeric character code of first character.", 'charCode code "A"'),
+    "appendStr": ("str", "appendStr varName suffix", "Append suffix onto string variable varName.", 'appendStr msg "!"'),
+    "splitStr": ("str", "splitStr outList str delimiter", "Split str by delimiter into outList.", 'splitStr parts "a,b,c" ","'),
+    "trimStr": ("str", "trimStr outVar str", "Trim leading and trailing whitespace.", "trimStr clean raw"),
+    "toLower": ("str", "toLower outVar str", "Convert str to lowercase.", 'toLower low "ABC"'),
+    "toUpper": ("str", "toUpper outVar str", "Convert str to uppercase.", 'toUpper up "abc"'),
+    "replaceStr": ("str", "replaceStr outVar str oldSub newSub", "Replace occurrences of oldSub with newSub.", 'replaceStr out "hi bob" "bob" "ada"'),
+    "contains": ("str", "contains outVar str search", "Set outVar to true if str contains search.", 'contains has msg "error"'),
+    "joinStr": ("str", "joinStr outVar listName separator", "Join list elements into a string with separator.", 'joinStr line parts ", "'),
+    # fs
+    "readFile": ("fs", "readFile outVar filePath", "Read file contents into outVar.", 'readFile src "app.zndr"'),
+    "writeFile": ("fs", "writeFile filePath content", "Write content to filePath.", 'writeFile "out.txt" "Hello"'),
+    "fileExists": ("fs", "fileExists outVar filePath", "Set outVar to true if filePath exists.", 'fileExists ok "app.zndr"'),
+    "openFileDialog": ("fs", "openFileDialog outPathVar", "Open native file picker and store chosen path.", "openFileDialog filePath"),
+    "saveFileDialog": ("fs", "saveFileDialog outPathVar defaultName", "Open native save dialog and store chosen path.", 'saveFileDialog savePath "app.zndr"'),
+    # sys
+    "getArgs": ("sys", "getArgs outList", "Read command-line arguments into outList.", "getArgs argv"),
+    "execCmd": ("sys", "execCmd outVar command", "Run a shell command and capture stdout.", 'execCmd out "ls -la"'),
+    "printLine": ("sys", "printLine value", "Print a line to standard output.", 'printLine "Hello!"'),
+    "exitApp": ("sys", "exitApp", "Terminate the running application immediately.", "exitApp"),
+    # math
+    "random": ("math", "random outVar min max", "Generate a random number between min and max.", "random r 1 100"),
+    "min": ("math", "min outVar a b", "Store the smaller of a and b in outVar.", "min m 10 20"),
+    "max": ("math", "max outVar a b", "Store the larger of a and b in outVar.", "max m 10 20"),
+    "abs": ("math", "abs outVar value", "Store the absolute value in outVar.", "abs d -5"),
+    "sqrt": ("math", "sqrt outVar value", "Store the square root of value in outVar.", "sqrt hyp 25"),
+    "sin": ("math", "sin outVar radians", "Store sine of radians in outVar.", "sin y angle"),
+    "cos": ("math", "cos outVar radians", "Store cosine of radians in outVar.", "cos x angle"),
+    "tan": ("math", "tan outVar radians", "Store tangent of radians in outVar.", "tan t angle"),
+    "atan2": ("math", "atan2 outVar y x", "Store angle in radians from (x, y) in outVar.", "atan2 ang dy dx"),
+    "clamp": ("math", "clamp outVar value min max", "Clamp value between min and max into outVar.", "clamp hp hp 0 100"),
+    "lerp": ("math", "lerp outVar a b t", "Linearly interpolate between a and b by t (0..1).", "lerp x 0 100 0.5"),
+    # anim
+    "tween": ("anim", "tween varName target speed", "Smoothly move varName toward target.", "tween camX targetX 0.1"),
+    "pulse": ("anim", "pulse varName min max speed", "Oscillate varName smoothly between min and max.", "pulse glow 0.5 1.5 2"),
+    "spring": ("anim", "spring varName velVar target stiffness damping", "Advance spring physics simulation on varName.", "spring x vx 200 0.15 0.8"),
+    "shake": ("anim", "shake varName amount", "Apply random screen-shake offset to varName.", "shake camShake 8"),
 }
-
-comp = Path("src/compiler.zig").read_text(encoding="utf-8")
-lib_map = {}
-for m in re.finditer(r'std\.mem\.eql\(u8,\s*cmd,\s*"([A-Za-z0-9_]+)"\)[^;\n]*return\s+"([A-Za-z0-9_]+)"', comp):
-    lib_map[m.group(1)] = m.group(2)
-
-cmds = {}
-for m in re.finditer(r'std\.mem\.eql\(u8,\s*cmd,\s*"([A-Za-z0-9_]+)"\)', comp):
-    c = m.group(1)
-    if c in MANUAL:
-        lib, syn, desc, ex = MANUAL[c]
-    else:
-        lib = lib_map.get(c, "core")
-        syn = sig_map.get(c, c)
-        desc = f"Zunder `{lib}` command: `{syn}`."
-        ex = f'use "{lib}"\n{c}' if lib != "core" else c
-    cmds[c] = {"lib": lib, "syntax": syn, "desc": desc, "example": ex}
 
 for zf in sorted(Path("src/lib").glob("*.zunder")):
     lib = zf.stem
-    for m in re.finditer(r'^\s*fn\s+([A-Za-z0-9_]+)(.*)$', zf.read_text(encoding="utf-8"), re.M):
+    for m in re.finditer(r"^\s*fn\s+([A-Za-z0-9_]+)(.*)$", zf.read_text(encoding="utf-8"), re.M):
         fn_name, params = m.group(1), m.group(2).strip()
         syn = f"{fn_name} {params}".strip()
-        cmds[fn_name] = {"lib": lib, "syntax": syn, "desc": f"Standard library `{lib}` function `{fn_name}`.", "example": f'use "{lib}"\n{syn}'}
+        DOCS[fn_name] = (lib, syn, f"Standard library `{lib}` function.", f'use "{lib}"\n{syn}')
 
+cmds = {k: {"lib": v[0], "syntax": v[1], "desc": v[2], "example": v[3]} for k, v in sorted(DOCS.items())}
 Path("vscode-extension/command_docs.json").write_text(json.dumps(cmds, indent=2, sort_keys=True), encoding="utf-8")
 
-zig_lines = ['pub const CommandDoc = struct { name: []const u8, lib: []const u8, syntax: []const u8, desc: []const u8, example: []const u8 };', 'pub const ALL_DOCS = [_]CommandDoc{']
-for k in sorted(cmds):
-    d = cmds[k]
+zig_lines = [
+    "pub const CommandDoc = struct { name: []const u8, lib: []const u8, syntax: []const u8, desc: []const u8, example: []const u8 };",
+    "pub const ALL_DOCS = [_]CommandDoc{",
+]
+for k, d in cmds.items():
     esc = lambda s: s.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n")
     zig_lines.append(f'    .{{ .name = "{esc(k)}", .lib = "{esc(d["lib"])}", .syntax = "{esc(d["syntax"])}", .desc = "{esc(d["desc"])}", .example = "{esc(d["example"])}" }},')
 zig_lines.append("};")
 Path("src/command_docs.zig").write_text("\n".join(zig_lines) + "\n", encoding="utf-8")
 
 md = ["# Zunder Complete Command Syntax Reference\n", "| Command | Library | Syntax | Description |", "|---|---|---|---|"]
-for k in sorted(cmds):
-    d = cmds[k]
+for k, d in cmds.items():
     imp = f'`use "{d["lib"]}"`' if d["lib"] != "core" else "Core"
     md.append(f"| `{k}` | {imp} | `{d['syntax']}` | {d['desc']} |")
 Path("COMMANDS.md").write_text("\n".join(md) + "\n", encoding="utf-8")
-print(f"Generated docs for {len(cmds)} commands!")
+print(f"Generated clean syntax docs for {len(cmds)} commands!")

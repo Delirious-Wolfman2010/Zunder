@@ -1,474 +1,474 @@
 {
   "abs": {
-    "desc": "Zunder `core` command: `abs val`.",
-    "example": "abs",
-    "lib": "core",
-    "syntax": "abs val"
+    "desc": "Store the absolute value in outVar.",
+    "example": "abs d -5",
+    "lib": "math",
+    "syntax": "abs outVar value"
   },
   "add": {
-    "desc": "Zunder `core` command: `add`.",
-    "example": "add",
+    "desc": "Add amount to varName.",
+    "example": "add score 10",
     "lib": "core",
-    "syntax": "add"
+    "syntax": "add varName amount"
   },
   "ambientLight": {
-    "desc": "Zunder `core` command: `ambientLight col inten`.",
-    "example": "ambientLight",
-    "lib": "core",
-    "syntax": "ambientLight col inten"
+    "desc": "Set global ambient lighting in the 3D scene.",
+    "example": "ambientLight \"#ffffff\" 0.6",
+    "lib": "threeD",
+    "syntax": "ambientLight color intensity"
   },
   "apiReply": {
-    "desc": "Zunder `core` command: `apiReply res_e`.",
-    "example": "apiReply",
-    "lib": "core",
-    "syntax": "apiReply res_e"
+    "desc": "Send response data from an onRoute handler.",
+    "example": "apiReply \"ok\"",
+    "lib": "net",
+    "syntax": "apiReply responseText"
   },
   "appendStr": {
-    "desc": "Zunder `core` command: `appendStr add_s`.",
-    "example": "appendStr",
-    "lib": "core",
-    "syntax": "appendStr add_s"
+    "desc": "Append suffix onto string variable varName.",
+    "example": "appendStr msg \"!\"",
+    "lib": "str",
+    "syntax": "appendStr varName suffix"
   },
   "atan2": {
-    "desc": "Zunder `core` command: `atan2 y x`.",
-    "example": "atan2",
-    "lib": "core",
-    "syntax": "atan2 y x"
+    "desc": "Store angle in radians from (x, y) in outVar.",
+    "example": "atan2 ang dy dx",
+    "lib": "math",
+    "syntax": "atan2 outVar y x"
   },
   "badge": {
-    "desc": "Zunder `core` command: `badge txt col`.",
-    "example": "badge",
-    "lib": "core",
-    "syntax": "badge txt col"
+    "desc": "Render a colored status badge pill.",
+    "example": "badge \"ALPHA\" \"#f97316\"",
+    "lib": "ui",
+    "syntax": "badge text color"
   },
   "beep": {
     "desc": "Play a clean sine wave beep.",
-    "example": "beep 523.25 0.2",
+    "example": "beep 440 0.25",
     "lib": "audio",
-    "syntax": "beep freq duration"
+    "syntax": "beep freqHz durationSec"
   },
   "bg": {
-    "desc": "Zunder `core` command: `bg col`.",
-    "example": "bg",
-    "lib": "core",
-    "syntax": "bg col"
+    "desc": "Set the page or container background color.",
+    "example": "bg \"#0f172a\"",
+    "lib": "ui",
+    "syntax": "bg cssColor"
   },
   "box": {
-    "desc": "Zunder `core` command: `box`.",
-    "example": "box",
-    "lib": "core",
-    "syntax": "box"
+    "desc": "Group UI elements in a vertical container block.",
+    "example": "box\n    text \"Inside box\"\nend",
+    "lib": "ui",
+    "syntax": "box ... end"
   },
   "break": {
-    "desc": "Zunder `core` command: `break`.",
+    "desc": "Exit the innermost loop immediately.",
     "example": "break",
     "lib": "core",
     "syntax": "break"
   },
   "burst": {
-    "desc": "Standard library `particles` function `burst`.",
+    "desc": "Standard library `particles` function.",
     "example": "use \"particles\"\nburst canvasName cx cy count radius col",
     "lib": "particles",
     "syntax": "burst canvasName cx cy count radius col"
   },
   "button": {
-    "desc": "Zunder `core` command: `button lbl`.",
-    "example": "button",
-    "lib": "core",
-    "syntax": "button lbl"
+    "desc": "Render a clickable button with an action block.",
+    "example": "button \"Click Me\"\n    beep 520 0.1\nend",
+    "lib": "ui",
+    "syntax": "button label ... end"
   },
   "buzz": {
     "desc": "Play a retro square/sawtooth buzzer tone.",
     "example": "buzz 140 0.3",
     "lib": "audio",
-    "syntax": "buzz freq duration"
+    "syntax": "buzz freqHz durationSec"
   },
   "cToF": {
-    "desc": "Standard library `convert` function `cToF`.",
+    "desc": "Standard library `convert` function.",
     "example": "use \"convert\"\ncToF outVar cVal",
     "lib": "convert",
     "syntax": "cToF outVar cVal"
   },
   "call": {
-    "desc": "Invoke a function.",
+    "desc": "Call a function by name.",
     "example": "call greet \"World\"",
     "lib": "core",
-    "syntax": "call fnName arg1 arg2"
+    "syntax": "call functionName arg1 arg2"
   },
   "callOut": {
-    "desc": "Invoke a function and store its return value.",
-    "example": "callOut res addTwo 3 4",
+    "desc": "Call a function and store its return value in outVar.",
+    "example": "callOut total addNums 4 5",
     "lib": "core",
-    "syntax": "callOut outVar fnName arg1 arg2"
+    "syntax": "callOut outVar functionName arg1 arg2"
   },
   "callRoute": {
-    "desc": "Zunder `core` command: `callRoute path_e`.",
-    "example": "callRoute",
-    "lib": "core",
-    "syntax": "callRoute path_e"
+    "desc": "Call a registered route handler and store its reply.",
+    "example": "callRoute res \"/ping\"",
+    "lib": "net",
+    "syntax": "callRoute outVar path"
   },
   "canvas": {
-    "desc": "Zunder `core` command: `canvas cw ch`.",
-    "example": "canvas",
-    "lib": "core",
-    "syntax": "canvas cw ch"
+    "desc": "Create a 2D drawing canvas.",
+    "example": "canvas game 480 320",
+    "lib": "canvas",
+    "syntax": "canvas canvasId width height"
   },
   "card": {
-    "desc": "Zunder `core` command: `card`.",
-    "example": "card",
-    "lib": "core",
-    "syntax": "card"
+    "desc": "Render a styled elevated card container block.",
+    "example": "card\n    subheading \"Card Title\"\nend",
+    "lib": "ui",
+    "syntax": "card ... end"
   },
   "catch": {
-    "desc": "Zunder `core` command: `catch`.",
+    "desc": "Handle errors thrown in a try block.",
     "example": "catch",
     "lib": "core",
     "syntax": "catch"
   },
   "ceil": {
-    "desc": "Zunder `core` command: `ceil`.",
-    "example": "ceil",
+    "desc": "Round varName up to the nearest integer.",
+    "example": "ceil x",
     "lib": "core",
-    "syntax": "ceil"
+    "syntax": "ceil varName"
   },
   "charAt": {
-    "desc": "Zunder `core` command: `charAt s idx`.",
-    "example": "charAt",
-    "lib": "core",
-    "syntax": "charAt s idx"
+    "desc": "Get the single character at index.",
+    "example": "charAt ch \"Zunder\" 0",
+    "lib": "str",
+    "syntax": "charAt outVar str index"
   },
   "charCode": {
-    "desc": "Zunder `core` command: `charCode s`.",
-    "example": "charCode",
-    "lib": "core",
-    "syntax": "charCode s"
+    "desc": "Get numeric character code of first character.",
+    "example": "charCode code \"A\"",
+    "lib": "str",
+    "syntax": "charCode outVar str"
   },
   "checkBoxHit": {
-    "desc": "Standard library `physics` function `checkBoxHit`.",
+    "desc": "Standard library `physics` function.",
     "example": "use \"physics\"\ncheckBoxHit hitVar x1 y1 w1 h1 x2 y2 w2 h2",
     "lib": "physics",
     "syntax": "checkBoxHit hitVar x1 y1 w1 h1 x2 y2 w2 h2"
   },
   "checkCircleHit": {
-    "desc": "Standard library `physics` function `checkCircleHit`.",
+    "desc": "Standard library `physics` function.",
     "example": "use \"physics\"\ncheckCircleHit hitVar x1 y1 r1 x2 y2 r2",
     "lib": "physics",
     "syntax": "checkCircleHit hitVar x1 y1 r1 x2 y2 r2"
   },
   "checkHit3D": {
-    "desc": "Zunder `core` command: `checkHit3D ida idb md`.",
-    "example": "checkHit3D",
-    "lib": "core",
-    "syntax": "checkHit3D ida idb md"
+    "desc": "Set outVar to true if idA and idB are within maxDist.",
+    "example": "checkHit3D hit \"player\" \"coin\" 1.2",
+    "lib": "threeD",
+    "syntax": "checkHit3D outVar idA idB maxDist"
   },
   "checkTileHit": {
-    "desc": "Standard library `sprites` function `checkTileHit`.",
+    "desc": "Standard library `sprites` function.",
     "example": "use \"sprites\"\ncheckTileHit hitVar x y tileSize targetCol targetRow",
     "lib": "sprites",
     "syntax": "checkTileHit hitVar x y tileSize targetCol targetRow"
   },
   "checkbox": {
-    "desc": "Zunder `core` command: `checkbox lbl`.",
-    "example": "checkbox",
-    "lib": "core",
-    "syntax": "checkbox lbl"
+    "desc": "Render a boolean toggle checkbox.",
+    "example": "checkbox darkMode \"Dark Mode\"",
+    "lib": "ui",
+    "syntax": "checkbox varName label"
   },
   "chord": {
     "desc": "Play multiple simultaneous harmonic notes.",
     "example": "chord \"261.63,329.63,392.00\" 0.7",
     "lib": "audio",
-    "syntax": "chord \"f1,f2,f3\" duration"
+    "syntax": "chord \"f1,f2,f3\" durationSec"
   },
   "circle": {
-    "desc": "Zunder `core` command: `circle x y r col`.",
-    "example": "circle",
-    "lib": "core",
-    "syntax": "circle x y r col"
+    "desc": "Draw a filled circle on canvasId.",
+    "example": "circle game 240 160 20 \"#f97316\"",
+    "lib": "canvas",
+    "syntax": "circle canvasId x y radius color"
   },
   "clamp": {
-    "desc": "Zunder `core` command: `clamp x mn mx`.",
-    "example": "clamp",
-    "lib": "core",
-    "syntax": "clamp x mn mx"
+    "desc": "Clamp value between min and max into outVar.",
+    "example": "clamp hp hp 0 100",
+    "lib": "math",
+    "syntax": "clamp outVar value min max"
   },
   "clampNum": {
-    "desc": "Standard library `mathPlus` function `clampNum`.",
+    "desc": "Standard library `mathPlus` function.",
     "example": "use \"mathPlus\"\nclampNum outVar val minVal maxVal",
     "lib": "mathPlus",
     "syntax": "clampNum outVar val minVal maxVal"
   },
   "clear": {
-    "desc": "Zunder `core` command: `clear`.",
+    "desc": "Clear dynamic UI elements.",
     "example": "clear",
-    "lib": "core",
+    "lib": "ui",
     "syntax": "clear"
   },
   "clearCanvas": {
-    "desc": "Zunder `core` command: `clearCanvas`.",
-    "example": "clearCanvas",
-    "lib": "core",
-    "syntax": "clearCanvas"
+    "desc": "Clear all drawings on canvasId.",
+    "example": "clearCanvas game",
+    "lib": "canvas",
+    "syntax": "clearCanvas canvasId"
   },
   "clearList": {
-    "desc": "Zunder `core` command: `clearList`.",
-    "example": "clearList",
+    "desc": "Remove all elements from listName.",
+    "example": "clearList items",
     "lib": "core",
-    "syntax": "clearList"
+    "syntax": "clearList listName"
   },
   "color": {
-    "desc": "Zunder `core` command: `color col`.",
-    "example": "color",
-    "lib": "core",
-    "syntax": "color col"
+    "desc": "Set the active foreground text color.",
+    "example": "color \"#f97316\"",
+    "lib": "ui",
+    "syntax": "color cssColor"
   },
   "compileZunder": {
-    "desc": "Zunder `core` command: `compileZunder pop`.",
-    "example": "compileZunder",
-    "lib": "core",
-    "syntax": "compileZunder pop"
+    "desc": "Compile Zunder source code dynamically into HTML.",
+    "example": "compileZunder code previewHtml false",
+    "lib": "net",
+    "syntax": "compileZunder codeVar htmlOutVar showErrors"
   },
   "contains": {
-    "desc": "Zunder `core` command: `contains s sub`.",
-    "example": "contains",
-    "lib": "core",
-    "syntax": "contains s sub"
+    "desc": "Set outVar to true if str contains search.",
+    "example": "contains has msg \"error\"",
+    "lib": "str",
+    "syntax": "contains outVar str search"
   },
   "continue": {
-    "desc": "Zunder `core` command: `continue`.",
+    "desc": "Skip to the next iteration of the current loop.",
     "example": "continue",
     "lib": "core",
     "syntax": "continue"
   },
   "copy": {
-    "desc": "Zunder `core` command: `copy`.",
-    "example": "copy",
-    "lib": "core",
-    "syntax": "copy"
+    "desc": "Copy text to the system clipboard.",
+    "example": "copy code",
+    "lib": "net",
+    "syntax": "copy text"
   },
   "cos": {
-    "desc": "Zunder `core` command: `cos val`.",
-    "example": "cos",
-    "lib": "core",
-    "syntax": "cos val"
+    "desc": "Store cosine of radians in outVar.",
+    "example": "cos x angle",
+    "lib": "math",
+    "syntax": "cos outVar radians"
   },
   "cube": {
-    "desc": "Zunder `core` command: `cube oid x y z sz col`.",
-    "example": "cube",
-    "lib": "core",
-    "syntax": "cube oid x y z sz col"
+    "desc": "Add a 3D cube to the scene.",
+    "example": "cube \"box1\" 0 1 0 1.5 \"#f97316\"",
+    "lib": "threeD",
+    "syntax": "cube objId x y z size color"
   },
   "cursor": {
-    "desc": "Zunder `core` command: `cursor cur`.",
-    "example": "cursor",
-    "lib": "core",
-    "syntax": "cursor cur"
+    "desc": "Set the mouse cursor style (pointer, crosshair, etc.).",
+    "example": "cursor \"pointer\"",
+    "lib": "ui",
+    "syntax": "cursor cssCursor"
   },
   "dict": {
-    "desc": "Zunder `core` command: `dict`.",
-    "example": "dict",
+    "desc": "Initialize an empty key-value dictionary.",
+    "example": "dict user",
     "lib": "core",
-    "syntax": "dict"
+    "syntax": "dict dictName"
   },
   "dirLight": {
-    "desc": "Zunder `core` command: `dirLight lid x y z col inten`.",
-    "example": "dirLight",
-    "lib": "core",
-    "syntax": "dirLight lid x y z col inten"
+    "desc": "Add a directional sun light to the 3D scene.",
+    "example": "dirLight \"sun\" 5 10 5 \"#fff\" 1.2",
+    "lib": "threeD",
+    "syntax": "dirLight lightId x y z color intensity"
   },
   "div": {
-    "desc": "Zunder `core` command: `div`.",
-    "example": "div",
+    "desc": "Divide varName by divisor.",
+    "example": "div total 2",
     "lib": "core",
-    "syntax": "div"
+    "syntax": "div varName divisor"
   },
   "divider": {
-    "desc": "Zunder `core` command: `divider`.",
+    "desc": "Render a horizontal divider line.",
     "example": "divider",
-    "lib": "core",
+    "lib": "ui",
     "syntax": "divider"
   },
   "drawAnimSprite": {
-    "desc": "Standard library `sprites` function `drawAnimSprite`.",
+    "desc": "Standard library `sprites` function.",
     "example": "use \"sprites\"\ndrawAnimSprite cn x y size frameIdx colorA colorB colorC",
     "lib": "sprites",
     "syntax": "drawAnimSprite cn x y size frameIdx colorA colorB colorC"
   },
   "drawSprite": {
-    "desc": "Standard library `sprites` function `drawSprite`.",
+    "desc": "Standard library `sprites` function.",
     "example": "use \"sprites\"\ndrawSprite cn x y size bodyColor trimColor",
     "lib": "sprites",
     "syntax": "drawSprite cn x y size bodyColor trimColor"
   },
   "drawTileMap": {
-    "desc": "Standard library `sprites` function `drawTileMap`.",
+    "desc": "Standard library `sprites` function.",
     "example": "use \"sprites\"\ndrawTileMap cn cols rows tileSize colorA colorB",
     "lib": "sprites",
     "syntax": "drawTileMap cn cols rows tileSize colorA colorB"
   },
   "each": {
-    "desc": "Iterate over every item in a list.",
+    "desc": "Iterate over every element in a list.",
     "example": "each item in items\n    printLine item\nend",
     "lib": "core",
     "syntax": "each item in listName ... end"
   },
   "easeInQuad": {
-    "desc": "Standard library `easing` function `easeInQuad`.",
+    "desc": "Standard library `easing` function.",
     "example": "use \"easing\"\neaseInQuad outVar t",
     "lib": "easing",
     "syntax": "easeInQuad outVar t"
   },
   "easeOutQuad": {
-    "desc": "Standard library `easing` function `easeOutQuad`.",
+    "desc": "Standard library `easing` function.",
     "example": "use \"easing\"\neaseOutQuad outVar t",
     "lib": "easing",
     "syntax": "easeOutQuad outVar t"
   },
   "editor": {
-    "desc": "Zunder `core` command: `editor rows ph`.",
-    "example": "editor",
-    "lib": "core",
-    "syntax": "editor rows ph"
+    "desc": "Render a multi-line code or text editor.",
+    "example": "editor code 16 \"Write code...\"",
+    "lib": "ui",
+    "syntax": "editor varName rows placeholder"
   },
   "elif": {
-    "desc": "Zunder `core` command: `elif`.",
-    "example": "elif",
+    "desc": "Else-if branch inside an if block.",
+    "example": "elif score == 10",
     "lib": "core",
-    "syntax": "elif"
+    "syntax": "elif condition"
   },
   "else": {
-    "desc": "Zunder `core` command: `else`.",
+    "desc": "Fallback branch inside an if block.",
     "example": "else",
     "lib": "core",
     "syntax": "else"
   },
   "end": {
-    "desc": "Zunder `core` command: `end`.",
+    "desc": "Close a block (if, repeat, while, each, fn, card, row, box, button, page, try).",
     "example": "end",
     "lib": "core",
     "syntax": "end"
   },
   "every": {
-    "desc": "Zunder `core` command: `every sec`.",
-    "example": "every",
-    "lib": "core",
-    "syntax": "every sec"
+    "desc": "Run a repeating timer loop every N seconds.",
+    "example": "every 0.016\n    add t 0.016\nend",
+    "lib": "input",
+    "syntax": "every seconds ... end"
   },
   "execCmd": {
-    "desc": "Zunder `core` command: `execCmd cmd_s`.",
-    "example": "execCmd",
-    "lib": "core",
-    "syntax": "execCmd cmd_s"
+    "desc": "Run a shell command and capture stdout.",
+    "example": "execCmd out \"ls -la\"",
+    "lib": "sys",
+    "syntax": "execCmd outVar command"
   },
   "exitApp": {
-    "desc": "Zunder `core` command: `exitApp`.",
+    "desc": "Terminate the running application immediately.",
     "example": "exitApp",
-    "lib": "core",
+    "lib": "sys",
     "syntax": "exitApp"
   },
   "fToC": {
-    "desc": "Standard library `convert` function `fToC`.",
+    "desc": "Standard library `convert` function.",
     "example": "use \"convert\"\nfToC outVar fVal",
     "lib": "convert",
     "syntax": "fToC outVar fVal"
   },
   "fetchJson": {
-    "desc": "Zunder `core` command: `fetchJson url_e`.",
-    "example": "fetchJson",
-    "lib": "core",
-    "syntax": "fetchJson url_e"
+    "desc": "Fetch and parse JSON from an HTTP URL.",
+    "example": "fetchJson data \"https://example.com\"",
+    "lib": "net",
+    "syntax": "fetchJson outVar url"
   },
   "fileExists": {
-    "desc": "Zunder `core` command: `fileExists fp`.",
-    "example": "fileExists",
-    "lib": "core",
-    "syntax": "fileExists fp"
+    "desc": "Set outVar to true if filePath exists.",
+    "example": "fileExists ok \"app.zndr\"",
+    "lib": "fs",
+    "syntax": "fileExists outVar filePath"
   },
   "floor": {
-    "desc": "Zunder `core` command: `floor oid fw fd col`.",
-    "example": "floor",
-    "lib": "core",
-    "syntax": "floor oid fw fd col"
+    "desc": "Add a 3D ground plane to the scene.",
+    "example": "floor \"ground\" 20 20 \"#1e293b\"",
+    "lib": "threeD",
+    "syntax": "floor objId width depth color"
   },
   "fn": {
-    "desc": "Define a reusable function.",
-    "example": "fn greet who\n    printLine who\nend",
+    "desc": "Define a reusable function with optional parameters.",
+    "example": "fn greet person\n    printLine person\nend",
     "lib": "core",
-    "syntax": "fn name arg1 arg2 ... end"
+    "syntax": "fn functionName arg1 arg2 ... end"
   },
   "frame": {
-    "desc": "Zunder `core` command: `frame`.",
-    "example": "frame",
-    "lib": "core",
-    "syntax": "frame"
+    "desc": "Render an isolated live HTML preview frame.",
+    "example": "frame preview htmlOut",
+    "lib": "ui",
+    "syntax": "frame frameId htmlVar"
   },
   "fullScene": {
-    "desc": "Zunder `core` command: `fullScene`.",
+    "desc": "Initialize a full-window 3D WebGL scene.",
     "example": "fullScene",
-    "lib": "core",
+    "lib": "threeD",
     "syntax": "fullScene"
   },
   "get": {
-    "desc": "Zunder `core` command: `get`.",
-    "example": "get",
+    "desc": "Read element at index from listName into outVar.",
+    "example": "get first items 0",
     "lib": "core",
-    "syntax": "get"
+    "syntax": "get outVar listName index"
   },
   "getArgs": {
-    "desc": "Zunder `core` command: `getArgs`.",
-    "example": "getArgs",
-    "lib": "core",
-    "syntax": "getArgs"
+    "desc": "Read command-line arguments into outList.",
+    "example": "getArgs argv",
+    "lib": "sys",
+    "syntax": "getArgs outList"
   },
   "getKey": {
-    "desc": "Zunder `core` command: `getKey k`.",
-    "example": "getKey",
+    "desc": "Read value for key from dictName into outVar.",
+    "example": "getKey name user \"name\"",
     "lib": "core",
-    "syntax": "getKey k"
+    "syntax": "getKey outVar dictName key"
   },
   "getPos3D": {
-    "desc": "Zunder `core` command: `getPos3D oid`.",
-    "example": "getPos3D",
-    "lib": "core",
-    "syntax": "getPos3D oid"
+    "desc": "Read objId's 3D coordinates into outX, outY, outZ.",
+    "example": "getPos3D px py pz \"box1\"",
+    "lib": "threeD",
+    "syntax": "getPos3D outX outY outZ objId"
   },
   "goTo": {
-    "desc": "Zunder `core` command: `goTo`.",
-    "example": "goTo",
-    "lib": "core",
-    "syntax": "goTo"
+    "desc": "Navigate programmatically to pageId.",
+    "example": "goTo \"home\"",
+    "lib": "ui",
+    "syntax": "goTo pageId"
   },
   "hasItem": {
-    "desc": "Zunder `core` command: `hasItem val`.",
-    "example": "hasItem",
+    "desc": "Set outVar to true if listName contains value.",
+    "example": "hasItem found items \"Apple\"",
     "lib": "core",
-    "syntax": "hasItem val"
+    "syntax": "hasItem outVar listName value"
   },
   "hasKey": {
-    "desc": "Zunder `core` command: `hasKey k`.",
-    "example": "hasKey",
+    "desc": "Set outVar to true if dictName has key.",
+    "example": "hasKey ok user \"name\"",
     "lib": "core",
-    "syntax": "hasKey k"
+    "syntax": "hasKey outVar dictName key"
   },
   "hasMinLength": {
-    "desc": "Standard library `validate` function `hasMinLength`.",
+    "desc": "Standard library `validate` function.",
     "example": "use \"validate\"\nhasMinLength outVar textVal minLen",
     "lib": "validate",
     "syntax": "hasMinLength outVar textVal minLen"
   },
   "heading": {
-    "desc": "Zunder `core` command: `heading`.",
-    "example": "heading",
-    "lib": "core",
-    "syntax": "heading"
+    "desc": "Render a large page heading.",
+    "example": "heading \"Welcome\"",
+    "lib": "ui",
+    "syntax": "heading text"
   },
   "hud": {
-    "desc": "Zunder `core` command: `hud`.",
-    "example": "hud",
-    "lib": "core",
-    "syntax": "hud"
+    "desc": "Render a floating heads-up display overlay.",
+    "example": "hud\n    watch score\nend",
+    "lib": "ui",
+    "syntax": "hud ... end"
   },
   "icon": {
-    "desc": "Set the desktop application icon.",
+    "desc": "Set the native desktop application icon.",
     "example": "icon \"assets/logo.png\"",
     "lib": "core",
     "syntax": "icon \"path.png\""
@@ -480,574 +480,574 @@
     "syntax": "if condition ... elif cond ... else ... end"
   },
   "image": {
-    "desc": "Zunder `core` command: `image src_e`.",
-    "example": "image",
-    "lib": "core",
-    "syntax": "image src_e"
+    "desc": "Display an image from a local path or URL.",
+    "example": "image \"logo.png\"",
+    "lib": "ui",
+    "syntax": "image srcOrUrl"
   },
   "imageCanvas": {
-    "desc": "Zunder `core` command: `imageCanvas src_e x y iw ih`.",
-    "example": "imageCanvas",
-    "lib": "core",
-    "syntax": "imageCanvas src_e x y iw ih"
+    "desc": "Draw an image onto canvasId.",
+    "example": "imageCanvas game \"hero.png\" 50 50 32 32",
+    "lib": "canvas",
+    "syntax": "imageCanvas canvasId src x y width height"
   },
   "indexOf": {
-    "desc": "Zunder `core` command: `indexOf s sub`.",
-    "example": "indexOf",
-    "lib": "core",
-    "syntax": "indexOf s sub"
+    "desc": "Find first index of search in str (-1 if missing).",
+    "example": "indexOf idx text \"needle\"",
+    "lib": "str",
+    "syntax": "indexOf outVar str search"
   },
   "input": {
-    "desc": "Zunder `core` command: `input ph`.",
-    "example": "input",
-    "lib": "core",
-    "syntax": "input ph"
+    "desc": "Render a two-way bound text input field.",
+    "example": "input userName \"Enter name...\"",
+    "lib": "ui",
+    "syntax": "input varName placeholder"
   },
   "isKeyDown": {
-    "desc": "Zunder `core` command: `isKeyDown ke`.",
-    "example": "isKeyDown",
-    "lib": "core",
-    "syntax": "isKeyDown ke"
+    "desc": "Set outVar to true while keyName is held down.",
+    "example": "isKeyDown moving \"ArrowRight\"",
+    "lib": "input",
+    "syntax": "isKeyDown outVar keyName"
   },
   "joinStr": {
-    "desc": "Zunder `core` command: `joinStr sep`.",
-    "example": "joinStr",
-    "lib": "core",
-    "syntax": "joinStr sep"
+    "desc": "Join list elements into a string with separator.",
+    "example": "joinStr line parts \", \"",
+    "lib": "str",
+    "syntax": "joinStr outVar listName separator"
   },
   "keepInBounds": {
-    "desc": "Standard library `physics` function `keepInBounds`.",
+    "desc": "Standard library `physics` function.",
     "example": "use \"physics\"\nkeepInBounds posVar minVal maxVal",
     "lib": "physics",
     "syntax": "keepInBounds posVar minVal maxVal"
   },
   "len": {
-    "desc": "Zunder `core` command: `len`.",
-    "example": "len",
+    "desc": "Store the length of a list or string in outVar.",
+    "example": "len count items",
     "lib": "core",
-    "syntax": "len"
+    "syntax": "len outVar listOrString"
   },
   "lerp": {
-    "desc": "Zunder `core` command: `lerp a b t`.",
-    "example": "lerp",
-    "lib": "core",
-    "syntax": "lerp a b t"
+    "desc": "Linearly interpolate between a and b by t (0..1).",
+    "example": "lerp x 0 100 0.5",
+    "lib": "math",
+    "syntax": "lerp outVar a b t"
   },
   "lerpNum": {
-    "desc": "Standard library `mathPlus` function `lerpNum`.",
+    "desc": "Standard library `mathPlus` function.",
     "example": "use \"mathPlus\"\nlerpNum outVar a b t",
     "lib": "mathPlus",
     "syntax": "lerpNum outVar a b t"
   },
   "let": {
-    "desc": "Create or assign a variable.",
+    "desc": "Create or update a variable.",
     "example": "let score = 0",
     "lib": "core",
-    "syntax": "let name = expr  |  let name to expr"
+    "syntax": "let varName = value  |  let varName to value"
   },
   "line": {
-    "desc": "Zunder `core` command: `line x1 y1 x2 y2 col`.",
-    "example": "line",
-    "lib": "core",
-    "syntax": "line x1 y1 x2 y2 col"
+    "desc": "Draw a line segment on canvasId.",
+    "example": "line game 0 0 100 100 \"#22c55e\"",
+    "lib": "canvas",
+    "syntax": "line canvasId x1 y1 x2 y2 color"
   },
   "link": {
-    "desc": "Zunder `core` command: `link lbl href`.",
-    "example": "link",
-    "lib": "core",
-    "syntax": "link lbl href"
+    "desc": "Render an external clickable hyperlink.",
+    "example": "link \"GitHub\" \"https://github.com\"",
+    "lib": "ui",
+    "syntax": "link label url"
   },
   "list": {
-    "desc": "Zunder `core` command: `list`.",
-    "example": "list",
+    "desc": "Initialize an empty list.",
+    "example": "list items",
     "lib": "core",
-    "syntax": "list"
+    "syntax": "list listName"
   },
   "load": {
-    "desc": "Zunder `core` command: `load k`.",
-    "example": "load",
-    "lib": "core",
-    "syntax": "load k"
+    "desc": "Load a saved value from local app storage into outVar.",
+    "example": "load highScore \"highScore\"",
+    "lib": "net",
+    "syntax": "load outVar key"
   },
   "lookAt": {
-    "desc": "Zunder `core` command: `lookAt x y z`.",
-    "example": "lookAt",
-    "lib": "core",
+    "desc": "Aim the 3D camera at (x, y, z).",
+    "example": "lookAt 0 1 0",
+    "lib": "threeD",
     "syntax": "lookAt x y z"
   },
   "max": {
-    "desc": "Zunder `core` command: `max`.",
-    "example": "max",
-    "lib": "core",
-    "syntax": "max"
+    "desc": "Store the larger of a and b in outVar.",
+    "example": "max m 10 20",
+    "lib": "math",
+    "syntax": "max outVar a b"
   },
   "min": {
-    "desc": "Zunder `core` command: `min`.",
-    "example": "min",
-    "lib": "core",
-    "syntax": "min"
+    "desc": "Store the smaller of a and b in outVar.",
+    "example": "min m 10 20",
+    "lib": "math",
+    "syntax": "min outVar a b"
   },
   "mod": {
-    "desc": "Zunder `core` command: `mod`.",
-    "example": "mod",
+    "desc": "Set varName to varName modulo divisor.",
+    "example": "mod idx 4",
     "lib": "core",
-    "syntax": "mod"
+    "syntax": "mod varName divisor"
   },
   "moveObj": {
-    "desc": "Zunder `core` command: `moveObj name dx dy dz`.",
-    "example": "moveObj",
-    "lib": "core",
-    "syntax": "moveObj name dx dy dz"
+    "desc": "Translate objId by (dx, dy, dz).",
+    "example": "moveObj \"box1\" 0.1 0 0",
+    "lib": "threeD",
+    "syntax": "moveObj objId dx dy dz"
   },
   "mul": {
-    "desc": "Zunder `core` command: `mul`.",
-    "example": "mul",
+    "desc": "Multiply varName by factor.",
+    "example": "mul score 2",
     "lib": "core",
-    "syntax": "mul"
+    "syntax": "mul varName factor"
   },
   "navLink": {
-    "desc": "Zunder `core` command: `navLink lbl pid`.",
-    "example": "navLink",
-    "lib": "core",
-    "syntax": "navLink lbl pid"
+    "desc": "Render a navigation link to switch pages.",
+    "example": "navLink \"Home\" \"home\"",
+    "lib": "ui",
+    "syntax": "navLink label pageId"
   },
   "notify": {
-    "desc": "Zunder `core` command: `notify first body`.",
-    "example": "notify",
-    "lib": "core",
-    "syntax": "notify first body"
+    "desc": "Show a desktop notification banner.",
+    "example": "notify \"Zunder\" \"Build complete!\"",
+    "lib": "net",
+    "syntax": "notify title message"
   },
   "onCanvasClick": {
-    "desc": "Zunder `core` command: `onCanvasClick`.",
-    "example": "onCanvasClick",
-    "lib": "core",
-    "syntax": "onCanvasClick"
+    "desc": "Handle click coordinates inside canvasId.",
+    "example": "onCanvasClick game cx cy\n    circle game cx cy 10 \"#f97316\"\nend",
+    "lib": "input",
+    "syntax": "onCanvasClick canvasId outX outY ... end"
   },
   "onCanvasMove": {
-    "desc": "Zunder `core` command: `onCanvasMove`.",
-    "example": "onCanvasMove",
-    "lib": "core",
-    "syntax": "onCanvasMove"
+    "desc": "Track pointer movement inside canvasId.",
+    "example": "onCanvasMove game cx cy\nend",
+    "lib": "input",
+    "syntax": "onCanvasMove canvasId outX outY ... end"
   },
   "onClick": {
-    "desc": "Zunder `core` command: `onClick`.",
-    "example": "onClick",
-    "lib": "core",
-    "syntax": "onClick"
+    "desc": "Run a block on global pointer click.",
+    "example": "onClick\n    add clicks 1\nend",
+    "lib": "input",
+    "syntax": "onClick ... end"
   },
   "onKeyDown": {
-    "desc": "Zunder `core` command: `onKeyDown k`.",
-    "example": "onKeyDown",
-    "lib": "core",
-    "syntax": "onKeyDown k"
+    "desc": "Run a block when keyName is pressed.",
+    "example": "onKeyDown \"Space\"\n    beep 520 0.1\nend",
+    "lib": "input",
+    "syntax": "onKeyDown keyName ... end"
   },
   "onKeyUp": {
-    "desc": "Zunder `core` command: `onKeyUp k`.",
-    "example": "onKeyUp",
-    "lib": "core",
-    "syntax": "onKeyUp k"
+    "desc": "Run a block when keyName is released.",
+    "example": "onKeyUp \"Space\"\n    stopAudio\nend",
+    "lib": "input",
+    "syntax": "onKeyUp keyName ... end"
   },
   "onMove": {
-    "desc": "Zunder `core` command: `onMove`.",
-    "example": "onMove",
-    "lib": "core",
-    "syntax": "onMove"
+    "desc": "Run a block on global pointer move with coordinates.",
+    "example": "onMove mx my\nend",
+    "lib": "input",
+    "syntax": "onMove outX outY ... end"
   },
   "onRoute": {
-    "desc": "Zunder `core` command: `onRoute path_e`.",
-    "example": "onRoute",
-    "lib": "core",
-    "syntax": "onRoute path_e"
+    "desc": "Register a local HTTP route handler.",
+    "example": "onRoute \"/ping\"\n    apiReply \"pong\"\nend",
+    "lib": "net",
+    "syntax": "onRoute path ... end"
   },
   "openFileDialog": {
-    "desc": "Zunder `core` command: `openFileDialog`.",
-    "example": "openFileDialog",
-    "lib": "core",
-    "syntax": "openFileDialog"
+    "desc": "Open native file picker and store chosen path.",
+    "example": "openFileDialog filePath",
+    "lib": "fs",
+    "syntax": "openFileDialog outPathVar"
   },
   "openUrl": {
-    "desc": "Zunder `core` command: `openUrl url_e`.",
-    "example": "openUrl",
-    "lib": "core",
-    "syntax": "openUrl url_e"
+    "desc": "Open a URL in the default browser.",
+    "example": "openUrl \"https://github.com\"",
+    "lib": "net",
+    "syntax": "openUrl url"
   },
   "orbitCamera3D": {
-    "desc": "Standard library `camera3D` function `orbitCamera3D`.",
+    "desc": "Standard library `camera3D` function.",
     "example": "use \"camera3D\"\norbitCamera3D angleRad radius height",
     "lib": "camera3D",
     "syntax": "orbitCamera3D angleRad radius height"
   },
   "page": {
-    "desc": "Zunder `core` command: `page`.",
-    "example": "page",
-    "lib": "core",
-    "syntax": "page"
+    "desc": "Define a navigable multi-page view.",
+    "example": "page \"home\"\n    heading \"Home\"\nend",
+    "lib": "ui",
+    "syntax": "page pageId ... end"
   },
   "parseJson": {
-    "desc": "Zunder `core` command: `parseJson js_s`.",
-    "example": "parseJson",
-    "lib": "core",
-    "syntax": "parseJson js_s"
+    "desc": "Parse a JSON string into a Zunder dict/list.",
+    "example": "parseJson obj rawJson",
+    "lib": "net",
+    "syntax": "parseJson outVar jsonString"
   },
   "paste": {
-    "desc": "Zunder `core` command: `paste`.",
-    "example": "paste",
-    "lib": "core",
-    "syntax": "paste"
+    "desc": "Read text from the system clipboard into outVar.",
+    "example": "paste code",
+    "lib": "net",
+    "syntax": "paste outVar"
   },
   "piano": {
-    "desc": "Play a warm multi-harmonic piano tone at freq Hz.",
-    "example": "piano 440 0.6",
+    "desc": "Play a warm multi-harmonic piano note.",
+    "example": "piano 523.25 0.6",
     "lib": "audio",
-    "syntax": "piano freq duration"
+    "syntax": "piano freqHz durationSec"
   },
   "pointLight": {
-    "desc": "Zunder `core` command: `pointLight oid x y z inten col`.",
-    "example": "pointLight",
-    "lib": "core",
-    "syntax": "pointLight oid x y z inten col"
+    "desc": "Add a point light source to the 3D scene.",
+    "example": "pointLight \"lamp\" 0 4 0 2.5 \"#fff\"",
+    "lib": "threeD",
+    "syntax": "pointLight lightId x y z intensity color"
   },
   "poly": {
-    "desc": "Zunder `core` command: `poly x1 y1 x2 y2 x3 y3 col`.",
-    "example": "poly",
-    "lib": "core",
-    "syntax": "poly x1 y1 x2 y2 x3 y3 col"
+    "desc": "Draw a filled triangle/polygon on canvasId.",
+    "example": "poly game 50 10 90 80 10 80 \"#eab308\"",
+    "lib": "canvas",
+    "syntax": "poly canvasId x1 y1 x2 y2 x3 y3 color"
   },
   "pow": {
-    "desc": "Zunder `core` command: `pow`.",
-    "example": "pow",
+    "desc": "Raise varName to exponent.",
+    "example": "pow n 2",
     "lib": "core",
-    "syntax": "pow"
+    "syntax": "pow varName exponent"
   },
   "printLine": {
-    "desc": "Zunder `core` command: `printLine msg`.",
-    "example": "printLine",
-    "lib": "core",
-    "syntax": "printLine msg"
+    "desc": "Print a line to standard output.",
+    "example": "printLine \"Hello!\"",
+    "lib": "sys",
+    "syntax": "printLine value"
   },
   "progress": {
-    "desc": "Zunder `core` command: `progress val mx`.",
-    "example": "progress",
-    "lib": "core",
-    "syntax": "progress val mx"
+    "desc": "Render a horizontal progress bar.",
+    "example": "progress hp 100",
+    "lib": "ui",
+    "syntax": "progress value max"
   },
   "pulse": {
-    "desc": "Zunder `core` command: `pulse lo hi spd`.",
-    "example": "pulse",
-    "lib": "core",
-    "syntax": "pulse lo hi spd"
+    "desc": "Oscillate varName smoothly between min and max.",
+    "example": "pulse glow 0.5 1.5 2",
+    "lib": "anim",
+    "syntax": "pulse varName min max speed"
   },
   "push": {
-    "desc": "Zunder `core` command: `push`.",
-    "example": "push",
+    "desc": "Append value to the end of listName.",
+    "example": "push items \"Apple\"",
     "lib": "core",
-    "syntax": "push"
+    "syntax": "push listName value"
   },
   "random": {
-    "desc": "Zunder `core` command: `random mn mx a b a`.",
-    "example": "random",
-    "lib": "core",
-    "syntax": "random mn mx a b a"
+    "desc": "Generate a random number between min and max.",
+    "example": "random r 1 100",
+    "lib": "math",
+    "syntax": "random outVar min max"
   },
   "readFile": {
-    "desc": "Zunder `core` command: `readFile fp`.",
-    "example": "readFile",
-    "lib": "core",
-    "syntax": "readFile fp"
+    "desc": "Read file contents into outVar.",
+    "example": "readFile src \"app.zndr\"",
+    "lib": "fs",
+    "syntax": "readFile outVar filePath"
   },
   "rect": {
-    "desc": "Zunder `core` command: `rect x y rw rh col`.",
-    "example": "rect",
-    "lib": "core",
-    "syntax": "rect x y rw rh col"
+    "desc": "Draw a filled rectangle on canvasId.",
+    "example": "rect game 10 10 80 40 \"#38bdf8\"",
+    "lib": "canvas",
+    "syntax": "rect canvasId x y width height color"
   },
   "remove": {
-    "desc": "Zunder `core` command: `remove`.",
-    "example": "remove",
+    "desc": "Remove element at index from listName.",
+    "example": "remove items 0",
     "lib": "core",
-    "syntax": "remove"
+    "syntax": "remove listName index"
   },
   "removeObj": {
-    "desc": "Zunder `core` command: `removeObj name`.",
-    "example": "removeObj",
-    "lib": "core",
-    "syntax": "removeObj name"
+    "desc": "Remove objId from the 3D scene.",
+    "example": "removeObj \"coin\"",
+    "lib": "threeD",
+    "syntax": "removeObj objId"
   },
   "repeat": {
-    "desc": "Repeat a block N times.",
+    "desc": "Repeat a block a fixed number of times.",
     "example": "repeat 5\n    beep 440 0.1\nend",
     "lib": "core",
     "syntax": "repeat count ... end"
   },
   "replaceStr": {
-    "desc": "Zunder `core` command: `replaceStr s old_s new_s`.",
-    "example": "replaceStr",
-    "lib": "core",
-    "syntax": "replaceStr s old_s new_s"
+    "desc": "Replace occurrences of oldSub with newSub.",
+    "example": "replaceStr out \"hi bob\" \"bob\" \"ada\"",
+    "lib": "str",
+    "syntax": "replaceStr outVar str oldSub newSub"
   },
   "return": {
-    "desc": "Return a value from a function.",
+    "desc": "Return a value from the current function.",
     "example": "return total",
     "lib": "core",
-    "syntax": "return expr"
+    "syntax": "return value"
   },
   "reverseList": {
-    "desc": "Zunder `core` command: `reverseList`.",
-    "example": "reverseList",
+    "desc": "Reverse the order of elements in listName.",
+    "example": "reverseList items",
     "lib": "core",
-    "syntax": "reverseList"
+    "syntax": "reverseList listName"
   },
   "rotateObj": {
-    "desc": "Zunder `core` command: `rotateObj oid rx ry rz`.",
-    "example": "rotateObj",
-    "lib": "core",
-    "syntax": "rotateObj oid rx ry rz"
+    "desc": "Rotate objId by (rx, ry, rz) radians.",
+    "example": "rotateObj \"box1\" 0 0.02 0",
+    "lib": "threeD",
+    "syntax": "rotateObj objId rx ry rz"
   },
   "round": {
-    "desc": "Zunder `core` command: `round`.",
-    "example": "round",
+    "desc": "Round varName to the nearest integer.",
+    "example": "round x",
     "lib": "core",
-    "syntax": "round"
+    "syntax": "round varName"
   },
   "row": {
-    "desc": "Zunder `core` command: `row`.",
-    "example": "row",
-    "lib": "core",
-    "syntax": "row"
+    "desc": "Arrange child UI elements horizontally in a row.",
+    "example": "row\n    button \"A\"\n    end\n    button \"B\"\n    end\nend",
+    "lib": "ui",
+    "syntax": "row ... end"
   },
   "save": {
-    "desc": "Zunder `core` command: `save k v`.",
-    "example": "save",
-    "lib": "core",
-    "syntax": "save k v"
+    "desc": "Persist a key-value entry in local app storage.",
+    "example": "save \"highScore\" score",
+    "lib": "net",
+    "syntax": "save key value"
   },
   "saveFileDialog": {
-    "desc": "Zunder `core` command: `saveFileDialog`.",
-    "example": "saveFileDialog",
-    "lib": "core",
-    "syntax": "saveFileDialog"
+    "desc": "Open native save dialog and store chosen path.",
+    "example": "saveFileDialog savePath \"app.zndr\"",
+    "lib": "fs",
+    "syntax": "saveFileDialog outPathVar defaultName"
   },
   "scaleObj": {
-    "desc": "Zunder `core` command: `scaleObj oid sx sy sz`.",
-    "example": "scaleObj",
-    "lib": "core",
-    "syntax": "scaleObj oid sx sy sz"
+    "desc": "Scale objId along X, Y, Z.",
+    "example": "scaleObj \"box1\" 1.5 1.5 1.5",
+    "lib": "threeD",
+    "syntax": "scaleObj objId sx sy sz"
   },
   "scene": {
-    "desc": "Zunder `core` command: `scene`.",
-    "example": "scene",
-    "lib": "core",
-    "syntax": "scene"
+    "desc": "Initialize an embedded 3D WebGL scene.",
+    "example": "scene 640 400",
+    "lib": "threeD",
+    "syntax": "scene width height"
   },
   "select": {
-    "desc": "Zunder `core` command: `select opt_expr`.",
-    "example": "select",
-    "lib": "core",
-    "syntax": "select opt_expr"
+    "desc": "Render a dropdown selector bound to varName.",
+    "example": "select choice options",
+    "lib": "ui",
+    "syntax": "select varName optionsList"
   },
   "setCamera": {
-    "desc": "Zunder `core` command: `setCamera x y z`.",
-    "example": "setCamera",
-    "lib": "core",
+    "desc": "Set the 3D camera position.",
+    "example": "setCamera 0 5 10",
+    "lib": "threeD",
     "syntax": "setCamera x y z"
   },
   "setColor3D": {
-    "desc": "Zunder `core` command: `setColor3D oid col`.",
-    "example": "setColor3D",
-    "lib": "core",
-    "syntax": "setColor3D oid col"
+    "desc": "Update the material color of objId.",
+    "example": "setColor3D \"box1\" \"#22c55e\"",
+    "lib": "threeD",
+    "syntax": "setColor3D objId color"
   },
   "setFog": {
-    "desc": "Zunder `core` command: `setFog col near far`.",
-    "example": "setFog",
-    "lib": "core",
-    "syntax": "setFog col near far"
+    "desc": "Add distance fog to the 3D scene.",
+    "example": "setFog \"#0f172a\" 10 40",
+    "lib": "threeD",
+    "syntax": "setFog color near far"
   },
   "setGlow": {
-    "desc": "Zunder `core` command: `setGlow oid col inten`.",
-    "example": "setGlow",
-    "lib": "core",
-    "syntax": "setGlow oid col inten"
+    "desc": "Add emissive glow to objId.",
+    "example": "setGlow \"sun\" \"#f97316\" 1.5",
+    "lib": "threeD",
+    "syntax": "setGlow objId color intensity"
   },
   "setKey": {
-    "desc": "Zunder `core` command: `setKey k v`.",
-    "example": "setKey",
+    "desc": "Set key to value in dictName.",
+    "example": "setKey user \"name\" \"Ada\"",
     "lib": "core",
-    "syntax": "setKey k v"
+    "syntax": "setKey dictName key value"
   },
   "setPos": {
-    "desc": "Zunder `core` command: `setPos oid x y z`.",
-    "example": "setPos",
-    "lib": "core",
-    "syntax": "setPos oid x y z"
+    "desc": "Set the absolute 3D position of objId.",
+    "example": "setPos \"box1\" 0 2 0",
+    "lib": "threeD",
+    "syntax": "setPos objId x y z"
   },
   "setShadow": {
-    "desc": "Zunder `core` command: `setShadow oid en`.",
-    "example": "setShadow",
-    "lib": "core",
-    "syntax": "setShadow oid en"
+    "desc": "Enable or disable shadow casting on objId.",
+    "example": "setShadow \"box1\" true",
+    "lib": "threeD",
+    "syntax": "setShadow objId enabled"
   },
   "setSky": {
-    "desc": "Zunder `core` command: `setSky top bot`.",
-    "example": "setSky",
-    "lib": "core",
-    "syntax": "setSky top bot"
+    "desc": "Set a vertical gradient sky dome.",
+    "example": "setSky \"#0284c7\" \"#bae6fd\"",
+    "lib": "threeD",
+    "syntax": "setSky topColor bottomColor"
   },
   "setTexture3D": {
-    "desc": "Zunder `core` command: `setTexture3D oid style c1 c2`.",
-    "example": "setTexture3D",
-    "lib": "core",
-    "syntax": "setTexture3D oid style c1 c2"
+    "desc": "Apply procedural texture (\"checker\", \"grid\", \"stripes\") to objId.",
+    "example": "setTexture3D \"ground\" \"checker\" \"#1e293b\" \"#334155\"",
+    "lib": "threeD",
+    "syntax": "setTexture3D objId style color1 color2"
   },
   "sfxCoin": {
-    "desc": "Standard library `sfx` function `sfxCoin`.",
+    "desc": "Standard library `sfx` function.",
     "example": "use \"sfx\"\nsfxCoin",
     "lib": "sfx",
     "syntax": "sfxCoin"
   },
   "sfxHit": {
-    "desc": "Standard library `sfx` function `sfxHit`.",
+    "desc": "Standard library `sfx` function.",
     "example": "use \"sfx\"\nsfxHit",
     "lib": "sfx",
     "syntax": "sfxHit"
   },
   "sfxJump": {
-    "desc": "Standard library `sfx` function `sfxJump`.",
+    "desc": "Standard library `sfx` function.",
     "example": "use \"sfx\"\nsfxJump",
     "lib": "sfx",
     "syntax": "sfxJump"
   },
   "sfxPowerup": {
-    "desc": "Standard library `sfx` function `sfxPowerup`.",
+    "desc": "Standard library `sfx` function.",
     "example": "use \"sfx\"\nsfxPowerup",
     "lib": "sfx",
     "syntax": "sfxPowerup"
   },
   "sfxWin": {
-    "desc": "Standard library `sfx` function `sfxWin`.",
+    "desc": "Standard library `sfx` function.",
     "example": "use \"sfx\"\nsfxWin",
     "lib": "sfx",
     "syntax": "sfxWin"
   },
   "shake": {
-    "desc": "Zunder `core` command: `shake amt`.",
-    "example": "shake",
-    "lib": "core",
-    "syntax": "shake amt"
+    "desc": "Apply random screen-shake offset to varName.",
+    "example": "shake camShake 8",
+    "lib": "anim",
+    "syntax": "shake varName amount"
   },
   "sin": {
-    "desc": "Zunder `core` command: `sin val`.",
-    "example": "sin",
-    "lib": "core",
-    "syntax": "sin val"
+    "desc": "Store sine of radians in outVar.",
+    "example": "sin y angle",
+    "lib": "math",
+    "syntax": "sin outVar radians"
   },
   "slice": {
-    "desc": "Zunder `core` command: `slice s a b`.",
-    "example": "slice",
-    "lib": "core",
-    "syntax": "slice s a b"
+    "desc": "Extract substring from start to end.",
+    "example": "slice sub \"Zunder\" 0 3",
+    "lib": "str",
+    "syntax": "slice outVar str start end"
   },
   "slider": {
-    "desc": "Zunder `core` command: `slider mn mx`.",
-    "example": "slider",
-    "lib": "core",
-    "syntax": "slider mn mx"
+    "desc": "Render an interactive numeric range slider.",
+    "example": "slider volume 0 100",
+    "lib": "ui",
+    "syntax": "slider varName min max"
   },
   "sortList": {
-    "desc": "Zunder `core` command: `sortList`.",
-    "example": "sortList",
+    "desc": "Sort listName in ascending order.",
+    "example": "sortList items",
     "lib": "core",
-    "syntax": "sortList"
+    "syntax": "sortList listName"
   },
   "spacer": {
-    "desc": "Insert vertical empty space in pixels.",
+    "desc": "Insert vertical spacing in pixels.",
     "example": "spacer 16",
     "lib": "ui",
     "syntax": "spacer heightPx"
   },
   "sphere": {
-    "desc": "Zunder `core` command: `sphere oid x y z rad col`.",
-    "example": "sphere",
-    "lib": "core",
-    "syntax": "sphere oid x y z rad col"
+    "desc": "Add a 3D sphere to the scene.",
+    "example": "sphere \"ball\" 2 1 0 0.7 \"#38bdf8\"",
+    "lib": "threeD",
+    "syntax": "sphere objId x y z radius color"
   },
   "splitStr": {
-    "desc": "Zunder `core` command: `splitStr s sep`.",
-    "example": "splitStr",
-    "lib": "core",
-    "syntax": "splitStr s sep"
+    "desc": "Split str by delimiter into outList.",
+    "example": "splitStr parts \"a,b,c\" \",\"",
+    "lib": "str",
+    "syntax": "splitStr outList str delimiter"
   },
   "spring": {
-    "desc": "Zunder `core` command: `spring goal stiff damp`.",
-    "example": "spring",
-    "lib": "core",
-    "syntax": "spring goal stiff damp"
+    "desc": "Advance spring physics simulation on varName.",
+    "example": "spring x vx 200 0.15 0.8",
+    "lib": "anim",
+    "syntax": "spring varName velVar target stiffness damping"
   },
   "sqrt": {
-    "desc": "Zunder `core` command: `sqrt val`.",
-    "example": "sqrt",
-    "lib": "core",
-    "syntax": "sqrt val"
+    "desc": "Store the square root of value in outVar.",
+    "example": "sqrt hyp 25",
+    "lib": "math",
+    "syntax": "sqrt outVar value"
   },
   "startsWith": {
-    "desc": "Zunder `core` command: `startsWith s pfx`.",
-    "example": "startsWith",
-    "lib": "core",
-    "syntax": "startsWith s pfx"
+    "desc": "Set outVar to true if str starts with prefix.",
+    "example": "startsWith ok name \"Zu\"",
+    "lib": "str",
+    "syntax": "startsWith outVar str prefix"
   },
   "stopAudio": {
-    "desc": "Stop all currently playing audio oscillators.",
+    "desc": "Immediately stop all active audio oscillators.",
     "example": "stopAudio",
     "lib": "audio",
     "syntax": "stopAudio"
   },
   "strokeRect": {
-    "desc": "Zunder `core` command: `strokeRect x y rw rh col lw`.",
-    "example": "strokeRect",
-    "lib": "core",
-    "syntax": "strokeRect x y rw rh col lw"
+    "desc": "Draw an outlined rectangle on canvasId.",
+    "example": "strokeRect game 10 10 80 40 \"#fff\" 2",
+    "lib": "canvas",
+    "syntax": "strokeRect canvasId x y width height color lineWidth"
   },
   "sub": {
-    "desc": "Zunder `core` command: `sub`.",
-    "example": "sub",
+    "desc": "Subtract amount from varName.",
+    "example": "sub hp 5",
     "lib": "core",
-    "syntax": "sub"
+    "syntax": "sub varName amount"
   },
   "subheading": {
-    "desc": "Zunder `core` command: `subheading`.",
-    "example": "subheading",
-    "lib": "core",
-    "syntax": "subheading"
+    "desc": "Render a section subheading.",
+    "example": "subheading \"Settings\"",
+    "lib": "ui",
+    "syntax": "subheading text"
   },
   "tan": {
-    "desc": "Zunder `core` command: `tan val`.",
-    "example": "tan",
-    "lib": "core",
-    "syntax": "tan val"
+    "desc": "Store tangent of radians in outVar.",
+    "example": "tan t angle",
+    "lib": "math",
+    "syntax": "tan outVar radians"
   },
   "text": {
-    "desc": "Zunder `core` command: `text`.",
-    "example": "text",
-    "lib": "core",
-    "syntax": "text"
+    "desc": "Render body text.",
+    "example": "text \"Hello Zunder\"",
+    "lib": "ui",
+    "syntax": "text content"
   },
   "textCanvas": {
-    "desc": "Zunder `core` command: `textCanvas txt x y sz col`.",
-    "example": "textCanvas",
-    "lib": "core",
-    "syntax": "textCanvas txt x y sz col"
+    "desc": "Draw text at (x, y) on canvasId.",
+    "example": "textCanvas game \"Score: 10\" 16 28 18 \"#fff\"",
+    "lib": "canvas",
+    "syntax": "textCanvas canvasId text x y fontSize color"
   },
   "theme": {
-    "desc": "Zunder `core` command: `theme mode`.",
-    "example": "theme",
-    "lib": "core",
+    "desc": "Switch UI theme (\"dark\" or \"light\").",
+    "example": "theme \"dark\"",
+    "lib": "ui",
     "syntax": "theme mode"
   },
   "time": {
-    "desc": "Zunder `core` command: `time`.",
-    "example": "time",
-    "lib": "core",
-    "syntax": "time"
+    "desc": "Get current Unix timestamp in milliseconds.",
+    "example": "time now",
+    "lib": "net",
+    "syntax": "time outVar"
   },
   "title": {
     "desc": "Set the application window and page title.",
@@ -1056,76 +1056,76 @@
     "syntax": "title \"App Title\""
   },
   "toJson": {
-    "desc": "Zunder `core` command: `toJson obj_v`.",
-    "example": "toJson",
-    "lib": "core",
-    "syntax": "toJson obj_v"
+    "desc": "Serialize a Zunder value to a JSON string.",
+    "example": "toJson rawJson user",
+    "lib": "net",
+    "syntax": "toJson outVar value"
   },
   "toLower": {
-    "desc": "Zunder `core` command: `toLower s`.",
-    "example": "toLower",
-    "lib": "core",
-    "syntax": "toLower s"
+    "desc": "Convert str to lowercase.",
+    "example": "toLower low \"ABC\"",
+    "lib": "str",
+    "syntax": "toLower outVar str"
   },
   "toNum": {
-    "desc": "Zunder `core` command: `toNum val`.",
-    "example": "toNum",
+    "desc": "Convert a string or value to a number.",
+    "example": "toNum n \"42\"",
     "lib": "core",
-    "syntax": "toNum val"
+    "syntax": "toNum outVar value"
   },
   "toStr": {
-    "desc": "Zunder `core` command: `toStr val`.",
-    "example": "toStr",
+    "desc": "Convert a number or value to a string.",
+    "example": "toStr s 42",
     "lib": "core",
-    "syntax": "toStr val"
+    "syntax": "toStr outVar value"
   },
   "toUpper": {
-    "desc": "Zunder `core` command: `toUpper s`.",
-    "example": "toUpper",
-    "lib": "core",
-    "syntax": "toUpper s"
+    "desc": "Convert str to uppercase.",
+    "example": "toUpper up \"abc\"",
+    "lib": "str",
+    "syntax": "toUpper outVar str"
   },
   "tone": {
-    "desc": "Play a tone with wave (sine, square, sawtooth, triangle).",
+    "desc": "Play a custom waveform (\"sine\", \"square\", \"sawtooth\", \"triangle\").",
     "example": "tone 440 0.3 \"triangle\"",
     "lib": "audio",
-    "syntax": "tone freq duration wave"
+    "syntax": "tone freqHz durationSec waveType"
   },
   "trimStr": {
-    "desc": "Zunder `core` command: `trimStr s`.",
-    "example": "trimStr",
-    "lib": "core",
-    "syntax": "trimStr s"
+    "desc": "Trim leading and trailing whitespace.",
+    "example": "trimStr clean raw",
+    "lib": "str",
+    "syntax": "trimStr outVar str"
   },
   "try": {
-    "desc": "Zunder `core` command: `try`.",
-    "example": "try",
+    "desc": "Execute code and catch runtime errors.",
+    "example": "try\n    readFile txt \"data.txt\"\ncatch\n    let txt = \"\"\nend",
     "lib": "core",
-    "syntax": "try"
+    "syntax": "try ... catch ... end"
   },
   "tween": {
-    "desc": "Zunder `core` command: `tween goal speed`.",
-    "example": "tween",
-    "lib": "core",
-    "syntax": "tween goal speed"
+    "desc": "Smoothly move varName toward target.",
+    "example": "tween camX targetX 0.1",
+    "lib": "anim",
+    "syntax": "tween varName target speed"
   },
   "typeOf": {
-    "desc": "Zunder `core` command: `typeOf val`.",
-    "example": "typeOf",
+    "desc": "Store the runtime type name of value in outVar.",
+    "example": "typeOf t score",
     "lib": "core",
-    "syntax": "typeOf val"
+    "syntax": "typeOf outVar value"
   },
   "use": {
     "desc": "Import a built-in module or standard library.",
     "example": "use \"ui\"",
     "lib": "core",
-    "syntax": "use \"lib\""
+    "syntax": "use \"library\""
   },
   "wait": {
-    "desc": "Zunder `core` command: `wait`.",
-    "example": "wait",
-    "lib": "core",
-    "syntax": "wait"
+    "desc": "Run a block once after delaying N seconds.",
+    "example": "wait 1.5\n    printLine \"Done\"\nend",
+    "lib": "input",
+    "syntax": "wait seconds ... end"
   },
   "watch": {
     "desc": "Render reactive text that updates automatically when varName changes.",
@@ -1134,21 +1134,21 @@
     "syntax": "watch varName"
   },
   "while": {
-    "desc": "Loop while condition is true.",
+    "desc": "Loop while condition evaluates to true.",
     "example": "while x < 10\n    add x 1\nend",
     "lib": "core",
     "syntax": "while condition ... end"
   },
   "windowTitle": {
-    "desc": "Zunder `core` command: `windowTitle wt`.",
-    "example": "windowTitle",
-    "lib": "core",
-    "syntax": "windowTitle wt"
+    "desc": "Dynamically update the window and tab title.",
+    "example": "windowTitle \"Level 2\"",
+    "lib": "ui",
+    "syntax": "windowTitle text"
   },
   "writeFile": {
-    "desc": "Zunder `core` command: `writeFile fp data`.",
-    "example": "writeFile",
-    "lib": "core",
-    "syntax": "writeFile fp data"
+    "desc": "Write content to filePath.",
+    "example": "writeFile \"out.txt\" \"Hello\"",
+    "lib": "fs",
+    "syntax": "writeFile filePath content"
   }
 }
