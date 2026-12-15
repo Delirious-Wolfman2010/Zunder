@@ -2,7 +2,7 @@ const cmd_docs = @import("command_docs.zig");
 const std = @import("std");
 const compiler = @import("compiler.zig");
 
-const VERSION = "v1.0.0-alpha.78";
+const VERSION = "v1.0.0-alpha.79";
 const CYAN = "\x1b[96m";
 const GREEN = "\x1b[92m";
 const YELLOW = "\x1b[93m";

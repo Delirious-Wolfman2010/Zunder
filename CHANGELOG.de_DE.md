@@ -1,3 +1,6 @@
+## v1.0.0-alpha.79 (2026-12-15)
+- Ein-Befehl-Publisher für den VS Code Marketplace ohne externe Abhängigkeiten (`scripts/publish_marketplace.py`) hinzugefügt.
+
 ## v1.0.0-alpha.78 (2026-12-15)
 - VS Code-Erweiterung um kontextbezogene Autovervollständigung für Argumente (`use "canv"` -> `canvas`, Wellenformen, Themes, 3D-Texturen, Cursor, Tasten), Dateisymbol-Vorschläge (Variablen, Funktionen, 3D-Objekt-IDs, Seiten-IDs) und Tab-Stopp-Snippets für alle 192 Befehle erweitert.
 

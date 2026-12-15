@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.0.0-alpha.79 (2026-12-15)
+- Added one-command zero-dependency VS Code Marketplace publisher (`scripts/publish_marketplace.py`).
+
 ## v1.0.0-alpha.78 (2026-12-15)
 - Upgraded VS Code extension with context-aware quoted argument autofill (`use "canv"` -> `canvas`, waveforms, themes, 3D textures, cursors, keys), live file symbol suggestions (variables, functions, 3D object IDs, page IDs), and Tab-stop argument snippets for all 192 commands.
 
