@@ -1,4 +1,8 @@
 ## v1.0.0-alpha.81 (2026-12-15)
+- Intelligente VS Code-Syntaxdiagnose mit konkreten Erklärungen und Ein-Klick-Quick-Fixes (`Cmd+.`) für Tippfehler, fehlende `use`-Importe, falsche Argumentanzahl und offene Blöcke hinzugefügt.
+- `vscode-extension/README.md` (`0.1.81`) mit `v1.0.0-alpha.81` synchronisiert.
+
+## v1.0.0-alpha.81 (2026-12-15)
 - `vscode-extension/README.md` (`0.1.81`) mit `v1.0.0-alpha.81` synchronisiert und kontextbezogene Autovervollständigung, Tab-Stopp-Snippets sowie Live-Signaturhilfe dokumentiert.
 
 ## v1.0.0-alpha.80 (2026-12-15)

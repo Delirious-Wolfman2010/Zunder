@@ -1,6 +1,10 @@
 # Changelog
 
 ## v1.0.0-alpha.81 (2026-12-15)
+- Added smart VS Code syntax diagnostics with actionable explanations and one-click Quick Fixes (`Cmd+.`) for typos, missing `use` imports, argument count mismatches, unclosed quotes, and unclosed/stray blocks.
+- Synced `vscode-extension/README.md` (`0.1.81`) with `v1.0.0-alpha.81`.
+
+## v1.0.0-alpha.81 (2026-12-15)
 - Synced `vscode-extension/README.md` (`0.1.81`) with `v1.0.0-alpha.81` and documented context-aware argument autofill, Tab-stop snippets, and live Signature Help.
 
 ## v1.0.0-alpha.80 (2026-12-15)
