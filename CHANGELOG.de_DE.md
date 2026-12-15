@@ -1,6 +1,5 @@
-## v1.0.0-alpha.77 (2026-12-15)
-- Vollständige Syntax-Dokumentation für alle 192 Befehle in VS Code (Hover, SignatureHelp, IntelliSense), Zunder Studio (`Command Docs`), `zunder docs` (`-D`) und `COMMANDS.md` hinzugefügt.
-- Mehrstimmigen `chord`-Audio-Befehl, `spacer`-UI-Befehl und native macOS-Menüleiste hinzugefügt.
+## v1.0.0-alpha.78 (2026-12-15)
+- VS Code-Erweiterung um kontextbezogene Autovervollständigung für Argumente (`use "canv"` -> `canvas`, Wellenformen, Themes, 3D-Texturen, Cursor, Tasten), Dateisymbol-Vorschläge (Variablen, Funktionen, 3D-Objekt-IDs, Seiten-IDs) und Tab-Stopp-Snippets für alle 192 Befehle erweitert.
 
 ## v1.0.0-alpha.77 (2026-12-15)
 - Vollständige Syntax-Dokumentation für alle 192 Befehle in VS Code (Hover, SignatureHelp, IntelliSense), Zunder Studio (`Command Docs`), `zunder docs` (`-D`) und `COMMANDS.md` hinzugefügt.

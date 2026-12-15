@@ -1,8 +1,7 @@
 # Changelog
 
-## v1.0.0-alpha.77 (2026-12-15)
-- Added universal 192-command syntax usage, library tags, and examples across VS Code Hover, SignatureHelp, IntelliSense, Zunder Studio (`Command Docs`), `zunder docs` (`-D`), and `COMMANDS.md`.
-- Added harmonic multi-note `chord` audio command, `spacer` UI layout command, and native macOS menu bar (`Edit`, `Reload`, `Quit`).
+## v1.0.0-alpha.78 (2026-12-15)
+- Upgraded VS Code extension with context-aware quoted argument autofill (`use "canv"` -> `canvas`, waveforms, themes, 3D textures, cursors, keys), live file symbol suggestions (variables, functions, 3D object IDs, page IDs), and Tab-stop argument snippets for all 192 commands.
 
 ## v1.0.0-alpha.77 (2026-12-15)
 - Added universal 192-command syntax usage, library tags, and examples across VS Code Hover, SignatureHelp, IntelliSense, Zunder Studio (`Command Docs`), `zunder docs` (`-D`), and `COMMANDS.md`.
