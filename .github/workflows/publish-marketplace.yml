@@ -23,10 +23,10 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
 
       - name: Package VSIX
         run: python3 scripts/package_vsix.py
 
       - name: Publish to VS Code Marketplace via Trusted Publishing (OIDC)
-        run: npx --yes @vscode/vsce publish --packagePath vscode-extension/zunder-lang.vsix
+        run: npx --yes @vscode/vsce@latest publish --azure-credential --packagePath vscode-extension/zunder-lang.vsix
