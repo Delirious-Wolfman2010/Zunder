@@ -77,6 +77,33 @@ pub fn tokenize(alloc: std.mem.Allocator, src: []const u8) ![]Token {
             line += 1;
             i += 1;
             line_start = i;
+        } else if (c == '"' and i + 2 < src.len and src[i + 1] == '"' and src[i + 2] == '"') {
+            const start_line = line;
+            i += 3;
+            var buf: std.ArrayList(u8) = .empty;
+            try buf.append(alloc, '"');
+            while (i < src.len) {
+                if (src[i] == '"' and i + 2 < src.len and src[i + 1] == '"' and src[i + 2] == '"') {
+                    i += 3;
+                    break;
+                }
+                const ch = src[i];
+                if (ch == '\n') {
+                    line += 1;
+                    line_start = i + 1;
+                    try buf.appendSlice(alloc, "\\n");
+                } else if (ch == '\r') {
+                } else if (ch == '\\') {
+                    try buf.appendSlice(alloc, "\\\\");
+                } else if (ch == '"') {
+                    try buf.appendSlice(alloc, "\\\"");
+                } else {
+                    try buf.append(alloc, ch);
+                }
+                i += 1;
+            }
+            try buf.append(alloc, '"');
+            try tokens.append(alloc, .{ .kind = .string, .text = buf.items, .line = start_line, .col = col });
         } else if (c == ' ' or c == '\t' or c == '\r') {
             i += 1;
         } else if (c == '/' and i + 1 < src.len and src[i + 1] == '/') {
@@ -359,7 +386,7 @@ pub const Compiler = struct {
         const tok = self.next();
         if (tok.kind != .ident) return self.fail(tok, "Expected a command", "Every line in Zunder starts with a command name.");
         const cmd = tok.text;
-        if (std.mem.eql(u8, cmd, "end") or std.mem.eql(u8, cmd, "else") or std.mem.eql(u8, cmd, "elif") or std.mem.eql(u8, cmd, "catch")) {
+        if (std.mem.eql(u8, cmd, "end") or std.mem.eql(u8, cmd, "else") or std.mem.eql(u8, cmd, "elif") or std.mem.eql(u8, cmd, "catch") or std.mem.eql(u8, cmd, "case") or std.mem.eql(u8, cmd, "default")) {
             return self.fail(tok, "Unexpected block keyword", "Remove extra `end`/`else`/`elif`/`catch` or open a matching block.");
         }
         const tgt = self.target();
@@ -485,8 +512,13 @@ pub const Compiler = struct {
             try self.parseBlock("catch", "end", null, tok, out);
             if (self.peek().kind == .ident and std.mem.eql(u8, self.peek().text, "catch")) {
                 _ = self.next();
+                var err_var: ?[]const u8 = null;
+                if (self.peek().kind == .ident) err_var = self.next().text;
                 self.skipNewlines();
                 try out.appendSlice(self.alloc, "} catch (_err) {\n");
+                if (err_var) |ev| {
+                    try out.print(self.alloc, "window.{s} = (_err && _err.message) ? _err.message : String(_err); updateBindings();\n", .{ev});
+                }
                 try self.parseBlock("end", null, null, tok, out);
             }
             if (self.peek().kind == .ident and std.mem.eql(u8, self.peek().text, "end")) _ = self.next();
@@ -1298,7 +1330,128 @@ pub const Compiler = struct {
         } else if (std.mem.eql(u8, cmd, "assert")) {
             const cond = try self.parseExpr();
             const msg = if (self.peek().kind != .newline and self.peek().kind != .eof) try self.parseExpr() else "\"Assertion failed\"";
-            try out.print(self.alloc, "if (!({s})) throw new Error(String({s}));\n", .{ cond, msg });
+            try out.print(self.alloc, "if (!({s})) throw new Error(String({s}) + \" (line {d})\");\n", .{ cond, msg, tok.line });
+        } else if (std.mem.eql(u8, cmd, "throw")) {
+            const msg = if (self.peek().kind != .newline and self.peek().kind != .eof) try self.parseExpr() else "\"Error\"";
+            try out.print(self.alloc, "throw new Error(String({s}));\n", .{msg});
+        } else if (std.mem.eql(u8, cmd, "unreachable")) {
+            const msg = if (self.peek().kind != .newline and self.peek().kind != .eof) try self.parseExpr() else "\"Reached unreachable code\"";
+            try out.print(self.alloc, "throw new Error(String({s}) + \" (line {d})\");\n", .{ msg, tok.line });
+        } else if (std.mem.eql(u8, cmd, "todo")) {
+            const note = if (self.peek().kind != .newline and self.peek().kind != .eof) unquote(self.next().text) else "unfinished";
+            std.debug.print("warning (line {d}): TODO: {s}\n", .{ tok.line, note });
+            try out.print(self.alloc, "/* TODO (line {d}): {s} */\n", .{ tok.line, note });
+        } else if (std.mem.eql(u8, cmd, "defer")) {
+            self.skipNewlines();
+            var dbody: std.ArrayList(u8) = .empty;
+            try self.parseBlock("end", null, null, tok, &dbody);
+            if (self.peek().kind == .ident and std.mem.eql(u8, self.peek().text, "end")) _ = self.next();
+            try out.print(self.alloc, "(window.__zunderDefers = window.__zunderDefers || []).push(async () => {{\n{s}}});\n", .{dbody.items});
+        } else if (std.mem.eql(u8, cmd, "bench")) {
+            const label = if (self.peek().kind != .newline and self.peek().kind != .eof) try self.parseExpr() else "\"bench\"";
+            self.skipNewlines();
+            self.counter += 1;
+            const bid = self.counter;
+            try out.print(self.alloc, "{{ const _bStart{d} = performance.now(); const _bLabel{d} = {s};\n", .{ bid, bid, label });
+            try self.parseBlock("end", null, null, tok, out);
+            if (self.peek().kind == .ident and std.mem.eql(u8, self.peek().text, "end")) _ = self.next();
+            try out.print(self.alloc, "console.log(`[bench] ${{_bLabel{d}}}: ${{(performance.now() - _bStart{d}).toFixed(3)}}ms`); }}\n", .{ bid, bid });
+        } else if (std.mem.eql(u8, cmd, "match")) {
+            const subj = try self.parseExpr();
+            self.skipNewlines();
+            self.counter += 1;
+            const mid = self.counter;
+            try out.print(self.alloc, "{{ const _m{d} = ({s});\n", .{ mid, subj });
+            var first_case = true;
+            while (self.peek().kind != .eof) {
+                self.skipNewlines();
+                if (self.peek().kind == .ident and std.mem.eql(u8, self.peek().text, "end")) {
+                    _ = self.next();
+                    break;
+                } else if (self.peek().kind == .ident and std.mem.eql(u8, self.peek().text, "case")) {
+                    _ = self.next();
+                    const pat = try self.parseExpr();
+                    self.skipNewlines();
+                    if (first_case) {
+                        try out.print(self.alloc, "if (_m{d} === ({s})) {{\n", .{ mid, pat });
+                        first_case = false;
+                    } else {
+                        try out.print(self.alloc, "}} else if (_m{d} === ({s})) {{\n", .{ mid, pat });
+                    }
+                    try self.parseBlock("case", "default", "end", tok, out);
+                } else if (self.peek().kind == .ident and std.mem.eql(u8, self.peek().text, "default")) {
+                    _ = self.next();
+                    self.skipNewlines();
+                    if (first_case) {
+                        try out.appendSlice(self.alloc, "{\n");
+                        first_case = false;
+                    } else {
+                        try out.appendSlice(self.alloc, "} else {\n");
+                    }
+                    try self.parseBlock("end", null, null, tok, out);
+                } else {
+                    return self.fail(self.peek(), "Expected 'case', 'default', or 'end' inside 'match'", "Start branches with `case <value>` or `default`.");
+                }
+            }
+            if (!first_case) try out.appendSlice(self.alloc, "}\n");
+            try out.appendSlice(self.alloc, "}\n");
+        } else if (std.mem.eql(u8, cmd, "range")) {
+            const ivar = self.next().text;
+            const start_e = try self.parseExpr();
+            const end_e = try self.parseExpr();
+            const step_e = if (self.peek().kind != .newline and self.peek().kind != .eof) try self.parseExpr() else "1";
+            self.skipNewlines();
+            self.counter += 1;
+            const rid = self.counter;
+            try out.print(self.alloc, "{{ const _rEnd{d} = Number({s}), _rStep{d} = Number({s}) || 1; for (let _rv{d} = Number({s}); _rStep{d} > 0 ? _rv{d} <= _rEnd{d} : _rv{d} >= _rEnd{d}; _rv{d} += _rStep{d}) {{ window.{s} = _rv{d};\n", .{ rid, end_e, rid, step_e, rid, start_e, rid, rid, rid, rid, rid, rid, rid, ivar, rid });
+            try self.parseBlock("end", null, null, tok, out);
+            if (self.peek().kind == .ident and std.mem.eql(u8, self.peek().text, "end")) _ = self.next();
+            try out.appendSlice(self.alloc, "} updateBindings(); }\n");
+        } else if (std.mem.eql(u8, cmd, "set")) {
+            const sname = self.next().text;
+            try out.print(self.alloc, "window.{s} = new Set(); updateBindings();\n", .{sname});
+        } else if (std.mem.eql(u8, cmd, "addSet")) {
+            const sname = self.next().text;
+            const val = try self.parseExpr();
+            try out.print(self.alloc, "window.{s}.add({s}); updateBindings();\n", .{ sname, val });
+        } else if (std.mem.eql(u8, cmd, "hasSet")) {
+            const out_v = self.next().text;
+            const sname = self.next().text;
+            const val = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = window.{s}.has({s}); updateBindings();\n", .{ out_v, sname, val });
+        } else if (std.mem.eql(u8, cmd, "delSet")) {
+            const sname = self.next().text;
+            const val = try self.parseExpr();
+            try out.print(self.alloc, "window.{s}.delete({s}); updateBindings();\n", .{ sname, val });
+        } else if (std.mem.eql(u8, cmd, "bitAnd")) {
+            const out_v = self.next().text;
+            const a = try self.parseExpr();
+            const b = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = (({s}) | 0) & (({s}) | 0); updateBindings();\n", .{ out_v, a, b });
+        } else if (std.mem.eql(u8, cmd, "bitOr")) {
+            const out_v = self.next().text;
+            const a = try self.parseExpr();
+            const b = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = (({s}) | 0) | (({s}) | 0); updateBindings();\n", .{ out_v, a, b });
+        } else if (std.mem.eql(u8, cmd, "bitXor")) {
+            const out_v = self.next().text;
+            const a = try self.parseExpr();
+            const b = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = (({s}) | 0) ^ (({s}) | 0); updateBindings();\n", .{ out_v, a, b });
+        } else if (std.mem.eql(u8, cmd, "bitNot")) {
+            const out_v = self.next().text;
+            const a = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = ~(({s}) | 0); updateBindings();\n", .{ out_v, a });
+        } else if (std.mem.eql(u8, cmd, "shl")) {
+            const out_v = self.next().text;
+            const a = try self.parseExpr();
+            const b = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = (({s}) | 0) << (({s}) | 0); updateBindings();\n", .{ out_v, a, b });
+        } else if (std.mem.eql(u8, cmd, "shr")) {
+            const out_v = self.next().text;
+            const a = try self.parseExpr();
+            const b = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = (({s}) | 0) >> (({s}) | 0); updateBindings();\n", .{ out_v, a, b });
         } else if (std.mem.eql(u8, cmd, "sleep")) {
             const ms = try self.parseExpr();
             try out.print(self.alloc, "await new Promise(r => setTimeout(r, Number({s})));\n", .{ms});

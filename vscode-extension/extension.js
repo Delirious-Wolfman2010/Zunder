@@ -122,7 +122,7 @@ function tokenizeArgs(str) {
   return { tokens, unclosedQuote: inQ };
 }
 const BLOCK_OPENERS = new Set(["if", "repeat", "while", "each", "fn", "card", "row", "box", "hud", "button", "page", "every", "wait", "onKeyDown", "onKeyUp", "onClick", "onMove", "onCanvasClick", "onCanvasMove", "onDoubleClick", "onMouseDown", "onMouseUp", "onRightClick", "onResize", "onWheel", "onRoute", "try"]);
-const FLEX_ARG_CMDS = new Set(["fn", "call", "callOut", "if", "elif", "while", "let", "return", "printLine", "watch", "heading", "subheading", "text", "button", "onRoute", "apiReply", "callRoute", "execCmd", "splitStr", "joinStr", "assert", "floor"]);
+const FLEX_ARG_CMDS = new Set(["fn", "call", "callOut", "if", "elif", "while", "let", "return", "printLine", "watch", "heading", "subheading", "text", "button", "onRoute", "apiReply", "callRoute", "execCmd", "splitStr", "joinStr", "assert", "floor", "throw", "unreachable", "todo", "catch", "case", "default", "range"]);
 
 function validateZunderDocument(doc, collection) {
   if (doc.languageId !== "zunder") return;
@@ -166,6 +166,7 @@ function validateZunderDocument(doc, collection) {
       }
       continue;
     }
+    if (cmd === "case" || cmd === "default") { continue; }
     if (cmd === "catch") {
       if (stack.length === 0 || stack[stack.length - 1].cmd !== "try") {
         diags.push(new vscode.Diagnostic(

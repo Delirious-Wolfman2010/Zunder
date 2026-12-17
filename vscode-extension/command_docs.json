@@ -2440,5 +2440,100 @@
     "example": "writeJson \"demo\" 10",
     "lib": "fs",
     "syntax": "writeJson path obj"
+  },
+  "throw": {
+    "lib": "core",
+    "syntax": "throw \"message\"",
+    "desc": "Throw a runtime error caught by try/catch."
+  },
+  "unreachable": {
+    "lib": "core",
+    "syntax": "unreachable \"message\"",
+    "desc": "Fail immediately with source line if reached."
+  },
+  "todo": {
+    "lib": "core",
+    "syntax": "todo \"note\"",
+    "desc": "Emit a compile-time TODO warning."
+  },
+  "defer": {
+    "lib": "core",
+    "syntax": "defer ... end",
+    "desc": "Queue cleanup code onto the defer stack."
+  },
+  "bench": {
+    "lib": "core",
+    "syntax": "bench \"label\" ... end",
+    "desc": "Log elapsed milliseconds for a block."
+  },
+  "match": {
+    "lib": "core",
+    "syntax": "match value ... end",
+    "desc": "Multi-branch dispatch with case and default."
+  },
+  "case": {
+    "lib": "core",
+    "syntax": "case value",
+    "desc": "Branch arm inside a match block."
+  },
+  "default": {
+    "lib": "core",
+    "syntax": "default",
+    "desc": "Fallback arm inside a match block."
+  },
+  "range": {
+    "lib": "core",
+    "syntax": "range i start end step",
+    "desc": "Numeric loop from start to end with optional step."
+  },
+  "set": {
+    "lib": "core",
+    "syntax": "set name",
+    "desc": "Create a deduplicated Set."
+  },
+  "addSet": {
+    "lib": "core",
+    "syntax": "addSet name value",
+    "desc": "Add a value to a Set."
+  },
+  "hasSet": {
+    "lib": "core",
+    "syntax": "hasSet outVar name value",
+    "desc": "Store true/false if a Set contains value."
+  },
+  "delSet": {
+    "lib": "core",
+    "syntax": "delSet name value",
+    "desc": "Delete a value from a Set."
+  },
+  "bitAnd": {
+    "lib": "core",
+    "syntax": "bitAnd outVar a b",
+    "desc": "32-bit bitwise AND."
+  },
+  "bitOr": {
+    "lib": "core",
+    "syntax": "bitOr outVar a b",
+    "desc": "32-bit bitwise OR."
+  },
+  "bitXor": {
+    "lib": "core",
+    "syntax": "bitXor outVar a b",
+    "desc": "32-bit bitwise XOR."
+  },
+  "bitNot": {
+    "lib": "core",
+    "syntax": "bitNot outVar a",
+    "desc": "32-bit bitwise NOT."
+  },
+  "shl": {
+    "lib": "core",
+    "syntax": "shl outVar a bits",
+    "desc": "32-bit left bit shift."
+  },
+  "shr": {
+    "lib": "core",
+    "syntax": "shr outVar a bits",
+    "desc": "32-bit arithmetic right bit shift."
   }
 }

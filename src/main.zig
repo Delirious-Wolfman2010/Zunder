@@ -871,6 +871,20 @@ pub fn main(init: std.process.Init) !void {
                 std.debug.print("  ✗ syntax:use_core\n", .{});
             }
         }
+        {
+            const sample = "try\n    throw \"boom\"\ncatch err\n    assert true \"ok\"\nend\nmatch 2\n    case 1\n        unreachable \"no\"\n    default\n        todo \"sample\"\nend\nrange idx 0 4 2\n    defer\n        bench \"t\"\n        end\n    end\nend\nset seen\naddSet seen \"k\"\nhasSet got seen \"k\"\ndelSet seen \"k\"\nbitAnd b 6 3\nbitOr b b 8\nbitXor b b 1\nbitNot b b\nshl b 1 3\nshr b b 1\nlet raw = \"\"\"line 1\nline 2\"\"\"\n";
+            const toks = try compiler.tokenize(alloc, sample);
+            var c = try compiler.Compiler.init(alloc, io, toks, repo_dir, repo_dir);
+            var out: std.ArrayList(u8) = .empty;
+            defer out.deinit(alloc);
+            if (c.parseBlock(null, null, null, null, &out)) |_| {
+                passed += 1;
+                std.debug.print("  ✓ syntax:one_percent_primitives\n", .{});
+            } else |_| {
+                failed += 1;
+                std.debug.print("  ✗ syntax:one_percent_primitives\n", .{});
+            }
+        }
         std.debug.print("\n{s}Results:{s} {s}{d} passed{s}, {s}{d} failed{s}\n", .{ BOLD, RESET, GREEN, passed, RESET, RED, failed, RESET });
     } else if (std.mem.eql(u8, cmd, "doctor") or std.mem.eql(u8, cmd, "-d")) {
         std.debug.print("{s}Zunder Zig System Diagnostics:{s}\n  {s}✓{s} Native Zig Compiler ({s})\n  {s}✓{s} Repo Root: {s}\n", .{ BOLD, RESET, GREEN, RESET, VERSION, GREEN, RESET, repo_dir });
