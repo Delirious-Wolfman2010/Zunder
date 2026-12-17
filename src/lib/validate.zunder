@@ -1,9 +1,0 @@
-fn hasMinLength outVar textVal minLen
-    let _n = 0
-    len _n textVal
-    if _n >= minLen
-        let outVar = true
-    else
-        let outVar = false
-    end
-end

@@ -5,29 +5,89 @@
     "lib": "math",
     "syntax": "abs outVar value"
   },
+  "acos": {
+    "desc": "Built-in `math` command.",
+    "example": "acos",
+    "lib": "math",
+    "syntax": "acos ..."
+  },
   "add": {
     "desc": "Add amount to varName.",
     "example": "add score 10",
     "lib": "core",
     "syntax": "add varName amount"
   },
+  "alertBox": {
+    "desc": "Built-in `ui` command (txt, color).",
+    "example": "alertBox 10 \"#f97316\"",
+    "lib": "ui",
+    "syntax": "alertBox txt color"
+  },
   "ambientLight": {
-    "desc": "Set global ambient lighting in the 3D scene.",
-    "example": "ambientLight \"#ffffff\" 0.6",
+    "desc": "Built-in `threeD` command (color, intensity).",
+    "example": "ambientLight \"#f97316\" 10",
     "lib": "threeD",
     "syntax": "ambientLight color intensity"
   },
+  "angle2D": {
+    "desc": "Built-in `math` command (varName, x1, y1, x2, y2).",
+    "example": "angle2D 10 10 10 10 10",
+    "lib": "math",
+    "syntax": "angle2D varName x1 y1 x2 y2"
+  },
   "apiReply": {
-    "desc": "Send response data from an onRoute handler.",
-    "example": "apiReply \"ok\"",
+    "desc": "Built-in `net` command (res_e).",
+    "example": "apiReply 10",
     "lib": "net",
-    "syntax": "apiReply responseText"
+    "syntax": "apiReply res_e"
+  },
+  "appendFile": {
+    "desc": "Built-in `fs` command (path, data).",
+    "example": "appendFile \"demo\" 10",
+    "lib": "fs",
+    "syntax": "appendFile path data"
   },
   "appendStr": {
-    "desc": "Append suffix onto string variable varName.",
-    "example": "appendStr msg \"!\"",
+    "desc": "Built-in `str` command (varName, add_s).",
+    "example": "appendStr 10 10",
     "lib": "str",
-    "syntax": "appendStr varName suffix"
+    "syntax": "appendStr varName add_s"
+  },
+  "applyDrag": {
+    "desc": "Standard library `physics` item.",
+    "example": "use \"physics\"\napplyDrag velVar factor",
+    "lib": "physics",
+    "syntax": "applyDrag velVar factor"
+  },
+  "applyGravity": {
+    "desc": "Standard library `physics` item.",
+    "example": "use \"physics\"\napplyGravity velVar grav dt",
+    "lib": "physics",
+    "syntax": "applyGravity velVar grav dt"
+  },
+  "arc": {
+    "desc": "Built-in `canvas` command (canvasId, x, y, r, startAngle, endAngle, color).",
+    "example": "arc game 10 10 10 10 10 \"#f97316\"",
+    "lib": "canvas",
+    "syntax": "arc canvasId x y r startAngle endAngle color"
+  },
+  "asin": {
+    "desc": "Built-in `math` command.",
+    "example": "asin",
+    "lib": "math",
+    "syntax": "asin ..."
+  },
+  "assert": {
+    "desc": "Built-in `core` command (cond).",
+    "example": "assert 10",
+    "lib": "core",
+    "syntax": "assert cond"
+  },
+  "atan": {
+    "desc": "Built-in `math` command.",
+    "example": "atan",
+    "lib": "math",
+    "syntax": "atan ..."
   },
   "atan2": {
     "desc": "Store angle in radians from (x, y) in outVar.",
@@ -35,11 +95,35 @@
     "lib": "math",
     "syntax": "atan2 outVar y x"
   },
-  "badge": {
-    "desc": "Render a colored status badge pill.",
-    "example": "badge \"ALPHA\" \"#f97316\"",
+  "avatar": {
+    "desc": "Built-in `ui` command (url, size).",
+    "example": "avatar \"demo\" 10",
     "lib": "ui",
-    "syntax": "badge text color"
+    "syntax": "avatar url size"
+  },
+  "avgList": {
+    "desc": "Built-in `core` command (outVar, lst).",
+    "example": "avgList res 10",
+    "lib": "core",
+    "syntax": "avgList outVar lst"
+  },
+  "badge": {
+    "desc": "Built-in `ui` command (txt, color).",
+    "example": "badge 10 \"#f97316\"",
+    "lib": "ui",
+    "syntax": "badge txt color"
+  },
+  "base64Decode": {
+    "desc": "Built-in `net` command (outVar, text).",
+    "example": "base64Decode res \"demo\"",
+    "lib": "net",
+    "syntax": "base64Decode outVar text"
+  },
+  "base64Encode": {
+    "desc": "Built-in `net` command (outVar, text).",
+    "example": "base64Encode res \"demo\"",
+    "lib": "net",
+    "syntax": "base64Encode outVar text"
   },
   "beep": {
     "desc": "Play a clean sine wave beep.",
@@ -48,16 +132,22 @@
     "syntax": "beep freqHz durationSec"
   },
   "bg": {
-    "desc": "Set the page or container background color.",
-    "example": "bg \"#0f172a\"",
+    "desc": "Built-in `ui` command (color).",
+    "example": "bg \"#f97316\"",
     "lib": "ui",
-    "syntax": "bg cssColor"
+    "syntax": "bg color"
+  },
+  "bounceBounds": {
+    "desc": "Standard library `physics` item.",
+    "example": "use \"physics\"\nbounceBounds posVar velVar minVal maxVal bounce",
+    "lib": "physics",
+    "syntax": "bounceBounds posVar velVar minVal maxVal bounce"
   },
   "box": {
-    "desc": "Group UI elements in a vertical container block.",
-    "example": "box\n    text \"Inside box\"\nend",
+    "desc": "Built-in `ui` command (no arguments).",
+    "example": "box",
     "lib": "ui",
-    "syntax": "box ... end"
+    "syntax": "box"
   },
   "break": {
     "desc": "Exit the innermost loop immediately.",
@@ -66,16 +156,16 @@
     "syntax": "break"
   },
   "burst": {
-    "desc": "Standard library `particles` function.",
-    "example": "use \"particles\"\nburst canvasName cx cy count radius col",
-    "lib": "particles",
-    "syntax": "burst canvasName cx cy count radius col"
+    "desc": "Built-in `canvas` command (canvasId, cx, cy, count, radius, color).",
+    "example": "burst game 10 10 10 10 \"#f97316\"",
+    "lib": "canvas",
+    "syntax": "burst canvasId cx cy count radius color"
   },
   "button": {
-    "desc": "Render a clickable button with an action block.",
-    "example": "button \"Click Me\"\n    beep 520 0.1\nend",
+    "desc": "Built-in `ui` command (label).",
+    "example": "button \"demo\"",
     "lib": "ui",
-    "syntax": "button label ... end"
+    "syntax": "button label"
   },
   "buzz": {
     "desc": "Play a retro square/sawtooth buzzer tone.",
@@ -84,16 +174,16 @@
     "syntax": "buzz freqHz durationSec"
   },
   "cToF": {
-    "desc": "Standard library `convert` function.",
-    "example": "use \"convert\"\ncToF outVar cVal",
-    "lib": "convert",
-    "syntax": "cToF outVar cVal"
+    "desc": "Built-in `math` command (varName, c).",
+    "example": "cToF 10 10",
+    "lib": "math",
+    "syntax": "cToF varName c"
   },
   "call": {
-    "desc": "Call a function by name.",
-    "example": "call greet \"World\"",
+    "desc": "Built-in `core` command (fn_name).",
+    "example": "call 10",
     "lib": "core",
-    "syntax": "call functionName arg1 arg2"
+    "syntax": "call fn_name"
   },
   "callOut": {
     "desc": "Call a function and store its return value in outVar.",
@@ -102,10 +192,16 @@
     "syntax": "callOut outVar functionName arg1 arg2"
   },
   "callRoute": {
-    "desc": "Call a registered route handler and store its reply.",
-    "example": "callRoute res \"/ping\"",
+    "desc": "Built-in `net` command (outVar, path, pay_e).",
+    "example": "callRoute res \"demo\" 10",
     "lib": "net",
-    "syntax": "callRoute outVar path"
+    "syntax": "callRoute outVar path pay_e"
+  },
+  "camelCase": {
+    "desc": "Built-in `str` command (varName, text).",
+    "example": "camelCase 10 \"demo\"",
+    "lib": "str",
+    "syntax": "camelCase varName text"
   },
   "canvas": {
     "desc": "Create a 2D drawing canvas.",
@@ -113,11 +209,23 @@
     "lib": "canvas",
     "syntax": "canvas canvasId width height"
   },
+  "capitalize": {
+    "desc": "Built-in `str` command (varName, text).",
+    "example": "capitalize 10 \"demo\"",
+    "lib": "str",
+    "syntax": "capitalize varName text"
+  },
+  "capsule": {
+    "desc": "Built-in `threeD` command (objId, x, y, z, r, length, color).",
+    "example": "capsule \"demo\" 10 10 10 10 10 \"#f97316\"",
+    "lib": "threeD",
+    "syntax": "capsule objId x y z r length color"
+  },
   "card": {
-    "desc": "Render a styled elevated card container block.",
-    "example": "card\n    subheading \"Card Title\"\nend",
+    "desc": "Built-in `ui` command.",
+    "example": "card",
     "lib": "ui",
-    "syntax": "card ... end"
+    "syntax": "card ..."
   },
   "catch": {
     "desc": "Handle errors thrown in a try block.",
@@ -132,58 +240,58 @@
     "syntax": "ceil varName"
   },
   "charAt": {
-    "desc": "Get the single character at index.",
-    "example": "charAt ch \"Zunder\" 0",
+    "desc": "Built-in `str` command (outVar, s, idx).",
+    "example": "charAt res 10 10",
     "lib": "str",
-    "syntax": "charAt outVar str index"
+    "syntax": "charAt outVar s idx"
   },
   "charCode": {
-    "desc": "Get numeric character code of first character.",
-    "example": "charCode code \"A\"",
+    "desc": "Built-in `str` command (outVar, s).",
+    "example": "charCode res 10",
     "lib": "str",
-    "syntax": "charCode outVar str"
+    "syntax": "charCode outVar s"
   },
   "checkBoxHit": {
-    "desc": "Standard library `physics` function.",
+    "desc": "Standard library `physics` item.",
     "example": "use \"physics\"\ncheckBoxHit hitVar x1 y1 w1 h1 x2 y2 w2 h2",
     "lib": "physics",
     "syntax": "checkBoxHit hitVar x1 y1 w1 h1 x2 y2 w2 h2"
   },
   "checkCircleHit": {
-    "desc": "Standard library `physics` function.",
+    "desc": "Standard library `physics` item.",
     "example": "use \"physics\"\ncheckCircleHit hitVar x1 y1 r1 x2 y2 r2",
     "lib": "physics",
     "syntax": "checkCircleHit hitVar x1 y1 r1 x2 y2 r2"
   },
   "checkHit3D": {
-    "desc": "Set outVar to true if idA and idB are within maxDist.",
-    "example": "checkHit3D hit \"player\" \"coin\" 1.2",
+    "desc": "Built-in `threeD` command (heightVar, ida, idb, md).",
+    "example": "checkHit3D res 10 10 10",
     "lib": "threeD",
-    "syntax": "checkHit3D outVar idA idB maxDist"
+    "syntax": "checkHit3D heightVar ida idb md"
   },
   "checkTileHit": {
-    "desc": "Standard library `sprites` function.",
-    "example": "use \"sprites\"\ncheckTileHit hitVar x y tileSize targetCol targetRow",
-    "lib": "sprites",
-    "syntax": "checkTileHit hitVar x y tileSize targetCol targetRow"
+    "desc": "Built-in `canvas` command (outVar, x, y, tileSize, targetCol, targetRow).",
+    "example": "checkTileHit res 10 10 10 10 10",
+    "lib": "canvas",
+    "syntax": "checkTileHit outVar x y tileSize targetCol targetRow"
   },
   "checkbox": {
-    "desc": "Render a boolean toggle checkbox.",
-    "example": "checkbox darkMode \"Dark Mode\"",
+    "desc": "Built-in `ui` command (varName, label).",
+    "example": "checkbox 10 \"demo\"",
     "lib": "ui",
     "syntax": "checkbox varName label"
   },
   "chord": {
-    "desc": "Play multiple simultaneous harmonic notes.",
-    "example": "chord \"261.63,329.63,392.00\" 0.7",
+    "desc": "Built-in `audio` command (freqs, d).",
+    "example": "chord 10 10",
     "lib": "audio",
-    "syntax": "chord \"f1,f2,f3\" durationSec"
+    "syntax": "chord freqs d"
   },
   "circle": {
-    "desc": "Draw a filled circle on canvasId.",
-    "example": "circle game 240 160 20 \"#f97316\"",
+    "desc": "Built-in `canvas` command (canvasId, x, y, r, color).",
+    "example": "circle game 10 10 10 \"#f97316\"",
     "lib": "canvas",
-    "syntax": "circle canvasId x y radius color"
+    "syntax": "circle canvasId x y r color"
   },
   "clamp": {
     "desc": "Clamp value between min and max into outVar.",
@@ -192,10 +300,10 @@
     "syntax": "clamp outVar value min max"
   },
   "clampNum": {
-    "desc": "Standard library `mathPlus` function.",
-    "example": "use \"mathPlus\"\nclampNum outVar val minVal maxVal",
-    "lib": "mathPlus",
-    "syntax": "clampNum outVar val minVal maxVal"
+    "desc": "Built-in `math` command (varName, x, min, max).",
+    "example": "clampNum 10 10 10 10",
+    "lib": "math",
+    "syntax": "clampNum varName x min max"
   },
   "clear": {
     "desc": "Clear dynamic UI elements.",
@@ -215,11 +323,149 @@
     "lib": "core",
     "syntax": "clearList listName"
   },
+  "clearShadow2D": {
+    "desc": "Built-in `canvas` command (canvasId).",
+    "example": "clearShadow2D game",
+    "lib": "canvas",
+    "syntax": "clearShadow2D canvasId"
+  },
+  "clone": {
+    "desc": "Built-in `core` command (outVar, src_e).",
+    "example": "clone res 10",
+    "lib": "core",
+    "syntax": "clone outVar src_e"
+  },
+  "cloneObj": {
+    "desc": "Built-in `threeD` command (srcId, dstId).",
+    "example": "cloneObj \"demo\" \"demo\"",
+    "lib": "threeD",
+    "syntax": "cloneObj srcId dstId"
+  },
+  "closeModal": {
+    "desc": "Built-in `ui` command (no arguments).",
+    "example": "closeModal",
+    "lib": "ui",
+    "syntax": "closeModal"
+  },
+  "coalesce": {
+    "desc": "Built-in `core` command (outVar, a, b).",
+    "example": "coalesce res 10 10",
+    "lib": "core",
+    "syntax": "coalesce outVar a b"
+  },
+  "codeBlock": {
+    "desc": "Built-in `ui` command (txt).",
+    "example": "codeBlock 10",
+    "lib": "ui",
+    "syntax": "codeBlock txt"
+  },
   "color": {
-    "desc": "Set the active foreground text color.",
+    "desc": "Built-in `ui` command (color).",
     "example": "color \"#f97316\"",
     "lib": "ui",
-    "syntax": "color cssColor"
+    "syntax": "color color"
+  },
+  "colorAmber": {
+    "desc": "Standard library `colors` item.",
+    "example": "use \"colors\"\ncolorAmber",
+    "lib": "colors",
+    "syntax": "colorAmber"
+  },
+  "colorBlack": {
+    "desc": "Standard library `colors` item.",
+    "example": "use \"colors\"\ncolorBlack",
+    "lib": "colors",
+    "syntax": "colorBlack"
+  },
+  "colorCrimson": {
+    "desc": "Standard library `colors` item.",
+    "example": "use \"colors\"\ncolorCrimson",
+    "lib": "colors",
+    "syntax": "colorCrimson"
+  },
+  "colorCyan": {
+    "desc": "Standard library `colors` item.",
+    "example": "use \"colors\"\ncolorCyan",
+    "lib": "colors",
+    "syntax": "colorCyan"
+  },
+  "colorEmerald": {
+    "desc": "Standard library `colors` item.",
+    "example": "use \"colors\"\ncolorEmerald",
+    "lib": "colors",
+    "syntax": "colorEmerald"
+  },
+  "colorGold": {
+    "desc": "Standard library `colors` item.",
+    "example": "use \"colors\"\ncolorGold",
+    "lib": "colors",
+    "syntax": "colorGold"
+  },
+  "colorIndigo": {
+    "desc": "Standard library `colors` item.",
+    "example": "use \"colors\"\ncolorIndigo",
+    "lib": "colors",
+    "syntax": "colorIndigo"
+  },
+  "colorInput": {
+    "desc": "Built-in `ui` command (varName).",
+    "example": "colorInput 10",
+    "lib": "ui",
+    "syntax": "colorInput varName"
+  },
+  "colorLime": {
+    "desc": "Standard library `colors` item.",
+    "example": "use \"colors\"\ncolorLime",
+    "lib": "colors",
+    "syntax": "colorLime"
+  },
+  "colorOrange": {
+    "desc": "Standard library `colors` item.",
+    "example": "use \"colors\"\ncolorOrange",
+    "lib": "colors",
+    "syntax": "colorOrange"
+  },
+  "colorPink": {
+    "desc": "Standard library `colors` item.",
+    "example": "use \"colors\"\ncolorPink",
+    "lib": "colors",
+    "syntax": "colorPink"
+  },
+  "colorRose": {
+    "desc": "Standard library `colors` item.",
+    "example": "use \"colors\"\ncolorRose",
+    "lib": "colors",
+    "syntax": "colorRose"
+  },
+  "colorSky": {
+    "desc": "Standard library `colors` item.",
+    "example": "use \"colors\"\ncolorSky",
+    "lib": "colors",
+    "syntax": "colorSky"
+  },
+  "colorSlate": {
+    "desc": "Standard library `colors` item.",
+    "example": "use \"colors\"\ncolorSlate",
+    "lib": "colors",
+    "syntax": "colorSlate"
+  },
+  "colorTeal": {
+    "desc": "Standard library `colors` item.",
+    "example": "use \"colors\"\ncolorTeal",
+    "lib": "colors",
+    "syntax": "colorTeal"
+  },
+  "colorViolet": {
+    "desc": "Standard library `colors` item.",
+    "example": "use \"colors\"\ncolorViolet",
+    "lib": "colors",
+    "syntax": "colorViolet"
+  },
+  "colorWhite": {
+    "desc": "Standard library `colors` item.",
+    "example": "use \"colors\"\ncolorWhite",
+    "lib": "colors",
+    "syntax": "colorWhite"
   },
   "compileZunder": {
     "desc": "Compile Zunder source code dynamically into HTML.",
@@ -227,11 +473,17 @@
     "lib": "net",
     "syntax": "compileZunder codeVar htmlOutVar showErrors"
   },
+  "cone": {
+    "desc": "Built-in `threeD` command (objId, x, y, z, r, h, color).",
+    "example": "cone \"demo\" 10 10 10 10 10 \"#f97316\"",
+    "lib": "threeD",
+    "syntax": "cone objId x y z r h color"
+  },
   "contains": {
-    "desc": "Set outVar to true if str contains search.",
-    "example": "contains has msg \"error\"",
+    "desc": "Built-in `str` command (outVar, s, sub).",
+    "example": "contains res 10 10",
     "lib": "str",
-    "syntax": "contains outVar str search"
+    "syntax": "contains outVar s sub"
   },
   "continue": {
     "desc": "Skip to the next iteration of the current loop.",
@@ -251,17 +503,83 @@
     "lib": "math",
     "syntax": "cos outVar radians"
   },
+  "cosh": {
+    "desc": "Built-in `math` command.",
+    "example": "cosh",
+    "lib": "math",
+    "syntax": "cosh ..."
+  },
+  "countItem": {
+    "desc": "Built-in `core` command (outVar, lst, value).",
+    "example": "countItem res 10 10",
+    "lib": "core",
+    "syntax": "countItem outVar lst value"
+  },
+  "countSubstr": {
+    "desc": "Built-in `str` command (varName, text, sub).",
+    "example": "countSubstr 10 \"demo\" 10",
+    "lib": "str",
+    "syntax": "countSubstr varName text sub"
+  },
   "cube": {
-    "desc": "Add a 3D cube to the scene.",
-    "example": "cube \"box1\" 0 1 0 1.5 \"#f97316\"",
+    "desc": "Built-in `threeD` command (objId, x, y, z, size, color).",
+    "example": "cube \"demo\" 10 10 10 10 \"#f97316\"",
     "lib": "threeD",
     "syntax": "cube objId x y z size color"
   },
   "cursor": {
-    "desc": "Set the mouse cursor style (pointer, crosshair, etc.).",
-    "example": "cursor \"pointer\"",
+    "desc": "Built-in `ui` command (cur).",
+    "example": "cursor 10",
     "lib": "ui",
-    "syntax": "cursor cssCursor"
+    "syntax": "cursor cur"
+  },
+  "cylinder": {
+    "desc": "Built-in `threeD` command (objId, x, y, z, r, h, color).",
+    "example": "cylinder \"demo\" 10 10 10 10 10 \"#f97316\"",
+    "lib": "threeD",
+    "syntax": "cylinder objId x y z r h color"
+  },
+  "damp": {
+    "desc": "Built-in `anim` command (varName, a, b, lam, dt).",
+    "example": "damp 10 10 10 10 10",
+    "lib": "anim",
+    "syntax": "damp varName a b lam dt"
+  },
+  "dateInput": {
+    "desc": "Built-in `ui` command (varName).",
+    "example": "dateInput 10",
+    "lib": "ui",
+    "syntax": "dateInput varName"
+  },
+  "dec": {
+    "desc": "Built-in `core` command (varName).",
+    "example": "dec 10",
+    "lib": "core",
+    "syntax": "dec varName"
+  },
+  "degToRad": {
+    "desc": "Built-in `math` command (varName, d).",
+    "example": "degToRad 10 10",
+    "lib": "math",
+    "syntax": "degToRad varName d"
+  },
+  "delCookie": {
+    "desc": "Built-in `net` command (k).",
+    "example": "delCookie 10",
+    "lib": "net",
+    "syntax": "delCookie k"
+  },
+  "delKey": {
+    "desc": "Built-in `core` command (d, k).",
+    "example": "delKey 10 10",
+    "lib": "core",
+    "syntax": "delKey d k"
+  },
+  "deleteFile": {
+    "desc": "Built-in `fs` command (path).",
+    "example": "deleteFile \"demo\"",
+    "lib": "fs",
+    "syntax": "deleteFile path"
   },
   "dict": {
     "desc": "Initialize an empty key-value dictionary.",
@@ -270,10 +588,28 @@
     "syntax": "dict dictName"
   },
   "dirLight": {
-    "desc": "Add a directional sun light to the 3D scene.",
-    "example": "dirLight \"sun\" 5 10 5 \"#fff\" 1.2",
+    "desc": "Built-in `threeD` command (lightId, x, y, z, color, intensity).",
+    "example": "dirLight \"demo\" 10 10 10 \"#f97316\" 10",
     "lib": "threeD",
     "syntax": "dirLight lightId x y z color intensity"
+  },
+  "dist2D": {
+    "desc": "Built-in `math` command (varName, x1, y1, x2, y2).",
+    "example": "dist2D 10 10 10 10 10",
+    "lib": "math",
+    "syntax": "dist2D varName x1 y1 x2 y2"
+  },
+  "dist3D": {
+    "desc": "Built-in `math` command (varName, x1, y1, z1, x2, y2, z2).",
+    "example": "dist3D 10 10 10 10 10 10 10",
+    "lib": "math",
+    "syntax": "dist3D varName x1 y1 z1 x2 y2 z2"
+  },
+  "distance3D": {
+    "desc": "Built-in `threeD` command (outVar, a, b).",
+    "example": "distance3D res 10 10",
+    "lib": "threeD",
+    "syntax": "distance3D outVar a b"
   },
   "div": {
     "desc": "Divide varName by divisor.",
@@ -288,22 +624,28 @@
     "syntax": "divider"
   },
   "drawAnimSprite": {
-    "desc": "Standard library `sprites` function.",
-    "example": "use \"sprites\"\ndrawAnimSprite cn x y size frameIdx colorA colorB colorC",
-    "lib": "sprites",
-    "syntax": "drawAnimSprite cn x y size frameIdx colorA colorB colorC"
+    "desc": "Built-in `canvas` command (canvasId, x, y, size, frame, color1, color2, color3).",
+    "example": "drawAnimSprite game 10 10 10 10 \"#f97316\" \"#f97316\" \"#f97316\"",
+    "lib": "canvas",
+    "syntax": "drawAnimSprite canvasId x y size frame color1 color2 color3"
+  },
+  "drawGrid": {
+    "desc": "Built-in `canvas` command (canvasId, step, color).",
+    "example": "drawGrid game 10 \"#f97316\"",
+    "lib": "canvas",
+    "syntax": "drawGrid canvasId step color"
   },
   "drawSprite": {
-    "desc": "Standard library `sprites` function.",
-    "example": "use \"sprites\"\ndrawSprite cn x y size bodyColor trimColor",
-    "lib": "sprites",
-    "syntax": "drawSprite cn x y size bodyColor trimColor"
+    "desc": "Built-in `canvas` command (canvasId, x, y, size, color1, color2).",
+    "example": "drawSprite game 10 10 10 \"#f97316\" \"#f97316\"",
+    "lib": "canvas",
+    "syntax": "drawSprite canvasId x y size color1 color2"
   },
   "drawTileMap": {
-    "desc": "Standard library `sprites` function.",
-    "example": "use \"sprites\"\ndrawTileMap cn cols rows tileSize colorA colorB",
-    "lib": "sprites",
-    "syntax": "drawTileMap cn cols rows tileSize colorA colorB"
+    "desc": "Built-in `canvas` command (canvasId, cols, rows, tileSize, color1, color2).",
+    "example": "drawTileMap game 10 10 10 \"#f97316\" \"#f97316\"",
+    "lib": "canvas",
+    "syntax": "drawTileMap canvasId cols rows tileSize color1 color2"
   },
   "each": {
     "desc": "Iterate over every element in a list.",
@@ -311,21 +653,63 @@
     "lib": "core",
     "syntax": "each item in listName ... end"
   },
+  "easeInCubic": {
+    "desc": "Built-in `anim` command (varName, t).",
+    "example": "easeInCubic 10 10",
+    "lib": "anim",
+    "syntax": "easeInCubic varName t"
+  },
+  "easeInElastic": {
+    "desc": "Built-in `anim` command (varName, t).",
+    "example": "easeInElastic 10 10",
+    "lib": "anim",
+    "syntax": "easeInElastic varName t"
+  },
+  "easeInOutCubic": {
+    "desc": "Built-in `anim` command (varName, t).",
+    "example": "easeInOutCubic 10 10",
+    "lib": "anim",
+    "syntax": "easeInOutCubic varName t"
+  },
+  "easeInOutQuad": {
+    "desc": "Built-in `anim` command (varName, t).",
+    "example": "easeInOutQuad 10 10",
+    "lib": "anim",
+    "syntax": "easeInOutQuad varName t"
+  },
   "easeInQuad": {
-    "desc": "Standard library `easing` function.",
-    "example": "use \"easing\"\neaseInQuad outVar t",
-    "lib": "easing",
-    "syntax": "easeInQuad outVar t"
+    "desc": "Built-in `anim` command (varName, t).",
+    "example": "easeInQuad 10 10",
+    "lib": "anim",
+    "syntax": "easeInQuad varName t"
+  },
+  "easeOutBounce": {
+    "desc": "Built-in `anim` command (varName, t).",
+    "example": "easeOutBounce 10 10",
+    "lib": "anim",
+    "syntax": "easeOutBounce varName t"
+  },
+  "easeOutCubic": {
+    "desc": "Built-in `anim` command (varName, t).",
+    "example": "easeOutCubic 10 10",
+    "lib": "anim",
+    "syntax": "easeOutCubic varName t"
+  },
+  "easeOutElastic": {
+    "desc": "Built-in `anim` command (varName, t).",
+    "example": "easeOutElastic 10 10",
+    "lib": "anim",
+    "syntax": "easeOutElastic varName t"
   },
   "easeOutQuad": {
-    "desc": "Standard library `easing` function.",
-    "example": "use \"easing\"\neaseOutQuad outVar t",
-    "lib": "easing",
-    "syntax": "easeOutQuad outVar t"
+    "desc": "Built-in `anim` command (varName, t).",
+    "example": "easeOutQuad 10 10",
+    "lib": "anim",
+    "syntax": "easeOutQuad varName t"
   },
   "editor": {
-    "desc": "Render a multi-line code or text editor.",
-    "example": "editor code 16 \"Write code...\"",
+    "desc": "Built-in `ui` command (varName, rows, placeholder).",
+    "example": "editor 10 10 \"demo\"",
     "lib": "ui",
     "syntax": "editor varName rows placeholder"
   },
@@ -334,6 +718,12 @@
     "example": "elif score == 10",
     "lib": "core",
     "syntax": "elif condition"
+  },
+  "ellipse": {
+    "desc": "Built-in `canvas` command (canvasId, x, y, radiusX, radiusY, color).",
+    "example": "ellipse game 10 10 10 10 \"#f97316\"",
+    "lib": "canvas",
+    "syntax": "ellipse canvasId x y radiusX radiusY color"
   },
   "else": {
     "desc": "Fallback branch inside an if block.",
@@ -347,6 +737,12 @@
     "lib": "core",
     "syntax": "end"
   },
+  "endsWith": {
+    "desc": "Built-in `str` command (varName, text, sfx).",
+    "example": "endsWith 10 \"demo\" 10",
+    "lib": "str",
+    "syntax": "endsWith varName text sfx"
+  },
   "every": {
     "desc": "Run a repeating timer loop every N seconds.",
     "example": "every 0.016\n    add t 0.016\nend",
@@ -354,10 +750,10 @@
     "syntax": "every seconds ... end"
   },
   "execCmd": {
-    "desc": "Run a shell command and capture stdout.",
-    "example": "execCmd out \"ls -la\"",
+    "desc": "Built-in `sys` command (outVar, cmd_s).",
+    "example": "execCmd res 10",
     "lib": "sys",
-    "syntax": "execCmd outVar command"
+    "syntax": "execCmd outVar cmd_s"
   },
   "exitApp": {
     "desc": "Terminate the running application immediately.",
@@ -365,35 +761,83 @@
     "lib": "sys",
     "syntax": "exitApp"
   },
+  "exp": {
+    "desc": "Built-in `math` command.",
+    "example": "exp",
+    "lib": "math",
+    "syntax": "exp ..."
+  },
   "fToC": {
-    "desc": "Standard library `convert` function.",
-    "example": "use \"convert\"\nfToC outVar fVal",
-    "lib": "convert",
-    "syntax": "fToC outVar fVal"
+    "desc": "Built-in `math` command (varName, f).",
+    "example": "fToC 10 10",
+    "lib": "math",
+    "syntax": "fToC varName f"
+  },
+  "factorial": {
+    "desc": "Built-in `math` command (varName, n).",
+    "example": "factorial 10 10",
+    "lib": "math",
+    "syntax": "factorial varName n"
   },
   "fetchJson": {
-    "desc": "Fetch and parse JSON from an HTTP URL.",
-    "example": "fetchJson data \"https://example.com\"",
+    "desc": "Built-in `net` command (outVar, url).",
+    "example": "fetchJson res \"demo\"",
     "lib": "net",
     "syntax": "fetchJson outVar url"
   },
   "fileExists": {
-    "desc": "Set outVar to true if filePath exists.",
-    "example": "fileExists ok \"app.zndr\"",
+    "desc": "Built-in `fs` command (outVar, fp).",
+    "example": "fileExists res 10",
     "lib": "fs",
-    "syntax": "fileExists outVar filePath"
+    "syntax": "fileExists outVar fp"
+  },
+  "fillList": {
+    "desc": "Built-in `core` command (outVar, n, value).",
+    "example": "fillList res 10 10",
+    "lib": "core",
+    "syntax": "fillList outVar n value"
   },
   "floor": {
-    "desc": "Add a 3D ground plane to the scene.",
-    "example": "floor \"ground\" 20 20 \"#1e293b\"",
-    "lib": "threeD",
-    "syntax": "floor objId width depth color"
+    "desc": "Built-in `core` command (objId, fw, fd, color).",
+    "example": "floor \"demo\" 10 10 \"#f97316\"",
+    "lib": "core",
+    "syntax": "floor objId fw fd color"
   },
   "fn": {
     "desc": "Define a reusable function with optional parameters.",
     "example": "fn greet person\n    printLine person\nend",
     "lib": "core",
     "syntax": "fn functionName arg1 arg2 ... end"
+  },
+  "focus": {
+    "desc": "Built-in `ui` command (selector).",
+    "example": "focus \"demo\"",
+    "lib": "ui",
+    "syntax": "focus selector"
+  },
+  "followObj3D": {
+    "desc": "Built-in `threeD` command (objId, offsetX, offsetY, offsetZ).",
+    "example": "followObj3D \"demo\" 10 10 10",
+    "lib": "threeD",
+    "syntax": "followObj3D objId offsetX offsetY offsetZ"
+  },
+  "for": {
+    "desc": "Built-in `core` command.",
+    "example": "for",
+    "lib": "core",
+    "syntax": "for ..."
+  },
+  "formatDate": {
+    "desc": "Built-in `net` command (outVar, milliseconds).",
+    "example": "formatDate res 10",
+    "lib": "net",
+    "syntax": "formatDate outVar milliseconds"
+  },
+  "formatNum": {
+    "desc": "Built-in `str` command (varName, number, decimals).",
+    "example": "formatNum 10 10 10",
+    "lib": "str",
+    "syntax": "formatNum varName number decimals"
   },
   "frame": {
     "desc": "Render an isolated live HTML preview frame.",
@@ -407,6 +851,12 @@
     "lib": "threeD",
     "syntax": "fullScene"
   },
+  "gcd": {
+    "desc": "Built-in `math` command (varName, a, b).",
+    "example": "gcd 10 10 10",
+    "lib": "math",
+    "syntax": "gcd varName a b"
+  },
   "get": {
     "desc": "Read element at index from listName into outVar.",
     "example": "get first items 0",
@@ -419,47 +869,131 @@
     "lib": "sys",
     "syntax": "getArgs outList"
   },
+  "getCookie": {
+    "desc": "Built-in `net` command (outVar, k).",
+    "example": "getCookie res 10",
+    "lib": "net",
+    "syntax": "getCookie outVar k"
+  },
   "getKey": {
-    "desc": "Read value for key from dictName into outVar.",
-    "example": "getKey name user \"name\"",
+    "desc": "Built-in `core` command (outVar, d, k).",
+    "example": "getKey res 10 10",
     "lib": "core",
-    "syntax": "getKey outVar dictName key"
+    "syntax": "getKey outVar d k"
+  },
+  "getLanguage": {
+    "desc": "Built-in `sys` command (outVar).",
+    "example": "getLanguage res",
+    "lib": "sys",
+    "syntax": "getLanguage outVar"
+  },
+  "getMousePos": {
+    "desc": "Built-in `input` command (xVar, yVar).",
+    "example": "getMousePos res res",
+    "lib": "input",
+    "syntax": "getMousePos xVar yVar"
+  },
+  "getPlatform": {
+    "desc": "Built-in `sys` command (outVar).",
+    "example": "getPlatform res",
+    "lib": "sys",
+    "syntax": "getPlatform outVar"
   },
   "getPos3D": {
-    "desc": "Read objId's 3D coordinates into outX, outY, outZ.",
-    "example": "getPos3D px py pz \"box1\"",
+    "desc": "Built-in `threeD` command (offsetX, offsetY, offsetZ, objId).",
+    "example": "getPos3D 10 10 10 \"demo\"",
     "lib": "threeD",
-    "syntax": "getPos3D outX outY outZ objId"
+    "syntax": "getPos3D offsetX offsetY offsetZ objId"
+  },
+  "getUserAgent": {
+    "desc": "Built-in `sys` command (outVar).",
+    "example": "getUserAgent res",
+    "lib": "sys",
+    "syntax": "getUserAgent outVar"
+  },
+  "getWindowSize": {
+    "desc": "Built-in `input` command (widthVar, heightVar).",
+    "example": "getWindowSize res res",
+    "lib": "input",
+    "syntax": "getWindowSize widthVar heightVar"
   },
   "goTo": {
-    "desc": "Navigate programmatically to pageId.",
-    "example": "goTo \"home\"",
+    "desc": "Built-in `ui` command (no arguments).",
+    "example": "goTo",
     "lib": "ui",
-    "syntax": "goTo pageId"
+    "syntax": "goTo"
   },
   "hasItem": {
-    "desc": "Set outVar to true if listName contains value.",
-    "example": "hasItem found items \"Apple\"",
+    "desc": "Built-in `core` command (outVar, l, value).",
+    "example": "hasItem res 10 10",
     "lib": "core",
-    "syntax": "hasItem outVar listName value"
+    "syntax": "hasItem outVar l value"
   },
   "hasKey": {
-    "desc": "Set outVar to true if dictName has key.",
-    "example": "hasKey ok user \"name\"",
+    "desc": "Built-in `core` command (outVar, d, k).",
+    "example": "hasKey res 10 10",
     "lib": "core",
-    "syntax": "hasKey outVar dictName key"
+    "syntax": "hasKey outVar d k"
   },
   "hasMinLength": {
-    "desc": "Standard library `validate` function.",
-    "example": "use \"validate\"\nhasMinLength outVar textVal minLen",
-    "lib": "validate",
-    "syntax": "hasMinLength outVar textVal minLen"
+    "desc": "Built-in `str` command (varName, text, n).",
+    "example": "hasMinLength 10 \"demo\" 10",
+    "lib": "str",
+    "syntax": "hasMinLength varName text n"
+  },
+  "hashStr": {
+    "desc": "Built-in `net` command (outVar, text).",
+    "example": "hashStr res \"demo\"",
+    "lib": "net",
+    "syntax": "hashStr outVar text"
   },
   "heading": {
-    "desc": "Render a large page heading.",
-    "example": "heading \"Welcome\"",
+    "desc": "Built-in `ui` command.",
+    "example": "heading",
     "lib": "ui",
-    "syntax": "heading text"
+    "syntax": "heading ..."
+  },
+  "hemiLight": {
+    "desc": "Built-in `threeD` command (skyColor, groundColor, intensity).",
+    "example": "hemiLight \"#f97316\" \"#f97316\" 10",
+    "lib": "threeD",
+    "syntax": "hemiLight skyColor groundColor intensity"
+  },
+  "hide": {
+    "desc": "Built-in `ui` command (selector).",
+    "example": "hide \"demo\"",
+    "lib": "ui",
+    "syntax": "hide selector"
+  },
+  "hideObj": {
+    "desc": "Built-in `threeD` command (objId).",
+    "example": "hideObj \"demo\"",
+    "lib": "threeD",
+    "syntax": "hideObj objId"
+  },
+  "hihat": {
+    "desc": "Built-in `audio` command (no arguments).",
+    "example": "hihat",
+    "lib": "audio",
+    "syntax": "hihat"
+  },
+  "hitVar": {
+    "desc": "Standard library `physics` item.",
+    "example": "use \"physics\"\nhitVar",
+    "lib": "physics",
+    "syntax": "hitVar"
+  },
+  "httpGet": {
+    "desc": "Built-in `net` command (outVar, url).",
+    "example": "httpGet res \"demo\"",
+    "lib": "net",
+    "syntax": "httpGet outVar url"
+  },
+  "httpPost": {
+    "desc": "Built-in `net` command (outVar, url, body).",
+    "example": "httpPost res \"demo\" 10",
+    "lib": "net",
+    "syntax": "httpPost outVar url body"
   },
   "hud": {
     "desc": "Render a floating heads-up display overlay.",
@@ -467,59 +1001,215 @@
     "lib": "ui",
     "syntax": "hud ... end"
   },
+  "hypot": {
+    "desc": "Built-in `math` command (varName, a, b).",
+    "example": "hypot 10 10 10",
+    "lib": "math",
+    "syntax": "hypot varName a b"
+  },
   "icon": {
-    "desc": "Set the native desktop application icon.",
-    "example": "icon \"assets/logo.png\"",
+    "desc": "Built-in `core` command (no arguments).",
+    "example": "icon",
     "lib": "core",
-    "syntax": "icon \"path.png\""
+    "syntax": "icon"
   },
   "if": {
-    "desc": "Conditional branch block.",
-    "example": "if score > 10\n    printLine \"Win\"\nend",
+    "desc": "Built-in `core` command (cond, elif_cond).",
+    "example": "if 10 10",
     "lib": "core",
-    "syntax": "if condition ... elif cond ... else ... end"
+    "syntax": "if cond elif_cond"
   },
   "image": {
-    "desc": "Display an image from a local path or URL.",
-    "example": "image \"logo.png\"",
+    "desc": "Built-in `ui` command (src_e).",
+    "example": "image 10",
     "lib": "ui",
-    "syntax": "image srcOrUrl"
+    "syntax": "image src_e"
   },
   "imageCanvas": {
-    "desc": "Draw an image onto canvasId.",
-    "example": "imageCanvas game \"hero.png\" 50 50 32 32",
+    "desc": "Built-in `canvas` command (canvasId, src_e, x, y, iw, ih).",
+    "example": "imageCanvas game 10 10 10 10 10",
     "lib": "canvas",
-    "syntax": "imageCanvas canvasId src x y width height"
+    "syntax": "imageCanvas canvasId src_e x y iw ih"
+  },
+  "inc": {
+    "desc": "Built-in `core` command (varName).",
+    "example": "inc 10",
+    "lib": "core",
+    "syntax": "inc varName"
   },
   "indexOf": {
-    "desc": "Find first index of search in str (-1 if missing).",
-    "example": "indexOf idx text \"needle\"",
+    "desc": "Built-in `str` command (outVar, s, sub).",
+    "example": "indexOf res 10 10",
     "lib": "str",
-    "syntax": "indexOf outVar str search"
+    "syntax": "indexOf outVar s sub"
+  },
+  "indexOfItem": {
+    "desc": "Built-in `core` command (outVar, lst, item).",
+    "example": "indexOfItem res 10 10",
+    "lib": "core",
+    "syntax": "indexOfItem outVar lst item"
   },
   "input": {
-    "desc": "Render a two-way bound text input field.",
-    "example": "input userName \"Enter name...\"",
+    "desc": "Built-in `ui` command (varName, placeholder).",
+    "example": "input 10 \"demo\"",
     "lib": "ui",
     "syntax": "input varName placeholder"
   },
+  "invLerp": {
+    "desc": "Built-in `math` command (varName, a, b, value).",
+    "example": "invLerp 10 10 10 10",
+    "lib": "math",
+    "syntax": "invLerp varName a b value"
+  },
+  "isAlnum": {
+    "desc": "Built-in `str` command (varName, text).",
+    "example": "isAlnum 10 \"demo\"",
+    "lib": "str",
+    "syntax": "isAlnum varName text"
+  },
+  "isAlpha": {
+    "desc": "Built-in `str` command (varName, text).",
+    "example": "isAlpha 10 \"demo\"",
+    "lib": "str",
+    "syntax": "isAlpha varName text"
+  },
+  "isBool": {
+    "desc": "Built-in `core` command (outVar, x).",
+    "example": "isBool res 10",
+    "lib": "core",
+    "syntax": "isBool outVar x"
+  },
+  "isDict": {
+    "desc": "Built-in `core` command (outVar, x).",
+    "example": "isDict res 10",
+    "lib": "core",
+    "syntax": "isDict outVar x"
+  },
+  "isDigit": {
+    "desc": "Built-in `str` command (varName, text).",
+    "example": "isDigit 10 \"demo\"",
+    "lib": "str",
+    "syntax": "isDigit varName text"
+  },
+  "isEmail": {
+    "desc": "Built-in `str` command (varName, text).",
+    "example": "isEmail 10 \"demo\"",
+    "lib": "str",
+    "syntax": "isEmail varName text"
+  },
+  "isEmpty": {
+    "desc": "Built-in `core` command (outVar, x).",
+    "example": "isEmpty res 10",
+    "lib": "core",
+    "syntax": "isEmpty outVar x"
+  },
   "isKeyDown": {
-    "desc": "Set outVar to true while keyName is held down.",
-    "example": "isKeyDown moving \"ArrowRight\"",
+    "desc": "Built-in `input` command (bv, ke).",
+    "example": "isKeyDown 10 10",
     "lib": "input",
-    "syntax": "isKeyDown outVar keyName"
+    "syntax": "isKeyDown bv ke"
+  },
+  "isList": {
+    "desc": "Built-in `core` command (outVar, x).",
+    "example": "isList res 10",
+    "lib": "core",
+    "syntax": "isList outVar x"
+  },
+  "isMouseDown": {
+    "desc": "Built-in `input` command (outVar).",
+    "example": "isMouseDown res",
+    "lib": "input",
+    "syntax": "isMouseDown outVar"
+  },
+  "isNumber": {
+    "desc": "Built-in `core` command (outVar, x).",
+    "example": "isNumber res 10",
+    "lib": "core",
+    "syntax": "isNumber outVar x"
+  },
+  "isOnline": {
+    "desc": "Built-in `sys` command (outVar).",
+    "example": "isOnline res",
+    "lib": "sys",
+    "syntax": "isOnline outVar"
+  },
+  "isPrime": {
+    "desc": "Built-in `math` command (varName, n).",
+    "example": "isPrime 10 10",
+    "lib": "math",
+    "syntax": "isPrime varName n"
+  },
+  "isString": {
+    "desc": "Built-in `core` command (outVar, x).",
+    "example": "isString res 10",
+    "lib": "core",
+    "syntax": "isString outVar x"
+  },
+  "isUrl": {
+    "desc": "Built-in `str` command (varName, text).",
+    "example": "isUrl 10 \"demo\"",
+    "lib": "str",
+    "syntax": "isUrl varName text"
+  },
+  "joinList": {
+    "desc": "Built-in `core` command (outVar, lst, sep).",
+    "example": "joinList res 10 10",
+    "lib": "core",
+    "syntax": "joinList outVar lst sep"
   },
   "joinStr": {
-    "desc": "Join list elements into a string with separator.",
-    "example": "joinStr line parts \", \"",
+    "desc": "Built-in `str` command (outVar, l, sep).",
+    "example": "joinStr res 10 10",
     "lib": "str",
-    "syntax": "joinStr outVar listName separator"
+    "syntax": "joinStr outVar l sep"
+  },
+  "kebabCase": {
+    "desc": "Built-in `str` command (varName, text).",
+    "example": "kebabCase 10 \"demo\"",
+    "lib": "str",
+    "syntax": "kebabCase varName text"
   },
   "keepInBounds": {
-    "desc": "Standard library `physics` function.",
+    "desc": "Standard library `physics` item.",
     "example": "use \"physics\"\nkeepInBounds posVar minVal maxVal",
     "lib": "physics",
     "syntax": "keepInBounds posVar minVal maxVal"
+  },
+  "keys": {
+    "desc": "Built-in `core` command (outVar, d).",
+    "example": "keys res 10",
+    "lib": "core",
+    "syntax": "keys outVar d"
+  },
+  "kgToLb": {
+    "desc": "Built-in `math` command (varName, kg).",
+    "example": "kgToLb 10 10",
+    "lib": "math",
+    "syntax": "kgToLb varName kg"
+  },
+  "kick": {
+    "desc": "Built-in `audio` command (no arguments).",
+    "example": "kick",
+    "lib": "audio",
+    "syntax": "kick"
+  },
+  "kmToMi": {
+    "desc": "Built-in `math` command (varName, km).",
+    "example": "kmToMi 10 10",
+    "lib": "math",
+    "syntax": "kmToMi varName km"
+  },
+  "lbToKg": {
+    "desc": "Built-in `math` command (varName, lb).",
+    "example": "lbToKg 10 10",
+    "lib": "math",
+    "syntax": "lbToKg varName lb"
+  },
+  "lcm": {
+    "desc": "Built-in `math` command (varName, a, b).",
+    "example": "lcm 10 10 10",
+    "lib": "math",
+    "syntax": "lcm varName a b"
   },
   "len": {
     "desc": "Store the length of a list or string in outVar.",
@@ -534,10 +1224,10 @@
     "syntax": "lerp outVar a b t"
   },
   "lerpNum": {
-    "desc": "Standard library `mathPlus` function.",
-    "example": "use \"mathPlus\"\nlerpNum outVar a b t",
-    "lib": "mathPlus",
-    "syntax": "lerpNum outVar a b t"
+    "desc": "Built-in `math` command (varName, a, b, t).",
+    "example": "lerpNum 10 10 10 10",
+    "lib": "math",
+    "syntax": "lerpNum varName a b t"
   },
   "let": {
     "desc": "Create or update a variable.",
@@ -546,16 +1236,22 @@
     "syntax": "let varName = value  |  let varName to value"
   },
   "line": {
-    "desc": "Draw a line segment on canvasId.",
-    "example": "line game 0 0 100 100 \"#22c55e\"",
+    "desc": "Built-in `canvas` command (id, x1, y1, x2, y2, color).",
+    "example": "line 10 10 10 10 10 \"#f97316\"",
     "lib": "canvas",
-    "syntax": "line canvasId x1 y1 x2 y2 color"
+    "syntax": "line id x1 y1 x2 y2 color"
+  },
+  "lines": {
+    "desc": "Built-in `str` command (varName, text).",
+    "example": "lines 10 \"demo\"",
+    "lib": "str",
+    "syntax": "lines varName text"
   },
   "link": {
-    "desc": "Render an external clickable hyperlink.",
-    "example": "link \"GitHub\" \"https://github.com\"",
+    "desc": "Built-in `ui` command (label, href).",
+    "example": "link \"demo\" 10",
     "lib": "ui",
-    "syntax": "link label url"
+    "syntax": "link label href"
   },
   "list": {
     "desc": "Initialize an empty list.",
@@ -564,10 +1260,28 @@
     "syntax": "list listName"
   },
   "load": {
-    "desc": "Load a saved value from local app storage into outVar.",
-    "example": "load highScore \"highScore\"",
+    "desc": "Built-in `net` command (k, varName).",
+    "example": "load 10 10",
     "lib": "net",
-    "syntax": "load outVar key"
+    "syntax": "load k varName"
+  },
+  "log": {
+    "desc": "Built-in `math` command.",
+    "example": "log",
+    "lib": "math",
+    "syntax": "log ..."
+  },
+  "log10": {
+    "desc": "Built-in `math` command.",
+    "example": "log10",
+    "lib": "math",
+    "syntax": "log10 ..."
+  },
+  "log2": {
+    "desc": "Built-in `math` command.",
+    "example": "log2",
+    "lib": "math",
+    "syntax": "log2 ..."
   },
   "lookAt": {
     "desc": "Aim the 3D camera at (x, y, z).",
@@ -575,11 +1289,35 @@
     "lib": "threeD",
     "syntax": "lookAt x y z"
   },
+  "lookAtObj": {
+    "desc": "Built-in `threeD` command (objId, x, y, z).",
+    "example": "lookAtObj \"demo\" 10 10 10",
+    "lib": "threeD",
+    "syntax": "lookAtObj objId x y z"
+  },
   "max": {
     "desc": "Store the larger of a and b in outVar.",
     "example": "max m 10 20",
     "lib": "math",
     "syntax": "max outVar a b"
+  },
+  "maxList": {
+    "desc": "Built-in `core` command (outVar, lst).",
+    "example": "maxList res 10",
+    "lib": "core",
+    "syntax": "maxList outVar lst"
+  },
+  "mergeDict": {
+    "desc": "Built-in `core` command (dst, src_e).",
+    "example": "mergeDict 10 10",
+    "lib": "core",
+    "syntax": "mergeDict dst src_e"
+  },
+  "miToKm": {
+    "desc": "Built-in `math` command (varName, mi).",
+    "example": "miToKm 10 10",
+    "lib": "math",
+    "syntax": "miToKm varName mi"
   },
   "min": {
     "desc": "Store the smaller of a and b in outVar.",
@@ -587,17 +1325,35 @@
     "lib": "math",
     "syntax": "min outVar a b"
   },
+  "minList": {
+    "desc": "Built-in `core` command (outVar, lst).",
+    "example": "minList res 10",
+    "lib": "core",
+    "syntax": "minList outVar lst"
+  },
   "mod": {
     "desc": "Set varName to varName modulo divisor.",
     "example": "mod idx 4",
     "lib": "core",
     "syntax": "mod varName divisor"
   },
+  "modal": {
+    "desc": "Built-in `ui` command (title, body).",
+    "example": "modal \"demo\" 10",
+    "lib": "ui",
+    "syntax": "modal title body"
+  },
   "moveObj": {
-    "desc": "Translate objId by (dx, dy, dz).",
-    "example": "moveObj \"box1\" 0.1 0 0",
+    "desc": "Built-in `threeD` command (name, dx, dy, dz).",
+    "example": "moveObj 10 10 10 10",
     "lib": "threeD",
-    "syntax": "moveObj objId dx dy dz"
+    "syntax": "moveObj name dx dy dz"
+  },
+  "moveTowards": {
+    "desc": "Built-in `anim` command (varName, cur, tgt_e, step).",
+    "example": "moveTowards 10 10 10 10",
+    "lib": "anim",
+    "syntax": "moveTowards varName cur tgt_e step"
   },
   "mul": {
     "desc": "Multiply varName by factor.",
@@ -605,23 +1361,47 @@
     "lib": "core",
     "syntax": "mul varName factor"
   },
+  "muteAudio": {
+    "desc": "Built-in `audio` command (no arguments).",
+    "example": "muteAudio",
+    "lib": "audio",
+    "syntax": "muteAudio"
+  },
   "navLink": {
-    "desc": "Render a navigation link to switch pages.",
-    "example": "navLink \"Home\" \"home\"",
+    "desc": "Built-in `ui` command (label, pid).",
+    "example": "navLink \"demo\" 10",
     "lib": "ui",
-    "syntax": "navLink label pageId"
+    "syntax": "navLink label pid"
+  },
+  "noise": {
+    "desc": "Built-in `audio` command (d).",
+    "example": "noise 10",
+    "lib": "audio",
+    "syntax": "noise d"
   },
   "notify": {
-    "desc": "Show a desktop notification banner.",
-    "example": "notify \"Zunder\" \"Build complete!\"",
+    "desc": "Built-in `net` command (first, body).",
+    "example": "notify 10 10",
     "lib": "net",
-    "syntax": "notify title message"
+    "syntax": "notify first body"
+  },
+  "nowISO": {
+    "desc": "Built-in `net` command (outVar).",
+    "example": "nowISO res",
+    "lib": "net",
+    "syntax": "nowISO outVar"
+  },
+  "numberInput": {
+    "desc": "Built-in `ui` command (varName, placeholder).",
+    "example": "numberInput 10 \"demo\"",
+    "lib": "ui",
+    "syntax": "numberInput varName placeholder"
   },
   "onCanvasClick": {
-    "desc": "Handle click coordinates inside canvasId.",
-    "example": "onCanvasClick game cx cy\n    circle game cx cy 10 \"#f97316\"\nend",
+    "desc": "Built-in `input` command (canvasId, xVar, yVar).",
+    "example": "onCanvasClick game res res",
     "lib": "input",
-    "syntax": "onCanvasClick canvasId outX outY ... end"
+    "syntax": "onCanvasClick canvasId xVar yVar"
   },
   "onCanvasMove": {
     "desc": "Track pointer movement inside canvasId.",
@@ -635,17 +1415,35 @@
     "lib": "input",
     "syntax": "onClick ... end"
   },
-  "onKeyDown": {
-    "desc": "Run a block when keyName is pressed.",
-    "example": "onKeyDown \"Space\"\n    beep 520 0.1\nend",
+  "onDoubleClick": {
+    "desc": "Built-in `input` command (no arguments).",
+    "example": "onDoubleClick\n    beep 440 0.1\nend",
     "lib": "input",
-    "syntax": "onKeyDown keyName ... end"
+    "syntax": "onDoubleClick\n    ...\nend"
+  },
+  "onKeyDown": {
+    "desc": "Built-in `input` command (k).",
+    "example": "onKeyDown 10",
+    "lib": "input",
+    "syntax": "onKeyDown k"
   },
   "onKeyUp": {
-    "desc": "Run a block when keyName is released.",
-    "example": "onKeyUp \"Space\"\n    stopAudio\nend",
+    "desc": "Built-in `input` command (k).",
+    "example": "onKeyUp 10",
     "lib": "input",
-    "syntax": "onKeyUp keyName ... end"
+    "syntax": "onKeyUp k"
+  },
+  "onMouseDown": {
+    "desc": "Built-in `input` command (no arguments).",
+    "example": "onMouseDown\n    beep 440 0.1\nend",
+    "lib": "input",
+    "syntax": "onMouseDown\n    ...\nend"
+  },
+  "onMouseUp": {
+    "desc": "Built-in `input` command (no arguments).",
+    "example": "onMouseUp\n    beep 440 0.1\nend",
+    "lib": "input",
+    "syntax": "onMouseUp\n    ...\nend"
   },
   "onMove": {
     "desc": "Run a block on global pointer move with coordinates.",
@@ -653,11 +1451,29 @@
     "lib": "input",
     "syntax": "onMove outX outY ... end"
   },
+  "onResize": {
+    "desc": "Built-in `input` command (no arguments).",
+    "example": "onResize\n    beep 440 0.1\nend",
+    "lib": "input",
+    "syntax": "onResize\n    ...\nend"
+  },
+  "onRightClick": {
+    "desc": "Built-in `input` command (no arguments).",
+    "example": "onRightClick\n    beep 440 0.1\nend",
+    "lib": "input",
+    "syntax": "onRightClick\n    ...\nend"
+  },
   "onRoute": {
-    "desc": "Register a local HTTP route handler.",
-    "example": "onRoute \"/ping\"\n    apiReply \"pong\"\nend",
+    "desc": "Built-in `net` command (path, req_v).",
+    "example": "onRoute \"demo\" 10",
     "lib": "net",
-    "syntax": "onRoute path ... end"
+    "syntax": "onRoute path req_v"
+  },
+  "onWheel": {
+    "desc": "Built-in `input` command (deltaYVar).",
+    "example": "onWheel res\n    beep 440 0.1\nend",
+    "lib": "input",
+    "syntax": "onWheel deltaYVar\n    ...\nend"
   },
   "openFileDialog": {
     "desc": "Open native file picker and store chosen path.",
@@ -666,22 +1482,40 @@
     "syntax": "openFileDialog outPathVar"
   },
   "openUrl": {
-    "desc": "Open a URL in the default browser.",
-    "example": "openUrl \"https://github.com\"",
+    "desc": "Built-in `net` command (url).",
+    "example": "openUrl \"demo\"",
     "lib": "net",
     "syntax": "openUrl url"
   },
   "orbitCamera3D": {
-    "desc": "Standard library `camera3D` function.",
-    "example": "use \"camera3D\"\norbitCamera3D angleRad radius height",
-    "lib": "camera3D",
-    "syntax": "orbitCamera3D angleRad radius height"
+    "desc": "Built-in `threeD` command (angle, radius, h).",
+    "example": "orbitCamera3D 10 10 10",
+    "lib": "threeD",
+    "syntax": "orbitCamera3D angle radius h"
+  },
+  "outVar": {
+    "desc": "Standard library `physics` item.",
+    "example": "use \"physics\"\noutVar",
+    "lib": "physics",
+    "syntax": "outVar"
+  },
+  "padEnd": {
+    "desc": "Built-in `str` command (varName, text, n, ch).",
+    "example": "padEnd 10 \"demo\" 10 10",
+    "lib": "str",
+    "syntax": "padEnd varName text n ch"
+  },
+  "padStart": {
+    "desc": "Built-in `str` command (varName, text, n, ch).",
+    "example": "padStart 10 \"demo\" 10 10",
+    "lib": "str",
+    "syntax": "padStart varName text n ch"
   },
   "page": {
-    "desc": "Define a navigable multi-page view.",
-    "example": "page \"home\"\n    heading \"Home\"\nend",
+    "desc": "Built-in `ui` command (no arguments).",
+    "example": "page",
     "lib": "ui",
-    "syntax": "page pageId ... end"
+    "syntax": "page"
   },
   "parseJson": {
     "desc": "Parse a JSON string into a Zunder dict/list.",
@@ -695,23 +1529,89 @@
     "lib": "net",
     "syntax": "paste outVar"
   },
+  "pathBase": {
+    "desc": "Built-in `fs` command (outVar, path).",
+    "example": "pathBase res \"demo\"",
+    "lib": "fs",
+    "syntax": "pathBase outVar path"
+  },
+  "pathDir": {
+    "desc": "Built-in `fs` command (outVar, path).",
+    "example": "pathDir res \"demo\"",
+    "lib": "fs",
+    "syntax": "pathDir outVar path"
+  },
+  "pathExt": {
+    "desc": "Built-in `fs` command (outVar, path).",
+    "example": "pathExt res \"demo\"",
+    "lib": "fs",
+    "syntax": "pathExt outVar path"
+  },
+  "pathJoin": {
+    "desc": "Built-in `fs` command (outVar, a, b).",
+    "example": "pathJoin res 10 10",
+    "lib": "fs",
+    "syntax": "pathJoin outVar a b"
+  },
   "piano": {
     "desc": "Play a warm multi-harmonic piano note.",
     "example": "piano 523.25 0.6",
     "lib": "audio",
     "syntax": "piano freqHz durationSec"
   },
-  "pointLight": {
-    "desc": "Add a point light source to the 3D scene.",
-    "example": "pointLight \"lamp\" 0 4 0 2.5 \"#fff\"",
+  "pingPong": {
+    "desc": "Built-in `anim` command (varName, t, length).",
+    "example": "pingPong 10 10 10",
+    "lib": "anim",
+    "syntax": "pingPong varName t length"
+  },
+  "plane": {
+    "desc": "Built-in `threeD` command (objId, x, y, z, w, d, color).",
+    "example": "plane \"demo\" 10 10 10 10 10 \"#f97316\"",
     "lib": "threeD",
-    "syntax": "pointLight lightId x y z intensity color"
+    "syntax": "plane objId x y z w d color"
+  },
+  "playFreq": {
+    "desc": "Built-in `audio` command (f, d).",
+    "example": "playFreq 10 10",
+    "lib": "audio",
+    "syntax": "playFreq f d"
+  },
+  "playMelody": {
+    "desc": "Built-in `audio` command (notes, tempo).",
+    "example": "playMelody 10 10",
+    "lib": "audio",
+    "syntax": "playMelody notes tempo"
+  },
+  "pointInBox": {
+    "desc": "Standard library `physics` item.",
+    "example": "use \"physics\"\npointInBox outVar px py bx by bw bh",
+    "lib": "physics",
+    "syntax": "pointInBox outVar px py bx by bw bh"
+  },
+  "pointInCircle": {
+    "desc": "Standard library `physics` item.",
+    "example": "use \"physics\"\npointInCircle outVar px py cx cy r",
+    "lib": "physics",
+    "syntax": "pointInCircle outVar px py cx cy r"
+  },
+  "pointLight": {
+    "desc": "Built-in `threeD` command (objId, x, y, z, intensity, color).",
+    "example": "pointLight \"demo\" 10 10 10 10 \"#f97316\"",
+    "lib": "threeD",
+    "syntax": "pointLight objId x y z intensity color"
   },
   "poly": {
-    "desc": "Draw a filled triangle/polygon on canvasId.",
-    "example": "poly game 50 10 90 80 10 80 \"#eab308\"",
+    "desc": "Built-in `canvas` command (id, x1, y1, x2, y2, x3, y3, color).",
+    "example": "poly 10 10 10 10 10 10 10 \"#f97316\"",
     "lib": "canvas",
-    "syntax": "poly canvasId x1 y1 x2 y2 x3 y3 color"
+    "syntax": "poly id x1 y1 x2 y2 x3 y3 color"
+  },
+  "posVar": {
+    "desc": "Standard library `physics` item.",
+    "example": "use \"physics\"\nposVar",
+    "lib": "physics",
+    "syntax": "posVar"
   },
   "pow": {
     "desc": "Raise varName to exponent.",
@@ -720,10 +1620,10 @@
     "syntax": "pow varName exponent"
   },
   "printLine": {
-    "desc": "Print a line to standard output.",
-    "example": "printLine \"Hello!\"",
+    "desc": "Built-in `sys` command (no arguments).",
+    "example": "printLine",
     "lib": "sys",
-    "syntax": "printLine value"
+    "syntax": "printLine"
   },
   "progress": {
     "desc": "Render a horizontal progress bar.",
@@ -738,10 +1638,22 @@
     "syntax": "pulse varName min max speed"
   },
   "push": {
-    "desc": "Append value to the end of listName.",
-    "example": "push items \"Apple\"",
+    "desc": "Built-in `core` command (l).",
+    "example": "push 10",
     "lib": "core",
-    "syntax": "push listName value"
+    "syntax": "push l"
+  },
+  "queryParam": {
+    "desc": "Built-in `net` command (outVar, k).",
+    "example": "queryParam res 10",
+    "lib": "net",
+    "syntax": "queryParam outVar k"
+  },
+  "radToDeg": {
+    "desc": "Built-in `math` command (varName, r).",
+    "example": "radToDeg 10 10",
+    "lib": "math",
+    "syntax": "radToDeg varName r"
   },
   "random": {
     "desc": "Generate a random number between min and max.",
@@ -749,17 +1661,59 @@
     "lib": "math",
     "syntax": "random outVar min max"
   },
+  "randomFloat": {
+    "desc": "Built-in `math` command (varName, min, max).",
+    "example": "randomFloat 10 10 10",
+    "lib": "math",
+    "syntax": "randomFloat varName min max"
+  },
+  "randomInt": {
+    "desc": "Built-in `math` command (varName, min, max).",
+    "example": "randomInt 10 10 10",
+    "lib": "math",
+    "syntax": "randomInt varName min max"
+  },
+  "rangeList": {
+    "desc": "Built-in `core` command (outVar, a, b).",
+    "example": "rangeList res 10 10",
+    "lib": "core",
+    "syntax": "rangeList outVar a b"
+  },
   "readFile": {
-    "desc": "Read file contents into outVar.",
-    "example": "readFile src \"app.zndr\"",
+    "desc": "Built-in `fs` command (outVar, fp).",
+    "example": "readFile res 10",
     "lib": "fs",
-    "syntax": "readFile outVar filePath"
+    "syntax": "readFile outVar fp"
+  },
+  "readJson": {
+    "desc": "Built-in `fs` command (outVar, path).",
+    "example": "readJson res \"demo\"",
+    "lib": "fs",
+    "syntax": "readJson outVar path"
   },
   "rect": {
-    "desc": "Draw a filled rectangle on canvasId.",
-    "example": "rect game 10 10 80 40 \"#38bdf8\"",
+    "desc": "Built-in `canvas` command (canvasId, x, y, width, height, color).",
+    "example": "rect game 10 10 10 10 \"#f97316\"",
     "lib": "canvas",
     "syntax": "rect canvasId x y width height color"
+  },
+  "regexMatch": {
+    "desc": "Built-in `str` command (varName, text, pattern).",
+    "example": "regexMatch 10 \"demo\" 10",
+    "lib": "str",
+    "syntax": "regexMatch varName text pattern"
+  },
+  "regexReplace": {
+    "desc": "Built-in `str` command (varName, text, pattern, replacement).",
+    "example": "regexReplace 10 \"demo\" 10 10",
+    "lib": "str",
+    "syntax": "regexReplace varName text pattern replacement"
+  },
+  "remap": {
+    "desc": "Built-in `math` command (varName, value, inMin, inMax, outMin, outMax).",
+    "example": "remap 10 10 10 10 10 10",
+    "lib": "math",
+    "syntax": "remap varName value inMin inMax outMin outMax"
   },
   "remove": {
     "desc": "Remove element at index from listName.",
@@ -768,10 +1722,10 @@
     "syntax": "remove listName index"
   },
   "removeObj": {
-    "desc": "Remove objId from the 3D scene.",
-    "example": "removeObj \"coin\"",
+    "desc": "Built-in `threeD` command (name).",
+    "example": "removeObj 10",
     "lib": "threeD",
-    "syntax": "removeObj objId"
+    "syntax": "removeObj name"
   },
   "repeat": {
     "desc": "Repeat a block a fixed number of times.",
@@ -779,11 +1733,23 @@
     "lib": "core",
     "syntax": "repeat count ... end"
   },
-  "replaceStr": {
-    "desc": "Replace occurrences of oldSub with newSub.",
-    "example": "replaceStr out \"hi bob\" \"bob\" \"ada\"",
+  "repeatStr": {
+    "desc": "Built-in `str` command (varName, text, n).",
+    "example": "repeatStr 10 \"demo\" 10",
     "lib": "str",
-    "syntax": "replaceStr outVar str oldSub newSub"
+    "syntax": "repeatStr varName text n"
+  },
+  "replaceStr": {
+    "desc": "Built-in `str` command (outVar, s, old_s, new_s).",
+    "example": "replaceStr res 10 10 10",
+    "lib": "str",
+    "syntax": "replaceStr outVar s old_s new_s"
+  },
+  "restoreCanvas": {
+    "desc": "Built-in `canvas` command (canvasId).",
+    "example": "restoreCanvas game",
+    "lib": "canvas",
+    "syntax": "restoreCanvas canvasId"
   },
   "return": {
     "desc": "Return a value from the current function.",
@@ -797,11 +1763,29 @@
     "lib": "core",
     "syntax": "reverseList listName"
   },
-  "rotateObj": {
-    "desc": "Rotate objId by (rx, ry, rz) radians.",
-    "example": "rotateObj \"box1\" 0 0.02 0",
+  "reverseStr": {
+    "desc": "Built-in `str` command (varName, text).",
+    "example": "reverseStr 10 \"demo\"",
+    "lib": "str",
+    "syntax": "reverseStr varName text"
+  },
+  "ring3D": {
+    "desc": "Built-in `threeD` command (objId, x, y, z, innerRadius, outerRadius, color).",
+    "example": "ring3D \"demo\" 10 10 10 10 10 \"#f97316\"",
     "lib": "threeD",
-    "syntax": "rotateObj objId rx ry rz"
+    "syntax": "ring3D objId x y z innerRadius outerRadius color"
+  },
+  "rotateCanvas": {
+    "desc": "Built-in `canvas` command (canvasId, r).",
+    "example": "rotateCanvas game 10",
+    "lib": "canvas",
+    "syntax": "rotateCanvas canvasId r"
+  },
+  "rotateObj": {
+    "desc": "Built-in `threeD` command (objId, radiusX, radiusY, rz).",
+    "example": "rotateObj \"demo\" 10 10 10",
+    "lib": "threeD",
+    "syntax": "rotateObj objId radiusX radiusY rz"
   },
   "round": {
     "desc": "Round varName to the nearest integer.",
@@ -809,29 +1793,47 @@
     "lib": "core",
     "syntax": "round varName"
   },
+  "roundRect": {
+    "desc": "Built-in `canvas` command (canvasId, x, y, w, h, r, color).",
+    "example": "roundRect game 10 10 10 10 10 \"#f97316\"",
+    "lib": "canvas",
+    "syntax": "roundRect canvasId x y w h r color"
+  },
   "row": {
-    "desc": "Arrange child UI elements horizontally in a row.",
-    "example": "row\n    button \"A\"\n    end\n    button \"B\"\n    end\nend",
+    "desc": "Built-in `ui` command.",
+    "example": "row",
     "lib": "ui",
-    "syntax": "row ... end"
+    "syntax": "row ..."
   },
   "save": {
-    "desc": "Persist a key-value entry in local app storage.",
-    "example": "save \"highScore\" score",
+    "desc": "Built-in `net` command (k, varName).",
+    "example": "save 10 10",
     "lib": "net",
-    "syntax": "save key value"
+    "syntax": "save k varName"
+  },
+  "saveCanvas": {
+    "desc": "Built-in `canvas` command (canvasId).",
+    "example": "saveCanvas game",
+    "lib": "canvas",
+    "syntax": "saveCanvas canvasId"
   },
   "saveFileDialog": {
-    "desc": "Open native save dialog and store chosen path.",
-    "example": "saveFileDialog savePath \"app.zndr\"",
+    "desc": "Built-in `fs` command (in_code, cur_path).",
+    "example": "saveFileDialog 10 10",
     "lib": "fs",
-    "syntax": "saveFileDialog outPathVar defaultName"
+    "syntax": "saveFileDialog in_code cur_path"
+  },
+  "scaleCanvas": {
+    "desc": "Built-in `canvas` command (canvasId, sx, sy).",
+    "example": "scaleCanvas game 10 10",
+    "lib": "canvas",
+    "syntax": "scaleCanvas canvasId sx sy"
   },
   "scaleObj": {
-    "desc": "Scale objId along X, Y, Z.",
-    "example": "scaleObj \"box1\" 1.5 1.5 1.5",
+    "desc": "Built-in `threeD` command (objId, sx, sy, size).",
+    "example": "scaleObj \"demo\" 10 10 10",
     "lib": "threeD",
-    "syntax": "scaleObj objId sx sy sz"
+    "syntax": "scaleObj objId sx sy size"
   },
   "scene": {
     "desc": "Initialize an embedded 3D WebGL scene.",
@@ -839,11 +1841,35 @@
     "lib": "threeD",
     "syntax": "scene width height"
   },
+  "screenHeight": {
+    "desc": "Built-in `sys` command (outVar).",
+    "example": "screenHeight res",
+    "lib": "sys",
+    "syntax": "screenHeight outVar"
+  },
+  "screenWidth": {
+    "desc": "Built-in `sys` command (outVar).",
+    "example": "screenWidth res",
+    "lib": "sys",
+    "syntax": "screenWidth outVar"
+  },
+  "scrollTo": {
+    "desc": "Built-in `ui` command (y).",
+    "example": "scrollTo 10",
+    "lib": "ui",
+    "syntax": "scrollTo y"
+  },
   "select": {
     "desc": "Render a dropdown selector bound to varName.",
     "example": "select choice options",
     "lib": "ui",
     "syntax": "select varName optionsList"
+  },
+  "setAlpha": {
+    "desc": "Built-in `canvas` command (canvasId, a).",
+    "example": "setAlpha game 10",
+    "lib": "canvas",
+    "syntax": "setAlpha canvasId a"
   },
   "setCamera": {
     "desc": "Set the 3D camera position.",
@@ -852,81 +1878,129 @@
     "syntax": "setCamera x y z"
   },
   "setColor3D": {
-    "desc": "Update the material color of objId.",
-    "example": "setColor3D \"box1\" \"#22c55e\"",
+    "desc": "Built-in `threeD` command (objId, color).",
+    "example": "setColor3D \"demo\" \"#f97316\"",
     "lib": "threeD",
     "syntax": "setColor3D objId color"
   },
+  "setCookie": {
+    "desc": "Built-in `net` command (k, varName).",
+    "example": "setCookie 10 10",
+    "lib": "net",
+    "syntax": "setCookie k varName"
+  },
   "setFog": {
-    "desc": "Add distance fog to the 3D scene.",
-    "example": "setFog \"#0f172a\" 10 40",
+    "desc": "Built-in `threeD` command (color, near, far).",
+    "example": "setFog \"#f97316\" 10 10",
     "lib": "threeD",
     "syntax": "setFog color near far"
   },
   "setGlow": {
-    "desc": "Add emissive glow to objId.",
-    "example": "setGlow \"sun\" \"#f97316\" 1.5",
+    "desc": "Built-in `threeD` command (objId, color, intensity).",
+    "example": "setGlow \"demo\" \"#f97316\" 10",
     "lib": "threeD",
     "syntax": "setGlow objId color intensity"
   },
   "setKey": {
-    "desc": "Set key to value in dictName.",
-    "example": "setKey user \"name\" \"Ada\"",
+    "desc": "Built-in `core` command (d, k, varName).",
+    "example": "setKey 10 10 10",
     "lib": "core",
-    "syntax": "setKey dictName key value"
+    "syntax": "setKey d k varName"
+  },
+  "setLineWidth": {
+    "desc": "Built-in `canvas` command (canvasId, w).",
+    "example": "setLineWidth game 10",
+    "lib": "canvas",
+    "syntax": "setLineWidth canvasId w"
+  },
+  "setOpacity3D": {
+    "desc": "Built-in `threeD` command (objId, opacity).",
+    "example": "setOpacity3D \"demo\" 10",
+    "lib": "threeD",
+    "syntax": "setOpacity3D objId opacity"
   },
   "setPos": {
-    "desc": "Set the absolute 3D position of objId.",
-    "example": "setPos \"box1\" 0 2 0",
+    "desc": "Built-in `threeD` command (objId, x, y, z).",
+    "example": "setPos \"demo\" 10 10 10",
     "lib": "threeD",
     "syntax": "setPos objId x y z"
   },
   "setShadow": {
-    "desc": "Enable or disable shadow casting on objId.",
-    "example": "setShadow \"box1\" true",
+    "desc": "Built-in `threeD` command (objId, en).",
+    "example": "setShadow \"demo\" 10",
     "lib": "threeD",
-    "syntax": "setShadow objId enabled"
+    "syntax": "setShadow objId en"
+  },
+  "setShadow2D": {
+    "desc": "Built-in `canvas` command (canvasId, blur, color).",
+    "example": "setShadow2D game 10 \"#f97316\"",
+    "lib": "canvas",
+    "syntax": "setShadow2D canvasId blur color"
   },
   "setSky": {
-    "desc": "Set a vertical gradient sky dome.",
-    "example": "setSky \"#0284c7\" \"#bae6fd\"",
+    "desc": "Built-in `threeD` command (top, bot).",
+    "example": "setSky 10 10",
     "lib": "threeD",
-    "syntax": "setSky topColor bottomColor"
+    "syntax": "setSky top bot"
   },
   "setTexture3D": {
-    "desc": "Apply procedural texture (\"checker\", \"grid\", \"stripes\") to objId.",
-    "example": "setTexture3D \"ground\" \"checker\" \"#1e293b\" \"#334155\"",
+    "desc": "Built-in `threeD` command (objId, style, color1, color2).",
+    "example": "setTexture3D \"demo\" 10 \"#f97316\" \"#f97316\"",
     "lib": "threeD",
     "syntax": "setTexture3D objId style color1 color2"
   },
+  "setVolume": {
+    "desc": "Built-in `audio` command (varName).",
+    "example": "setVolume 10",
+    "lib": "audio",
+    "syntax": "setVolume varName"
+  },
+  "setWireframe": {
+    "desc": "Built-in `threeD` command (objId, wireframe).",
+    "example": "setWireframe \"demo\" 10",
+    "lib": "threeD",
+    "syntax": "setWireframe objId wireframe"
+  },
   "sfxCoin": {
-    "desc": "Standard library `sfx` function.",
-    "example": "use \"sfx\"\nsfxCoin",
-    "lib": "sfx",
+    "desc": "Built-in `audio` command (no arguments).",
+    "example": "sfxCoin",
+    "lib": "audio",
     "syntax": "sfxCoin"
   },
+  "sfxExplosion": {
+    "desc": "Built-in `audio` command (no arguments).",
+    "example": "sfxExplosion",
+    "lib": "audio",
+    "syntax": "sfxExplosion"
+  },
   "sfxHit": {
-    "desc": "Standard library `sfx` function.",
-    "example": "use \"sfx\"\nsfxHit",
-    "lib": "sfx",
+    "desc": "Built-in `audio` command (no arguments).",
+    "example": "sfxHit",
+    "lib": "audio",
     "syntax": "sfxHit"
   },
   "sfxJump": {
-    "desc": "Standard library `sfx` function.",
-    "example": "use \"sfx\"\nsfxJump",
-    "lib": "sfx",
+    "desc": "Built-in `audio` command (no arguments).",
+    "example": "sfxJump",
+    "lib": "audio",
     "syntax": "sfxJump"
   },
+  "sfxLaser": {
+    "desc": "Built-in `audio` command (no arguments).",
+    "example": "sfxLaser",
+    "lib": "audio",
+    "syntax": "sfxLaser"
+  },
   "sfxPowerup": {
-    "desc": "Standard library `sfx` function.",
-    "example": "use \"sfx\"\nsfxPowerup",
-    "lib": "sfx",
+    "desc": "Built-in `audio` command (no arguments).",
+    "example": "sfxPowerup",
+    "lib": "audio",
     "syntax": "sfxPowerup"
   },
   "sfxWin": {
-    "desc": "Standard library `sfx` function.",
-    "example": "use \"sfx\"\nsfxWin",
-    "lib": "sfx",
+    "desc": "Built-in `audio` command (no arguments).",
+    "example": "sfxWin",
+    "lib": "audio",
     "syntax": "sfxWin"
   },
   "shake": {
@@ -935,23 +2009,95 @@
     "lib": "anim",
     "syntax": "shake varName amount"
   },
+  "shakeCamera3D": {
+    "desc": "Built-in `threeD` command (amount).",
+    "example": "shakeCamera3D 10",
+    "lib": "threeD",
+    "syntax": "shakeCamera3D amount"
+  },
+  "show": {
+    "desc": "Built-in `ui` command (selector).",
+    "example": "show \"demo\"",
+    "lib": "ui",
+    "syntax": "show selector"
+  },
+  "showObj": {
+    "desc": "Built-in `threeD` command (objId).",
+    "example": "showObj \"demo\"",
+    "lib": "threeD",
+    "syntax": "showObj objId"
+  },
+  "shuffleList": {
+    "desc": "Built-in `core` command (lst).",
+    "example": "shuffleList 10",
+    "lib": "core",
+    "syntax": "shuffleList lst"
+  },
+  "sign": {
+    "desc": "Built-in `math` command.",
+    "example": "sign",
+    "lib": "math",
+    "syntax": "sign ..."
+  },
   "sin": {
     "desc": "Store sine of radians in outVar.",
     "example": "sin y angle",
     "lib": "math",
     "syntax": "sin outVar radians"
   },
+  "sinh": {
+    "desc": "Built-in `math` command.",
+    "example": "sinh",
+    "lib": "math",
+    "syntax": "sinh ..."
+  },
+  "sleep": {
+    "desc": "Built-in `core` command (milliseconds).",
+    "example": "sleep 10",
+    "lib": "core",
+    "syntax": "sleep milliseconds"
+  },
   "slice": {
-    "desc": "Extract substring from start to end.",
-    "example": "slice sub \"Zunder\" 0 3",
+    "desc": "Built-in `str` command (outVar, s, a, b).",
+    "example": "slice res 10 10 10",
     "lib": "str",
-    "syntax": "slice outVar str start end"
+    "syntax": "slice outVar s a b"
+  },
+  "sliceList": {
+    "desc": "Built-in `core` command (outVar, lst, a, b).",
+    "example": "sliceList res 10 10 10",
+    "lib": "core",
+    "syntax": "sliceList outVar lst a b"
   },
   "slider": {
     "desc": "Render an interactive numeric range slider.",
     "example": "slider volume 0 100",
     "lib": "ui",
     "syntax": "slider varName min max"
+  },
+  "smootherstep": {
+    "desc": "Built-in `anim` command (varName, e0, e1, x).",
+    "example": "smootherstep 10 10 10 10",
+    "lib": "anim",
+    "syntax": "smootherstep varName e0 e1 x"
+  },
+  "smoothstep": {
+    "desc": "Built-in `anim` command (varName, e0, e1, x).",
+    "example": "smoothstep 10 10 10 10",
+    "lib": "anim",
+    "syntax": "smoothstep varName e0 e1 x"
+  },
+  "snakeCase": {
+    "desc": "Built-in `str` command (varName, text).",
+    "example": "snakeCase 10 \"demo\"",
+    "lib": "str",
+    "syntax": "snakeCase varName text"
+  },
+  "snare": {
+    "desc": "Built-in `audio` command (no arguments).",
+    "example": "snare",
+    "lib": "audio",
+    "syntax": "snare"
   },
   "sortList": {
     "desc": "Sort listName in ascending order.",
@@ -966,16 +2112,28 @@
     "syntax": "spacer heightPx"
   },
   "sphere": {
-    "desc": "Add a 3D sphere to the scene.",
-    "example": "sphere \"ball\" 2 1 0 0.7 \"#38bdf8\"",
+    "desc": "Built-in `threeD` command (objId, x, y, z, radius, color).",
+    "example": "sphere \"demo\" 10 10 10 10 \"#f97316\"",
     "lib": "threeD",
     "syntax": "sphere objId x y z radius color"
   },
+  "spinner": {
+    "desc": "Built-in `ui` command (no arguments).",
+    "example": "spinner",
+    "lib": "ui",
+    "syntax": "spinner"
+  },
   "splitStr": {
-    "desc": "Split str by delimiter into outList.",
-    "example": "splitStr parts \"a,b,c\" \",\"",
+    "desc": "Built-in `str` command (out_l, s, sep).",
+    "example": "splitStr 10 10 10",
     "lib": "str",
-    "syntax": "splitStr outList str delimiter"
+    "syntax": "splitStr out_l s sep"
+  },
+  "spotLight": {
+    "desc": "Built-in `threeD` command (lightId, x, y, z, color, intensity).",
+    "example": "spotLight \"demo\" 10 10 10 \"#f97316\" 10",
+    "lib": "threeD",
+    "syntax": "spotLight lightId x y z color intensity"
   },
   "spring": {
     "desc": "Advance spring physics simulation on varName.",
@@ -989,11 +2147,17 @@
     "lib": "math",
     "syntax": "sqrt outVar value"
   },
+  "star": {
+    "desc": "Built-in `canvas` command (canvasId, cx, cy, points, innerRadius, outerRadius, color).",
+    "example": "star game 10 10 10 10 10 \"#f97316\"",
+    "lib": "canvas",
+    "syntax": "star canvasId cx cy points innerRadius outerRadius color"
+  },
   "startsWith": {
-    "desc": "Set outVar to true if str starts with prefix.",
-    "example": "startsWith ok name \"Zu\"",
+    "desc": "Built-in `str` command (outVar, s, pfx).",
+    "example": "startsWith res 10 10",
     "lib": "str",
-    "syntax": "startsWith outVar str prefix"
+    "syntax": "startsWith outVar s pfx"
   },
   "stopAudio": {
     "desc": "Immediately stop all active audio oscillators.",
@@ -1001,9 +2165,15 @@
     "lib": "audio",
     "syntax": "stopAudio"
   },
+  "stripHtml": {
+    "desc": "Built-in `str` command (varName, text).",
+    "example": "stripHtml 10 \"demo\"",
+    "lib": "str",
+    "syntax": "stripHtml varName text"
+  },
   "strokeRect": {
-    "desc": "Draw an outlined rectangle on canvasId.",
-    "example": "strokeRect game 10 10 80 40 \"#fff\" 2",
+    "desc": "Built-in `canvas` command (canvasId, x, y, width, height, color, lineWidth).",
+    "example": "strokeRect game 10 10 10 10 \"#f97316\" 10",
     "lib": "canvas",
     "syntax": "strokeRect canvasId x y width height color lineWidth"
   },
@@ -1014,10 +2184,28 @@
     "syntax": "sub varName amount"
   },
   "subheading": {
-    "desc": "Render a section subheading.",
-    "example": "subheading \"Settings\"",
+    "desc": "Built-in `ui` command.",
+    "example": "subheading",
     "lib": "ui",
-    "syntax": "subheading text"
+    "syntax": "subheading ..."
+  },
+  "sumList": {
+    "desc": "Built-in `core` command (outVar, lst).",
+    "example": "sumList res 10",
+    "lib": "core",
+    "syntax": "sumList outVar lst"
+  },
+  "swap": {
+    "desc": "Built-in `core` command (a, b).",
+    "example": "swap 10 10",
+    "lib": "core",
+    "syntax": "swap a b"
+  },
+  "sweep": {
+    "desc": "Built-in `audio` command (f1, f2, d).",
+    "example": "sweep 10 10 10",
+    "lib": "audio",
+    "syntax": "sweep f1 f2 d"
   },
   "tan": {
     "desc": "Store tangent of radians in outVar.",
@@ -1025,21 +2213,33 @@
     "lib": "math",
     "syntax": "tan outVar radians"
   },
+  "tanh": {
+    "desc": "Built-in `math` command.",
+    "example": "tanh",
+    "lib": "math",
+    "syntax": "tanh ..."
+  },
   "text": {
-    "desc": "Render body text.",
-    "example": "text \"Hello Zunder\"",
+    "desc": "Built-in `ui` command.",
+    "example": "text",
     "lib": "ui",
-    "syntax": "text content"
+    "syntax": "text ..."
   },
   "textCanvas": {
-    "desc": "Draw text at (x, y) on canvasId.",
-    "example": "textCanvas game \"Score: 10\" 16 28 18 \"#fff\"",
+    "desc": "Built-in `canvas` command (canvasId, txt, x, y, size, color).",
+    "example": "textCanvas game 10 10 10 10 \"#f97316\"",
     "lib": "canvas",
-    "syntax": "textCanvas canvasId text x y fontSize color"
+    "syntax": "textCanvas canvasId txt x y size color"
+  },
+  "textarea": {
+    "desc": "Built-in `ui` command (varName, placeholder).",
+    "example": "textarea 10 \"demo\"",
+    "lib": "ui",
+    "syntax": "textarea varName placeholder"
   },
   "theme": {
-    "desc": "Switch UI theme (\"dark\" or \"light\").",
-    "example": "theme \"dark\"",
+    "desc": "Built-in `ui` command (mode).",
+    "example": "theme 10",
     "lib": "ui",
     "syntax": "theme mode"
   },
@@ -1050,10 +2250,16 @@
     "syntax": "time outVar"
   },
   "title": {
-    "desc": "Set the application window and page title.",
-    "example": "title \"My App\"",
+    "desc": "Built-in `core` command (no arguments).",
+    "example": "title",
     "lib": "core",
-    "syntax": "title \"App Title\""
+    "syntax": "title"
+  },
+  "titleCase": {
+    "desc": "Built-in `str` command (varName, text).",
+    "example": "titleCase 10 \"demo\"",
+    "lib": "str",
+    "syntax": "titleCase varName text"
   },
   "toJson": {
     "desc": "Serialize a Zunder value to a JSON string.",
@@ -1062,14 +2268,14 @@
     "syntax": "toJson outVar value"
   },
   "toLower": {
-    "desc": "Convert str to lowercase.",
-    "example": "toLower low \"ABC\"",
+    "desc": "Built-in `str` command (outVar, s).",
+    "example": "toLower res 10",
     "lib": "str",
-    "syntax": "toLower outVar str"
+    "syntax": "toLower outVar s"
   },
   "toNum": {
-    "desc": "Convert a string or value to a number.",
-    "example": "toNum n \"42\"",
+    "desc": "Built-in `core` command (outVar, value).",
+    "example": "toNum res 10",
     "lib": "core",
     "syntax": "toNum outVar value"
   },
@@ -1080,16 +2286,40 @@
     "syntax": "toStr outVar value"
   },
   "toUpper": {
-    "desc": "Convert str to uppercase.",
-    "example": "toUpper up \"abc\"",
+    "desc": "Built-in `str` command (outVar, s).",
+    "example": "toUpper res 10",
     "lib": "str",
-    "syntax": "toUpper outVar str"
+    "syntax": "toUpper outVar s"
+  },
+  "toggle": {
+    "desc": "Built-in `ui` command (varName, label).",
+    "example": "toggle 10 \"demo\"",
+    "lib": "ui",
+    "syntax": "toggle varName label"
   },
   "tone": {
-    "desc": "Play a custom waveform (\"sine\", \"square\", \"sawtooth\", \"triangle\").",
-    "example": "tone 440 0.3 \"triangle\"",
+    "desc": "Built-in `audio` command (f, d, w).",
+    "example": "tone 10 10 10",
     "lib": "audio",
-    "syntax": "tone freqHz durationSec waveType"
+    "syntax": "tone f d w"
+  },
+  "torus": {
+    "desc": "Built-in `threeD` command (objId, x, y, z, r, tube, color).",
+    "example": "torus \"demo\" 10 10 10 10 10 \"#f97316\"",
+    "lib": "threeD",
+    "syntax": "torus objId x y z r tube color"
+  },
+  "translateCanvas": {
+    "desc": "Built-in `canvas` command (canvasId, x, y).",
+    "example": "translateCanvas game 10 10",
+    "lib": "canvas",
+    "syntax": "translateCanvas canvasId x y"
+  },
+  "triangle": {
+    "desc": "Built-in `canvas` command (canvasId, x1, y1, x2, y2, x3, y3, color).",
+    "example": "triangle game 10 10 10 10 10 10 \"#f97316\"",
+    "lib": "canvas",
+    "syntax": "triangle canvasId x1 y1 x2 y2 x3 y3 color"
   },
   "trimStr": {
     "desc": "Trim leading and trailing whitespace.",
@@ -1098,10 +2328,10 @@
     "syntax": "trimStr outVar str"
   },
   "try": {
-    "desc": "Execute code and catch runtime errors.",
-    "example": "try\n    readFile txt \"data.txt\"\ncatch\n    let txt = \"\"\nend",
+    "desc": "Built-in `core` command (no arguments).",
+    "example": "try",
     "lib": "core",
-    "syntax": "try ... catch ... end"
+    "syntax": "try"
   },
   "tween": {
     "desc": "Smoothly move varName toward target.",
@@ -1115,23 +2345,71 @@
     "lib": "core",
     "syntax": "typeOf outVar value"
   },
-  "use": {
-    "desc": "Import a built-in module or standard library.",
-    "example": "use \"ui\"",
+  "uniqueList": {
+    "desc": "Built-in `core` command (outVar, lst).",
+    "example": "uniqueList res 10",
     "lib": "core",
-    "syntax": "use \"library\""
+    "syntax": "uniqueList outVar lst"
+  },
+  "unmuteAudio": {
+    "desc": "Built-in `audio` command (no arguments).",
+    "example": "unmuteAudio",
+    "lib": "audio",
+    "syntax": "unmuteAudio"
+  },
+  "urlDecode": {
+    "desc": "Built-in `net` command (outVar, x).",
+    "example": "urlDecode res 10",
+    "lib": "net",
+    "syntax": "urlDecode outVar x"
+  },
+  "urlEncode": {
+    "desc": "Built-in `net` command (outVar, x).",
+    "example": "urlEncode res 10",
+    "lib": "net",
+    "syntax": "urlEncode outVar x"
+  },
+  "use": {
+    "desc": "Built-in `core` command.",
+    "example": "use",
+    "lib": "core",
+    "syntax": "use ..."
+  },
+  "uuid": {
+    "desc": "Built-in `net` command (outVar).",
+    "example": "uuid res",
+    "lib": "net",
+    "syntax": "uuid outVar"
+  },
+  "values": {
+    "desc": "Built-in `core` command (outVar, d).",
+    "example": "values res 10",
+    "lib": "core",
+    "syntax": "values outVar d"
+  },
+  "vibrate": {
+    "desc": "Built-in `input` command (milliseconds).",
+    "example": "vibrate 10",
+    "lib": "input",
+    "syntax": "vibrate milliseconds"
   },
   "wait": {
-    "desc": "Run a block once after delaying N seconds.",
-    "example": "wait 1.5\n    printLine \"Done\"\nend",
+    "desc": "Built-in `input` command (no arguments).",
+    "example": "wait",
     "lib": "input",
-    "syntax": "wait seconds ... end"
+    "syntax": "wait"
   },
   "watch": {
     "desc": "Render reactive text that updates automatically when varName changes.",
     "example": "watch score",
     "lib": "core",
     "syntax": "watch varName"
+  },
+  "wave": {
+    "desc": "Built-in `anim` command (varName, t, amp, freqHz).",
+    "example": "wave 10 10 10 10",
+    "lib": "anim",
+    "syntax": "wave varName t amp freqHz"
   },
   "while": {
     "desc": "Loop while condition evaluates to true.",
@@ -1140,15 +2418,27 @@
     "syntax": "while condition ... end"
   },
   "windowTitle": {
-    "desc": "Dynamically update the window and tab title.",
-    "example": "windowTitle \"Level 2\"",
+    "desc": "Built-in `ui` command (wt).",
+    "example": "windowTitle 10",
     "lib": "ui",
-    "syntax": "windowTitle text"
+    "syntax": "windowTitle wt"
+  },
+  "words": {
+    "desc": "Built-in `str` command (varName, text).",
+    "example": "words 10 \"demo\"",
+    "lib": "str",
+    "syntax": "words varName text"
   },
   "writeFile": {
-    "desc": "Write content to filePath.",
-    "example": "writeFile \"out.txt\" \"Hello\"",
+    "desc": "Built-in `fs` command (fp, data).",
+    "example": "writeFile 10 10",
     "lib": "fs",
-    "syntax": "writeFile filePath content"
+    "syntax": "writeFile fp data"
+  },
+  "writeJson": {
+    "desc": "Built-in `fs` command (path, obj).",
+    "example": "writeJson \"demo\" 10",
+    "lib": "fs",
+    "syntax": "writeJson path obj"
   }
 }

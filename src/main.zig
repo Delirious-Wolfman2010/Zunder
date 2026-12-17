@@ -747,8 +747,8 @@ pub fn main(init: std.process.Init) !void {
         }
         if (found == 0) std.debug.print("No command or library matching '{s}'. Run `zunder docs` to list all.\n", .{filter});
     } else if (std.mem.eql(u8, cmd, "libs") or std.mem.eql(u8, cmd, "-l")) {
-        std.debug.print("{s}Built-in Zig Modules:{s} ui, canvas, threeD, input, audio, net, str, fs, sys, math\n", .{ BOLD, RESET });
-        std.debug.print("{s}Pure-Zunder Libraries:{s} colors, physics, sfx, camera3D, convert, validate, mathPlus, easing, particles\n", .{ BOLD, RESET });
+        std.debug.print("{s}Built-in Zig Modules:{s} ui, canvas, threeD, input, audio, net, str, fs, sys, math, anim\n", .{ BOLD, RESET });
+        std.debug.print("{s}Pure-Zunder Libraries:{s} colors, physics\n", .{ BOLD, RESET });
     } else if (std.mem.eql(u8, cmd, "test") or std.mem.eql(u8, cmd, "-t")) {
         std.debug.print("{s}Running Zunder Zig Compiler Tests...{s}\n", .{ BOLD, RESET });
         var passed: usize = 0;
