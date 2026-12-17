@@ -10,14 +10,39 @@ let activeNote = "C4"
 watch octave
 watch activeNote
 
-fn playSemi semi label
+set heldKeys
+
+fn noteFreq semi
     let baseMidi = octave * 12 + 12 + semi
     let expo = (baseMidi - 69) / 12
-    let freq = 2
-    pow freq expo
-    mul freq 440
+    let f = 2
+    pow f expo
+    mul f 440
+    return f
+end
+
+fn tapSemi semi label
+    callOut f noteFreq semi
     let activeNote = "{label}{octave}"
-    playFreq freq 0.45
+    piano f 1.1
+end
+
+fn holdKey keyId semi label
+    hasSet isHeld heldKeys keyId
+    if !isHeld
+        addSet heldKeys keyId
+        callOut f noteFreq semi
+        let activeNote = "{label}{octave}"
+        piano f 12.0 keyId
+    end
+end
+
+fn releaseKey keyId
+    hasSet isHeld heldKeys keyId
+    if isHeld
+        delSet heldKeys keyId
+        stopVoice keyId
+    end
 end
 
 fn shiftDown
@@ -32,9 +57,9 @@ fn shiftUp
     end
 end
 
-heading "Chromatic Piano (C to C)"
+heading "Chromatic Piano (C to C — Polyphonic)"
 subheading "Octave: {octave}   |   Last Note: {activeNote}"
-text "White keys: A S D F G H J K   |   Sharps/Flats: W E T Y U   |   Left Shift = Octave Down, Right Shift = Octave Up"
+text "White keys: S D F G H J K L   |   Sharps/Flats: E R Y U I   |   Left Shift = Octave Down, Right Shift = Octave Up"
 
 row
     button "Octave - (Left Shift)"
@@ -48,83 +73,146 @@ end
 divider
 text "Sharps / Flats"
 row
-    button "C# / Db (W)"
-        call playSemi 1 "C#/Db"
+    button "C# / Db (E)"
+        call tapSemi 1 "C#/Db"
     end
-    button "D# / Eb (E)"
-        call playSemi 3 "D#/Eb"
+    button "D# / Eb (R)"
+        call tapSemi 3 "D#/Eb"
     end
     spacer 16
-    button "F# / Gb (T)"
-        call playSemi 6 "F#/Gb"
+    button "F# / Gb (Y)"
+        call tapSemi 6 "F#/Gb"
     end
-    button "G# / Ab (Y)"
-        call playSemi 8 "G#/Ab"
+    button "G# / Ab (U)"
+        call tapSemi 8 "G#/Ab"
     end
-    button "A# / Bb (U)"
-        call playSemi 10 "A#/Bb"
+    button "A# / Bb (I)"
+        call tapSemi 10 "A#/Bb"
     end
 end
 
 text "Naturals (C to C)"
 row
-    button "C (A)"
-        call playSemi 0 "C"
+    button "C (S)"
+        call tapSemi 0 "C"
     end
-    button "D (S)"
-        call playSemi 2 "D"
+    button "D (D)"
+        call tapSemi 2 "D"
     end
-    button "E (D)"
-        call playSemi 4 "E"
+    button "E (F)"
+        call tapSemi 4 "E"
     end
-    button "F (F)"
-        call playSemi 5 "F"
+    button "F (G)"
+        call tapSemi 5 "F"
     end
-    button "G (G)"
-        call playSemi 7 "G"
+    button "G (H)"
+        call tapSemi 7 "G"
     end
-    button "A (H)"
-        call playSemi 9 "A"
+    button "A (J)"
+        call tapSemi 9 "A"
     end
-    button "B (J)"
-        call playSemi 11 "B"
+    button "B (K)"
+        call tapSemi 11 "B"
     end
-    button "C+ (K)"
-        call playSemi 12 "C"
+    button "C+ (L)"
+        call tapSemi 12 "C"
     end
 end
 
-onKeyDown k
-    match k
-        case "ShiftLeft"
-            call shiftDown
-        case "ShiftRight"
-            call shiftUp
-        case "a"
-            call playSemi 0 "C"
-        case "w"
-            call playSemi 1 "C#/Db"
-        case "s"
-            call playSemi 2 "D"
-        case "e"
-            call playSemi 3 "D#/Eb"
-        case "d"
-            call playSemi 4 "E"
-        case "f"
-            call playSemi 5 "F"
-        case "t"
-            call playSemi 6 "F#/Gb"
-        case "g"
-            call playSemi 7 "G"
-        case "y"
-            call playSemi 8 "G#/Ab"
-        case "h"
-            call playSemi 9 "A"
-        case "u"
-            call playSemi 10 "A#/Bb"
-        case "j"
-            call playSemi 11 "B"
-        case "k"
-            call playSemi 12 "C"
-    end
+onKeyDown "ShiftLeft"
+    call shiftDown
+end
+onKeyDown "ShiftRight"
+    call shiftUp
+end
+
+onKeyDown "s"
+    call holdKey "s" 0 "C"
+end
+onKeyUp "s"
+    call releaseKey "s"
+end
+
+onKeyDown "e"
+    call holdKey "e" 1 "C#/Db"
+end
+onKeyUp "e"
+    call releaseKey "e"
+end
+
+onKeyDown "d"
+    call holdKey "d" 2 "D"
+end
+onKeyUp "d"
+    call releaseKey "d"
+end
+
+onKeyDown "r"
+    call holdKey "r" 3 "D#/Eb"
+end
+onKeyUp "r"
+    call releaseKey "r"
+end
+
+onKeyDown "f"
+    call holdKey "f" 4 "E"
+end
+onKeyUp "f"
+    call releaseKey "f"
+end
+
+onKeyDown "g"
+    call holdKey "g" 5 "F"
+end
+onKeyUp "g"
+    call releaseKey "g"
+end
+
+onKeyDown "y"
+    call holdKey "y" 6 "F#/Gb"
+end
+onKeyUp "y"
+    call releaseKey "y"
+end
+
+onKeyDown "h"
+    call holdKey "h" 7 "G"
+end
+onKeyUp "h"
+    call releaseKey "h"
+end
+
+onKeyDown "u"
+    call holdKey "u" 8 "G#/Ab"
+end
+onKeyUp "u"
+    call releaseKey "u"
+end
+
+onKeyDown "j"
+    call holdKey "j" 9 "A"
+end
+onKeyUp "j"
+    call releaseKey "j"
+end
+
+onKeyDown "i"
+    call holdKey "i" 10 "A#/Bb"
+end
+onKeyUp "i"
+    call releaseKey "i"
+end
+
+onKeyDown "k"
+    call holdKey "k" 11 "B"
+end
+onKeyUp "k"
+    call releaseKey "k"
+end
+
+onKeyDown "l"
+    call holdKey "l" 12 "C"
+end
+onKeyUp "l"
+    call releaseKey "l"
 end

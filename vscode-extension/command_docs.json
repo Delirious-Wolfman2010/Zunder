@@ -2535,5 +2535,10 @@
     "lib": "core",
     "syntax": "shr outVar a bits",
     "desc": "32-bit arithmetic right bit shift."
+  },
+  "stopVoice": {
+    "lib": "audio",
+    "syntax": "stopVoice id",
+    "desc": "Fade out and stop a single held piano voice by ID."
   }
 }
