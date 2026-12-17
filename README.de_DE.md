@@ -1,4 +1,4 @@
-# Programmiersprache Zunder (`v1.0.0-alpha.82`)
+# Programmiersprache Zunder (`v1.0.0-alpha.83`)
 
 > **Sprache / Language:** [English (`en_US`)](README.md) · [Deutsch (`de_DE`)](README.de_DE.md)
 
@@ -42,24 +42,5 @@
 
 | Bibliothek | Typ | Enthaltene Befehle & Konstanten |
 | :--- | :--- | :--- |
-| `ui` | Integriert | `heading`, `subheading`, `text`, `box`, `card`, `row`, `hud`, `page`, `navLink`, `goTo`, `button`, `input`, `editor`, `frame`, `slider`, `select`, `checkbox`, `image`, `link`, `color`, `bg`, `cursor`, `clear`, `windowTitle`, `progress`, `divider`, `badge`, `theme` |
-| `canvas` | Integriert | `canvas`, `rect`, `circle`, `imageCanvas`, `line`, `poly`, `clearCanvas`, `textCanvas`, `strokeRect` |
-| `threeD` | Integriert | `scene`, `fullScene`, `cube`, `sphere`, `floor`, `pointLight`, `setPos`, `moveObj`, `rotateObj`, `scaleObj`, `checkHit3D`, `setCamera`, `lookAt`, `removeObj`, `setColor3D`, `getPos3D`, `ambientLight`, `dirLight`, `setShadow`, `setTexture3D`, `setFog`, `setSky`, `setGlow` |
-| `input` | Integriert | `onKeyDown`, `onKeyUp`, `isKeyDown`, `onClick`, `onMove`, `onCanvasClick`, `onCanvasMove`, `every`, `wait` |
-| `audio` | Integriert | `beep`, `buzz`, `tone`, `stopAudio` |
-| `net` | Integriert | `save`, `load`, `fetchJson`, `parseJson`, `toJson`, `copy`, `paste`, `compileZunder`, `openUrl`, `notify`, `time`, `onRoute`, `apiReply`, `callRoute` |
-| `str` | Integriert | `charAt`, `slice`, `startsWith`, `indexOf`, `charCode`, `appendStr`, `splitStr`, `trimStr`, `toLower`, `toUpper`, `replaceStr`, `contains`, `joinStr` |
-| `fs` | Integriert | `readFile`, `writeFile`, `fileExists`, `openFileDialog`, `saveFileDialog` |
-| `sys` | Integriert | `getArgs`, `execCmd`, `printLine`, `exitApp` |
-| `math` | Integriert | `random`, `min`, `max`, `abs`, `sqrt`, `sin`, `cos`, `tan`, `atan2`, `clamp`, `lerp` |
-| `anim` | Built-in | `tween`, `pulse`, `spring`, `shake` |
-| `colors` | Zunder-Lib | `colorSky`, `colorEmerald`, `colorRose`, `colorAmber`, `colorViolet`, `colorSlate`, `colorGold`, `colorOrange` |
-| `physics` | Zunder-Lib | `checkBoxHit`, `checkCircleHit`, `keepInBounds` |
-| `sfx` | Zunder-Lib | `sfxCoin`, `sfxHit`, `sfxJump`, `sfxPowerup`, `sfxWin` |
-| `camera3D` | Zunder-Lib | `orbitCamera3D` |
-| `convert` | Zunder-Lib | `cToF`, `fToC` |
-| `validate` | Zunder-Lib | `hasMinLength` |
-| `mathPlus` | Zunder-Lib | `clampNum`, `lerpNum` |
-| `easing` | Zunder-Lib | `easeInQuad`, `easeOutQuad` |
-| `particles` | Zunder-Lib | `burst` |
-| `sprites` | Zunder Lib | `drawSprite`, `drawAnimSprite`, `drawTileMap`, `checkTileHit` |
+| `colors` | Zunder-Lib | See `COMMANDS.md` |
+| `physics` | Zunder-Lib | See `COMMANDS.md` |
