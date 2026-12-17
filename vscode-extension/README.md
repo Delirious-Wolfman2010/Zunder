@@ -1,9 +1,9 @@
-# Zunder Language for VS Code (`v1.0.0-alpha.82` / Extension `0.1.82`)
+# Zunder Language for VS Code (v1.0.0-alpha.84 / Extension 0.1.86)
 
 Official VS Code extension for the **Zunder Programming Language** (`.zunder` & `.zndr`) — featuring:
 - **Smart Syntax Diagnostics & One-Click Quick Fixes (`Cmd+.`)**: Explains *why* a line is broken (misspelled commands with typo suggestions, missing `use "..."` imports, wrong argument counts, unclosed `if`/`fn`/`card` blocks, stray `end`, unclosed quotes) and offers instant auto-fixes.
 - **Context-Aware Argument Autofill**: Type `use "canv"` + `Tab` → `"canvas"` (across all 21 built-in & standard libraries, plus `tone` waves, `theme` modes, `setTexture3D` styles, `cursor` styles, keys, variables, functions, 3D object IDs, and page IDs).
-- **Tab-Stop Command Snippets & Live Signature Help**: Select any of the **192 Zunder commands** to jump across parameters with `Tab` while viewing live parameter hints and full examples on hover.
+- **Tab-Stop Command Snippets & Live Signature Help**: Select any of the **407 Zunder commands** to jump across parameters with `Tab` while viewing live parameter hints and full examples on hover.
 - **Zunder Studio Live Preview (`Cmd+Shift+P` → `Zunder: Open Live Preview`)** & custom Zunder themes + file icons.
 
 ---
