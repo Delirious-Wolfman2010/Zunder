@@ -1,16 +1,31 @@
 use "ui"
 use "audio"
 use "input"
+use "str"
 
 title "Zunder Chromatic Piano"
 theme "dark"
 
 let octave = 4
-let activeNote = "C4"
-watch octave
-watch activeNote
+let playingNotes = "—"
 
-set heldKeys
+dict heldNotes
+list activeLabels
+
+fn refreshPlaying
+    clearList activeLabels
+    keys heldIds heldNotes
+    each kid in heldIds
+        getKey lbl heldNotes kid
+        push activeLabels lbl
+    end
+    len cnt activeLabels
+    if cnt == 0
+        let playingNotes = "—"
+    else
+        joinStr playingNotes activeLabels " + "
+    end
+end
 
 fn noteFreq semi
     let baseMidi = octave * 12 + 12 + semi
@@ -22,25 +37,43 @@ fn noteFreq semi
 end
 
 fn tapSemi semi label
+    let noteOct = octave
+    if semi >= 12
+        add noteOct 1
+    end
     callOut f noteFreq semi
-    let activeNote = "{label}{octave}"
+    let playingNotes = "{label}{noteOct}"
     piano f 1.1
 end
 
 fn holdKey keyId semi label
-    hasSet isHeld heldKeys keyId
+    hasKey isHeld heldNotes keyId
     if !isHeld
-        addSet heldKeys keyId
+        let noteOct = octave
+        if semi >= 12
+            add noteOct 1
+        end
+        setKey heldNotes keyId "{label}{noteOct}"
+        call refreshPlaying
         callOut f noteFreq semi
-        let activeNote = "{label}{octave}"
         piano f 12.0 keyId
     end
 end
 
 fn releaseKey keyId
-    hasSet isHeld heldKeys keyId
+    hasKey isHeld heldNotes keyId
     if isHeld
-        delSet heldKeys keyId
+        setKey heldNotes keyId ""
+        dict nextHeld
+        keys heldIds heldNotes
+        each kid in heldIds
+            if kid != keyId
+                getKey lbl heldNotes kid
+                setKey nextHeld kid lbl
+            end
+        end
+        clone heldNotes nextHeld
+        call refreshPlaying
         stopVoice keyId
     end
 end
@@ -58,7 +91,7 @@ fn shiftUp
 end
 
 heading "Chromatic Piano (C to C — Polyphonic)"
-subheading "Octave: {octave}   |   Last Note: {activeNote}"
+subheading "Octave: {octave}   |   Currently Playing: {playingNotes}"
 text "White keys: S D F G H J K L   |   Sharps/Flats: E R Y U I   |   Left Shift = Octave Down, Right Shift = Octave Up"
 
 row
