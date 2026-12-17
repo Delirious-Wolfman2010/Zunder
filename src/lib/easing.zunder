@@ -1,7 +1,0 @@
-fn easeInQuad outVar t
-    let outVar = t * t
-end
-
-fn easeOutQuad outVar t
-    let outVar = t * (2 - t)
-end

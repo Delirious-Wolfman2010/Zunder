@@ -24,3 +24,40 @@ fn keepInBounds posVar minVal maxVal
     max posVar posVar minVal
     min posVar posVar maxVal
 end
+
+fn pointInBox outVar px py bx by bw bh
+    let outVar = false
+    if px >= bx and px <= bx + bw and py >= by and py <= by + bh
+        let outVar = true
+    end
+end
+
+fn pointInCircle outVar px py cx cy r
+    let _dx = px - cx
+    let _dy = py - cy
+    let _d2 = (_dx * _dx) + (_dy * _dy)
+    if _d2 <= (r * r)
+        let outVar = true
+    else
+        let outVar = false
+    end
+end
+
+fn applyGravity velVar grav dt
+    let _dv = grav * dt
+    add velVar _dv
+end
+
+fn applyDrag velVar factor
+    mul velVar factor
+end
+
+fn bounceBounds posVar velVar minVal maxVal bounce
+    if posVar < minVal
+        let posVar = minVal
+        mul velVar (0 - bounce)
+    elif posVar > maxVal
+        let posVar = maxVal
+        mul velVar (0 - bounce)
+    end
+end

@@ -20,43 +20,44 @@ pub fn requiredLib(cmd: []const u8) ?[]const u8 {
     const ui_cmds = [_][]const u8{
         "heading", "subheading", "text", "box", "card", "row", "hud", "page",
         "navLink", "goTo", "button", "input", "editor", "frame", "slider",
-        "select", "checkbox", "image", "link", "color", "bg", "cursor", "clear", "windowTitle", "progress", "divider", "badge", "theme",
+        "select", "checkbox", "image", "link", "color", "bg", "cursor", "clear", "windowTitle", "progress", "divider", "badge", "theme", "alertBox", "spinner", "avatar", "textarea", "numberInput", "dateInput", "colorInput", "toggle", "spacer", "hide", "show", "focus", "scrollTo", "modal", "closeModal", "codeBlock",
     };
     for (ui_cmds) |c| if (std.mem.eql(u8, cmd, c)) return "ui";
 
-    const canvas_cmds = [_][]const u8{ "canvas", "rect", "circle", "imageCanvas", "line", "poly", "clearCanvas", "textCanvas", "strokeRect" };
+    const canvas_cmds = [_][]const u8{ "canvas", "rect", "circle", "imageCanvas", "line", "poly", "clearCanvas", "textCanvas", "strokeRect", "arc", "ellipse", "roundRect", "triangle", "star", "drawGrid", "setAlpha", "setLineWidth", "setShadow2D", "clearShadow2D", "saveCanvas", "restoreCanvas", "translateCanvas", "rotateCanvas", "scaleCanvas", "drawSprite", "drawAnimSprite", "drawTileMap", "checkTileHit", "burst" };
     for (canvas_cmds) |c| if (std.mem.eql(u8, cmd, c)) return "canvas";
 
     const three_cmds = [_][]const u8{
         "scene", "fullScene", "cube", "sphere", "pointLight", "ambientLight", "dirLight",
-        "setPos", "moveObj", "rotateObj", "scaleObj", "checkHit3D", "setCamera", "lookAt", "removeObj", "setColor3D", "getPos3D", "setShadow", "setTexture3D", "setFog", "setSky", "setGlow",
+        "setPos", "moveObj", "rotateObj", "scaleObj", "checkHit3D", "setCamera", "lookAt", "removeObj", "setColor3D", "getPos3D", "setShadow", "setTexture3D", "setFog", "setSky", "setGlow", "cylinder", "cone", "torus", "plane", "capsule", "ring3D", "spotLight", "hemiLight", "hideObj", "showObj", "setWireframe", "setOpacity3D", "distance3D", "lookAtObj", "cloneObj", "orbitCamera3D", "shakeCamera3D", "followObj3D",
     };
     for (three_cmds) |c| if (std.mem.eql(u8, cmd, c)) return "threeD";
 
     const input_cmds = [_][]const u8{
         "onKeyDown", "onKeyUp", "isKeyDown", "onClick", "onMove",
-        "onCanvasClick", "onCanvasMove", "every", "wait",
+        "onCanvasClick", "onCanvasMove", "every", "wait", "onMouseDown", "onMouseUp", "isMouseDown", "getMousePos", "onWheel", "onDoubleClick", "onRightClick", "onResize", "getWindowSize", "vibrate",
     };
     for (input_cmds) |c| if (std.mem.eql(u8, cmd, c)) return "input";
 
-    if (std.mem.eql(u8, cmd, "beep") or std.mem.eql(u8, cmd, "buzz") or std.mem.eql(u8, cmd, "tone") or std.mem.eql(u8, cmd, "piano") or std.mem.eql(u8, cmd, "chord") or std.mem.eql(u8, cmd, "stopAudio")) return "audio";
+    const audio_cmds = [_][]const u8{ "beep", "buzz", "tone", "piano", "chord", "stopAudio", "playFreq", "sweep", "noise", "kick", "snare", "hihat", "setVolume", "muteAudio", "unmuteAudio", "playMelody", "sfxCoin", "sfxHit", "sfxJump", "sfxPowerup", "sfxWin", "sfxLaser", "sfxExplosion" };
+    for (audio_cmds) |c| if (std.mem.eql(u8, cmd, c)) return "audio";
 
-    const net_cmds = [_][]const u8{ "save", "load", "fetchJson", "parseJson", "toJson", "copy", "paste", "compileZunder", "openUrl", "notify", "time", "onRoute", "apiReply", "callRoute" };
+    const net_cmds = [_][]const u8{ "save", "load", "fetchJson", "parseJson", "toJson", "copy", "paste", "compileZunder", "openUrl", "notify", "time", "onRoute", "apiReply", "callRoute", "httpGet", "httpPost", "urlEncode", "urlDecode", "queryParam", "setCookie", "getCookie", "delCookie", "uuid", "hashStr", "base64Encode", "base64Decode", "formatDate", "nowISO" };
     for (net_cmds) |c| if (std.mem.eql(u8, cmd, c)) return "net";
 
-    const math_cmds = [_][]const u8{ "random", "min", "max", "abs", "sqrt", "sin", "cos", "tan", "atan2", "clamp", "lerp" };
+    const math_cmds = [_][]const u8{ "random", "min", "max", "abs", "sqrt", "sin", "cos", "tan", "atan2", "clamp", "lerp", "clampNum", "lerpNum", "invLerp", "remap", "sign", "hypot", "dist2D", "dist3D", "angle2D", "degToRad", "radToDeg", "log", "log10", "log2", "exp", "asin", "acos", "atan", "sinh", "cosh", "tanh", "gcd", "lcm", "factorial", "isPrime", "randomInt", "randomFloat", "cToF", "fToC", "kmToMi", "miToKm", "kgToLb", "lbToKg" };
     for (math_cmds) |c| if (std.mem.eql(u8, cmd, c)) return "math";
 
-    const anim_cmds = [_][]const u8{ "tween", "pulse", "spring", "shake" };
+    const anim_cmds = [_][]const u8{ "tween", "pulse", "spring", "shake", "easeInQuad", "easeOutQuad", "easeInQuadQuad", "easeInCubic", "easeOutCubic", "easeInOutCubic", "easeInElastic", "easeOutElastic", "easeOutBounce", "smoothstep", "smootherstep", "moveTowards", "damp", "wave", "pingPong" };
     for (anim_cmds) |c| if (std.mem.eql(u8, cmd, c)) return "anim";
 
-    const str_cmds = [_][]const u8{ "charAt", "slice", "startsWith", "indexOf", "charCode", "appendStr", "splitStr", "trimStr", "toLower", "toUpper", "replaceStr", "contains", "joinStr" };
+    const str_cmds = [_][]const u8{ "charAt", "slice", "startsWith", "indexOf", "charCode", "appendStr", "splitStr", "trimStr", "toLower", "toUpper", "replaceStr", "contains", "joinStr", "padStart", "padEnd", "repeatStr", "reverseStr", "countSubstr", "endsWith", "capitalize", "titleCase", "camelCase", "snakeCase", "kebabCase", "isAlpha", "isDigit", "isAlnum", "isEmail", "isUrl", "hasMinLength", "regexMatch", "regexReplace", "formatNum", "words", "lines", "stripHtml" };
     for (str_cmds) |c| if (std.mem.eql(u8, cmd, c)) return "str";
 
-    const fs_cmds = [_][]const u8{ "readFile", "writeFile", "fileExists", "openFileDialog", "saveFileDialog" };
+    const fs_cmds = [_][]const u8{ "readFile", "writeFile", "fileExists", "openFileDialog", "saveFileDialog", "appendFile", "deleteFile", "pathJoin", "pathDir", "pathBase", "pathExt", "readJson", "writeJson" };
     for (fs_cmds) |c| if (std.mem.eql(u8, cmd, c)) return "fs";
 
-    const sys_cmds = [_][]const u8{ "getArgs", "execCmd", "printLine", "exitApp" };
+    const sys_cmds = [_][]const u8{ "getArgs", "execCmd", "printLine", "exitApp", "getPlatform", "getUserAgent", "getLanguage", "isOnline", "screenWidth", "screenHeight" };
     for (sys_cmds) |c| if (std.mem.eql(u8, cmd, c)) return "sys";
 
     return null;
@@ -372,7 +373,19 @@ pub const Compiler = struct {
 
         if (std.mem.eql(u8, cmd, "use")) {
             const lib_name = unquote(self.next().text);
-            const builtins = [_][]const u8{ "ui", "canvas", "threeD", "input", "audio", "net", "math", "str", "fs", "sys" };
+            const builtins = [_][]const u8{ "ui", "canvas", "threeD", "input", "audio", "net", "math", "str", "fs", "sys", "anim" };
+            const aliases = .{
+                .{ "mathPlus", "math" }, .{ "convert", "math" }, .{ "easing", "anim" },
+                .{ "sfx", "audio" }, .{ "camera3D", "threeD" }, .{ "particles", "canvas" },
+                .{ "sprites", "canvas" }, .{ "validate", "str" },
+            };
+            inline for (aliases) |al| {
+                if (std.mem.eql(u8, lib_name, al[0])) {
+                    try self.used_libs.put(al[1], {});
+                    if (std.mem.eql(u8, al[1], "threeD")) self.has_three_d = true;
+                    return;
+                }
+            }
             for (builtins) |b| {
                 if (std.mem.eql(u8, lib_name, b)) {
                     try self.used_libs.put(b, {});
@@ -1271,9 +1284,950 @@ pub const Compiler = struct {
             } else {
                 try out.print(self.alloc, "{{ const _m = String({s}); const _t = document.createElement('div'); _t.className = 'toast show'; _t.innerText = _m; _t.style.cssText = 'position:fixed!important;top:16px!important;right:16px!important;bottom:auto!important;left:auto!important;z-index:99999!important;display:block!important;opacity:1!important;visibility:visible!important;transform:none!important;background:#1f1f1f!important;color:#facc15!important;border:1px solid #f97316!important;border-radius:10px!important;padding:10px 14px!important;font:600 14px system-ui,sans-serif!important;box-shadow:0 8px 24px rgba(0,0,0,.45)!important'; document.body.appendChild(_t); setTimeout(() => _t.remove(), 3500); try {{ window.webkit?.messageHandlers?.zunderNotify?.postMessage({{ title: 'Zunder', body: _m }}); }} catch (_) {{}} if (window.Notification) {{ if (Notification.permission === 'granted') new Notification(_m); else if (Notification.permission !== 'denied') Notification.requestPermission().then(p => {{ if (p === 'granted') new Notification(_m); }}); }} }}\n", .{first});
             }
+        } else if (std.mem.eql(u8, cmd, "inc")) {
+            const v = self.next().text;
+            try out.print(self.alloc, "window.{s} = Number(window.{s} || 0) + 1; updateBindings();\\n", .{ v, v });
+        } else if (std.mem.eql(u8, cmd, "dec")) {
+            const v = self.next().text;
+            try out.print(self.alloc, "window.{s} = Number(window.{s} || 0) - 1; updateBindings();\\n", .{ v, v });
+        } else if (std.mem.eql(u8, cmd, "swap")) {
+            const a = self.next().text;
+            const b = self.next().text;
+            try out.print(self.alloc, "{{ const _tmp = window.{s}; window.{s} = window.{s}; window.{s} = _tmp; updateBindings(); }}\\n", .{ a, a, b, b });
+        } else if (std.mem.eql(u8, cmd, "assert")) {
+            const cond = try self.parseExpr();
+            const msg = if (self.peek().kind != .newline and self.peek().kind != .eof) try self.parseExpr() else "\"Assertion failed\"";
+            try out.print(self.alloc, "if (!({s})) throw new Error(String({s}));\\n", .{ cond, msg });
+        } else if (std.mem.eql(u8, cmd, "sleep")) {
+            const ms = try self.parseExpr();
+            try out.print(self.alloc, "await new Promise(r => setTimeout(r, Number({s})));\\n", .{ms});
+        } else if (std.mem.eql(u8, cmd, "clone")) {
+            const out_v = self.next().text;
+            const src_e = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = JSON.parse(JSON.stringify({s})); updateBindings();\\n", .{ out_v, src_e });
+        } else if (std.mem.eql(u8, cmd, "keys")) {
+            const out_v = self.next().text;
+            const d = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = Object.keys({s} || {{}}); updateBindings();\\n", .{ out_v, d });
+        } else if (std.mem.eql(u8, cmd, "values")) {
+            const out_v = self.next().text;
+            const d = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = Object.values({s} || {{}}); updateBindings();\\n", .{ out_v, d });
+        } else if (std.mem.eql(u8, cmd, "delKey")) {
+            const d = self.next().text;
+            const k = try self.parseExpr();
+            try out.print(self.alloc, "if (window.{s}) delete window.{s}[String({s})]; updateBindings();\\n", .{ d, d, k });
+        } else if (std.mem.eql(u8, cmd, "mergeDict")) {
+            const dst = self.next().text;
+            const src_e = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = Object.assign({{}}, window.{s} || {{}}, {s} || {{}}); updateBindings();\\n", .{ dst, dst, src_e });
+        } else if (std.mem.eql(u8, cmd, "sliceList")) {
+            const out_v = self.next().text;
+            const lst = try self.parseExpr();
+            const a = try self.parseExpr();
+            const b = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = ({s} || []).slice(Number({s}), Number({s})); updateBindings();\\n", .{ out_v, lst, a, b });
+        } else if (std.mem.eql(u8, cmd, "indexOfItem")) {
+            const out_v = self.next().text;
+            const lst = try self.parseExpr();
+            const item = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = ({s} || []).indexOf({s}); updateBindings();\\n", .{ out_v, lst, item });
+        } else if (std.mem.eql(u8, cmd, "joinList")) {
+            const out_v = self.next().text;
+            const lst = try self.parseExpr();
+            const sep = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = ({s} || []).join(String({s})); updateBindings();\\n", .{ out_v, lst, sep });
+        } else if (std.mem.eql(u8, cmd, "sumList")) {
+            const out_v = self.next().text;
+            const lst = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = ({s} || []).reduce((a, b) => Number(a) + Number(b), 0); updateBindings();\\n", .{ out_v, lst });
+        } else if (std.mem.eql(u8, cmd, "avgList")) {
+            const out_v = self.next().text;
+            const lst = try self.parseExpr();
+            try out.print(self.alloc, "{{ const _l = {s} || []; window.{s} = _l.length ? _l.reduce((a, b) => Number(a) + Number(b), 0) / _l.length : 0; updateBindings(); }}\\n", .{ lst, out_v });
+        } else if (std.mem.eql(u8, cmd, "minList")) {
+            const out_v = self.next().text;
+            const lst = try self.parseExpr();
+            try out.print(self.alloc, "{{ const _l = ({s} || []).map(Number); window.{s} = _l.length ? Math.min(..._l) : 0; updateBindings(); }}\\n", .{ lst, out_v });
+        } else if (std.mem.eql(u8, cmd, "maxList")) {
+            const out_v = self.next().text;
+            const lst = try self.parseExpr();
+            try out.print(self.alloc, "{{ const _l = ({s} || []).map(Number); window.{s} = _l.length ? Math.max(..._l) : 0; updateBindings(); }}\\n", .{ lst, out_v });
+        } else if (std.mem.eql(u8, cmd, "shuffleList")) {
+            const lst = self.next().text;
+            try out.print(self.alloc, "for (let _i = (window.{s} || []).length - 1; _i > 0; _i--) {{ const _j = Math.floor(Math.random() * (_i + 1)); [window.{s}[_i], window.{s}[_j]] = [window.{s}[_j], window.{s}[_i]]; }} updateBindings();\\n", .{ lst, lst, lst, lst, lst });
+        } else if (std.mem.eql(u8, cmd, "uniqueList")) {
+            const out_v = self.next().text;
+            const lst = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = Array.from(new Set({s} || [])); updateBindings();\\n", .{ out_v, lst });
+        } else if (std.mem.eql(u8, cmd, "countItem")) {
+            const out_v = self.next().text;
+            const lst = try self.parseExpr();
+            const val = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = ({s} || []).filter(x => x === {s}).length; updateBindings();\\n", .{ out_v, lst, val });
+        } else if (std.mem.eql(u8, cmd, "fillList")) {
+            const out_v = self.next().text;
+            const n = try self.parseExpr();
+            const val = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = Array(Math.max(0, Number({s}))).fill({s}); updateBindings();\\n", .{ out_v, n, val });
+        } else if (std.mem.eql(u8, cmd, "rangeList")) {
+            const out_v = self.next().text;
+            const a = try self.parseExpr();
+            const b = try self.parseExpr();
+            try out.print(self.alloc, "{{ const _s = Number({s}), _e = Number({s}), _r = []; for (let _i = _s; _i < _e; _i++) _r.push(_i); window.{s} = _r; updateBindings(); }}\\n", .{ a, b, out_v });
+        } else if (std.mem.eql(u8, cmd, "isNumber")) {
+            const out_v = self.next().text;
+            const x = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = typeof ({s}) === 'number' && !Number.isNaN({s}); updateBindings();\\n", .{ out_v, x, x });
+        } else if (std.mem.eql(u8, cmd, "isString")) {
+            const out_v = self.next().text;
+            const x = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = typeof ({s}) === 'string'; updateBindings();\\n", .{ out_v, x });
+        } else if (std.mem.eql(u8, cmd, "isList")) {
+            const out_v = self.next().text;
+            const x = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = Array.isArray({s}); updateBindings();\\n", .{ out_v, x });
+        } else if (std.mem.eql(u8, cmd, "isDict")) {
+            const out_v = self.next().text;
+            const x = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = typeof ({s}) === 'object' && ({s}) !== null && !Array.isArray({s}); updateBindings();\\n", .{ out_v, x, x, x });
+        } else if (std.mem.eql(u8, cmd, "isBool")) {
+            const out_v = self.next().text;
+            const x = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = typeof ({s}) === 'boolean'; updateBindings();\\n", .{ out_v, x });
+        } else if (std.mem.eql(u8, cmd, "isEmpty")) {
+            const out_v = self.next().text;
+            const x = try self.parseExpr();
+            try out.print(self.alloc, "{{ const _v = {s}; window.{s} = _v == null || _v === '' || (Array.isArray(_v) && _v.length === 0) || (typeof _v === 'object' && Object.keys(_v).length === 0); updateBindings(); }}\\n", .{ x, out_v });
+        } else if (std.mem.eql(u8, cmd, "coalesce")) {
+            const out_v = self.next().text;
+            const a = try self.parseExpr();
+            const b = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = ({s} !== null && {s} !== undefined && {s} !== '') ? {s} : {s}; updateBindings();\\n", .{ out_v, a, a, a, a, b });
+        } else if (std.mem.eql(u8, cmd, "clampNum")) {
+            const v = self.next().text;
+            const x = try self.parseExpr();
+            const mn = try self.parseExpr();
+            const mx = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = Math.min(Math.max(Number({s}), Number({s})), Number({s})); updateBindings();\\n", .{ v, x, mn, mx });
+        } else if (std.mem.eql(u8, cmd, "lerpNum")) {
+            const v = self.next().text;
+            const a = try self.parseExpr();
+            const b = try self.parseExpr();
+            const t = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = Number({s}) + (Number({s}) - Number({s})) * Number({s}); updateBindings();\\n", .{ v, a, b, a, t });
+        } else if (std.mem.eql(u8, cmd, "invLerp")) {
+            const v = self.next().text;
+            const a = try self.parseExpr();
+            const b = try self.parseExpr();
+            const val = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = (Number({s}) - Number({s})) / ((Number({s}) - Number({s})) || 1); updateBindings();\\n", .{ v, val, a, b, a });
+        } else if (std.mem.eql(u8, cmd, "remap")) {
+            const v = self.next().text;
+            const val = try self.parseExpr();
+            const in_min = try self.parseExpr();
+            const in_max = try self.parseExpr();
+            const o1 = try self.parseExpr();
+            const o2 = try self.parseExpr();
+            try out.print(self.alloc, "{{ const _t = (Number({s}) - Number({s})) / ((Number({s}) - Number({s})) || 1); window.{s} = Number({s}) + (Number({s}) - Number({s})) * _t; updateBindings(); }}\\n", .{ val, in_min, in_max, in_min, v, o1, o2, o1 });
+        } else if (std.mem.eql(u8, cmd, "sign") or std.mem.eql(u8, cmd, "log") or std.mem.eql(u8, cmd, "log10") or std.mem.eql(u8, cmd, "log2") or std.mem.eql(u8, cmd, "exp") or std.mem.eql(u8, cmd, "asin") or std.mem.eql(u8, cmd, "acos") or std.mem.eql(u8, cmd, "atan") or std.mem.eql(u8, cmd, "sinh") or std.mem.eql(u8, cmd, "cosh") or std.mem.eql(u8, cmd, "tanh")) {
+            const v = self.next().text;
+            const a = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = Math.{s}(Number({s})); updateBindings();\\n", .{ v, cmd, a });
+        } else if (std.mem.eql(u8, cmd, "hypot")) {
+            const v = self.next().text;
+            const a = try self.parseExpr();
+            const b = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = Math.hypot(Number({s}), Number({s})); updateBindings();\\n", .{ v, a, b });
+        } else if (std.mem.eql(u8, cmd, "dist2D")) {
+            const v = self.next().text;
+            const x1 = try self.parseExpr();
+            const y1 = try self.parseExpr();
+            const x2 = try self.parseExpr();
+            const y2 = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = Math.hypot(Number({s}) - Number({s}), Number({s}) - Number({s})); updateBindings();\\n", .{ v, x2, x1, y2, y1 });
+        } else if (std.mem.eql(u8, cmd, "dist3D")) {
+            const v = self.next().text;
+            const x1 = try self.parseExpr();
+            const y1 = try self.parseExpr();
+            const z1 = try self.parseExpr();
+            const x2 = try self.parseExpr();
+            const y2 = try self.parseExpr();
+            const z2 = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = Math.hypot(Number({s}) - Number({s}), Number({s}) - Number({s}), Number({s}) - Number({s})); updateBindings();\\n", .{ v, x2, x1, y2, y1, z2, z1 });
+        } else if (std.mem.eql(u8, cmd, "angle2D")) {
+            const v = self.next().text;
+            const x1 = try self.parseExpr();
+            const y1 = try self.parseExpr();
+            const x2 = try self.parseExpr();
+            const y2 = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = Math.atan2(Number({s}) - Number({s}), Number({s}) - Number({s})); updateBindings();\\n", .{ v, y2, y1, x2, x1 });
+        } else if (std.mem.eql(u8, cmd, "degToRad")) {
+            const v = self.next().text;
+            const d = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = Number({s}) * Math.PI / 180; updateBindings();\\n", .{ v, d });
+        } else if (std.mem.eql(u8, cmd, "radToDeg")) {
+            const v = self.next().text;
+            const r = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = Number({s}) * 180 / Math.PI; updateBindings();\\n", .{ v, r });
+        } else if (std.mem.eql(u8, cmd, "gcd")) {
+            const v = self.next().text;
+            const a = try self.parseExpr();
+            const b = try self.parseExpr();
+            try out.print(self.alloc, "{{ let _x = Math.abs(Math.floor(Number({s}))), _y = Math.abs(Math.floor(Number({s}))); while (_y) {{ const _t = _y; _y = _x % _y; _x = _t; }} window.{s} = _x; updateBindings(); }}\\n", .{ a, b, v });
+        } else if (std.mem.eql(u8, cmd, "lcm")) {
+            const v = self.next().text;
+            const a = try self.parseExpr();
+            const b = try self.parseExpr();
+            try out.print(self.alloc, "{{ let _a = Math.abs(Math.floor(Number({s}))), _b = Math.abs(Math.floor(Number({s}))), _x = _a, _y = _b; while (_y) {{ const _t = _y; _y = _x % _y; _x = _t; }} window.{s} = _x ? (_a * _b) / _x : 0; updateBindings(); }}\\n", .{ a, b, v });
+        } else if (std.mem.eql(u8, cmd, "factorial")) {
+            const v = self.next().text;
+            const n = try self.parseExpr();
+            try out.print(self.alloc, "{{ let _n = Math.floor(Number({s})), _r = 1; for (let _i = 2; _i <= _n; _i++) _r *= _i; window.{s} = _r; updateBindings(); }}\\n", .{ n, v });
+        } else if (std.mem.eql(u8, cmd, "isPrime")) {
+            const v = self.next().text;
+            const n = try self.parseExpr();
+            try out.print(self.alloc, "{{ const _n = Math.floor(Number({s})); let _p = _n > 1; for (let _i = 2; _i * _i <= _n; _i++) if (_n % _i === 0) {{ _p = false; break; }} window.{s} = _p; updateBindings(); }}\\n", .{ n, v });
+        } else if (std.mem.eql(u8, cmd, "randomInt")) {
+            const v = self.next().text;
+            const mn = try self.parseExpr();
+            const mx = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = Math.floor(Math.random() * (Number({s}) - Number({s}) + 1)) + Number({s}); updateBindings();\\n", .{ v, mx, mn, mn });
+        } else if (std.mem.eql(u8, cmd, "randomFloat")) {
+            const v = self.next().text;
+            const mn = try self.parseExpr();
+            const mx = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = Math.random() * (Number({s}) - Number({s})) + Number({s}); updateBindings();\\n", .{ v, mx, mn, mn });
+        } else if (std.mem.eql(u8, cmd, "cToF")) {
+            const v = self.next().text;
+            const c = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = Number({s}) * 1.8 + 32; updateBindings();\\n", .{ v, c });
+        } else if (std.mem.eql(u8, cmd, "fToC")) {
+            const v = self.next().text;
+            const f = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = (Number({s}) - 32) / 1.8; updateBindings();\\n", .{ v, f });
+        } else if (std.mem.eql(u8, cmd, "kmToMi")) {
+            const v = self.next().text;
+            const km = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = Number({s}) * 0.621371; updateBindings();\\n", .{ v, km });
+        } else if (std.mem.eql(u8, cmd, "miToKm")) {
+            const v = self.next().text;
+            const mi = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = Number({s}) / 0.621371; updateBindings();\\n", .{ v, mi });
+        } else if (std.mem.eql(u8, cmd, "kgToLb")) {
+            const v = self.next().text;
+            const kg = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = Number({s}) * 2.20462; updateBindings();\\n", .{ v, kg });
+        } else if (std.mem.eql(u8, cmd, "lbToKg")) {
+            const v = self.next().text;
+            const lb = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = Number({s}) / 2.20462; updateBindings();\\n", .{ v, lb });
+        } else if (std.mem.eql(u8, cmd, "easeInQuad")) {
+            const v = self.next().text;
+            const t = try self.parseExpr();
+            try out.print(self.alloc, "{{ const _t = Number({s}); window.{s} = _t * _t; updateBindings(); }}\\n", .{ t, v });
+        } else if (std.mem.eql(u8, cmd, "easeOutQuad")) {
+            const v = self.next().text;
+            const t = try self.parseExpr();
+            try out.print(self.alloc, "{{ const _t = Number({s}); window.{s} = _t * (2 - _t); updateBindings(); }}\\n", .{ t, v });
+        } else if (std.mem.eql(u8, cmd, "easeInQuadQuad")) {
+            const v = self.next().text;
+            const t = try self.parseExpr();
+            try out.print(self.alloc, "{{ const _t = Number({s}); window.{s} = _t < 0.5 ? 2 * _t * _t : -1 + (4 - 2 * _t) * _t; updateBindings(); }}\\n", .{ t, v });
+        } else if (std.mem.eql(u8, cmd, "easeInCubic")) {
+            const v = self.next().text;
+            const t = try self.parseExpr();
+            try out.print(self.alloc, "{{ const _t = Number({s}); window.{s} = _t * _t * _t; updateBindings(); }}\\n", .{ t, v });
+        } else if (std.mem.eql(u8, cmd, "easeOutCubic")) {
+            const v = self.next().text;
+            const t = try self.parseExpr();
+            try out.print(self.alloc, "{{ const _t = Number({s}) - 1; window.{s} = _t * _t * _t + 1; updateBindings(); }}\\n", .{ t, v });
+        } else if (std.mem.eql(u8, cmd, "easeInQuadCubic")) {
+            const v = self.next().text;
+            const t = try self.parseExpr();
+            try out.print(self.alloc, "{{ const _t = Number({s}); window.{s} = _t < 0.5 ? 4 * _t * _t * _t : (_t - 1) * (2 * _t - 2) * (2 * _t - 2) + 1; updateBindings(); }}\\n", .{ t, v });
+        } else if (std.mem.eql(u8, cmd, "easeInElastic")) {
+            const v = self.next().text;
+            const t = try self.parseExpr();
+            try out.print(self.alloc, "{{ const _t = Number({s}); window.{s} = _t === 0 ? 0 : _t === 1 ? 1 : -Math.pow(2, 10 * _t - 10) * Math.sin((_t * 10 - 10.75) * (2 * Math.PI / 3)); updateBindings(); }}\\n", .{ t, v });
+        } else if (std.mem.eql(u8, cmd, "easeOutElastic")) {
+            const v = self.next().text;
+            const t = try self.parseExpr();
+            try out.print(self.alloc, "{{ const _t = Number({s}); window.{s} = _t === 0 ? 0 : _t === 1 ? 1 : Math.pow(2, -10 * _t) * Math.sin((_t * 10 - 0.75) * (2 * Math.PI / 3)) + 1; updateBindings(); }}\\n", .{ t, v });
+        } else if (std.mem.eql(u8, cmd, "easeOutBounce")) {
+            const v = self.next().text;
+            const t = try self.parseExpr();
+            try out.print(self.alloc, "{{ let _t = Number({s}); const n1 = 7.5625, d1 = 2.75; window.{s} = _t < 1/d1 ? n1*_t*_t : _t < 2/d1 ? n1*(_t-=1.5/d1)*_t+0.75 : _t < 2.5/d1 ? n1*(_t-=2.25/d1)*_t+0.9375 : n1*(_t-=2.625/d1)*_t+0.984375; updateBindings(); }}\\n", .{ t, v });
+        } else if (std.mem.eql(u8, cmd, "smoothstep")) {
+            const v = self.next().text;
+            const e0 = try self.parseExpr();
+            const e1 = try self.parseExpr();
+            const x = try self.parseExpr();
+            try out.print(self.alloc, "{{ const _t = Math.min(Math.max((Number({s}) - Number({s})) / ((Number({s}) - Number({s})) || 1), 0), 1); window.{s} = _t * _t * (3 - 2 * _t); updateBindings(); }}\\n", .{ x, e0, e1, e0, v });
+        } else if (std.mem.eql(u8, cmd, "smootherstep")) {
+            const v = self.next().text;
+            const e0 = try self.parseExpr();
+            const e1 = try self.parseExpr();
+            const x = try self.parseExpr();
+            try out.print(self.alloc, "{{ const _t = Math.min(Math.max((Number({s}) - Number({s})) / ((Number({s}) - Number({s})) || 1), 0), 1); window.{s} = _t * _t * _t * (_t * (_t * 6 - 15) + 10); updateBindings(); }}\\n", .{ x, e0, e1, e0, v });
+        } else if (std.mem.eql(u8, cmd, "moveTowards")) {
+            const v = self.next().text;
+            const cur = try self.parseExpr();
+            const tgt_e = try self.parseExpr();
+            const step = try self.parseExpr();
+            try out.print(self.alloc, "{{ const _c = Number({s}), _g = Number({s}), _d = Number({s}); window.{s} = Math.abs(_g - _c) <= _d ? _g : _c + Math.sign(_g - _c) * _d; updateBindings(); }}\\n", .{ cur, tgt_e, step, v });
+        } else if (std.mem.eql(u8, cmd, "damp")) {
+            const v = self.next().text;
+            const a = try self.parseExpr();
+            const b = try self.parseExpr();
+            const lam = try self.parseExpr();
+            const dt = try self.parseExpr();
+            try out.print(self.alloc, "{{ const _f = 1 - Math.exp(-Number({s}) * Number({s})); window.{s} = Number({s}) + (Number({s}) - Number({s})) * _f; updateBindings(); }}\\n", .{ lam, dt, v, a, b, a });
+        } else if (std.mem.eql(u8, cmd, "wave")) {
+            const v = self.next().text;
+            const t = try self.parseExpr();
+            const amp = try self.parseExpr();
+            const freq = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = Math.sin(Number({s}) * Number({s}) * Math.PI * 2) * Number({s}); updateBindings();\\n", .{ v, t, freq, amp });
+        } else if (std.mem.eql(u8, cmd, "pingPong")) {
+            const v = self.next().text;
+            const t = try self.parseExpr();
+            const len_e = try self.parseExpr();
+            try out.print(self.alloc, "{{ const _l = Number({s}) || 1, _m = ((Number({s}) % (_l * 2)) + (_l * 2)) % (_l * 2); window.{s} = _l - Math.abs(_m - _l); updateBindings(); }}\\n", .{ len_e, t, v });
+        } else if (std.mem.eql(u8, cmd, "playFreq")) {
+            const f = try self.parseExpr();
+            const d = try self.parseExpr();
+            try out.print(self.alloc, "{{ window._zAC = window._zAC || new (window.AudioContext || window.webkitAudioContext)(); const _o = window._zAC.createOscillator(), _g = window._zAC.createGain(); _o.frequency.value = Number({s}); _g.gain.value = window._zVol ?? 0.14; _o.connect(_g); _g.connect(window._zAC.destination); _o.start(); _o.stop(window._zAC.currentTime + Number({s})); }}\\n", .{ f, d });
+        } else if (std.mem.eql(u8, cmd, "sweep")) {
+            const f1 = try self.parseExpr();
+            const f2 = try self.parseExpr();
+            const d = try self.parseExpr();
+            try out.print(self.alloc, "{{ window._zAC = window._zAC || new (window.AudioContext || window.webkitAudioContext)(); const _now = window._zAC.currentTime, _dur = Number({s}), _o = window._zAC.createOscillator(), _g = window._zAC.createGain(); _o.frequency.setValueAtTime(Number({s}), _now); _o.frequency.exponentialRampToValueAtTime(Math.max(20, Number({s})), _now + _dur); _g.gain.value = window._zVol ?? 0.14; _o.connect(_g); _g.connect(window._zAC.destination); _o.start(_now); _o.stop(_now + _dur); }}\\n", .{ d, f1, f2 });
+        } else if (std.mem.eql(u8, cmd, "noise")) {
+            const d = try self.parseExpr();
+            try out.print(self.alloc, "{{ window._zAC = window._zAC || new (window.AudioContext || window.webkitAudioContext)(); const _dur = Number({s}), _sr = window._zAC.sampleRate, _buf = window._zAC.createBuffer(1, _sr * _dur, _sr), _ch = _buf.getChannelData(0); for (let _i = 0; _i < _ch.length; _i++) _ch[_i] = Math.random() * 2 - 1; const _src = window._zAC.createBufferSource(), _g = window._zAC.createGain(); _src.buffer = _buf; _g.gain.value = window._zVol ?? 0.14; _src.connect(_g); _g.connect(window._zAC.destination); _src.start(); }}\\n", .{d});
+        } else if (std.mem.eql(u8, cmd, "kick")) {
+            try out.appendSlice(self.alloc, "{ window._zAC = window._zAC || new (window.AudioContext || window.webkitAudioContext)(); const _t = window._zAC.currentTime, _o = window._zAC.createOscillator(), _g = window._zAC.createGain(); _o.frequency.setValueAtTime(150, _t); _o.frequency.exponentialRampToValueAtTime(35, _t + 0.18); _g.gain.setValueAtTime(window._zVol ?? 0.25, _t); _g.gain.exponentialRampToValueAtTime(0.001, _t + 0.2); _o.connect(_g); _g.connect(window._zAC.destination); _o.start(_t); _o.stop(_t + 0.2); }\n");
+        } else if (std.mem.eql(u8, cmd, "snare")) {
+            try out.appendSlice(self.alloc, "{ window._zAC = window._zAC || new (window.AudioContext || window.webkitAudioContext)(); const _t = window._zAC.currentTime, _sr = window._zAC.sampleRate, _b = window._zAC.createBuffer(1, _sr * 0.15, _sr), _d = _b.getChannelData(0); for (let _i = 0; _i < _d.length; _i++) _d[_i] = Math.random() * 2 - 1; const _s = window._zAC.createBufferSource(), _g = window._zAC.createGain(); _s.buffer = _b; _g.gain.setValueAtTime(window._zVol ?? 0.18, _t); _g.gain.exponentialRampToValueAtTime(0.001, _t + 0.15); _s.connect(_g); _g.connect(window._zAC.destination); _s.start(_t); }\n");
+        } else if (std.mem.eql(u8, cmd, "hihat")) {
+            try out.appendSlice(self.alloc, "{ window._zAC = window._zAC || new (window.AudioContext || window.webkitAudioContext)(); const _t = window._zAC.currentTime, _sr = window._zAC.sampleRate, _b = window._zAC.createBuffer(1, _sr * 0.05, _sr), _d = _b.getChannelData(0); for (let _i = 0; _i < _d.length; _i++) _d[_i] = Math.random() * 2 - 1; const _s = window._zAC.createBufferSource(), _f = window._zAC.createBiquadFilter(), _g = window._zAC.createGain(); _f.type = 'highpass'; _f.frequency.value = 7000; _s.buffer = _b; _g.gain.value = window._zVol ?? 0.12; _s.connect(_f); _f.connect(_g); _g.connect(window._zAC.destination); _s.start(_t); }\n");
+        } else if (std.mem.eql(u8, cmd, "setVolume")) {
+            const v = try self.parseExpr();
+            try out.print(self.alloc, "window._zVol = Math.min(1, Math.max(0, Number({s})));\\n", .{v});
+        } else if (std.mem.eql(u8, cmd, "muteAudio")) {
+            try out.appendSlice(self.alloc, "window._zPrevVol = window._zVol ?? 0.14; window._zVol = 0;\n");
+        } else if (std.mem.eql(u8, cmd, "unmuteAudio")) {
+            try out.appendSlice(self.alloc, "window._zVol = window._zPrevVol ?? 0.14;\n");
+        } else if (std.mem.eql(u8, cmd, "playMelody")) {
+            const notes = try self.parseExpr();
+            const tempo = try self.parseExpr();
+            try out.print(self.alloc, "{{ window._zAC = window._zAC || new (window.AudioContext || window.webkitAudioContext)(); const _ns = String({s}).split(',').map(Number), _step = 60 / (Number({s}) || 120); _ns.forEach((_f, _i) => {{ if (_f > 0) {{ const _o = window._zAC.createOscillator(), _g = window._zAC.createGain(); _o.frequency.value = _f; _g.gain.value = window._zVol ?? 0.12; _o.connect(_g); _g.connect(window._zAC.destination); const _st = window._zAC.currentTime + _i * _step; _o.start(_st); _o.stop(_st + _step * 0.85); }} }}); }}\\n", .{ notes, tempo });
+        } else if (std.mem.eql(u8, cmd, "sfxCoin")) {
+            try out.appendSlice(self.alloc, "{ window._zAC = window._zAC || new (window.AudioContext || window.webkitAudioContext)(); const _t = window._zAC.currentTime; [988, 1319].forEach((_f, _i) => { const _o = window._zAC.createOscillator(), _g = window._zAC.createGain(); _o.frequency.value = _f; _g.gain.value = 0.12; _o.connect(_g); _g.connect(window._zAC.destination); _o.start(_t + _i * 0.07); _o.stop(_t + _i * 0.07 + 0.12); }); }\n");
+        } else if (std.mem.eql(u8, cmd, "sfxHit")) {
+            try out.appendSlice(self.alloc, "{ window._zAC = window._zAC || new (window.AudioContext || window.webkitAudioContext)(); const _t = window._zAC.currentTime; [160, 110].forEach((_f, _i) => { const _o = window._zAC.createOscillator(), _g = window._zAC.createGain(); _o.type = 'sawtooth'; _o.frequency.value = _f; _g.gain.value = 0.14; _o.connect(_g); _g.connect(window._zAC.destination); _o.start(_t + _i * 0.08); _o.stop(_t + _i * 0.08 + 0.14); }); }\n");
+        } else if (std.mem.eql(u8, cmd, "sfxJump")) {
+            try out.appendSlice(self.alloc, "{ window._zAC = window._zAC || new (window.AudioContext || window.webkitAudioContext)(); const _t = window._zAC.currentTime, _o = window._zAC.createOscillator(), _g = window._zAC.createGain(); _o.frequency.setValueAtTime(280, _t); _o.frequency.exponentialRampToValueAtTime(620, _t + 0.15); _g.gain.value = 0.12; _o.connect(_g); _g.connect(window._zAC.destination); _o.start(_t); _o.stop(_t + 0.15); }\n");
+        } else if (std.mem.eql(u8, cmd, "sfxPowerup")) {
+            try out.appendSlice(self.alloc, "{ window._zAC = window._zAC || new (window.AudioContext || window.webkitAudioContext)(); const _t = window._zAC.currentTime; [440, 554, 659, 880].forEach((_f, _i) => { const _o = window._zAC.createOscillator(), _g = window._zAC.createGain(); _o.frequency.value = _f; _g.gain.value = 0.12; _o.connect(_g); _g.connect(window._zAC.destination); _o.start(_t + _i * 0.05); _o.stop(_t + _i * 0.05 + 0.1); }); }\n");
+        } else if (std.mem.eql(u8, cmd, "sfxWin")) {
+            try out.appendSlice(self.alloc, "{ window._zAC = window._zAC || new (window.AudioContext || window.webkitAudioContext)(); const _t = window._zAC.currentTime; [523, 659, 784, 1047].forEach((_f, _i) => { const _o = window._zAC.createOscillator(), _g = window._zAC.createGain(); _o.frequency.value = _f; _g.gain.value = 0.14; _o.connect(_g); _g.connect(window._zAC.destination); _o.start(_t + _i * 0.07); _o.stop(_t + _i * 0.07 + 0.18); }); }\n");
+        } else if (std.mem.eql(u8, cmd, "sfxLaser")) {
+            try out.appendSlice(self.alloc, "{ window._zAC = window._zAC || new (window.AudioContext || window.webkitAudioContext)(); const _t = window._zAC.currentTime, _o = window._zAC.createOscillator(), _g = window._zAC.createGain(); _o.type = 'sawtooth'; _o.frequency.setValueAtTime(920, _t); _o.frequency.exponentialRampToValueAtTime(140, _t + 0.14); _g.gain.value = 0.12; _o.connect(_g); _g.connect(window._zAC.destination); _o.start(_t); _o.stop(_t + 0.14); }\n");
+        } else if (std.mem.eql(u8, cmd, "sfxExplosion")) {
+            try out.appendSlice(self.alloc, "{ window._zAC = window._zAC || new (window.AudioContext || window.webkitAudioContext)(); const _t = window._zAC.currentTime, _sr = window._zAC.sampleRate, _b = window._zAC.createBuffer(1, _sr * 0.35, _sr), _d = _b.getChannelData(0); for (let _i = 0; _i < _d.length; _i++) _d[_i] = Math.random() * 2 - 1; const _s = window._zAC.createBufferSource(), _f = window._zAC.createBiquadFilter(), _g = window._zAC.createGain(); _f.type = 'lowpass'; _f.frequency.value = 420; _s.buffer = _b; _g.gain.setValueAtTime(0.24, _t); _g.gain.exponentialRampToValueAtTime(0.001, _t + 0.35); _s.connect(_f); _f.connect(_g); _g.connect(window._zAC.destination); _s.start(_t); }\n");
+        } else if (std.mem.eql(u8, cmd, "padStart")) {
+            const v = self.next().text;
+            const s_e = try self.parseExpr();
+            const n = try self.parseExpr();
+            const ch = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = String({s}).padStart(Number({s}), String({s})); updateBindings();\\n", .{ v, s_e, n, ch });
+        } else if (std.mem.eql(u8, cmd, "padEnd")) {
+            const v = self.next().text;
+            const s_e = try self.parseExpr();
+            const n = try self.parseExpr();
+            const ch = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = String({s}).padEnd(Number({s}), String({s})); updateBindings();\\n", .{ v, s_e, n, ch });
+        } else if (std.mem.eql(u8, cmd, "repeatStr")) {
+            const v = self.next().text;
+            const s_e = try self.parseExpr();
+            const n = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = String({s}).repeat(Math.max(0, Number({s}))); updateBindings();\\n", .{ v, s_e, n });
+        } else if (std.mem.eql(u8, cmd, "reverseStr")) {
+            const v = self.next().text;
+            const s_e = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = String({s}).split('').reverse().join(''); updateBindings();\\n", .{ v, s_e });
+        } else if (std.mem.eql(u8, cmd, "countSubstr")) {
+            const v = self.next().text;
+            const s_e = try self.parseExpr();
+            const sub = try self.parseExpr();
+            try out.print(self.alloc, "{{ const _sub = String({s}); window.{s} = _sub ? String({s}).split(_sub).length - 1 : 0; updateBindings(); }}\\n", .{ sub, v, s_e });
+        } else if (std.mem.eql(u8, cmd, "endsWith")) {
+            const v = self.next().text;
+            const s_e = try self.parseExpr();
+            const sfx = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = String({s}).endsWith(String({s})); updateBindings();\\n", .{ v, s_e, sfx });
+        } else if (std.mem.eql(u8, cmd, "capitalize")) {
+            const v = self.next().text;
+            const s_e = try self.parseExpr();
+            try out.print(self.alloc, "{{ const _s = String({s}); window.{s} = _s ? _s[0].toUpperCase() + _s.slice(1) : ''; updateBindings(); }}\\n", .{ s_e, v });
+        } else if (std.mem.eql(u8, cmd, "titleCase")) {
+            const v = self.next().text;
+            const s_e = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = String({s}).replace(/\\\\b\\\\w/g, c => c.toUpperCase()); updateBindings();\\n", .{ v, s_e });
+        } else if (std.mem.eql(u8, cmd, "camelCase")) {
+            const v = self.next().text;
+            const s_e = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = String({s}).trim().toLowerCase().replace(/[^a-z0-9]+(.)/g, (_, c) => c.toUpperCase()); updateBindings();\\n", .{ v, s_e });
+        } else if (std.mem.eql(u8, cmd, "snakeCase")) {
+            const v = self.next().text;
+            const s_e = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = String({s}).trim().toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, ''); updateBindings();\\n", .{ v, s_e });
+        } else if (std.mem.eql(u8, cmd, "kebabCase")) {
+            const v = self.next().text;
+            const s_e = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = String({s}).trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); updateBindings();\\n", .{ v, s_e });
+        } else if (std.mem.eql(u8, cmd, "isAlpha")) {
+            const v = self.next().text;
+            const s_e = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = /^[A-Za-z]+$/.test(String({s})); updateBindings();\\n", .{ v, s_e });
+        } else if (std.mem.eql(u8, cmd, "isDigit")) {
+            const v = self.next().text;
+            const s_e = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = /^\\\\d+$/.test(String({s})); updateBindings();\\n", .{ v, s_e });
+        } else if (std.mem.eql(u8, cmd, "isAlnum")) {
+            const v = self.next().text;
+            const s_e = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = /^[A-Za-z0-9]+$/.test(String({s})); updateBindings();\\n", .{ v, s_e });
+        } else if (std.mem.eql(u8, cmd, "isEmail")) {
+            const v = self.next().text;
+            const s_e = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = /^[^\\\\s@]+@[^\\\\s@]+\\\\.[^\\\\s@]+$/.test(String({s})); updateBindings();\\n", .{ v, s_e });
+        } else if (std.mem.eql(u8, cmd, "isUrl")) {
+            const v = self.next().text;
+            const s_e = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = /^https?:\\\\/\\\\/.+/.test(String({s})); updateBindings();\\n", .{ v, s_e });
+        } else if (std.mem.eql(u8, cmd, "hasMinLength")) {
+            const v = self.next().text;
+            const s_e = try self.parseExpr();
+            const n = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = String({s}).length >= Number({s}); updateBindings();\\n", .{ v, s_e, n });
+        } else if (std.mem.eql(u8, cmd, "regexMatch")) {
+            const v = self.next().text;
+            const s_e = try self.parseExpr();
+            const pat = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = new RegExp(String({s})).test(String({s})); updateBindings();\\n", .{ v, pat, s_e });
+        } else if (std.mem.eql(u8, cmd, "regexReplace")) {
+            const v = self.next().text;
+            const s_e = try self.parseExpr();
+            const pat = try self.parseExpr();
+            const rep = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = String({s}).replace(new RegExp(String({s}), 'g'), String({s})); updateBindings();\\n", .{ v, s_e, pat, rep });
+        } else if (std.mem.eql(u8, cmd, "formatNum")) {
+            const v = self.next().text;
+            const num = try self.parseExpr();
+            const dec_e = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = Number({s}).toFixed(Math.max(0, Number({s}))); updateBindings();\\n", .{ v, num, dec_e });
+        } else if (std.mem.eql(u8, cmd, "words")) {
+            const v = self.next().text;
+            const s_e = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = String({s}).trim().split(/\\\\s+/).filter(Boolean); updateBindings();\\n", .{ v, s_e });
+        } else if (std.mem.eql(u8, cmd, "lines")) {
+            const v = self.next().text;
+            const s_e = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = String({s}).split(/\\\\r?\\\\n/); updateBindings();\\n", .{ v, s_e });
+        } else if (std.mem.eql(u8, cmd, "stripHtml")) {
+            const v = self.next().text;
+            const s_e = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = String({s}).replace(/<[^>]*>/g, ''); updateBindings();\\n", .{ v, s_e });
+        } else if (std.mem.eql(u8, cmd, "alertBox")) {
+            const txt = try self.parseExpr();
+            const col = try self.parseExpr();
+            try out.print(self.alloc, "{s}.insertAdjacentHTML('beforeend', `<div style=\"padding:10px 14px;border-radius:10px;margin:8px 0;border-left:4px solid ${{String({s})}};background:rgba(255,255,255,0.06)\">${{String({s})}}</div>`);\n", .{ tgt, col, txt });
+        } else if (std.mem.eql(u8, cmd, "spinner")) {
+            try out.print(self.alloc, "{s}.insertAdjacentHTML('beforeend', `<div style=\"width:24px;height:24px;border:3px solid rgba(255,255,255,0.2);border-top-color:#f97316;border-radius:50%;animation:zspin 0.8s linear infinite;margin:8px 0\"></div><style>@keyframes zspin{{to{{transform:rotate(360deg)}}}}</style>`);\n", .{tgt});
+        } else if (std.mem.eql(u8, cmd, "avatar")) {
+            const url_e = try self.parseExpr();
+            const sz = try self.parseExpr();
+            try out.print(self.alloc, "{s}.insertAdjacentHTML('beforeend', `<img src=\"${{String({s})}}\" style=\"width:${{Number({s})}}px;height:${{Number({s})}}px;border-radius:50%;object-fit:cover;border:2px solid #f97316\">`);\n", .{ tgt, url_e, sz, sz });
+        } else if (std.mem.eql(u8, cmd, "textarea")) {
+            const v = self.next().text;
+            const ph = try self.parseExpr();
+            try out.print(self.alloc, "{{ const _ta = document.createElement('textarea'); _ta.placeholder = String({s}); _ta.value = window.{s} ?? ''; _ta.style.cssText = 'width:100%;min-height:90px;padding:10px;border-radius:8px;background:#1e293b;color:#f8fafc;border:1px solid #334155;margin:6px 0'; _ta.oninput = () => {{ window.{s} = _ta.value; updateBindings(); }}; {s}.appendChild(_ta); }}\n", .{ ph, v, v, tgt });
+        } else if (std.mem.eql(u8, cmd, "numberInput")) {
+            const v = self.next().text;
+            const ph = try self.parseExpr();
+            try out.print(self.alloc, "{{ const _ni = document.createElement('input'); _ni.type = 'number'; _ni.placeholder = String({s}); _ni.value = window.{s} ?? 0; _ni.style.cssText = 'padding:8px 12px;border-radius:8px;background:#1e293b;color:#f8fafc;border:1px solid #334155;margin:6px 0'; _ni.oninput = () => {{ window.{s} = Number(_ni.value); updateBindings(); }}; {s}.appendChild(_ni); }}\n", .{ ph, v, v, tgt });
+        } else if (std.mem.eql(u8, cmd, "dateInput")) {
+            const v = self.next().text;
+            try out.print(self.alloc, "{{ const _di = document.createElement('input'); _di.type = 'date'; _di.value = window.{s} ?? ''; _di.style.cssText = 'padding:8px 12px;border-radius:8px;background:#1e293b;color:#f8fafc;border:1px solid #334155;margin:6px 0'; _di.onchange = () => {{ window.{s} = _di.value; updateBindings(); }}; {s}.appendChild(_di); }}\n", .{ v, v, tgt });
+        } else if (std.mem.eql(u8, cmd, "colorInput")) {
+            const v = self.next().text;
+            try out.print(self.alloc, "{{ const _ci = document.createElement('input'); _ci.type = 'color'; _ci.value = window.{s} || '#f97316'; _ci.oninput = () => {{ window.{s} = _ci.value; updateBindings(); }}; {s}.appendChild(_ci); }}\n", .{ v, v, tgt });
+        } else if (std.mem.eql(u8, cmd, "toggle")) {
+            const v = self.next().text;
+            const lbl = try self.parseExpr();
+            try out.print(self.alloc, "{{ const _lb = document.createElement('label'); _lb.style.cssText = 'display:inline-flex;align-items:center;gap:8px;cursor:pointer;margin:6px 0'; const _cb = document.createElement('input'); _cb.type = 'checkbox'; _cb.checked = Boolean(window.{s}); _cb.onchange = () => {{ window.{s} = _cb.checked; updateBindings(); }}; _lb.append(_cb, String({s})); {s}.appendChild(_lb); }}\n", .{ v, v, lbl, tgt });
+        } else if (std.mem.eql(u8, cmd, "spacer")) {
+            const h = try self.parseExpr();
+            try out.print(self.alloc, "{s}.insertAdjacentHTML('beforeend', `<div style=\"height:${{Number({s})}}px\"></div>`);\n", .{ tgt, h });
+        } else if (std.mem.eql(u8, cmd, "hide")) {
+            const sel = try self.parseExpr();
+            try out.print(self.alloc, "document.querySelectorAll(String({s})).forEach(el => el.style.display = 'none');\n", .{sel});
+        } else if (std.mem.eql(u8, cmd, "show")) {
+            const sel = try self.parseExpr();
+            try out.print(self.alloc, "document.querySelectorAll(String({s})).forEach(el => el.style.display = '');\n", .{sel});
+        } else if (std.mem.eql(u8, cmd, "focus")) {
+            const sel = try self.parseExpr();
+            try out.print(self.alloc, "document.querySelector(String({s}))?.focus();\n", .{sel});
+        } else if (std.mem.eql(u8, cmd, "scrollTo")) {
+            const y = try self.parseExpr();
+            try out.print(self.alloc, "window.scrollTo({{ top: Number({s}), behavior: 'smooth' }});\n", .{y});
+        } else if (std.mem.eql(u8, cmd, "modal")) {
+            const ttl = try self.parseExpr();
+            const body = try self.parseExpr();
+            try out.print(self.alloc, "{{ const _m = document.createElement('div'); _m.id = 'zunder-modal'; _m.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.65);display:flex;align-items:center;justify-content:center;z-index:9999'; _m.innerHTML = `<div style=\"background:#1e293b;padding:20px;border-radius:14px;max-width:420px;width:90%;border:1px solid #475569\"><h3 style=\"margin:0 0 8px\">${{String({s})}}</h3><p style=\"margin:0 0 14px\">${{String({s})}}</p><button onclick=\"this.closest('#zunder-modal').remove()\" style=\"padding:6px 14px;border-radius:8px;background:#f97316;color:#111;font-weight:700;border:none\">Close</button></div>`; document.body.appendChild(_m); }}\n", .{ ttl, body });
+        } else if (std.mem.eql(u8, cmd, "closeModal")) {
+            try out.appendSlice(self.alloc, "document.getElementById('zunder-modal')?.remove();\n");
+        } else if (std.mem.eql(u8, cmd, "codeBlock")) {
+            const txt = try self.parseExpr();
+            try out.print(self.alloc, "{s}.insertAdjacentHTML('beforeend', `<pre style=\"background:#0f172a;padding:12px;border-radius:8px;overflow:auto;font-family:monospace;font-size:13px\">${{String({s}).replace(/</g,'&lt;')}}</pre>`);\n", .{ tgt, txt });
+        } else if (std.mem.eql(u8, cmd, "arc")) {
+            const cn = self.next().text;
+            const x = try self.parseExpr();
+            const y = try self.parseExpr();
+            const r = try self.parseExpr();
+            const a1 = try self.parseExpr();
+            const a2 = try self.parseExpr();
+            const col = try self.parseExpr();
+            try out.print(self.alloc, "{{ const _ctx = document.getElementById('canvas-' + (typeof {s} === 'string' ? {s} : '{s}')).getContext('2d'); _ctx.strokeStyle = {s}; _ctx.beginPath(); _ctx.arc({s}, {s}, {s}, {s}, {s}); _ctx.stroke(); }}\n", .{ cn, cn, cn, col, x, y, r, a1, a2 });
+        } else if (std.mem.eql(u8, cmd, "ellipse")) {
+            const cn = self.next().text;
+            const x = try self.parseExpr();
+            const y = try self.parseExpr();
+            const rx = try self.parseExpr();
+            const ry = try self.parseExpr();
+            const col = try self.parseExpr();
+            try out.print(self.alloc, "{{ const _ctx = document.getElementById('canvas-' + (typeof {s} === 'string' ? {s} : '{s}')).getContext('2d'); _ctx.fillStyle = {s}; _ctx.beginPath(); _ctx.ellipse({s}, {s}, {s}, {s}, 0, 0, Math.PI * 2); _ctx.fill(); }}\n", .{ cn, cn, cn, col, x, y, rx, ry });
+        } else if (std.mem.eql(u8, cmd, "roundRect")) {
+            const cn = self.next().text;
+            const x = try self.parseExpr();
+            const y = try self.parseExpr();
+            const w = try self.parseExpr();
+            const h = try self.parseExpr();
+            const r = try self.parseExpr();
+            const col = try self.parseExpr();
+            try out.print(self.alloc, "{{ const _ctx = document.getElementById('canvas-' + (typeof {s} === 'string' ? {s} : '{s}')).getContext('2d'); _ctx.fillStyle = {s}; _ctx.beginPath(); _ctx.roundRect({s}, {s}, {s}, {s}, {s}); _ctx.fill(); }}\n", .{ cn, cn, cn, col, x, y, w, h, r });
+        } else if (std.mem.eql(u8, cmd, "triangle")) {
+            const cn = self.next().text;
+            const x1 = try self.parseExpr();
+            const y1 = try self.parseExpr();
+            const x2 = try self.parseExpr();
+            const y2 = try self.parseExpr();
+            const x3 = try self.parseExpr();
+            const y3 = try self.parseExpr();
+            const col = try self.parseExpr();
+            try out.print(self.alloc, "{{ const _ctx = document.getElementById('canvas-' + (typeof {s} === 'string' ? {s} : '{s}')).getContext('2d'); _ctx.fillStyle = {s}; _ctx.beginPath(); _ctx.moveTo({s}, {s}); _ctx.lineTo({s}, {s}); _ctx.lineTo({s}, {s}); _ctx.closePath(); _ctx.fill(); }}\n", .{ cn, cn, cn, col, x1, y1, x2, y2, x3, y3 });
+        } else if (std.mem.eql(u8, cmd, "star")) {
+            const cn = self.next().text;
+            const cx = try self.parseExpr();
+            const cy = try self.parseExpr();
+            const pts = try self.parseExpr();
+            const r1 = try self.parseExpr();
+            const r2 = try self.parseExpr();
+            const col = try self.parseExpr();
+            try out.print(self.alloc, "{{ const _ctx = document.getElementById('canvas-' + (typeof {s} === 'string' ? {s} : '{s}')).getContext('2d'); _ctx.fillStyle = {s}; _ctx.beginPath(); const _n = Number({s}) * 2; for (let _i = 0; _i < _n; _i++) {{ const _r = _i % 2 === 0 ? Number({s}) : Number({s}), _a = (_i * Math.PI) / Number({s}) - Math.PI / 2; const _px = Number({s}) + Math.cos(_a) * _r, _py = Number({s}) + Math.sin(_a) * _r; _i === 0 ? _ctx.moveTo(_px, _py) : _ctx.lineTo(_px, _py); }} _ctx.closePath(); _ctx.fill(); }}\n", .{ cn, cn, cn, col, pts, r1, r2, pts, cx, cy });
+        } else if (std.mem.eql(u8, cmd, "drawGrid")) {
+            const cn = self.next().text;
+            const step = try self.parseExpr();
+            const col = try self.parseExpr();
+            try out.print(self.alloc, "{{ const _el = document.getElementById('canvas-' + (typeof {s} === 'string' ? {s} : '{s}')), _ctx = _el.getContext('2d'); _ctx.strokeStyle = {s}; _ctx.lineWidth = 1; for (let _x = 0; _x <= _el.width; _x += Number({s})) {{ _ctx.beginPath(); _ctx.moveTo(_x, 0); _ctx.lineTo(_x, _el.height); _ctx.stroke(); }} for (let _y = 0; _y <= _el.height; _y += Number({s})) {{ _ctx.beginPath(); _ctx.moveTo(0, _y); _ctx.lineTo(_el.width, _y); _ctx.stroke(); }} }}\n", .{ cn, cn, cn, col, step, step });
+        } else if (std.mem.eql(u8, cmd, "setAlpha")) {
+            const cn = self.next().text;
+            const a = try self.parseExpr();
+            try out.print(self.alloc, "document.getElementById('canvas-' + (typeof {s} === 'string' ? {s} : '{s}')).getContext('2d').globalAlpha = Number({s});\n", .{ cn, cn, cn, a });
+        } else if (std.mem.eql(u8, cmd, "setLineWidth")) {
+            const cn = self.next().text;
+            const w = try self.parseExpr();
+            try out.print(self.alloc, "document.getElementById('canvas-' + (typeof {s} === 'string' ? {s} : '{s}')).getContext('2d').lineWidth = Number({s});\n", .{ cn, cn, cn, w });
+        } else if (std.mem.eql(u8, cmd, "setShadow2D")) {
+            const cn = self.next().text;
+            const blur = try self.parseExpr();
+            const col = try self.parseExpr();
+            try out.print(self.alloc, "{{ const _ctx = document.getElementById('canvas-' + (typeof {s} === 'string' ? {s} : '{s}')).getContext('2d'); _ctx.shadowBlur = Number({s}); _ctx.shadowColor = {s}; }}\n", .{ cn, cn, cn, blur, col });
+        } else if (std.mem.eql(u8, cmd, "clearShadow2D")) {
+            const cn = self.next().text;
+            try out.print(self.alloc, "document.getElementById('canvas-' + (typeof {s} === 'string' ? {s} : '{s}')).getContext('2d').shadowBlur = 0;\n", .{ cn, cn, cn });
+        } else if (std.mem.eql(u8, cmd, "saveCanvas")) {
+            const cn = self.next().text;
+            try out.print(self.alloc, "document.getElementById('canvas-' + (typeof {s} === 'string' ? {s} : '{s}')).getContext('2d').save();\n", .{ cn, cn, cn });
+        } else if (std.mem.eql(u8, cmd, "restoreCanvas")) {
+            const cn = self.next().text;
+            try out.print(self.alloc, "document.getElementById('canvas-' + (typeof {s} === 'string' ? {s} : '{s}')).getContext('2d').restore();\n", .{ cn, cn, cn });
+        } else if (std.mem.eql(u8, cmd, "translateCanvas")) {
+            const cn = self.next().text;
+            const x = try self.parseExpr();
+            const y = try self.parseExpr();
+            try out.print(self.alloc, "document.getElementById('canvas-' + (typeof {s} === 'string' ? {s} : '{s}')).getContext('2d').translate(Number({s}), Number({s}));\n", .{ cn, cn, cn, x, y });
+        } else if (std.mem.eql(u8, cmd, "rotateCanvas")) {
+            const cn = self.next().text;
+            const r = try self.parseExpr();
+            try out.print(self.alloc, "document.getElementById('canvas-' + (typeof {s} === 'string' ? {s} : '{s}')).getContext('2d').rotate(Number({s}));\n", .{ cn, cn, cn, r });
+        } else if (std.mem.eql(u8, cmd, "scaleCanvas")) {
+            const cn = self.next().text;
+            const sx = try self.parseExpr();
+            const sy = try self.parseExpr();
+            try out.print(self.alloc, "document.getElementById('canvas-' + (typeof {s} === 'string' ? {s} : '{s}')).getContext('2d').scale(Number({s}), Number({s}));\n", .{ cn, cn, cn, sx, sy });
+        } else if (std.mem.eql(u8, cmd, "drawSprite")) {
+            const cn = self.next().text;
+            const x = try self.parseExpr();
+            const y = try self.parseExpr();
+            const sz = try self.parseExpr();
+            const c1 = try self.parseExpr();
+            const c2 = try self.parseExpr();
+            try out.print(self.alloc, "{{ const _ctx = document.getElementById('canvas-' + (typeof {s} === 'string' ? {s} : '{s}')).getContext('2d'), _s = Number({s}); _ctx.fillStyle = {s}; _ctx.fillRect({s}, {s}, _s, _s); _ctx.fillStyle = {s}; _ctx.fillRect(Number({s}) + _s * 0.2, Number({s}) + _s * 0.2, _s * 0.6, _s * 0.6); }}\n", .{ cn, cn, cn, sz, c1, x, y, c2, x, y });
+        } else if (std.mem.eql(u8, cmd, "drawAnimSprite")) {
+            const cn = self.next().text;
+            const x = try self.parseExpr();
+            const y = try self.parseExpr();
+            const sz = try self.parseExpr();
+            const fr = try self.parseExpr();
+            const c1 = try self.parseExpr();
+            const c2 = try self.parseExpr();
+            const c3 = try self.parseExpr();
+            try out.print(self.alloc, "{{ const _ctx = document.getElementById('canvas-' + (typeof {s} === 'string' ? {s} : '{s}')).getContext('2d'), _s = Number({s}), _f = Math.floor(Number({s})) % 4, _by = Number({s}) - ((_f % 2) * _s * 0.1); _ctx.fillStyle = {s}; _ctx.fillRect({s}, _by, _s, _s); _ctx.fillStyle = (_f % 2 === 0) ? {s} : {s}; _ctx.fillRect(Number({s}) + _s * 0.2, _by + _s * 0.2, _s * 0.6, _s * 0.6); }}\n", .{ cn, cn, cn, sz, fr, y, c1, x, c2, c3, x });
+        } else if (std.mem.eql(u8, cmd, "drawTileMap")) {
+            const cn = self.next().text;
+            const cols = try self.parseExpr();
+            const rows = try self.parseExpr();
+            const ts = try self.parseExpr();
+            const c1 = try self.parseExpr();
+            const c2 = try self.parseExpr();
+            try out.print(self.alloc, "{{ const _ctx = document.getElementById('canvas-' + (typeof {s} === 'string' ? {s} : '{s}')).getContext('2d'), _ts = Number({s}); for (let _r = 0; _r < Number({s}); _r++) for (let _c = 0; _c < Number({s}); _c++) {{ _ctx.fillStyle = ((_r + _c) % 2 === 0) ? {s} : {s}; _ctx.fillRect(_c * _ts, _r * _ts, _ts, _ts); }} }}\n", .{ cn, cn, cn, ts, rows, cols, c1, c2 });
+        } else if (std.mem.eql(u8, cmd, "checkTileHit")) {
+            const out_v = self.next().text;
+            const x = try self.parseExpr();
+            const y = try self.parseExpr();
+            const ts = try self.parseExpr();
+            const tc = try self.parseExpr();
+            const tr = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = (Math.floor(Number({s}) / Number({s})) === Number({s}) && Math.floor(Number({s}) / Number({s})) === Number({s})); updateBindings();\n", .{ out_v, x, ts, tc, y, ts, tr });
+        } else if (std.mem.eql(u8, cmd, "burst")) {
+            const cn = self.next().text;
+            const cx = try self.parseExpr();
+            const cy = try self.parseExpr();
+            const cnt = try self.parseExpr();
+            const rad = try self.parseExpr();
+            const col = try self.parseExpr();
+            try out.print(self.alloc, "{{ const _ctx = document.getElementById('canvas-' + (typeof {s} === 'string' ? {s} : '{s}')).getContext('2d'); _ctx.fillStyle = {s}; for (let _i = 0; _i < Number({s}); _i++) {{ _ctx.beginPath(); _ctx.arc(Number({s}) + (Math.random() * 2 - 1) * Number({s}), Number({s}) + (Math.random() * 2 - 1) * Number({s}), 3, 0, Math.PI * 2); _ctx.fill(); }} }}\n", .{ cn, cn, cn, col, cnt, cx, rad, cy, rad });
+        } else if (std.mem.eql(u8, cmd, "cylinder")) {
+            const oid = try self.parseExpr();
+            const x = try self.parseExpr();
+            const y = try self.parseExpr();
+            const z = try self.parseExpr();
+            const r = try self.parseExpr();
+            const h = try self.parseExpr();
+            const col = try self.parseExpr();
+            try out.print(self.alloc, "if (window._zScene) {{ const _m = new THREE.Mesh(new THREE.CylinderGeometry(Number({s}), Number({s}), Number({s}), 24), new THREE.MeshStandardMaterial({{ color: {s} }})); _m.position.set(Number({s}), Number({s}), Number({s})); window._zScene.add(_m); window._zObjs[{s}] = _m; }}\n", .{ r, r, h, col, x, y, z, oid });
+        } else if (std.mem.eql(u8, cmd, "cone")) {
+            const oid = try self.parseExpr();
+            const x = try self.parseExpr();
+            const y = try self.parseExpr();
+            const z = try self.parseExpr();
+            const r = try self.parseExpr();
+            const h = try self.parseExpr();
+            const col = try self.parseExpr();
+            try out.print(self.alloc, "if (window._zScene) {{ const _m = new THREE.Mesh(new THREE.ConeGeometry(Number({s}), Number({s}), 24), new THREE.MeshStandardMaterial({{ color: {s} }})); _m.position.set(Number({s}), Number({s}), Number({s})); window._zScene.add(_m); window._zObjs[{s}] = _m; }}\n", .{ r, h, col, x, y, z, oid });
+        } else if (std.mem.eql(u8, cmd, "torus")) {
+            const oid = try self.parseExpr();
+            const x = try self.parseExpr();
+            const y = try self.parseExpr();
+            const z = try self.parseExpr();
+            const r = try self.parseExpr();
+            const tube = try self.parseExpr();
+            const col = try self.parseExpr();
+            try out.print(self.alloc, "if (window._zScene) {{ const _m = new THREE.Mesh(new THREE.TorusGeometry(Number({s}), Number({s}), 16, 36), new THREE.MeshStandardMaterial({{ color: {s} }})); _m.position.set(Number({s}), Number({s}), Number({s})); window._zScene.add(_m); window._zObjs[{s}] = _m; }}\n", .{ r, tube, col, x, y, z, oid });
+        } else if (std.mem.eql(u8, cmd, "plane")) {
+            const oid = try self.parseExpr();
+            const x = try self.parseExpr();
+            const y = try self.parseExpr();
+            const z = try self.parseExpr();
+            const w = try self.parseExpr();
+            const d = try self.parseExpr();
+            const col = try self.parseExpr();
+            try out.print(self.alloc, "if (window._zScene) {{ const _m = new THREE.Mesh(new THREE.PlaneGeometry(Number({s}), Number({s})), new THREE.MeshStandardMaterial({{ color: {s}, side: THREE.DoubleSide }})); _m.rotation.x = -Math.PI / 2; _m.position.set(Number({s}), Number({s}), Number({s})); window._zScene.add(_m); window._zObjs[{s}] = _m; }}\n", .{ w, d, col, x, y, z, oid });
+        } else if (std.mem.eql(u8, cmd, "capsule")) {
+            const oid = try self.parseExpr();
+            const x = try self.parseExpr();
+            const y = try self.parseExpr();
+            const z = try self.parseExpr();
+            const r = try self.parseExpr();
+            const len_e = try self.parseExpr();
+            const col = try self.parseExpr();
+            try out.print(self.alloc, "if (window._zScene) {{ const _m = new THREE.Mesh(new THREE.CapsuleGeometry(Number({s}), Number({s}), 8, 16), new THREE.MeshStandardMaterial({{ color: {s} }})); _m.position.set(Number({s}), Number({s}), Number({s})); window._zScene.add(_m); window._zObjs[{s}] = _m; }}\n", .{ r, len_e, col, x, y, z, oid });
+        } else if (std.mem.eql(u8, cmd, "ring3D")) {
+            const oid = try self.parseExpr();
+            const x = try self.parseExpr();
+            const y = try self.parseExpr();
+            const z = try self.parseExpr();
+            const r1 = try self.parseExpr();
+            const r2 = try self.parseExpr();
+            const col = try self.parseExpr();
+            try out.print(self.alloc, "if (window._zScene) {{ const _m = new THREE.Mesh(new THREE.RingGeometry(Number({s}), Number({s}), 32), new THREE.MeshStandardMaterial({{ color: {s}, side: THREE.DoubleSide }})); _m.position.set(Number({s}), Number({s}), Number({s})); window._zScene.add(_m); window._zObjs[{s}] = _m; }}\n", .{ r1, r2, col, x, y, z, oid });
+        } else if (std.mem.eql(u8, cmd, "spotLight")) {
+            const lid = try self.parseExpr();
+            const x = try self.parseExpr();
+            const y = try self.parseExpr();
+            const z = try self.parseExpr();
+            const col = try self.parseExpr();
+            const inten = try self.parseExpr();
+            try out.print(self.alloc, "if (window._zScene) {{ const _l = new THREE.SpotLight({s}, Number({s})); _l.position.set(Number({s}), Number({s}), Number({s})); window._zScene.add(_l); window._zObjs[{s}] = _l; }}\n", .{ col, inten, x, y, z, lid });
+        } else if (std.mem.eql(u8, cmd, "hemiLight")) {
+            const sky = try self.parseExpr();
+            const gnd = try self.parseExpr();
+            const inten = try self.parseExpr();
+            try out.print(self.alloc, "if (window._zScene) window._zScene.add(new THREE.HemisphereLight({s}, {s}, Number({s})));\n", .{ sky, gnd, inten });
+        } else if (std.mem.eql(u8, cmd, "hideObj")) {
+            const oid = try self.parseExpr();
+            try out.print(self.alloc, "if (window._zObjs[{s}]) window._zObjs[{s}].visible = false;\n", .{ oid, oid });
+        } else if (std.mem.eql(u8, cmd, "showObj")) {
+            const oid = try self.parseExpr();
+            try out.print(self.alloc, "if (window._zObjs[{s}]) window._zObjs[{s}].visible = true;\n", .{ oid, oid });
+        } else if (std.mem.eql(u8, cmd, "setWireframe")) {
+            const oid = try self.parseExpr();
+            const wf = try self.parseExpr();
+            try out.print(self.alloc, "if (window._zObjs[{s}]?.material) window._zObjs[{s}].material.wireframe = Boolean({s});\n", .{ oid, oid, wf });
+        } else if (std.mem.eql(u8, cmd, "setOpacity3D")) {
+            const oid = try self.parseExpr();
+            const op = try self.parseExpr();
+            try out.print(self.alloc, "if (window._zObjs[{s}]?.material) {{ window._zObjs[{s}].material.transparent = true; window._zObjs[{s}].material.opacity = Number({s}); }}\n", .{ oid, oid, oid, op });
+        } else if (std.mem.eql(u8, cmd, "distance3D")) {
+            const out_v = self.next().text;
+            const a = try self.parseExpr();
+            const b = try self.parseExpr();
+            try out.print(self.alloc, "{{ const _a = window._zObjs[{s}], _b = window._zObjs[{s}]; window.{s} = (_a && _b) ? _a.position.distanceTo(_b.position) : 0; updateBindings(); }}\n", .{ a, b, out_v });
+        } else if (std.mem.eql(u8, cmd, "lookAtObj")) {
+            const oid = try self.parseExpr();
+            const x = try self.parseExpr();
+            const y = try self.parseExpr();
+            const z = try self.parseExpr();
+            try out.print(self.alloc, "if (window._zObjs[{s}]) window._zObjs[{s}].lookAt(Number({s}), Number({s}), Number({s}));\n", .{ oid, oid, x, y, z });
+        } else if (std.mem.eql(u8, cmd, "cloneObj")) {
+            const src_id = try self.parseExpr();
+            const dst_id = try self.parseExpr();
+            try out.print(self.alloc, "if (window._zScene && window._zObjs[{s}]) {{ const _c = window._zObjs[{s}].clone(); window._zScene.add(_c); window._zObjs[{s}] = _c; }}\n", .{ src_id, src_id, dst_id });
+        } else if (std.mem.eql(u8, cmd, "orbitCamera3D")) {
+            const ang = try self.parseExpr();
+            const rad = try self.parseExpr();
+            const h = try self.parseExpr();
+            try out.print(self.alloc, "if (window._zCam) {{ window._zCam.position.set(Math.sin(Number({s})) * Number({s}), Number({s}), Math.cos(Number({s})) * Number({s})); window._zCam.lookAt(0, 0, 0); }}\n", .{ ang, rad, h, ang, rad });
+        } else if (std.mem.eql(u8, cmd, "shakeCamera3D")) {
+            const amt = try self.parseExpr();
+            try out.print(self.alloc, "if (window._zCam) {{ window._zCam.position.x += (Math.random() - 0.5) * Number({s}); window._zCam.position.y += (Math.random() - 0.5) * Number({s}); }}\n", .{ amt, amt });
+        } else if (std.mem.eql(u8, cmd, "followObj3D")) {
+            const oid = try self.parseExpr();
+            const ox = try self.parseExpr();
+            const oy = try self.parseExpr();
+            const oz = try self.parseExpr();
+            try out.print(self.alloc, "if (window._zCam && window._zObjs[{s}]) {{ const _p = window._zObjs[{s}].position; window._zCam.position.set(_p.x + Number({s}), _p.y + Number({s}), _p.z + Number({s})); window._zCam.lookAt(_p); }}\n", .{ oid, oid, ox, oy, oz });
+        } else if (std.mem.eql(u8, cmd, "onMouseDown")) {
+            self.skipNewlines();
+            try out.appendSlice(self.alloc, "window.addEventListener('mousedown', async (e) => {\n");
+            try self.parseBlock("end", null, null, tok, out);
+            if (self.peek().kind == .ident and std.mem.eql(u8, self.peek().text, "end")) _ = self.next();
+            try out.appendSlice(self.alloc, "});\n");
+        } else if (std.mem.eql(u8, cmd, "onMouseUp")) {
+            self.skipNewlines();
+            try out.appendSlice(self.alloc, "window.addEventListener('mouseup', async (e) => {\n");
+            try self.parseBlock("end", null, null, tok, out);
+            if (self.peek().kind == .ident and std.mem.eql(u8, self.peek().text, "end")) _ = self.next();
+            try out.appendSlice(self.alloc, "});\n");
+        } else if (std.mem.eql(u8, cmd, "onDoubleClick")) {
+            self.skipNewlines();
+            try out.appendSlice(self.alloc, "window.addEventListener('dblclick', async (e) => {\n");
+            try self.parseBlock("end", null, null, tok, out);
+            if (self.peek().kind == .ident and std.mem.eql(u8, self.peek().text, "end")) _ = self.next();
+            try out.appendSlice(self.alloc, "});\n");
+        } else if (std.mem.eql(u8, cmd, "onRightClick")) {
+            self.skipNewlines();
+            try out.appendSlice(self.alloc, "window.addEventListener('contextmenu', async (e) => { e.preventDefault();\n");
+            try self.parseBlock("end", null, null, tok, out);
+            if (self.peek().kind == .ident and std.mem.eql(u8, self.peek().text, "end")) _ = self.next();
+            try out.appendSlice(self.alloc, "});\n");
+        } else if (std.mem.eql(u8, cmd, "onResize")) {
+            self.skipNewlines();
+            try out.appendSlice(self.alloc, "window.addEventListener('resize', async () => {\n");
+            try self.parseBlock("end", null, null, tok, out);
+            if (self.peek().kind == .ident and std.mem.eql(u8, self.peek().text, "end")) _ = self.next();
+            try out.appendSlice(self.alloc, "});\n");
+        } else if (std.mem.eql(u8, cmd, "onWheel")) {
+            const dy_v = self.next().text;
+            self.skipNewlines();
+            try out.print(self.alloc, "window.addEventListener('wheel', async (e) => {{ window.{s} = e.deltaY; updateBindings();\\n", .{dy_v});
+            try self.parseBlock("end", null, null, tok, out);
+            if (self.peek().kind == .ident and std.mem.eql(u8, self.peek().text, "end")) _ = self.next();
+            try out.appendSlice(self.alloc, "});\n");
+        } else if (std.mem.eql(u8, cmd, "isMouseDown")) {
+            const out_v = self.next().text;
+            try out.print(self.alloc, "window._zMInit || (window._zMInit = true, window.addEventListener('mousedown', () => window._zMD = true), window.addEventListener('mouseup', () => window._zMD = false)); window.{s} = Boolean(window._zMD); updateBindings();\\n", .{out_v});
+        } else if (std.mem.eql(u8, cmd, "getMousePos")) {
+            const xv = self.next().text;
+            const yv = self.next().text;
+            try out.print(self.alloc, "window._zMPInit || (window._zMPInit = true, window.addEventListener('mousemove', e => {{ window._zMX = e.clientX; window._zMY = e.clientY; }})); window.{s} = window._zMX || 0; window.{s} = window._zMY || 0; updateBindings();\\n", .{ xv, yv });
+        } else if (std.mem.eql(u8, cmd, "getWindowSize")) {
+            const wv = self.next().text;
+            const hv = self.next().text;
+            try out.print(self.alloc, "window.{s} = window.innerWidth; window.{s} = window.innerHeight; updateBindings();\\n", .{ wv, hv });
+        } else if (std.mem.eql(u8, cmd, "vibrate")) {
+            const ms = try self.parseExpr();
+            try out.print(self.alloc, "navigator.vibrate?.(Number({s}));\\n", .{ms});
+        } else if (std.mem.eql(u8, cmd, "httpGet")) {
+            const out_v = self.next().text;
+            const url_e = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = await (await fetch(String({s}))).text(); updateBindings();\\n", .{ out_v, url_e });
+        } else if (std.mem.eql(u8, cmd, "httpPost")) {
+            const out_v = self.next().text;
+            const url_e = try self.parseExpr();
+            const body = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = await (await fetch(String({s}), {{ method: 'POST', headers: {{ 'Content-Type': 'application/json' }}, body: typeof {s} === 'string' ? {s} : JSON.stringify({s}) }})).text(); updateBindings();\\n", .{ out_v, url_e, body, body, body });
+        } else if (std.mem.eql(u8, cmd, "urlEncode")) {
+            const out_v = self.next().text;
+            const x = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = encodeURIComponent(String({s})); updateBindings();\\n", .{ out_v, x });
+        } else if (std.mem.eql(u8, cmd, "urlDecode")) {
+            const out_v = self.next().text;
+            const x = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = decodeURIComponent(String({s})); updateBindings();\\n", .{ out_v, x });
+        } else if (std.mem.eql(u8, cmd, "queryParam")) {
+            const out_v = self.next().text;
+            const k = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = new URLSearchParams(window.location.search).get(String({s})) || ''; updateBindings();\\n", .{ out_v, k });
+        } else if (std.mem.eql(u8, cmd, "setCookie")) {
+            const k = try self.parseExpr();
+            const v = try self.parseExpr();
+            try out.print(self.alloc, "document.cookie = `${{encodeURIComponent(String({s}))}}=${{encodeURIComponent(String({s}))}};path=/`;\\n", .{ k, v });
+        } else if (std.mem.eql(u8, cmd, "getCookie")) {
+            const out_v = self.next().text;
+            const k = try self.parseExpr();
+            try out.print(self.alloc, "{{ const _m = document.cookie.match(new RegExp('(?:^|; )' + encodeURIComponent(String({s})) + '=([^;]*)')); window.{s} = _m ? decodeURIComponent(_m[1]) : ''; updateBindings(); }}\\n", .{ k, out_v });
+        } else if (std.mem.eql(u8, cmd, "delCookie")) {
+            const k = try self.parseExpr();
+            try out.print(self.alloc, "document.cookie = `${{encodeURIComponent(String({s}))}}=;Max-Age=0;path=/`;\\n", .{k});
+        } else if (std.mem.eql(u8, cmd, "uuid")) {
+            const out_v = self.next().text;
+            try out.print(self.alloc, "window.{s} = crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now().toString(36); updateBindings();\\n", .{out_v});
+        } else if (std.mem.eql(u8, cmd, "hashStr")) {
+            const out_v = self.next().text;
+            const s_e = try self.parseExpr();
+            try out.print(self.alloc, "{{ let _h = 2166136261; const _s = String({s}); for (let _i = 0; _i < _s.length; _i++) {{ _h ^= _s.charCodeAt(_i); _h = Math.imul(_h, 16777619); }} window.{s} = (_h >>> 0).toString(16); updateBindings(); }}\\n", .{ s_e, out_v });
+        } else if (std.mem.eql(u8, cmd, "base64Encode")) {
+            const out_v = self.next().text;
+            const s_e = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = btoa(unescape(encodeURIComponent(String({s})))); updateBindings();\\n", .{ out_v, s_e });
+        } else if (std.mem.eql(u8, cmd, "base64Decode")) {
+            const out_v = self.next().text;
+            const s_e = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = decodeURIComponent(escape(atob(String({s})))); updateBindings();\\n", .{ out_v, s_e });
+        } else if (std.mem.eql(u8, cmd, "formatDate")) {
+            const out_v = self.next().text;
+            const ms = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = new Date(Number({s})).toLocaleString(); updateBindings();\\n", .{ out_v, ms });
+        } else if (std.mem.eql(u8, cmd, "nowISO")) {
+            const out_v = self.next().text;
+            try out.print(self.alloc, "window.{s} = new Date().toISOString(); updateBindings();\\n", .{out_v});
+        } else if (std.mem.eql(u8, cmd, "appendFile")) {
+            const path_e = try self.parseExpr();
+            const data_e = try self.parseExpr();
+            try out.print(self.alloc, "if (window.__TAURI__?.fs) await window.__TAURI__.fs.writeTextFile(String({s}), String({s}), {{ append: true }}); else localStorage.setItem('zfs:' + String({s}), (localStorage.getItem('zfs:' + String({s})) || '') + String({s}));\\n", .{ path_e, data_e, path_e, path_e, data_e });
+        } else if (std.mem.eql(u8, cmd, "deleteFile")) {
+            const path_e = try self.parseExpr();
+            try out.print(self.alloc, "if (window.__TAURI__?.fs) await window.__TAURI__.fs.remove(String({s})); else localStorage.removeItem('zfs:' + String({s}));\\n", .{ path_e, path_e });
+        } else if (std.mem.eql(u8, cmd, "pathJoin")) {
+            const out_v = self.next().text;
+            const a = try self.parseExpr();
+            const b = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = String({s}).replace(/\\/+$/, '') + '/' + String({s}).replace(/^\\/+/, ''); updateBindings();\\n", .{ out_v, a, b });
+        } else if (std.mem.eql(u8, cmd, "pathDir")) {
+            const out_v = self.next().text;
+            const pe = try self.parseExpr();
+            try out.print(self.alloc, "{{ const _p = String({s}), _i = _p.lastIndexOf('/'); window.{s} = _i >= 0 ? _p.slice(0, _i) : '.'; updateBindings(); }}\\n", .{ pe, out_v });
+        } else if (std.mem.eql(u8, cmd, "pathBase")) {
+            const out_v = self.next().text;
+            const pe = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = String({s}).split('/').pop() || ''; updateBindings();\\n", .{ out_v, pe });
+        } else if (std.mem.eql(u8, cmd, "pathExt")) {
+            const out_v = self.next().text;
+            const pe = try self.parseExpr();
+            try out.print(self.alloc, "{{ const _b = String({s}).split('/').pop() || '', _i = _b.lastIndexOf('.'); window.{s} = _i > 0 ? _b.slice(_i) : ''; updateBindings(); }}\\n", .{ pe, out_v });
+        } else if (std.mem.eql(u8, cmd, "readJson")) {
+            const out_v = self.next().text;
+            const pe = try self.parseExpr();
+            try out.print(self.alloc, "window.{s} = JSON.parse(localStorage.getItem('zfs:' + String({s})) || '{{}}'); updateBindings();\\n", .{ out_v, pe });
+        } else if (std.mem.eql(u8, cmd, "writeJson")) {
+            const pe = try self.parseExpr();
+            const obj = try self.parseExpr();
+            try out.print(self.alloc, "localStorage.setItem('zfs:' + String({s}), JSON.stringify({s}));\\n", .{ pe, obj });
+        } else if (std.mem.eql(u8, cmd, "getPlatform")) {
+            const out_v = self.next().text;
+            try out.print(self.alloc, "window.{s} = navigator.platform || 'unknown'; updateBindings();\\n", .{out_v});
+        } else if (std.mem.eql(u8, cmd, "getUserAgent")) {
+            const out_v = self.next().text;
+            try out.print(self.alloc, "window.{s} = navigator.userAgent || ''; updateBindings();\\n", .{out_v});
+        } else if (std.mem.eql(u8, cmd, "getLanguage")) {
+            const out_v = self.next().text;
+            try out.print(self.alloc, "window.{s} = navigator.language || 'en-US'; updateBindings();\\n", .{out_v});
+        } else if (std.mem.eql(u8, cmd, "isOnline")) {
+            const out_v = self.next().text;
+            try out.print(self.alloc, "window.{s} = Boolean(navigator.onLine); updateBindings();\\n", .{out_v});
+        } else if (std.mem.eql(u8, cmd, "screenWidth")) {
+            const out_v = self.next().text;
+            try out.print(self.alloc, "window.{s} = window.screen?.width || window.innerWidth; updateBindings();\\n", .{out_v});
+        } else if (std.mem.eql(u8, cmd, "screenHeight")) {
+            const out_v = self.next().text;
+            try out.print(self.alloc, "window.{s} = window.screen?.height || window.innerHeight; updateBindings();\\n", .{out_v});
         } else {
             const msg = try std.fmt.allocPrint(self.alloc, "Unknown command '{s}'", .{cmd});
             return self.fail(tok, msg, "Check spelling (commands use camelCase). Run `zunder libs` for available commands.");
         }
     }
 };
+
+test "new built-in commands and legacy use aliases" {
+    var arena = std.heap.ArenaAllocator.init(std.testing.allocator);
+    defer arena.deinit();
+    const alloc = arena.allocator();
+    const src =
+        \\use "math"
+        \\use "str"
+        \\use "anim"
+        \\use "canvas"
+        \\use "threeD"
+        \\use "particles"
+        \\use "easing"
+        \\use "sfx"
+        \\use "camera3D"
+        \\use "sprites"
+        \\use "validate"
+        \\use "mathPlus"
+        \\use "convert"
+        \\let x = 10
+        \\add x 5
+        \\clamp x x 0 12
+        \\cToF f 20
+        \\easeInQuad t 0.5
+        \\isEmail ok "a@b.com"
+        \\canvas c 300 200
+        \\star c 100 100 5 40 20 "#fff"
+        \\burst c 150 100 10 30 "#f00"
+        \\scene 300 200
+        \\torus "ring" 0 0 0 2 0.5 "#0ff"
+        \\orbitCamera3D 1.0 5.0 2.0
+    ;
+    const toks = try tokenize(alloc, src);
+    var c = try Compiler.init(alloc, std.testing.io, toks, ".", ".");
+    var out: std.ArrayList(u8) = .empty;
+    c.parseBlock(null, null, null, null, &out) catch |err| { if (c.err) |e| std.debug.print("{d}:{d} {s}\n", .{ e.line, e.col, e.message }); return err; };
+    try std.testing.expect(std.mem.indexOf(u8, out.items, "TorusGeometry") != null);
+    try std.testing.expect(std.mem.indexOf(u8, out.items, "window.ok =") != null);
+}
