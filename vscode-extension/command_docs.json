@@ -9,7 +9,7 @@
     "desc": "Built-in `math` command.",
     "example": "acos",
     "lib": "math",
-    "syntax": "acos ..."
+    "syntax": "acos varName value"
   },
   "add": {
     "desc": "Add amount to varName.",
@@ -75,19 +75,19 @@
     "desc": "Built-in `math` command.",
     "example": "asin",
     "lib": "math",
-    "syntax": "asin ..."
+    "syntax": "asin varName value"
   },
   "assert": {
     "desc": "Built-in `core` command (cond).",
     "example": "assert 10",
     "lib": "core",
-    "syntax": "assert cond"
+    "syntax": "assert cond \"message\""
   },
   "atan": {
     "desc": "Built-in `math` command.",
     "example": "atan",
     "lib": "math",
-    "syntax": "atan ..."
+    "syntax": "atan varName value"
   },
   "atan2": {
     "desc": "Store angle in radians from (x, y) in outVar.",
@@ -507,7 +507,7 @@
     "desc": "Built-in `math` command.",
     "example": "cosh",
     "lib": "math",
-    "syntax": "cosh ..."
+    "syntax": "cosh varName value"
   },
   "countItem": {
     "desc": "Built-in `core` command (outVar, lst, value).",
@@ -765,7 +765,7 @@
     "desc": "Built-in `math` command.",
     "example": "exp",
     "lib": "math",
-    "syntax": "exp ..."
+    "syntax": "exp varName value"
   },
   "fToC": {
     "desc": "Built-in `math` command (varName, f).",
@@ -921,7 +921,7 @@
     "desc": "Built-in `ui` command (no arguments).",
     "example": "goTo",
     "lib": "ui",
-    "syntax": "goTo"
+    "syntax": "goTo \"pageId\""
   },
   "hasItem": {
     "desc": "Built-in `core` command (outVar, l, value).",
@@ -1011,7 +1011,7 @@
     "desc": "Built-in `core` command (no arguments).",
     "example": "icon",
     "lib": "core",
-    "syntax": "icon"
+    "syntax": "icon \"logo.png\""
   },
   "if": {
     "desc": "Built-in `core` command (cond, elif_cond).",
@@ -1269,19 +1269,19 @@
     "desc": "Built-in `math` command.",
     "example": "log",
     "lib": "math",
-    "syntax": "log ..."
+    "syntax": "log varName value"
   },
   "log10": {
     "desc": "Built-in `math` command.",
     "example": "log10",
     "lib": "math",
-    "syntax": "log10 ..."
+    "syntax": "log10 varName value"
   },
   "log2": {
     "desc": "Built-in `math` command.",
     "example": "log2",
     "lib": "math",
-    "syntax": "log2 ..."
+    "syntax": "log2 varName value"
   },
   "lookAt": {
     "desc": "Aim the 3D camera at (x, y, z).",

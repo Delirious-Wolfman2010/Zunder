@@ -844,6 +844,33 @@ pub fn main(init: std.process.Init) !void {
                 }
             }
         }
+        if (compiler.tokenize(alloc, "let s = \"unterminated\n")) |_| {
+            failed += 1;
+            std.debug.print("  ✗ negative:unterminated_string (unexpectedly passed)\n", .{});
+        } else |_| {
+            passed += 1;
+            std.debug.print("  ✓ negative:unterminated_string\n", .{});
+        }
+        {
+            const toks = try compiler.tokenize(alloc, "use \"core\"\nuse \"str\"\nlet ok = false\nisEmail ok \"a@b.co\"\n");
+            var c = try compiler.Compiler.init(alloc, io, toks, repo_dir, repo_dir);
+            var out: std.ArrayList(u8) = .empty;
+            defer out.deinit(alloc);
+            if (c.parseBlock(null, null, null, null, &out)) |_| {
+                passed += 1;
+                std.debug.print("  ✓ syntax:use_core\n", .{});
+                if (std.mem.indexOf(u8, out.items, "updateBindings();\\n") == null) {
+                    passed += 1;
+                    std.debug.print("  ✓ codegen:no_literal_backslash_n\n", .{});
+                } else {
+                    failed += 1;
+                    std.debug.print("  ✗ codegen:no_literal_backslash_n\n", .{});
+                }
+            } else |_| {
+                failed += 2;
+                std.debug.print("  ✗ syntax:use_core\n", .{});
+            }
+        }
         std.debug.print("\n{s}Results:{s} {s}{d} passed{s}, {s}{d} failed{s}\n", .{ BOLD, RESET, GREEN, passed, RESET, RED, failed, RESET });
     } else if (std.mem.eql(u8, cmd, "doctor") or std.mem.eql(u8, cmd, "-d")) {
         std.debug.print("{s}Zunder Zig System Diagnostics:{s}\n  {s}✓{s} Native Zig Compiler ({s})\n  {s}✓{s} Repo Root: {s}\n", .{ BOLD, RESET, GREEN, RESET, VERSION, GREEN, RESET, repo_dir });

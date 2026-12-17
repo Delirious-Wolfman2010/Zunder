@@ -122,7 +122,7 @@ function tokenizeArgs(str) {
   return { tokens, unclosedQuote: inQ };
 }
 const BLOCK_OPENERS = new Set(["if", "repeat", "while", "each", "fn", "card", "row", "box", "hud", "button", "page", "every", "wait", "onKeyDown", "onKeyUp", "onClick", "onMove", "onCanvasClick", "onCanvasMove", "onDoubleClick", "onMouseDown", "onMouseUp", "onRightClick", "onResize", "onWheel", "onRoute", "try"]);
-const FLEX_ARG_CMDS = new Set(["fn", "call", "callOut", "if", "elif", "while", "let", "return", "printLine", "watch", "heading", "subheading", "text", "button", "onRoute", "apiReply", "callRoute", "execCmd", "splitStr", "joinStr"]);
+const FLEX_ARG_CMDS = new Set(["fn", "call", "callOut", "if", "elif", "while", "let", "return", "printLine", "watch", "heading", "subheading", "text", "button", "onRoute", "apiReply", "callRoute", "execCmd", "splitStr", "joinStr", "assert", "floor"]);
 
 function validateZunderDocument(doc, collection) {
   if (doc.languageId !== "zunder") return;
