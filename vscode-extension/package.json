@@ -13,7 +13,8 @@
     "Themes"
   ],
   "activationEvents": [
-    "onLanguage:zunder"
+    "onLanguage:zunder",
+    "onCommand:zunder.openPreview"
   ],
   "main": "./extension.js",
   "contributes": {

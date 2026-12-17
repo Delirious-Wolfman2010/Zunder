@@ -1641,7 +1641,7 @@
     "desc": "Built-in `core` command (l).",
     "example": "push 10",
     "lib": "core",
-    "syntax": "push l"
+    "syntax": "push listName value"
   },
   "queryParam": {
     "desc": "Built-in `net` command (outVar, k).",
@@ -2253,7 +2253,7 @@
     "desc": "Built-in `core` command (no arguments).",
     "example": "title",
     "lib": "core",
-    "syntax": "title"
+    "syntax": "title \"App Title\""
   },
   "titleCase": {
     "desc": "Built-in `str` command (varName, text).",

@@ -55,7 +55,7 @@ function buildSnippet(cmd, syntax) {
   if (parts.length <= 1) return new vscode.SnippetString(cmd);
   const strParams = new Set(["library", "text", "content", "label", "placeholder", "title", "message", "url", "filePath", "objId", "lightId", "pageId", "keyName", "waveType", "mode", "style", "cssColor", "color", "color1", "color2", "topColor", "bottomColor"]);
   const args = parts.slice(1).map((p, i) => {
-    const clean = p.replace(/^"|"$/g, "");
+    const clean = p.replace(/^"|"$/g, "").replace(/[\\$}]/g, "\\$&");
     if (p.startsWith('"') || strParams.has(clean) || clean.endsWith("Color") || clean.endsWith("Id")) {
       return `"\${${i + 1}:${clean}}"`;
     }
@@ -87,7 +87,6 @@ function runZunder(args) {
     p.on("close", (code) => resolve({ code: code ?? 1, out }));
   });
 }
-async 
 function levenshtein(a, b) {
   const dp = Array.from({ length: a.length + 1 }, (_, i) => [i]);
   for (let j = 1; j <= b.length; j++) dp[0][j] = j;
@@ -110,17 +109,19 @@ function closestCommand(word) {
 }
 function tokenizeArgs(str) {
   const tokens = [];
-  let cur = "", inQ = false;
+  let cur = "", inQ = false, parenDepth = 0;
   for (let i = 0; i < str.length; i++) {
     const ch = str[i];
     if (ch === '"' && str[i - 1] !== "\\") { inQ = !inQ; cur += ch; }
-    else if (/\s/.test(ch) && !inQ) { if (cur) { tokens.push(cur); cur = ""; } }
+    else if (!inQ && ch === "(") { parenDepth = (typeof parenDepth === "number" ? parenDepth : 0) + 1; cur += ch; }
+    else if (!inQ && ch === ")" && typeof parenDepth === "number" && parenDepth > 0) { parenDepth -= 1; cur += ch; }
+    else if (/\s/.test(ch) && !inQ && !(typeof parenDepth === "number" && parenDepth > 0)) { if (cur) { tokens.push(cur); cur = ""; } }
     else cur += ch;
   }
   if (cur) tokens.push(cur);
   return { tokens, unclosedQuote: inQ };
 }
-const BLOCK_OPENERS = new Set(["if", "repeat", "while", "each", "fn", "card", "row", "box", "hud", "page", "every", "wait", "onKeyDown", "onKeyUp", "onClick", "onMove", "onCanvasClick", "onCanvasMove", "onRoute", "try"]);
+const BLOCK_OPENERS = new Set(["if", "repeat", "while", "each", "fn", "card", "row", "box", "hud", "button", "page", "every", "wait", "onKeyDown", "onKeyUp", "onClick", "onMove", "onCanvasClick", "onCanvasMove", "onDoubleClick", "onMouseDown", "onMouseUp", "onRightClick", "onResize", "onWheel", "onRoute", "try"]);
 const FLEX_ARG_CMDS = new Set(["fn", "call", "callOut", "if", "elif", "while", "let", "return", "printLine", "watch", "heading", "subheading", "text", "button", "onRoute", "apiReply", "callRoute", "execCmd", "splitStr", "joinStr"]);
 
 function validateZunderDocument(doc, collection) {
@@ -195,7 +196,7 @@ function validateZunderDocument(doc, collection) {
       const suggestion = closestCommand(cmd);
       const msg = suggestion
         ? `Unknown command '${cmd}'. Did you mean '${suggestion}'? (Syntax: ${DOCS[suggestion].syntax})`
-        : `Unknown command '${cmd}'. Check spelling or run 'zunder docs' to see all 192 commands.`;
+        : `Unknown command '${cmd}'. Check spelling or run 'zunder docs' to see all 407 commands.`;
       const d = new vscode.Diagnostic(
         new vscode.Range(i, indent, i, indent + cmd.length),
         msg,
