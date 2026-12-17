@@ -1,4 +1,4 @@
-# Zunder Programming Language (`v1.0.0-alpha.83`)
+# Zunder Programming Language (`v1.0.0-alpha.84`)
 
 > **Sprache / Language:** [English (`en_US`)](README.md) · [Deutsch (`de_DE`)](README.de_DE.md)
 
@@ -65,7 +65,7 @@ Launch with `zunder studio` (or `zunder -s`).
 | `math` | Built-in | `abs`, `acos`, `angle2D`, `asin`, `atan`, `atan2`, `cToF`, `clamp`, `clampNum`, `cos`, `cosh`, `degToRad`, `dist2D`, `dist3D`, `exp`, `fToC`, `factorial`, `gcd`, `hypot`, `invLerp`, `isPrime`, `kgToLb`, `kmToMi`, `lbToKg`, `lcm`, `lerp`, `lerpNum`, `log`, `log10`, `log2`, `max`, `miToKm`, `min`, `radToDeg`, `random`, `randomFloat`, `randomInt`, `remap`, `sign`, `sin`, `sinh`, `sqrt`, `tan`, `tanh` |
 | `anim` | Built-in | `damp`, `easeInCubic`, `easeInElastic`, `easeInOutCubic`, `easeInOutQuad`, `easeInQuad`, `easeOutBounce`, `easeOutCubic`, `easeOutElastic`, `easeOutQuad`, `moveTowards`, `pingPong`, `pulse`, `shake`, `smootherstep`, `smoothstep`, `spring`, `tween`, `wave` |
 | `colors` | Zunder Lib | `colorAmber`, `colorBlack`, `colorCrimson`, `colorCyan`, `colorEmerald`, `colorGold`, `colorIndigo`, `colorLime`, `colorOrange`, `colorPink`, `colorRose`, `colorSky`, `colorSlate`, `colorTeal`, `colorViolet`, `colorWhite` |
-| `physics` | Zunder Lib | `applyDrag`, `applyGravity`, `bounceBounds`, `checkBoxHit`, `checkCircleHit`, `hitVar`, `keepInBounds`, `outVar`, `pointInBox`, `pointInCircle`, `posVar` |
+| `physics` | Zunder Lib | `applyDrag`, `applyGravity`, `bounceBounds`, `checkBoxHit`, `checkCircleHit`, `keepInBounds`, `pointInBox`, `pointInCircle` |
 
 ## Attribution
 
