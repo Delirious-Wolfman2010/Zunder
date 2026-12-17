@@ -1,14 +1,4 @@
-# Zunder Language for VS Code (v1.0.0-alpha.84 / Extension 0.1.86)
-
-Official VS Code extension for the **Zunder Programming Language** (`.zunder` & `.zndr`) — featuring:
-- **Smart Syntax Diagnostics & One-Click Quick Fixes (`Cmd+.`)**: Explains *why* a line is broken (misspelled commands with typo suggestions, missing `use "..."` imports, wrong argument counts, unclosed `if`/`fn`/`card` blocks, stray `end`, unclosed quotes) and offers instant auto-fixes.
-- **Context-Aware Argument Autofill**: Type `use "canv"` + `Tab` → `"canvas"` (across all 21 built-in & standard libraries, plus `tone` waves, `theme` modes, `setTexture3D` styles, `cursor` styles, keys, variables, functions, 3D object IDs, and page IDs).
-- **Tab-Stop Command Snippets & Live Signature Help**: Select any of the **407 Zunder commands** to jump across parameters with `Tab` while viewing live parameter hints and full examples on hover.
-- **Zunder Studio Live Preview (`Cmd+Shift+P` → `Zunder: Open Live Preview`)** & custom Zunder themes + file icons.
-
----
-
-# Zunder Programming Language (`v1.0.0-alpha.82`)
+# Zunder Programming Language (`v1.0.0-alpha.84`)
 
 > **Sprache / Language:** [English (`en_US`)](README.md) · [Deutsch (`de_DE`)](README.de_DE.md)
 
@@ -63,27 +53,19 @@ Launch with `zunder studio` (or `zunder -s`).
 
 | Library | Type | Commands & Constants Included |
 | :--- | :--- | :--- |
-| `ui` | Built-in | `heading`, `subheading`, `text`, `box`, `card`, `row`, `hud`, `page`, `navLink`, `goTo`, `button`, `input`, `editor`, `frame`, `slider`, `select`, `checkbox`, `image`, `link`, `color`, `bg`, `cursor`, `clear`, `windowTitle`, `progress`, `divider`, `badge`, `theme` |
-| `canvas` | Built-in | `canvas`, `rect`, `circle`, `imageCanvas`, `line`, `poly`, `clearCanvas`, `textCanvas`, `strokeRect` |
-| `threeD` | Built-in | `scene`, `fullScene`, `cube`, `sphere`, `floor`, `pointLight`, `setPos`, `moveObj`, `rotateObj`, `scaleObj`, `checkHit3D`, `setCamera`, `lookAt`, `removeObj`, `setColor3D`, `getPos3D`, `ambientLight`, `dirLight`, `setShadow`, `setTexture3D`, `setFog`, `setSky`, `setGlow` |
-| `input` | Built-in | `onKeyDown`, `onKeyUp`, `isKeyDown`, `onClick`, `onMove`, `onCanvasClick`, `onCanvasMove`, `every`, `wait` |
-| `audio` | Built-in | `beep`, `buzz`, `tone`, `stopAudio` |
-| `net` | Built-in | `save`, `load`, `fetchJson`, `parseJson`, `toJson`, `copy`, `paste`, `compileZunder`, `openUrl`, `notify`, `time`, `onRoute`, `apiReply`, `callRoute` |
-| `str` | Built-in | `charAt`, `slice`, `startsWith`, `indexOf`, `charCode`, `appendStr`, `splitStr`, `trimStr`, `toLower`, `toUpper`, `replaceStr`, `contains`, `joinStr` |
-| `fs` | Built-in | `readFile`, `writeFile`, `fileExists`, `openFileDialog`, `saveFileDialog` |
-| `sys` | Built-in | `getArgs`, `execCmd`, `printLine`, `exitApp` |
-| `math` | Built-in | `random`, `min`, `max`, `abs`, `sqrt`, `sin`, `cos`, `tan`, `atan2`, `clamp`, `lerp` |
-| `anim` | Built-in | `tween`, `pulse`, `spring`, `shake` |
-| `colors` | Zunder Lib | `colorSky`, `colorEmerald`, `colorRose`, `colorAmber`, `colorViolet`, `colorSlate`, `colorGold`, `colorOrange` |
-| `physics` | Zunder Lib | `checkBoxHit`, `checkCircleHit`, `keepInBounds` |
-| `sfx` | Zunder Lib | `sfxCoin`, `sfxHit`, `sfxJump`, `sfxPowerup`, `sfxWin` |
-| `camera3D` | Zunder Lib | `orbitCamera3D` |
-| `convert` | Zunder Lib | `cToF`, `fToC` |
-| `validate` | Zunder Lib | `hasMinLength` |
-| `mathPlus` | Zunder Lib | `clampNum`, `lerpNum` |
-| `easing` | Zunder Lib | `easeInQuad`, `easeOutQuad` |
-| `particles` | Zunder Lib | `burst` |
-| `sprites` | Zunder Lib | `drawSprite`, `drawAnimSprite`, `drawTileMap`, `checkTileHit` |
+| `ui` | Built-in | `alertBox`, `avatar`, `badge`, `bg`, `box`, `button`, `card`, `checkbox`, `clear`, `closeModal`, `codeBlock`, `color`, `colorInput`, `cursor`, `dateInput`, `divider`, `editor`, `focus`, `frame`, `goTo`, `heading`, `hide`, `hud`, `image`, `input`, `link`, `modal`, `navLink`, `numberInput`, `page`, `progress`, `row`, `scrollTo`, `select`, `show`, `slider`, `spacer`, `spinner`, `subheading`, `text`, `textarea`, `theme`, `toggle`, `windowTitle` |
+| `canvas` | Built-in | `arc`, `burst`, `canvas`, `checkTileHit`, `circle`, `clearCanvas`, `clearShadow2D`, `drawAnimSprite`, `drawGrid`, `drawSprite`, `drawTileMap`, `ellipse`, `imageCanvas`, `line`, `poly`, `rect`, `restoreCanvas`, `rotateCanvas`, `roundRect`, `saveCanvas`, `scaleCanvas`, `setAlpha`, `setLineWidth`, `setShadow2D`, `star`, `strokeRect`, `textCanvas`, `translateCanvas`, `triangle` |
+| `threeD` | Built-in | `ambientLight`, `capsule`, `checkHit3D`, `cloneObj`, `cone`, `cube`, `cylinder`, `dirLight`, `distance3D`, `followObj3D`, `fullScene`, `getPos3D`, `hemiLight`, `hideObj`, `lookAt`, `lookAtObj`, `moveObj`, `orbitCamera3D`, `plane`, `pointLight`, `removeObj`, `ring3D`, `rotateObj`, `scaleObj`, `scene`, `setCamera`, `setColor3D`, `setFog`, `setGlow`, `setOpacity3D`, `setPos`, `setShadow`, `setSky`, `setTexture3D`, `setWireframe`, `shakeCamera3D`, `showObj`, `sphere`, `spotLight`, `torus` |
+| `input` | Built-in | `every`, `getMousePos`, `getWindowSize`, `isKeyDown`, `isMouseDown`, `onCanvasClick`, `onCanvasMove`, `onClick`, `onDoubleClick`, `onKeyDown`, `onKeyUp`, `onMouseDown`, `onMouseUp`, `onMove`, `onResize`, `onRightClick`, `onWheel`, `vibrate`, `wait` |
+| `audio` | Built-in | `beep`, `buzz`, `chord`, `hihat`, `kick`, `muteAudio`, `noise`, `piano`, `playFreq`, `playMelody`, `setVolume`, `sfxCoin`, `sfxExplosion`, `sfxHit`, `sfxJump`, `sfxLaser`, `sfxPowerup`, `sfxWin`, `snare`, `stopAudio`, `sweep`, `tone`, `unmuteAudio` |
+| `net` | Built-in | `apiReply`, `base64Decode`, `base64Encode`, `callRoute`, `compileZunder`, `copy`, `delCookie`, `fetchJson`, `formatDate`, `getCookie`, `hashStr`, `httpGet`, `httpPost`, `load`, `notify`, `nowISO`, `onRoute`, `openUrl`, `parseJson`, `paste`, `queryParam`, `save`, `setCookie`, `time`, `toJson`, `urlDecode`, `urlEncode`, `uuid` |
+| `str` | Built-in | `appendStr`, `camelCase`, `capitalize`, `charAt`, `charCode`, `contains`, `countSubstr`, `endsWith`, `formatNum`, `hasMinLength`, `indexOf`, `isAlnum`, `isAlpha`, `isDigit`, `isEmail`, `isUrl`, `joinStr`, `kebabCase`, `lines`, `padEnd`, `padStart`, `regexMatch`, `regexReplace`, `repeatStr`, `replaceStr`, `reverseStr`, `slice`, `snakeCase`, `splitStr`, `startsWith`, `stripHtml`, `titleCase`, `toLower`, `toUpper`, `trimStr`, `words` |
+| `fs` | Built-in | `appendFile`, `deleteFile`, `fileExists`, `openFileDialog`, `pathBase`, `pathDir`, `pathExt`, `pathJoin`, `readFile`, `readJson`, `saveFileDialog`, `writeFile`, `writeJson` |
+| `sys` | Built-in | `execCmd`, `exitApp`, `getArgs`, `getLanguage`, `getPlatform`, `getUserAgent`, `isOnline`, `printLine`, `screenHeight`, `screenWidth` |
+| `math` | Built-in | `abs`, `acos`, `angle2D`, `asin`, `atan`, `atan2`, `cToF`, `clamp`, `clampNum`, `cos`, `cosh`, `degToRad`, `dist2D`, `dist3D`, `exp`, `fToC`, `factorial`, `gcd`, `hypot`, `invLerp`, `isPrime`, `kgToLb`, `kmToMi`, `lbToKg`, `lcm`, `lerp`, `lerpNum`, `log`, `log10`, `log2`, `max`, `miToKm`, `min`, `radToDeg`, `random`, `randomFloat`, `randomInt`, `remap`, `sign`, `sin`, `sinh`, `sqrt`, `tan`, `tanh` |
+| `anim` | Built-in | `damp`, `easeInCubic`, `easeInElastic`, `easeInOutCubic`, `easeInOutQuad`, `easeInQuad`, `easeOutBounce`, `easeOutCubic`, `easeOutElastic`, `easeOutQuad`, `moveTowards`, `pingPong`, `pulse`, `shake`, `smootherstep`, `smoothstep`, `spring`, `tween`, `wave` |
+| `colors` | Zunder Lib | `colorAmber`, `colorBlack`, `colorCrimson`, `colorCyan`, `colorEmerald`, `colorGold`, `colorIndigo`, `colorLime`, `colorOrange`, `colorPink`, `colorRose`, `colorSky`, `colorSlate`, `colorTeal`, `colorViolet`, `colorWhite` |
+| `physics` | Zunder Lib | `applyDrag`, `applyGravity`, `bounceBounds`, `checkBoxHit`, `checkCircleHit`, `keepInBounds`, `pointInBox`, `pointInCircle` |
 
 ## Attribution
 
