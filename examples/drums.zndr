@@ -1,0 +1,355 @@
+use "ui"
+use "canvas"
+use "input"
+use "audio"
+
+title "16-Step Drum Machine"
+bg "#0f172a"
+
+let playing = true
+let bpm = 120
+let step = 0
+let clockAcc = 0
+let statusText = "Playing — 120 BPM — Step 1 / 16"
+let spaceDown = false
+
+dict kickSteps
+dict snareSteps
+dict hihatSteps
+dict clapSteps
+dict tomSteps
+dict rimSteps
+
+fn triggerTrack rowIdx
+    if rowIdx == 0
+        kick
+    elif rowIdx == 1
+        snare
+    elif rowIdx == 2
+        hihat
+    elif rowIdx == 3
+        noise 0.09
+    elif rowIdx == 4
+        tone 110 0.14 "sine"
+    elif rowIdx == 5
+        tone 820 0.04 "triangle"
+    end
+end
+
+fn clearAllSteps
+    let i = 0
+    repeat 16
+        let k = "{i}"
+        setKey kickSteps k "0"
+        setKey snareSteps k "0"
+        setKey hihatSteps k "0"
+        setKey clapSteps k "0"
+        setKey tomSteps k "0"
+        setKey rimSteps k "0"
+        add i 1
+    end
+end
+
+fn loadDefaultBeat
+    call clearAllSteps
+    setKey kickSteps "0" "1"
+    setKey kickSteps "3" "1"
+    setKey kickSteps "6" "1"
+    setKey kickSteps "8" "1"
+    setKey kickSteps "10" "1"
+    setKey kickSteps "14" "1"
+
+    setKey snareSteps "4" "1"
+    setKey snareSteps "12" "1"
+
+    let i = 0
+    repeat 8
+        let idx = i * 2
+        let k = "{idx}"
+        setKey hihatSteps k "1"
+        add i 1
+    end
+
+    setKey clapSteps "4" "1"
+    setKey clapSteps "12" "1"
+
+    setKey tomSteps "11" "1"
+    setKey tomSteps "15" "1"
+
+    setKey rimSteps "2" "1"
+    setKey rimSteps "7" "1"
+    setKey rimSteps "13" "1"
+end
+
+fn drawRow rowIdx label activeCol litCol targetDict
+    let y = 30
+    let yOff = rowIdx * 48
+    add y yOff
+    let labelY = y + 24
+    textCanvas drums label 20 labelY 12 activeCol
+
+    let col = 0
+    repeat 16
+        let k = "{col}"
+        let beatGroup = col / 4
+        floor beatGroup
+        let x = 96
+        let colOff = col * 42
+        let gapOff = beatGroup * 10
+        add x colOff
+        add x gapOff
+
+        let isNow = false
+        if playing
+            if col == step
+                let isNow = true
+            end
+        end
+
+        getKey v targetDict k
+        let fillCol = "#1e293b"
+        if beatGroup == 1
+            let fillCol = "#263349"
+        elif beatGroup == 3
+            let fillCol = "#263349"
+        end
+        if v == "1"
+            let fillCol = activeCol
+        end
+        if isNow
+            if v == "1"
+                let fillCol = litCol
+            else
+                let fillCol = "#475569"
+            end
+        end
+        roundRect drums x y 36 38 6 fillCol
+        add col 1
+    end
+end
+
+fn drawGridUI
+    clearCanvas drums
+    roundRect drums 8 8 794 344 12 "#1e293b"
+    roundRect drums 10 10 790 340 10 "#0f172a"
+
+    call drawRow 0 "KICK" "#ea580c" "#fdba74" kickSteps
+    call drawRow 1 "SNARE" "#0284c7" "#7dd3fc" snareSteps
+    call drawRow 2 "HIHAT" "#7c3aed" "#c4b5fd" hihatSteps
+    call drawRow 3 "CLAP" "#e11d48" "#fda4af" clapSteps
+    call drawRow 4 "TOM" "#16a34a" "#86efac" tomSteps
+    call drawRow 5 "RIM" "#d97706" "#fde68a" rimSteps
+
+    let col = 0
+    repeat 16
+        let beatGroup = col / 4
+        floor beatGroup
+        let x = 108
+        let colOff = col * 42
+        let gapOff = beatGroup * 10
+        add x colOff
+        add x gapOff
+        let disp = col + 1
+        let numCol = "#64748b"
+        if playing
+            if col == step
+                let numCol = "#fb923c"
+            end
+        end
+        textCanvas drums "{disp}" x 336 11 numCol
+        add col 1
+    end
+end
+
+fn toggleInDict targetDict rowIdx colIdx
+    let k = "{colIdx}"
+    getKey cur targetDict k
+    if cur == "1"
+        setKey targetDict k "0"
+    else
+        setKey targetDict k "1"
+        call triggerTrack rowIdx
+    end
+end
+
+fn toggleCell rowIdx colIdx
+    if rowIdx == 0
+        call toggleInDict kickSteps rowIdx colIdx
+    elif rowIdx == 1
+        call toggleInDict snareSteps rowIdx colIdx
+    elif rowIdx == 2
+        call toggleInDict hihatSteps rowIdx colIdx
+    elif rowIdx == 3
+        call toggleInDict clapSteps rowIdx colIdx
+    elif rowIdx == 4
+        call toggleInDict tomSteps rowIdx colIdx
+    elif rowIdx == 5
+        call toggleInDict rimSteps rowIdx colIdx
+    end
+    call drawGridUI
+end
+
+fn updateStatus
+    if playing
+        let disp = step + 1
+        let statusText = "Playing — {bpm} BPM — Step {disp} / 16"
+    else
+        let statusText = "Paused — {bpm} BPM"
+    end
+end
+
+fn changeBpm delta
+    add bpm delta
+    if bpm < 30
+        let bpm = 30
+    end
+    if bpm > 300
+        let bpm = 300
+    end
+    call updateStatus
+end
+
+fn togglePlay
+    if playing
+        let playing = false
+    else
+        let playing = true
+    end
+    call updateStatus
+    call drawGridUI
+end
+
+heading "16-Step Drum Machine"
+watch statusText
+text "Click any pad to toggle • Space = Play / Pause"
+
+canvas drums 810 360
+
+row
+    button "Play / Pause"
+        call togglePlay
+    end
+    button "-25 BPM"
+        call changeBpm -25
+    end
+    button "-10 BPM"
+        call changeBpm -10
+    end
+    button "-5 BPM"
+        call changeBpm -5
+    end
+    button "-1 BPM"
+        call changeBpm -1
+    end
+    button "+1 BPM"
+        call changeBpm 1
+    end
+    button "+5 BPM"
+        call changeBpm 5
+    end
+    button "+10 BPM"
+        call changeBpm 10
+    end
+    button "+25 BPM"
+        call changeBpm 25
+    end
+    button "Default Beat"
+        call loadDefaultBeat
+        call drawGridUI
+    end
+    button "Clear"
+        call clearAllSteps
+        call drawGridUI
+    end
+end
+
+call loadDefaultBeat
+call drawGridUI
+
+onCanvasClick drums mx my
+    let hitRow = -1
+    let r = 0
+    repeat 6
+        let ry = 30
+        let ryOff = r * 48
+        add ry ryOff
+        let ryEnd = ry + 38
+        if my >= ry
+            if my <= ryEnd
+                let hitRow = r
+            end
+        end
+        add r 1
+    end
+    if hitRow >= 0
+        let col = 0
+        repeat 16
+            let beatGroup = col / 4
+        floor beatGroup
+            let x = 96
+            let colOff = col * 42
+            let gapOff = beatGroup * 10
+            add x colOff
+            add x gapOff
+            let xEnd = x + 36
+            if mx >= x
+                if mx <= xEnd
+                    call toggleCell hitRow col
+                end
+            end
+            add col 1
+        end
+    end
+end
+
+onKeyDown "Space"
+    if !spaceDown
+        let spaceDown = true
+        call togglePlay
+    end
+end
+
+onKeyUp "Space"
+    let spaceDown = false
+end
+
+every 0.02
+    if playing
+        add clockAcc 0.02
+        let stepDur = 15 / bpm
+        if clockAcc >= stepDur
+            sub clockAcc stepDur
+            let k = "{step}"
+            getKey kv kickSteps k
+            if kv == "1"
+                call triggerTrack 0
+            end
+            getKey sv snareSteps k
+            if sv == "1"
+                call triggerTrack 1
+            end
+            getKey hv hihatSteps k
+            if hv == "1"
+                call triggerTrack 2
+            end
+            getKey cv clapSteps k
+            if cv == "1"
+                call triggerTrack 3
+            end
+            getKey tv tomSteps k
+            if tv == "1"
+                call triggerTrack 4
+            end
+            getKey rv rimSteps k
+            if rv == "1"
+                call triggerTrack 5
+            end
+            call updateStatus
+            call drawGridUI
+            add step 1
+            if step >= 16
+                let step = 0
+            end
+        end
+    end
+end

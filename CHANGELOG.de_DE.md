@@ -1,3 +1,8 @@
+## Unveröffentlicht (`2026-12-19`)
+
+- `examples/drums.zndr` hinzugefügt: ein 16-Step-Drum-Sequencer mit 6 Spuren (`KICK`, `SNARE`, `HIHAT`, `CLAP`, `TOM`, `RIM`), anklickbaren Canvas-Pads und `Space` für Play/Pause.
+- Live-BPM-Steuerung von `30`–`300` BPM mit `-25`, `-10`, `-5`, `-1`, `+1`, `+5`, `+10` und `+25` Tasten ergänzt.
+
 ## `v1.0.0-alpha.86` (`2026-12-19`)
 
 - `zunder examples` / `zunder -e` filtert nun nach `.zunder`- und `.zndr`-Dateien und erkennt Beispielnamen sowie Dateinamen unabhängig von Groß-/Kleinschreibung.

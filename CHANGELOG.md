@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased (`2026-12-19`)
+
+- Added `examples/drums.zndr`, a 16-step, 6-track drum machine sequencer (`KICK`, `SNARE`, `HIHAT`, `CLAP`, `TOM`, `RIM`) with clickable canvas pads and `Space` play/pause toggle.
+- Added live BPM tempo controls spanning `30`–`300` BPM with `-25`, `-10`, `-5`, `-1`, `+1`, `+5`, `+10`, and `+25` step buttons.
+
 ## `v1.0.0-alpha.86` (`2026-12-19`)
 
 - Fixed `zunder examples` / `zunder -e` to filter for `.zunder` and `.zndr` files and match example names or filenames case-insensitively.

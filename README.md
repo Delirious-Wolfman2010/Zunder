@@ -32,6 +32,8 @@
 | `zunder version` | `-v` | Print installed Zunder version |
 | `zunder help [--lang de_DE]` | `-h` | Show CLI help (`en_US` or `de_DE`) |
 
+- Run `zunder -e drums` to launch the 16-step, 6-track drum machine (`30`–`300` BPM with `±1`, `±5`, `±10`, and `±25` controls).
+
 ## Zunder Studio
 
 Launch with `zunder studio` (or `zunder -s`).

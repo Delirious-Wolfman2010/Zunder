@@ -55,3 +55,5 @@
 | `anim` | Integriert | `damp`, `easeInCubic`, `easeInElastic`, `easeInOutCubic`, `easeInOutQuad`, `easeInQuad`, `easeOutBounce`, `easeOutCubic`, `easeOutElastic`, `easeOutQuad`, `moveTowards`, `pingPong`, `pulse`, `shake`, `smootherstep`, `smoothstep`, `spring`, `tween`, `wave` |
 | `colors` | Zunder-Lib | `colorAmber`, `colorBlack`, `colorCrimson`, `colorCyan`, `colorEmerald`, `colorGold`, `colorIndigo`, `colorLime`, `colorOrange`, `colorPink`, `colorRose`, `colorSky`, `colorSlate`, `colorTeal`, `colorViolet`, `colorWhite` |
 | `physics` | Zunder-Lib | `applyDrag`, `applyGravity`, `bounceBounds`, `checkBoxHit`, `checkCircleHit`, `keepInBounds`, `pointInBox`, `pointInCircle` |
+
+- Starte `zunder -e drums` für die 16-Step-Drum-Machine mit 6 Spuren (`30`–`300` BPM mit `±1`, `±5`, `±10` und `±25`).
