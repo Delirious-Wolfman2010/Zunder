@@ -128,5 +128,54 @@
       "setKey ${1:data} \"${2:key}\" ${3:\"value\"}"
     ],
     "description": "Create a key-value dictionary"
+  },
+  "clap": {
+    "prefix": "clap",
+    "body": [
+      "clap"
+    ],
+    "description": "Percussive noise clap"
+  },
+  "tom": {
+    "prefix": "tom",
+    "body": [
+      "tom"
+    ],
+    "description": "Low tom drum hit"
+  },
+  "rim": {
+    "prefix": "rim",
+    "body": [
+      "rim"
+    ],
+    "description": "Crisp rimshot hit"
+  },
+  "audioTime": {
+    "prefix": "audioTime",
+    "body": [
+      "audioTime ${1:nowSec}"
+    ],
+    "description": "Read audio clock time in seconds"
+  },
+  "useCanvas": {
+    "prefix": "useCanvas",
+    "body": [
+      "useCanvas ${1:canvasId}"
+    ],
+    "description": "Set active target canvas"
+  },
+  "assertEq": {
+    "prefix": "assertEq",
+    "body": [
+      "assertEq ${1:actual} ${2:expected}"
+    ],
+    "description": "Assert two values are equal"
+  },
+  "assertTrue": {
+    "prefix": "assertTrue",
+    "body": [
+      "assertTrue ${1:condition}"
+    ],
+    "description": "Assert condition is truthy"
   }
 }

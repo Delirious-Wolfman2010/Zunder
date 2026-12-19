@@ -54,7 +54,7 @@
     },
     {
       "name": "keyword.control.zunder",
-      "match": "\\b(use|include|title|icon|let|watch|if|else|elif|repeat|while|each|break|continue|try|catch|fn|call|callOut|return|end|every|wait)\\b"
+      "match": "\\b(use|include|title|icon|let|watch|if|else|elif|repeat|as|useCanvas|assertEq|assertTrue|while|each|break|continue|try|catch|fn|call|callOut|return|end|every|wait)\\b"
     },
     {
       "name": "keyword.operator.word.zunder",

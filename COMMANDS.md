@@ -481,3 +481,9 @@
 
 - `piano freq dur [voiceId]` — Play a 4-partial piano voice at `freq` Hz for `dur` seconds. Passing an optional `voiceId` registers a polyphonic voice handle so multiple held keys ring together.
 - `stopVoice id` — Fade out a single active `piano` voice using a ~`0.5s` damper release tail without cutting off other held voices.
+
+## Recent Commands
+- `audioTime outVar` — Read current hardware audio clock time in seconds.
+- `clap` / `tom` / `rim` — Built-in percussion hits (`audio`).
+- `useCanvas canvasId` — Set active default canvas target (`canvas`).
+- `assertEq actual expected` / `assertTrue cond` — Runtime assertions (`core`).
