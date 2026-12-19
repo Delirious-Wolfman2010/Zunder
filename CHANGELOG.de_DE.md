@@ -1,5 +1,9 @@
 ## `v1.0.0-alpha.87` (`2026-12-19`)
 
+## `v1.0.0-alpha.89`
+
+- VS-Code-Grammatik/Snippets und COMMANDS.md abgeglichen sowie smoke_asserts.zndr und negative assertEq/assertTrue-Tests ergänzt.
+
 ## `v1.0.0-alpha.88`
 
 - Zentrale src/VERSION, signaturbasierte Fehlerhinweise, Inline-Aufrufe, Klammer-Indexierung, repeat-as, useCanvas, clap/tom/rim, audioTime und Assertions ergänzt.

@@ -884,6 +884,21 @@ pub fn main(init: std.process.Init) !void {
             }
         }
         {
+            const neg_path = "/tmp/zunder_neg_assert_true.zndr";
+            try std.Io.Dir.cwd().writeFile(io, .{ .sub_path = neg_path, .data = "assertTrue 1 == 2\n" });
+            defer std.Io.Dir.cwd().deleteFile(io, neg_path) catch {};
+            const self_exe = try std.process.executablePathAlloc(io, alloc);
+            const r = try std.process.run(alloc, io, .{ .argv = &.{ self_exe, "-rS", neg_path } });
+            const failed_as_expected = !(r.term == .exited and r.term.exited == 0);
+            if (failed_as_expected) {
+                passed += 1;
+                std.debug.print("  ✓ negative:assertTrue_fails\n", .{});
+            } else {
+                failed += 1;
+                std.debug.print("  ✗ negative:assertTrue_fails (unexpectedly exited 0)\n", .{});
+            }
+        }
+        {
             const toks = try compiler.tokenize(alloc, "use \"core\"\nuse \"str\"\nlet ok = false\nisEmail ok \"a@b.co\"\n");
             var c = try compiler.Compiler.init(alloc, io, toks, repo_dir, repo_dir);
             var out: std.ArrayList(u8) = .empty;

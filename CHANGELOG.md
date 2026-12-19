@@ -1,5 +1,9 @@
 # Changelog
 
+## `v1.0.0-alpha.89`
+
+- Synced VS Code grammar/snippets and COMMANDS.md, added smoke_asserts.zndr, and added negative assertEq/assertTrue runScript checks.
+
 ## `v1.0.0-alpha.88`
 
 - Added single-source src/VERSION, signature-aware error hints, inline calls, bracket indexing, repeat-as, useCanvas, clap/tom/rim, audioTime, and assertions.
