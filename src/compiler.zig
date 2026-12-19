@@ -40,7 +40,7 @@ pub fn requiredLib(cmd: []const u8) ?[]const u8 {
     };
     for (input_cmds) |c| if (std.mem.eql(u8, cmd, c)) return "input";
 
-    const audio_cmds = [_][]const u8{ "beep", "buzz", "tone", "piano", "chord", "stopAudio", "stopVoice", "playFreq", "sweep", "noise", "kick", "snare", "hihat", "setVolume", "muteAudio", "unmuteAudio", "playMelody", "sfxCoin", "sfxHit", "sfxJump", "sfxPowerup", "sfxWin", "sfxLaser", "sfxExplosion" };
+    const audio_cmds = [_][]const u8{ "beep", "buzz", "tone", "piano", "chord", "stopAudio", "stopVoice", "playFreq", "sweep", "noise", "kick", "snare", "hihat", "clap", "tom", "rim", "audioTime", "setVolume", "muteAudio", "unmuteAudio", "playMelody", "sfxCoin", "sfxHit", "sfxJump", "sfxPowerup", "sfxWin", "sfxLaser", "sfxExplosion" };
     for (audio_cmds) |c| if (std.mem.eql(u8, cmd, c)) return "audio";
 
     const net_cmds = [_][]const u8{ "save", "load", "fetchJson", "parseJson", "toJson", "copy", "paste", "compileZunder", "openUrl", "notify", "time", "onRoute", "apiReply", "callRoute", "httpGet", "httpPost", "urlEncode", "urlDecode", "queryParam", "setCookie", "getCookie", "delCookie", "uuid", "hashStr", "base64Encode", "base64Decode", "formatDate", "nowISO" };
@@ -689,8 +689,17 @@ pub const Compiler = struct {
             return;
         } else if (std.mem.eql(u8, cmd, "repeat")) {
             const cnt = try self.parseExpr();
+            var loop_var: ?[]const u8 = null;
+            if (self.peek().kind == .ident and std.mem.eql(u8, self.peek().text, "as")) {
+                _ = self.next();
+                loop_var = self.next().text;
+            }
             self.skipNewlines();
-            try out.print(self.alloc, "for (let _i = 0; _i < {s}; _i++) {{\n", .{cnt});
+            if (loop_var) |lv| {
+                try out.print(self.alloc, "for (let {s} = 0; {s} < {s}; {s}++) {{\n", .{ lv, lv, cnt, lv });
+            } else {
+                try out.print(self.alloc, "for (let _i = 0; _i < {s}; _i++) {{\n", .{cnt});
+            }
             try self.parseBlock("end", null, null, tok, out);
             if (self.peek().kind == .ident and std.mem.eql(u8, self.peek().text, "end")) _ = self.next();
             try out.appendSlice(self.alloc, "}\n");
@@ -1814,6 +1823,22 @@ pub const Compiler = struct {
             try out.appendSlice(self.alloc, "{ window._zAC = window._zAC || new (window.AudioContext || window.webkitAudioContext)(); const _t = window._zAC.currentTime, _o = window._zAC.createOscillator(), _g = window._zAC.createGain(); _o.frequency.setValueAtTime(150, _t); _o.frequency.exponentialRampToValueAtTime(35, _t + 0.18); _g.gain.setValueAtTime(window._zVol ?? 0.25, _t); _g.gain.exponentialRampToValueAtTime(0.001, _t + 0.2); _o.connect(_g); _g.connect(window._zAC.destination); _o.start(_t); _o.stop(_t + 0.2); }\n");
         } else if (std.mem.eql(u8, cmd, "snare")) {
             try out.appendSlice(self.alloc, "{ window._zAC = window._zAC || new (window.AudioContext || window.webkitAudioContext)(); const _t = window._zAC.currentTime, _sr = window._zAC.sampleRate, _b = window._zAC.createBuffer(1, _sr * 0.15, _sr), _d = _b.getChannelData(0); for (let _i = 0; _i < _d.length; _i++) _d[_i] = Math.random() * 2 - 1; const _s = window._zAC.createBufferSource(), _g = window._zAC.createGain(); _s.buffer = _b; _g.gain.setValueAtTime(window._zVol ?? 0.18, _t); _g.gain.exponentialRampToValueAtTime(0.001, _t + 0.15); _s.connect(_g); _g.connect(window._zAC.destination); _s.start(_t); }\n");
+        } else if (std.mem.eql(u8, cmd, "clap")) {
+            try out.appendSlice(self.alloc, "window.__zNoise && window.__zNoise(0.09);\n");
+        } else if (std.mem.eql(u8, cmd, "tom")) {
+            try out.appendSlice(self.alloc, "window.__zTone && window.__zTone(110, 0.14, 'sine');\n");
+        } else if (std.mem.eql(u8, cmd, "rim")) {
+            try out.appendSlice(self.alloc, "window.__zTone && window.__zTone(820, 0.04, 'triangle');\n");
+        } else if (std.mem.eql(u8, cmd, "audioTime")) {
+            const dst = self.next().text;
+            try out.print(self.alloc, "let {s} = (window.__zAudioCtx ? window.__zAudioCtx.currentTime : (performance.now() / 1000));\n", .{dst});
+        } else if (std.mem.eql(u8, cmd, "assertTrue")) {
+            const cond = try self.parseExpr();
+            try out.print(self.alloc, "if (!({s})) throw new Error('Assertion failed on line {d}');\n", .{ cond, tok.line });
+        } else if (std.mem.eql(u8, cmd, "assertEq")) {
+            const lhs = try self.parseExpr();
+            const rhs = try self.parseExpr();
+            try out.print(self.alloc, "if (({s}) !== ({s})) throw new Error('assertEq failed on line {d}: ' + ({s}) + ' !== ' + ({s}));\n", .{ lhs, rhs, tok.line, lhs, rhs });
         } else if (std.mem.eql(u8, cmd, "hihat")) {
             try out.appendSlice(self.alloc, "{ window._zAC = window._zAC || new (window.AudioContext || window.webkitAudioContext)(); const _t = window._zAC.currentTime, _sr = window._zAC.sampleRate, _b = window._zAC.createBuffer(1, _sr * 0.05, _sr), _d = _b.getChannelData(0); for (let _i = 0; _i < _d.length; _i++) _d[_i] = Math.random() * 2 - 1; const _s = window._zAC.createBufferSource(), _f = window._zAC.createBiquadFilter(), _g = window._zAC.createGain(); _f.type = 'highpass'; _f.frequency.value = 7000; _s.buffer = _b; _g.gain.value = window._zVol ?? 0.12; _s.connect(_f); _f.connect(_g); _g.connect(window._zAC.destination); _s.start(_t); }\n");
         } else if (std.mem.eql(u8, cmd, "setVolume")) {

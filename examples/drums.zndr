@@ -10,6 +10,7 @@ let playing = true
 let bpm = 120
 let step = 0
 let clockAcc = 0
+audioTime lastTick
 let statusText = "Playing — 120 BPM — Step 1 / 16"
 let spaceDown = false
 
@@ -28,11 +29,11 @@ fn triggerTrack rowIdx
     elif rowIdx == 2
         hihat
     elif rowIdx == 3
-        noise 0.09
+        clap
     elif rowIdx == 4
-        tone 110 0.14 "sine"
+        tom
     elif rowIdx == 5
-        tone 820 0.04 "triangle"
+        rim
     end
 end
 
@@ -91,8 +92,7 @@ fn drawRow rowIdx label activeCol litCol targetDict
     let col = 0
     repeat 16
         let k = "{col}"
-        let beatGroup = col / 4
-        floor beatGroup
+        let beatGroup = floor(col / 4)
         let x = 96
         let colOff = col * 42
         let gapOff = beatGroup * 10
@@ -142,8 +142,7 @@ fn drawGridUI
 
     let col = 0
     repeat 16
-        let beatGroup = col / 4
-        floor beatGroup
+        let beatGroup = floor(col / 4)
         let x = 108
         let colOff = col * 42
         let gapOff = beatGroup * 10
@@ -284,8 +283,7 @@ onCanvasClick drums mx my
     if hitRow >= 0
         let col = 0
         repeat 16
-            let beatGroup = col / 4
-        floor beatGroup
+            let beatGroup = floor(col / 4)
             let x = 96
             let colOff = col * 42
             let gapOff = beatGroup * 10
@@ -313,9 +311,12 @@ onKeyUp "Space"
     let spaceDown = false
 end
 
-every 0.02
+every 0.01
+    audioTime nowTick
+    let dt = nowTick - lastTick
+    let lastTick = nowTick
     if playing
-        add clockAcc 0.02
+        add clockAcc dt
         let stepDur = 15 / bpm
         if clockAcc >= stepDur
             sub clockAcc stepDur
