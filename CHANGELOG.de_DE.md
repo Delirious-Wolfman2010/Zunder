@@ -1,5 +1,9 @@
 ## `v1.0.0-alpha.87` (`2026-12-19`)
 
+## `v1.0.0-alpha.91`
+
+- useCanvas none, Studio-Button Assert Demo sowie Versions- und Grammatikprüfungen in zunder doctor ergänzt.
+
 ## `v1.0.0-alpha.90`
 
 - Scrollen durch Leertaste und Pfeiltasten außerhalb editierbarer Eingabefelder deaktiviert.
