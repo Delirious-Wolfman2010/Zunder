@@ -1,5 +1,9 @@
 # Changelog
 
+## `v1.0.0-alpha.88`
+
+- Added single-source src/VERSION, signature-aware error hints, inline calls, bracket indexing, repeat-as, useCanvas, clap/tom/rim, audioTime, and assertions.
+
 ## `v1.0.0-alpha.87` (`2026-12-19`)
 
 - Added `examples/drums.zndr`, a 16-step, 6-track drum machine sequencer (`KICK`, `SNARE`, `HIHAT`, `CLAP`, `TOM`, `RIM`) with clickable canvas pads and `Space` play/pause toggle.

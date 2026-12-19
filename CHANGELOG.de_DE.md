@@ -1,5 +1,9 @@
 ## `v1.0.0-alpha.87` (`2026-12-19`)
 
+## `v1.0.0-alpha.88`
+
+- Zentrale src/VERSION, signaturbasierte Fehlerhinweise, Inline-Aufrufe, Klammer-Indexierung, repeat-as, useCanvas, clap/tom/rim, audioTime und Assertions ergänzt.
+
 - `examples/drums.zndr` hinzugefügt: ein 16-Step-Drum-Sequencer mit 6 Spuren (`KICK`, `SNARE`, `HIHAT`, `CLAP`, `TOM`, `RIM`), anklickbaren Canvas-Pads und `Space` für Play/Pause.
 - Live-BPM-Steuerung von `30`–`300` BPM mit `-25`, `-10`, `-5`, `-1`, `+1`, `+5`, `+10` und `+25` Tasten ergänzt.
 
