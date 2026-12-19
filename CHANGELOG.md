@@ -1,5 +1,10 @@
 # Changelog
 
+## Polyphonic Piano Voices & Chromatic Piano (`2026-12-19`)
+
+- Added optional `voiceId` support to `piano freq dur [voiceId]` and `stopVoice id` with a ~`0.5s` damper release tail when releasing individual keys.
+- Added `examples/piano.zndr` with a chromatic octave (`C` to `C+`, `S D F G H J K L` and `E R Y U I`), `ShiftLeft`/`ShiftRight` octave switching, live keycap highlighting on the keyboard canvas, a live readout of currently playing notes, and a `Space` tap-toggle sustain pedal.
+
 ## v1.0.0-alpha.82 (2026-12-15)
 - Added GitHub Actions OIDC Trusted Publishing workflow (`.github/workflows/publish-marketplace.yml`) for automatic VS Code Marketplace updates on `main`.
 - Upgraded Zunder Studio `Command Docs` with live keyword search and one-click category filter pills (`All`, `Core`, `UI`, `Canvas`, `3D`, `Input`, `Audio`, `Net`, `Str/FS/Sys`, `Math/Anim`).
