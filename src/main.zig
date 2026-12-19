@@ -935,6 +935,16 @@ pub fn main(init: std.process.Init) !void {
         std.debug.print("\n{s}Results:{s} {s}{d} passed{s}, {s}{d} failed{s}\n", .{ BOLD, RESET, GREEN, passed, RESET, RED, failed, RESET });
     } else if (std.mem.eql(u8, cmd, "doctor") or std.mem.eql(u8, cmd, "-d")) {
         std.debug.print("{s}Zunder Zig System Diagnostics:{s}\n  {s}✓{s} Native Zig Compiler ({s})\n  {s}✓{s} Repo Root: {s}\n", .{ BOLD, RESET, GREEN, RESET, VERSION, GREEN, RESET, repo_dir });
+        {
+            const ver_raw = std.Io.Dir.cwd().readFileAlloc(io, "src/VERSION", alloc, .limited(128)) catch "";
+            const ver = std.mem.trim(u8, ver_raw, " \t\r\n");
+            const readme = std.Io.Dir.cwd().readFileAlloc(io, "README.md", alloc, .limited(256 * 1024)) catch "";
+            const tm = std.Io.Dir.cwd().readFileAlloc(io, "vscode-extension/syntaxes/zunder.tmLanguage.json", alloc, .limited(256 * 1024)) catch "";
+            const ver_ok = ver.len > 0 and std.mem.indexOf(u8, readme, ver) != null;
+            const tm_ok = std.mem.indexOf(u8, tm, "audioTime") != null and std.mem.indexOf(u8, tm, "useCanvas") != null and std.mem.indexOf(u8, tm, "assertEq") != null and std.mem.indexOf(u8, tm, "assertTrue") != null;
+            std.debug.print("  {s} README version sync ({s})\n", .{ if (ver_ok) "✓" else "✗", ver });
+            std.debug.print("  {s} VS Code grammar command sync\n", .{ if (tm_ok) "✓" else "✗" });
+        }
     } else if (std.mem.eql(u8, cmd, "clean") or std.mem.eql(u8, cmd, "-C")) {
         cwd.deleteFile(io, "index.html") catch {};
         cwd.deleteFile(io, "dist.html") catch {};
