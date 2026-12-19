@@ -153,6 +153,7 @@ pub const Compiler = struct {
     icon: []const u8 = "",
     has_three_d: bool = false,
     cur_cmd: []const u8 = "",
+    active_canvas: []const u8 = "",
     used_libs: std.StringHashMap(void),
     bound_vars: std.StringHashMap(void),
     container_stack: std.ArrayList([]const u8),
@@ -348,9 +349,41 @@ pub const Compiler = struct {
         if (t.kind == .string) {
             _ = self.next();
             return try self.interpolateString(t.text);
-        } else if (t.kind == .number or t.kind == .ident) {
+        } else if (t.kind == .number) {
             _ = self.next();
             return t.text;
+        } else if (t.kind == .ident) {
+            _ = self.next();
+            var expr = t.text;
+            if (self.peek().kind == .op and std.mem.eql(u8, self.peek().text, "(")) {
+                _ = self.next();
+                var args_buf: std.ArrayList(u8) = .empty;
+                var first = true;
+                while (self.peek().kind != .eof and !(self.peek().kind == .op and std.mem.eql(u8, self.peek().text, ")"))) {
+                    if (!first) try args_buf.appendSlice(self.alloc, ", ");
+                    first = false;
+                    const arg = try self.parseExpr();
+                    try args_buf.appendSlice(self.alloc, arg);
+                    if (self.peek().kind == .op and std.mem.eql(u8, self.peek().text, ",")) _ = self.next();
+                }
+                if (self.peek().kind == .op and std.mem.eql(u8, self.peek().text, ")")) _ = self.next();
+                const mapped: []const u8 = if (std.mem.eql(u8, expr, "floor")) "Math.floor"
+                    else if (std.mem.eql(u8, expr, "ceil")) "Math.ceil"
+                    else if (std.mem.eql(u8, expr, "round")) "Math.round"
+                    else if (std.mem.eql(u8, expr, "abs")) "Math.abs"
+                    else if (std.mem.eql(u8, expr, "sqrt")) "Math.sqrt"
+                    else if (std.mem.eql(u8, expr, "min")) "Math.min"
+                    else if (std.mem.eql(u8, expr, "max")) "Math.max"
+                    else expr;
+                expr = try std.fmt.allocPrint(self.alloc, "{s}({s})", .{ mapped, args_buf.items });
+            }
+            while (self.peek().kind == .op and std.mem.eql(u8, self.peek().text, "[")) {
+                _ = self.next();
+                const idx_expr = try self.parseExpr();
+                if (self.peek().kind == .op and std.mem.eql(u8, self.peek().text, "]")) _ = self.next();
+                expr = try std.fmt.allocPrint(self.alloc, "{s}[{s}]", .{ expr, idx_expr });
+            }
+            return expr;
         } else if (t.kind == .op and std.mem.eql(u8, t.text, "(")) {
             _ = self.next();
             self.skipNewlines();
@@ -651,6 +684,9 @@ pub const Compiler = struct {
             }
             if (self.peek().kind == .ident and std.mem.eql(u8, self.peek().text, "end")) _ = self.next();
             try out.appendSlice(self.alloc, "}\n");
+        } else if (std.mem.eql(u8, cmd, "useCanvas")) {
+            self.active_canvas = unquote(self.next().text);
+            return;
         } else if (std.mem.eql(u8, cmd, "repeat")) {
             const cnt = try self.parseExpr();
             self.skipNewlines();
