@@ -182,6 +182,11 @@ row
     button lblPop
         compileZunder code previewHtml true
     end
+    button "Assert Demo"
+        let code to "use \"ui\"\ntitle \"Assert Demo\"\nlet total to 0\nrepeat 4 as i\n    add total by i\nend\nassertEq total 6\nassertTrue total > 0\ncard\n    subheading \"Checks Passed\"\n    watch total\nend"
+        compileZunder code previewHtml false
+        let statusText to "Assert Demo"
+    end
     button lblInspect
         compileZunder code previewHtml false
         if inspectMode
