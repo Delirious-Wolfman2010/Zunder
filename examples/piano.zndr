@@ -2,15 +2,145 @@ use "ui"
 use "audio"
 use "input"
 use "str"
+use "canvas"
 
 title "Zunder Chromatic Piano"
 theme "dark"
 
 let octave = 4
 let playingNotes = "—"
+let shiftFlash = ""
+let sustainOn = false
+let spaceDown = false
 
 dict heldNotes
+dict physKeys
 list activeLabels
+
+fn drawKeycap x y w h bg fg keyTxt noteTxt
+    rect pianoView x y w h bg
+    let tx = x + 10
+    let ty1 = y + 24
+    let ty2 = (y + h) - 12
+    textCanvas pianoView keyTxt tx ty1 14 fg
+    textCanvas pianoView noteTxt tx ty2 11 fg
+end
+
+fn drawKeyboard
+    clearCanvas pianoView
+    rect pianoView 0 0 760 226 "#0b0d12"
+
+    hasKey onE heldNotes "e"
+    hasKey onR heldNotes "r"
+    hasKey onY heldNotes "y"
+    hasKey onU heldNotes "u"
+    hasKey onI heldNotes "i"
+
+    let cE = "#1e293b"
+    if onE
+        let cE = "#f59e0b"
+    end
+    call drawKeycap 168 18 64 56 cE "#f8fafc" "E" "C#/Db"
+
+    let cR = "#1e293b"
+    if onR
+        let cR = "#f59e0b"
+    end
+    call drawKeycap 240 18 64 56 cR "#f8fafc" "R" "D#/Eb"
+
+    let cY = "#1e293b"
+    if onY
+        let cY = "#f59e0b"
+    end
+    call drawKeycap 384 18 64 56 cY "#f8fafc" "Y" "F#/Gb"
+
+    let cU = "#1e293b"
+    if onU
+        let cU = "#f59e0b"
+    end
+    call drawKeycap 456 18 64 56 cU "#f8fafc" "U" "G#/Ab"
+
+    let cI = "#1e293b"
+    if onI
+        let cI = "#f59e0b"
+    end
+    call drawKeycap 528 18 64 56 cI "#f8fafc" "I" "A#/Bb"
+
+    hasKey onS heldNotes "s"
+    hasKey onD heldNotes "d"
+    hasKey onF heldNotes "f"
+    hasKey onG heldNotes "g"
+    hasKey onH heldNotes "h"
+    hasKey onJ heldNotes "j"
+    hasKey onK heldNotes "k"
+    hasKey onL heldNotes "l"
+
+    let cS = "#334155"
+    if onS
+        let cS = "#fb923c"
+    end
+    call drawKeycap 108 84 64 56 cS "#f8fafc" "S" "C"
+
+    let cD = "#334155"
+    if onD
+        let cD = "#fb923c"
+    end
+    call drawKeycap 180 84 64 56 cD "#f8fafc" "D" "D"
+
+    let cF = "#334155"
+    if onF
+        let cF = "#fb923c"
+    end
+    call drawKeycap 252 84 64 56 cF "#f8fafc" "F" "E"
+
+    let cG = "#334155"
+    if onG
+        let cG = "#fb923c"
+    end
+    call drawKeycap 324 84 64 56 cG "#f8fafc" "G" "F"
+
+    let cH = "#334155"
+    if onH
+        let cH = "#fb923c"
+    end
+    call drawKeycap 396 84 64 56 cH "#f8fafc" "H" "G"
+
+    let cJ = "#334155"
+    if onJ
+        let cJ = "#fb923c"
+    end
+    call drawKeycap 468 84 64 56 cJ "#f8fafc" "J" "A"
+
+    let cK = "#334155"
+    if onK
+        let cK = "#fb923c"
+    end
+    call drawKeycap 540 84 64 56 cK "#f8fafc" "K" "B"
+
+    let cL = "#334155"
+    if onL
+        let cL = "#fb923c"
+    end
+    call drawKeycap 612 84 64 56 cL "#f8fafc" "L" "C+"
+
+    let lpCol = "#1e293b"
+    if shiftFlash == "down"
+        let lpCol = "#fb923c"
+    end
+    call drawKeycap 24 150 156 56 lpCol "#f8fafc" "ShiftLeft" "Octave -"
+
+    let spCol = "#1e293b"
+    if sustainOn
+        let spCol = "#fb923c"
+    end
+    call drawKeycap 194 150 372 56 spCol "#f8fafc" "Space" "Sustain (Tap)"
+
+    let rpCol = "#1e293b"
+    if shiftFlash == "up"
+        let rpCol = "#fb923c"
+    end
+    call drawKeycap 580 150 156 56 rpCol "#f8fafc" "ShiftRight" "Octave +"
+end
 
 fn refreshPlaying
     clearList activeLabels
@@ -25,6 +155,7 @@ fn refreshPlaying
     else
         joinStr playingNotes activeLabels " + "
     end
+    call drawKeyboard
 end
 
 fn noteFreq semi
@@ -46,9 +177,23 @@ fn tapSemi semi label
     piano f 1.1
 end
 
+fn dropVoice keyId
+    dict nextHeld
+    keys heldIds heldNotes
+    each kid in heldIds
+        if kid != keyId
+            getKey lbl heldNotes kid
+            setKey nextHeld kid lbl
+        end
+    end
+    clone heldNotes nextHeld
+    stopVoice keyId
+end
+
 fn holdKey keyId semi label
-    hasKey isHeld heldNotes keyId
-    if !isHeld
+    hasKey isDown physKeys keyId
+    if !isDown
+        setKey physKeys keyId "1"
         let noteOct = octave
         if semi >= 12
             add noteOct 1
@@ -61,38 +206,57 @@ fn holdKey keyId semi label
 end
 
 fn releaseKey keyId
-    hasKey isHeld heldNotes keyId
-    if isHeld
-        setKey heldNotes keyId ""
-        dict nextHeld
-        keys heldIds heldNotes
-        each kid in heldIds
-            if kid != keyId
-                getKey lbl heldNotes kid
-                setKey nextHeld kid lbl
-            end
+    dict nextPhys
+    keys physIds physKeys
+    each pid in physIds
+        if pid != keyId
+            setKey nextPhys pid "1"
         end
-        clone heldNotes nextHeld
-        call refreshPlaying
-        stopVoice keyId
     end
+    clone physKeys nextPhys
+    if !sustainOn
+        hasKey isHeld heldNotes keyId
+        if isHeld
+            call dropVoice keyId
+            call refreshPlaying
+        end
+    end
+end
+
+fn releaseSustained
+    let sustainOn = false
+    keys heldIds heldNotes
+    each kid in heldIds
+        hasKey stillDown physKeys kid
+        if !stillDown
+            call dropVoice kid
+        end
+    end
+    call refreshPlaying
 end
 
 fn shiftDown
     if octave > 2
         sub octave 1
     end
+    let shiftFlash = "down"
+    call drawKeyboard
 end
 
 fn shiftUp
     if octave < 6
         add octave 1
     end
+    let shiftFlash = "up"
+    call drawKeyboard
 end
 
 heading "Chromatic Piano (C to C — Polyphonic)"
 subheading "Octave: {octave}   |   Currently Playing: {playingNotes}"
-text "White keys: S D F G H J K L   |   Sharps/Flats: E R Y U I   |   Left Shift = Octave Down, Right Shift = Octave Up"
+text "Home row: S D F G H J K L   |   Top row: E R Y U I   |   Left Shift = Octave Down, Right Shift = Octave Up"
+
+canvas pianoView 760 226
+call drawKeyboard
 
 row
     button "Octave - (Left Shift)"
@@ -155,97 +319,120 @@ end
 onKeyDown "ShiftLeft"
     call shiftDown
 end
+onKeyUp "ShiftLeft"
+    let shiftFlash = ""
+    call drawKeyboard
+end
 onKeyDown "ShiftRight"
     call shiftUp
 end
+onKeyUp "ShiftRight"
+    let shiftFlash = ""
+    call drawKeyboard
+end
 
-onKeyDown "s"
+onKeyDown "KeyS"
     call holdKey "s" 0 "C"
 end
-onKeyUp "s"
+onKeyUp "KeyS"
     call releaseKey "s"
 end
 
-onKeyDown "e"
+onKeyDown "KeyE"
     call holdKey "e" 1 "C#/Db"
 end
-onKeyUp "e"
+onKeyUp "KeyE"
     call releaseKey "e"
 end
 
-onKeyDown "d"
+onKeyDown "KeyD"
     call holdKey "d" 2 "D"
 end
-onKeyUp "d"
+onKeyUp "KeyD"
     call releaseKey "d"
 end
 
-onKeyDown "r"
+onKeyDown "KeyR"
     call holdKey "r" 3 "D#/Eb"
 end
-onKeyUp "r"
+onKeyUp "KeyR"
     call releaseKey "r"
 end
 
-onKeyDown "f"
+onKeyDown "KeyF"
     call holdKey "f" 4 "E"
 end
-onKeyUp "f"
+onKeyUp "KeyF"
     call releaseKey "f"
 end
 
-onKeyDown "g"
+onKeyDown "KeyG"
     call holdKey "g" 5 "F"
 end
-onKeyUp "g"
+onKeyUp "KeyG"
     call releaseKey "g"
 end
 
-onKeyDown "y"
+onKeyDown "KeyY"
     call holdKey "y" 6 "F#/Gb"
 end
-onKeyUp "y"
+onKeyUp "KeyY"
     call releaseKey "y"
 end
 
-onKeyDown "h"
+onKeyDown "KeyH"
     call holdKey "h" 7 "G"
 end
-onKeyUp "h"
+onKeyUp "KeyH"
     call releaseKey "h"
 end
 
-onKeyDown "u"
+onKeyDown "KeyU"
     call holdKey "u" 8 "G#/Ab"
 end
-onKeyUp "u"
+onKeyUp "KeyU"
     call releaseKey "u"
 end
 
-onKeyDown "j"
+onKeyDown "KeyJ"
     call holdKey "j" 9 "A"
 end
-onKeyUp "j"
+onKeyUp "KeyJ"
     call releaseKey "j"
 end
 
-onKeyDown "i"
+onKeyDown "KeyI"
     call holdKey "i" 10 "A#/Bb"
 end
-onKeyUp "i"
+onKeyUp "KeyI"
     call releaseKey "i"
 end
 
-onKeyDown "k"
+onKeyDown "KeyK"
     call holdKey "k" 11 "B"
 end
-onKeyUp "k"
+onKeyUp "KeyK"
     call releaseKey "k"
 end
 
-onKeyDown "l"
+onKeyDown "KeyL"
     call holdKey "l" 12 "C"
 end
-onKeyUp "l"
+onKeyUp "KeyL"
     call releaseKey "l"
+end
+
+onKeyDown "Space"
+    if !spaceDown
+        let spaceDown = true
+        if sustainOn
+            call releaseSustained
+        else
+            let sustainOn = true
+            call drawKeyboard
+        end
+    end
+end
+onKeyUp "Space"
+    let spaceDown = false
 end
