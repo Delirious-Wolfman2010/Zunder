@@ -678,20 +678,37 @@ pub fn main(init: std.process.Init) !void {
         const ico = if (args.len > 4) args[4] else null;
         try exportNativeApp(io, alloc, src, name, ico, repo_dir, de);
     } else if (std.mem.eql(u8, cmd, "examples") or std.mem.eql(u8, cmd, "-e")) {
-        const ex_dir = try std.fmt.allocPrint(alloc, "{s}/examples", .{repo_dir});
+        const local_ex = "examples";
+        const ex_dir = if (cwd.access(io, local_ex, .{})) |_| local_ex else |_| try std.fmt.allocPrint(alloc, "{s}/examples", .{repo_dir});
         if (args.len < 3) {
             std.debug.print("{s}Available Zunder Examples:{s}\n", .{ BOLD, RESET });
             var dir = try cwd.openDir(io, ex_dir, .{ .iterate = true });
             defer dir.close(io);
             var it = dir.iterate();
             while (try it.next(io)) |entry| {
+                if (!std.mem.endsWith(u8, entry.name, ".zunder") and !std.mem.endsWith(u8, entry.name, ".zndr")) continue;
                 const stem = std.fs.path.stem(entry.name);
-                std.debug.print("  {s}{s:<12}{s} (run: zunder -e {s})\n", .{ CYAN, stem, RESET, stem });
+                std.debug.print("  {s}{s:<16}{s} (run: zunder -e {s})\n", .{ CYAN, stem, RESET, stem });
             }
         } else {
-            const p1 = try std.fmt.allocPrint(alloc, "{s}/{s}.zunder", .{ ex_dir, args[2] });
-            const p2 = try std.fmt.allocPrint(alloc, "{s}/{s}.zndr", .{ ex_dir, args[2] });
-            const ex_path = if (cwd.access(io, p1, .{})) |_| p1 else |_| p2;
+            var matched_name: ?[]const u8 = null;
+            if (cwd.openDir(io, ex_dir, .{ .iterate = true })) |d_val| {
+                var dir = d_val;
+                defer dir.close(io);
+                var it = dir.iterate();
+                while (try it.next(io)) |entry| {
+                    if (!std.mem.endsWith(u8, entry.name, ".zunder") and !std.mem.endsWith(u8, entry.name, ".zndr")) continue;
+                    const stem = std.fs.path.stem(entry.name);
+                    if (std.ascii.eqlIgnoreCase(entry.name, args[2]) or std.ascii.eqlIgnoreCase(stem, args[2])) {
+                        matched_name = try alloc.dupe(u8, entry.name);
+                        break;
+                    }
+                }
+            } else |_| {}
+            const ex_path = if (matched_name) |mn|
+                try std.fmt.allocPrint(alloc, "{s}/{s}", .{ ex_dir, mn })
+            else
+                try std.fmt.allocPrint(alloc, "{s}/{s}", .{ ex_dir, args[2] });
             const html = compileFileToHtml(io, alloc, ex_path, repo_dir, de) catch |err| {
                 if (err == error.FileNotFound) {
                     std.debug.print("Error: Example '{s}' not found. Run 'zunder examples' to list available examples.\n", .{args[2]});
