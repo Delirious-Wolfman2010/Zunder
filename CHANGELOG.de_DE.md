@@ -1,5 +1,9 @@
 ## `v1.0.0-alpha.87` (`2026-12-19`)
 
+## `v1.0.0-alpha.90`
+
+- Scrollen durch Leertaste und Pfeiltasten außerhalb editierbarer Eingabefelder deaktiviert.
+
 ## `v1.0.0-alpha.89`
 
 - VS-Code-Grammatik/Snippets und COMMANDS.md abgeglichen sowie smoke_asserts.zndr und negative assertEq/assertTrue-Tests ergänzt.

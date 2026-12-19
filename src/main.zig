@@ -77,7 +77,7 @@ fn compileFileToHtml(io: std.Io, alloc: std.mem.Allocator, src_path: []const u8,
         \\<!DOCTYPE html><html><head><meta charset="UTF-8"><title>{s}</title>{s}<style>{s}</style></head>
         \\<body><script>
         \\window.zunderGoTo=function(id){{window.location.hash=id;document.querySelectorAll('.zunder-page').forEach(p=>p.classList.remove('active'));const el=document.getElementById('page-'+id);if(el)el.classList.add('active');}};
-        \\window.zunderLang='{s}';window._zKeys={{}};window.addEventListener('keydown',e=>{{if((e.code==='Space'||e.key===' ')&&!(e.target&&(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)||e.target.isContentEditable))){{e.preventDefault();}}window._zKeys[e.key.toLowerCase()]=true;}});window.addEventListener('keyup',e=>{{window._zKeys[e.key.toLowerCase()]=false;}});
+        \\window.zunderLang='{s}';window._zKeys={{}};window.addEventListener('keydown',e=>{{if((e.code==='Space'||e.key===' '||e.key==='ArrowUp'||e.key==='ArrowDown'||e.key==='ArrowLeft'||e.key==='ArrowRight')&&!(e.target&&(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)||e.target.isContentEditable))){{e.preventDefault();}}window._zKeys[e.key.toLowerCase()]=true;}});window.addEventListener('keyup',e=>{{window._zKeys[e.key.toLowerCase()]=false;}});
         \\function updateBindings(){{ if (window._zDyn) {{ for (const _f of window._zDyn) _f(); }}{s}}}
         \\(async function(){{
         \\{s}

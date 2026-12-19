@@ -1,5 +1,9 @@
 # Changelog
 
+## `v1.0.0-alpha.90`
+
+- Prevented Space and Arrow keys from scrolling pages outside editable inputs.
+
 ## `v1.0.0-alpha.89`
 
 - Synced VS Code grammar/snippets and COMMANDS.md, added smoke_asserts.zndr, and added negative assertEq/assertTrue runScript checks.
