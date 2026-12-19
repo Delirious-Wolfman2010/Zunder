@@ -449,7 +449,8 @@ pub fn main(init: std.process.Init) !void {
     const io = init.io;
     const cwd = std.Io.Dir.cwd();
     const args = try init.minimal.args.toSlice(alloc);
-    const repo_dir = try getRepoDir(io, alloc);
+    var repo_dir = try getRepoDir(io, alloc);
+    if (cwd.access(io, "examples", .{})) |_| { repo_dir = "."; } else |_| { if (cwd.access(io, "src/lib", .{})) |_| { repo_dir = "."; } else |_| {} }
     const de = isGerman(init, args);
     const cmd = if (args.len > 1) args[1] else "help";
 
@@ -678,8 +679,7 @@ pub fn main(init: std.process.Init) !void {
         const ico = if (args.len > 4) args[4] else null;
         try exportNativeApp(io, alloc, src, name, ico, repo_dir, de);
     } else if (std.mem.eql(u8, cmd, "examples") or std.mem.eql(u8, cmd, "-e")) {
-        const local_ex = "examples";
-        const ex_dir = if (cwd.access(io, local_ex, .{})) |_| local_ex else |_| try std.fmt.allocPrint(alloc, "{s}/examples", .{repo_dir});
+        const ex_dir = try std.fmt.allocPrint(alloc, "{s}/examples", .{repo_dir});
         if (args.len < 3) {
             std.debug.print("{s}Available Zunder Examples:{s}\n", .{ BOLD, RESET });
             var dir = try cwd.openDir(io, ex_dir, .{ .iterate = true });
