@@ -177,5 +177,12 @@
       "assertTrue ${1:condition}"
     ],
     "description": "Assert condition is truthy"
+  },
+  "Use Canvas Target": {
+    "prefix": "useCanvas",
+    "body": [
+      "useCanvas \"${1|main,none,clear|}\""
+    ],
+    "description": "Select active canvas target or clear it with none/clear"
   }
 }

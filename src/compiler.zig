@@ -686,7 +686,7 @@ pub const Compiler = struct {
             try out.appendSlice(self.alloc, "}\n");
         } else if (std.mem.eql(u8, cmd, "useCanvas")) {
             const cid = unquote(self.next().text);
-            self.active_canvas = if (std.mem.eql(u8, cid, "none")) "" else cid;
+            self.active_canvas = if (std.mem.eql(u8, cid, "none") or std.mem.eql(u8, cid, "clear")) "" else cid;
             return;
         } else if (std.mem.eql(u8, cmd, "repeat")) {
             const cnt = try self.parseExpr();
