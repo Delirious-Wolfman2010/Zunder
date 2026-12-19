@@ -1,3 +1,4 @@
+const cmd_docs = @import("command_docs.zig");
 const std = @import("std");
 
 pub const CompileError = struct {
@@ -151,6 +152,7 @@ pub const Compiler = struct {
     title: []const u8 = "Zunder App",
     icon: []const u8 = "",
     has_three_d: bool = false,
+    cur_cmd: []const u8 = "",
     used_libs: std.StringHashMap(void),
     bound_vars: std.StringHashMap(void),
     container_stack: std.ArrayList([]const u8),
@@ -357,7 +359,14 @@ pub const Compiler = struct {
             if (self.peek().kind == .op and std.mem.eql(u8, self.peek().text, ")")) _ = self.next();
             return try std.fmt.allocPrint(self.alloc, "({s})", .{inner});
         }
-        return self.fail(t, "Unexpected token in expression", "Expected a number, string, variable, or '('.");
+        var expr_hint: []const u8 = "Expected a number, string, variable, or '('.";
+        for (cmd_docs.ALL_DOCS) |d| {
+            if (std.mem.eql(u8, d.name, self.cur_cmd)) {
+                expr_hint = try std.fmt.allocPrint(self.alloc, "Syntax: `{s}`", .{d.syntax});
+                break;
+            }
+        }
+        return self.fail(t, "Unexpected token in expression", expr_hint);
     }
 
     pub fn parseBlock(self: *Compiler, stop_a: ?[]const u8, stop_b: ?[]const u8, stop_c: ?[]const u8, opener: ?Token, out: *std.ArrayList(u8)) anyerror!void {
@@ -386,6 +395,7 @@ pub const Compiler = struct {
         const tok = self.next();
         if (tok.kind != .ident) return self.fail(tok, "Expected a command", "Every line in Zunder starts with a command name.");
         const cmd = tok.text;
+        self.cur_cmd = cmd;
         if (std.mem.eql(u8, cmd, "end") or std.mem.eql(u8, cmd, "else") or std.mem.eql(u8, cmd, "elif") or std.mem.eql(u8, cmd, "catch") or std.mem.eql(u8, cmd, "case") or std.mem.eql(u8, cmd, "default")) {
             return self.fail(tok, "Unexpected block keyword", "Remove extra `end`/`else`/`elif`/`catch` or open a matching block.");
         }
