@@ -476,3 +476,8 @@
 | `pointInBox` | `pointInBox outVar px py bx by bw bh` | Standard library `physics` item. |
 | `pointInCircle` | `pointInCircle outVar px py cx cy r` | Standard library `physics` item. |
 | `posVar` | `posVar` | Standard library `physics` item. |
+
+### `piano` & `stopVoice` (`audio`)
+
+- `piano freq dur [voiceId]` — Play a 4-partial piano voice at `freq` Hz for `dur` seconds. Passing an optional `voiceId` registers a polyphonic voice handle so multiple held keys ring together.
+- `stopVoice id` — Fade out a single active `piano` voice using a ~`0.5s` damper release tail without cutting off other held voices.
