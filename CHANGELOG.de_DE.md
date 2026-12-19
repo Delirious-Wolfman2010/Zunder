@@ -1,3 +1,8 @@
+## `v1.0.0-alpha.86` (`2026-12-19`)
+
+- `zunder examples` / `zunder -e` filtert nun nach `.zunder`- und `.zndr`-Dateien und erkennt Beispielnamen sowie Dateinamen unabhängig von Groß-/Kleinschreibung.
+- Alle Zunder-CLI-Unterbefehle bevorzugen nun das lokale Repository-Verzeichnis (`.`), sobald `examples` oder `src/lib` im aktuellen Arbeitsordner vorhanden ist.
+
 ## Polyphone Piano-Stimmen & chromatisches Klavier (`2026-12-19`)
 
 - Optionale `voiceId`-Unterstützung für `piano freq dur [voiceId]` sowie `stopVoice id` mit ca. `0.5s` Ausklingzeit beim Loslassen einzelner Tasten hinzugefügt.

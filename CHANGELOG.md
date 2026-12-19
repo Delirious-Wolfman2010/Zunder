@@ -1,5 +1,10 @@
 # Changelog
 
+## `v1.0.0-alpha.86` (`2026-12-19`)
+
+- Fixed `zunder examples` / `zunder -e` to filter for `.zunder` and `.zndr` files and match example names or filenames case-insensitively.
+- Preferred the local repository root (`.`) across Zunder CLI subcommands whenever `examples` or `src/lib` exists in the working directory.
+
 ## Polyphonic Piano Voices & Chromatic Piano (`2026-12-19`)
 
 - Added optional `voiceId` support to `piano freq dur [voiceId]` and `stopVoice id` with a ~`0.5s` damper release tail when releasing individual keys.
