@@ -1,3 +1,8 @@
+## Polyphone Piano-Stimmen & chromatisches Klavier (`2026-12-19`)
+
+- Optionale `voiceId`-Unterstützung für `piano freq dur [voiceId]` sowie `stopVoice id` mit ca. `0.5s` Ausklingzeit beim Loslassen einzelner Tasten hinzugefügt.
+- `examples/piano.zndr` mit chromatischer Oktave (`C` bis `C+`, `S D F G H J K L` und `E R Y U I`), `ShiftLeft`/`ShiftRight`-Oktavumschaltung, Live-Tastenhervorhebung im Tastatur-Canvas, Anzeige aller aktuell gespielten Noten und `Space`-Sustain-Umschaltung ergänzt.
+
 ## v1.0.0-alpha.82 (2026-12-15)
 - GitHub Actions Trusted Publishing-Workflow (`.github/workflows/publish-marketplace.yml`) für automatische VS Code Marketplace-Releases auf `main` hinzugefügt.
 - Zunder Studio `Command Docs` um Live-Suchleiste und Kategorie-Filterbuttons (`All`, `Core`, `UI`, `Canvas`, `3D`, `Input`, `Audio`, `Net`, `Str/FS/Sys`, `Math/Anim`) erweitert.
