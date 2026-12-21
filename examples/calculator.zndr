@@ -189,7 +189,7 @@ fn renderScreen
     elif screenMode is "Y="
         textCanvas graph "PLOT1  PLOT2  PLOT3" 14 48 12 "#182018"
         textCanvas graph "\Y1 = {paramA}*{fnPreset}({paramB}(X-{paramH}))+{paramK}" 14 84 14 "#111811"
-        textCanvas graph "Up arrow or X,T,theta,n cycles Y1" 14 126 12 "#182018"
+        textCanvas graph "Up/Down arrows or X,T,theta,n cycle Y1" 14 126 12 "#182018"
         textCanvas graph "sin cos tan x^2 x^3 sqrt gauss ln inv abs" 14 162 11 "#263026"
         textCanvas graph "Press GRAPH to plot Y1" 14 222 11 "#263026"
     else
@@ -300,7 +300,7 @@ fn evalEnter
 end
 
 card
-    subheading "TI-84 Plus  •  Texas Instruments"
+    subheading "TI-84 Plus   Texas Instruments"
     canvas graph 520 250
 
     row
@@ -376,24 +376,12 @@ card
             end
             call renderScreen
         end
-        button "◀"
-            if screenMode is "TRACE"
-                let traceX to traceX - 0.5
-            else
-                let shift to (xMax - xMin) * 0.15
-                let xMin to xMin - shift
-                let xMax to xMax - shift
-            end
+        button "▲"
+            call cyclePreset
             call renderScreen
         end
-        button "▶"
-            if screenMode is "TRACE"
-                let traceX to traceX + 0.5
-            else
-                let shift to (xMax - xMin) * 0.15
-                let xMin to xMin + shift
-                let xMax to xMax + shift
-            end
+        button "▼"
+            call cyclePreset
             call renderScreen
         end
     end
@@ -421,8 +409,53 @@ card
             end
             call renderScreen
         end
-        button "▲"
-            call cyclePreset
+        button "◀"
+            if screenMode is "TRACE"
+                let traceX to traceX - 0.5
+            else
+                let shift to (xMax - xMin) * 0.15
+                let xMin to xMin - shift
+                let xMax to xMax - shift
+            end
+            call renderScreen
+        end
+        button "▶"
+            if screenMode is "TRACE"
+                let traceX to traceX + 0.5
+            else
+                let shift to (xMax - xMin) * 0.15
+                let xMin to xMin + shift
+                let xMax to xMax + shift
+            end
+            call renderScreen
+        end
+    end
+
+    row
+        button "MATH"
+            let screenMode to "HOME"
+            toNum display entry
+            if secondOn is 1
+                factorial display display
+                let secondOn to 0
+            else
+                round display
+            end
+            let lastAns to display
+            toStr entry display
+            let freshEntry to 1
+            call renderScreen
+        end
+        button "APPS"
+            let screenMode to "Y="
+            call renderScreen
+        end
+        button "PRGM"
+            let screenMode to "WINDOW"
+            call renderScreen
+        end
+        button "VARS"
+            let screenMode to "TRACE"
             call renderScreen
         end
         button "CLEAR"
@@ -445,17 +478,16 @@ card
     end
 
     row
-        button "MATH"
+        button "x⁻¹"
             let screenMode to "HOME"
             toNum display entry
-            if secondOn is 1
-                factorial display display
-                let secondOn to 0
+            if display is 0
+                let statusNote to "ERR:DIVIDE BY 0"
             else
-                round display
+                let display to 1 / display
+                let lastAns to display
+                toStr entry display
             end
-            let lastAns to display
-            toStr entry display
             let freshEntry to 1
             call renderScreen
         end
@@ -537,19 +569,6 @@ card
     end
 
     row
-        button "x⁻¹"
-            let screenMode to "HOME"
-            toNum display entry
-            if display is 0
-                let statusNote to "ERR:DIVIDE BY 0"
-            else
-                let display to 1 / display
-                let lastAns to display
-                toStr entry display
-            end
-            let freshEntry to 1
-            call renderScreen
-        end
         button "x²"
             let screenMode to "HOME"
             toNum display entry
@@ -564,13 +583,22 @@ card
             let freshEntry to 1
             call renderScreen
         end
-        button "("
+        button ","
             call setOp "mod"
+        end
+        button "("
+            let screenMode to "HOME"
+            toNum display entry
+            abs display display
+            let lastAns to display
+            toStr entry display
+            let freshEntry to 1
+            call renderScreen
         end
         button ")"
             let screenMode to "HOME"
             toNum display entry
-            abs display display
+            floor display
             let lastAns to display
             toStr entry display
             let freshEntry to 1

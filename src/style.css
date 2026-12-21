@@ -157,65 +157,63 @@ iframe.zunder-frame {
 
 
 body:has(#canvas-graph) .card {
-  max-width: 472px !important;
-  margin: 14px auto !important;
+  max-width: 456px !important;
+  margin: 12px auto !important;
   padding: 16px 20px 26px 20px !important;
-  background: linear-gradient(180deg, #dce0e6 0px, #dce0e6 322px, #16181d 352px, #111317 100%) !important;
-  border: 3px solid #2b2f38 !important;
-  border-radius: 30px 30px 72px 72px !important;
-  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.65), inset 0 2px 3px rgba(255, 255, 255, 0.5) !important;
+  background: linear-gradient(180deg, #dde1e7 0px, #dde1e7 294px, #14161b 306px, #0f1115 100%) !important;
+  border: 3px solid #252932 !important;
+  border-radius: 30px 30px 76px 76px !important;
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.7), inset 0 2px 3px rgba(255, 255, 255, 0.55) !important;
 }
 body:has(#canvas-graph) .card > h2 {
   text-align: center !important;
-  color: #1a1e24 !important;
-  font-size: 15px !important;
+  color: #161a20 !important;
+  font-size: 14px !important;
   font-weight: 800 !important;
   letter-spacing: 0.04em !important;
   margin: 0 0 8px 0 !important;
 }
 body:has(#canvas-graph) #canvas-graph {
   display: block !important;
-  width: 426px !important;
-  height: 214px !important;
+  width: 410px !important;
+  height: 204px !important;
   border: 12px solid #484f57 !important;
   border-radius: 14px !important;
-  margin: 0 auto 12px auto !important;
+  margin: 0 auto 14px auto !important;
   box-sizing: border-box !important;
   box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.45) !important;
 }
 body:has(#canvas-graph) .card .row {
   display: grid !important;
   grid-template-columns: repeat(5, 1fr) !important;
-  column-gap: 10px !important;
-  row-gap: 0 !important;
-  width: 426px !important;
-  margin: 0 auto 15px auto !important;
+  column-gap: 9px !important;
+  width: 410px !important;
+  margin: 0 auto 14px auto !important;
 }
 body:has(#canvas-graph) .card .row button {
   position: relative !important;
   width: 100% !important;
   min-width: 0 !important;
-  height: 31px !important;
+  height: 27px !important;
   padding: 0 2px !important;
   margin: 0 !important;
   border-radius: 9px 9px 14px 14px !important;
-  background: linear-gradient(180deg, #323741 0%, #1d2026 100%) !important;
+  background: linear-gradient(180deg, #30353f 0%, #1b1e24 100%) !important;
   color: #f8fafc !important;
-  border: 1px solid #474e59 !important;
-  font-size: 11px !important;
+  border: 1px solid #454c57 !important;
+  font-size: 10.5px !important;
   font-weight: 700 !important;
-  letter-spacing: 0.02em !important;
-  box-shadow: 0 3px 0 #090a0d !important;
+  box-shadow: 0 3px 0 #08090c !important;
   overflow: visible !important;
 }
 body:has(#canvas-graph) .card .row button::before {
   position: absolute !important;
-  top: -12px !important;
+  top: -11px !important;
   left: 0 !important;
   right: 0 !important;
-  font-size: 8px !important;
+  font-size: 7.5px !important;
   font-weight: 700 !important;
-  letter-spacing: 0.03em !important;
+  letter-spacing: 0.02em !important;
   color: #5bb8f5 !important;
   text-align: center !important;
   white-space: nowrap !important;
@@ -225,18 +223,18 @@ body:has(#canvas-graph) .card .row:nth-of-type(1) {
   margin-bottom: 24px !important;
 }
 body:has(#canvas-graph) .card .row:nth-of-type(1) button {
-  background: linear-gradient(180deg, #f3f5f8 0%, #cfd5de 100%) !important;
+  background: linear-gradient(180deg, #f3f5f8 0%, #cdd3dc 100%) !important;
   color: #1f242c !important;
-  height: 23px !important;
-  font-size: 10px !important;
+  height: 21px !important;
+  font-size: 9.5px !important;
   border-radius: 999px !important;
   border-color: #9ba3af !important;
 }
-body:has(#canvas-graph) .card .row:nth-of-type(1) button:nth-child(1)::before { content: "STAT PLOT  F1"; }
-body:has(#canvas-graph) .card .row:nth-of-type(1) button:nth-child(2)::before { content: "TBLSET  F2"; }
-body:has(#canvas-graph) .card .row:nth-of-type(1) button:nth-child(3)::before { content: "FORMAT  F3"; }
-body:has(#canvas-graph) .card .row:nth-of-type(1) button:nth-child(4)::before { content: "CALC  F4"; }
-body:has(#canvas-graph) .card .row:nth-of-type(1) button:nth-child(5)::before { content: "TABLE  F5"; }
+body:has(#canvas-graph) .card .row:nth-of-type(1) button:nth-child(1)::before { content: "STAT PLOT F1"; }
+body:has(#canvas-graph) .card .row:nth-of-type(1) button:nth-child(2)::before { content: "TBLSET F2"; }
+body:has(#canvas-graph) .card .row:nth-of-type(1) button:nth-child(3)::before { content: "FORMAT F3"; }
+body:has(#canvas-graph) .card .row:nth-of-type(1) button:nth-child(4)::before { content: "CALC F4"; }
+body:has(#canvas-graph) .card .row:nth-of-type(1) button:nth-child(5)::before { content: "TABLE F5"; }
 body:has(#canvas-graph) .card .row:nth-of-type(2) button:nth-child(1) {
   background: linear-gradient(180deg, #49a6e8 0%, #2478b5 100%) !important;
   color: #ffffff !important;
@@ -246,7 +244,8 @@ body:has(#canvas-graph) .card .row:nth-of-type(2) button:nth-child(2)::before { 
 body:has(#canvas-graph) .card .row:nth-of-type(2) button:nth-child(3)::before { content: "INS"; }
 body:has(#canvas-graph) .card .row:nth-of-type(2) button:nth-child(4),
 body:has(#canvas-graph) .card .row:nth-of-type(2) button:nth-child(5),
-body:has(#canvas-graph) .card .row:nth-of-type(3) button:nth-child(4) {
+body:has(#canvas-graph) .card .row:nth-of-type(3) button:nth-child(4),
+body:has(#canvas-graph) .card .row:nth-of-type(3) button:nth-child(5) {
   background: linear-gradient(180deg, #eef1f5 0%, #c5ccd6 100%) !important;
   color: #1b222c !important;
   border-radius: 999px !important;
@@ -260,41 +259,49 @@ body:has(#canvas-graph) .card .row:nth-of-type(3) button:nth-child(1)::before { 
 body:has(#canvas-graph) .card .row:nth-of-type(3) button:nth-child(2)::before { content: "LINK"; }
 body:has(#canvas-graph) .card .row:nth-of-type(3) button:nth-child(3)::before { content: "LIST"; }
 body:has(#canvas-graph) .card .row:nth-of-type(4) button:nth-child(1)::before { content: "TEST"; }
-body:has(#canvas-graph) .card .row:nth-of-type(4) button:nth-child(2)::before { content: "SIN⁻¹"; }
-body:has(#canvas-graph) .card .row:nth-of-type(4) button:nth-child(3)::before { content: "COS⁻¹"; }
-body:has(#canvas-graph) .card .row:nth-of-type(4) button:nth-child(4)::before { content: "TAN⁻¹"; }
-body:has(#canvas-graph) .card .row:nth-of-type(4) button:nth-child(5)::before { content: "π"; }
+body:has(#canvas-graph) .card .row:nth-of-type(4) button:nth-child(2) {
+  background: linear-gradient(180deg, #7e4b9c 0%, #5a3173 100%) !important;
+  border-color: #a56ec7 !important;
+}
+body:has(#canvas-graph) .card .row:nth-of-type(4) button:nth-child(2)::before { content: "ANGLE"; }
+body:has(#canvas-graph) .card .row:nth-of-type(4) button:nth-child(3)::before { content: "DRAW"; }
+body:has(#canvas-graph) .card .row:nth-of-type(4) button:nth-child(4)::before { content: "DISTR"; }
 body:has(#canvas-graph) .card .row:nth-of-type(5) button:nth-child(1)::before { content: "MATRIX"; }
-body:has(#canvas-graph) .card .row:nth-of-type(5) button:nth-child(2)::before { content: "√"; }
-body:has(#canvas-graph) .card .row:nth-of-type(5) button:nth-child(3)::before { content: "{"; }
-body:has(#canvas-graph) .card .row:nth-of-type(5) button:nth-child(4)::before { content: "}"; }
-body:has(#canvas-graph) .card .row:nth-of-type(5) button:nth-child(5)::before { content: "e"; }
-body:has(#canvas-graph) .card .row:nth-of-type(6) button:nth-child(1)::before { content: "10ˣ"; }
-body:has(#canvas-graph) .card .row:nth-of-type(7) button:nth-child(1)::before { content: "eˣ"; }
-body:has(#canvas-graph) .card .row:nth-of-type(8) button:nth-child(1)::before { content: "RCL"; }
-body:has(#canvas-graph) .card .row:nth-of-type(9) button:nth-child(1)::before { content: "OFF"; }
-body:has(#canvas-graph) .card .row:nth-of-type(9) button:nth-child(3)::before { content: "CATALOG"; }
-body:has(#canvas-graph) .card .row:nth-of-type(9) button:nth-child(4)::before { content: "ANS"; }
-body:has(#canvas-graph) .card .row:nth-of-type(9) button:nth-child(5)::before { content: "ENTRY"; }
-body:has(#canvas-graph) .card .row:nth-of-type(n+6) button:nth-child(2),
-body:has(#canvas-graph) .card .row:nth-of-type(n+6) button:nth-child(3),
-body:has(#canvas-graph) .card .row:nth-of-type(n+6) button:nth-child(4) {
+body:has(#canvas-graph) .card .row:nth-of-type(5) button:nth-child(2)::before { content: "SIN⁻¹"; }
+body:has(#canvas-graph) .card .row:nth-of-type(5) button:nth-child(3)::before { content: "COS⁻¹"; }
+body:has(#canvas-graph) .card .row:nth-of-type(5) button:nth-child(4)::before { content: "TAN⁻¹"; }
+body:has(#canvas-graph) .card .row:nth-of-type(5) button:nth-child(5)::before { content: "π"; }
+body:has(#canvas-graph) .card .row:nth-of-type(6) button:nth-child(1)::before { content: "√"; }
+body:has(#canvas-graph) .card .row:nth-of-type(6) button:nth-child(2)::before { content: "EE"; }
+body:has(#canvas-graph) .card .row:nth-of-type(6) button:nth-child(3)::before { content: "{"; }
+body:has(#canvas-graph) .card .row:nth-of-type(6) button:nth-child(4)::before { content: "}"; }
+body:has(#canvas-graph) .card .row:nth-of-type(6) button:nth-child(5)::before { content: "e"; }
+body:has(#canvas-graph) .card .row:nth-of-type(7) button:nth-child(1)::before { content: "10ˣ"; }
+body:has(#canvas-graph) .card .row:nth-of-type(8) button:nth-child(1)::before { content: "eˣ"; }
+body:has(#canvas-graph) .card .row:nth-of-type(9) button:nth-child(1)::before { content: "RCL"; }
+body:has(#canvas-graph) .card .row:nth-of-type(10) button:nth-child(1)::before { content: "OFF"; }
+body:has(#canvas-graph) .card .row:nth-of-type(10) button:nth-child(3)::before { content: "CATALOG"; }
+body:has(#canvas-graph) .card .row:nth-of-type(10) button:nth-child(4)::before { content: "ANS"; }
+body:has(#canvas-graph) .card .row:nth-of-type(10) button:nth-child(5)::before { content: "ENTRY"; }
+body:has(#canvas-graph) .card .row:nth-of-type(n+7) button:nth-child(2),
+body:has(#canvas-graph) .card .row:nth-of-type(n+7) button:nth-child(3),
+body:has(#canvas-graph) .card .row:nth-of-type(n+7) button:nth-child(4) {
   background: linear-gradient(180deg, #ffffff 0%, #e4e7ec 100%) !important;
   color: #14171c !important;
   border-color: #b7bec8 !important;
   font-size: 15px !important;
-  height: 34px !important;
-  border-radius: 11px 11px 16px 16px !important;
+  height: 33px !important;
+  border-radius: 12px 12px 17px 17px !important;
 }
-body:has(#canvas-graph) .card .row:nth-of-type(n+4) button:nth-child(5) {
+body:has(#canvas-graph) .card .row:nth-of-type(n+5) button:nth-child(5) {
   background: linear-gradient(180deg, #e5e9ef 0%, #bec6d1 100%) !important;
   color: #14171c !important;
   border-color: #98a1ae !important;
   font-size: 14px !important;
   border-radius: 12px 12px 18px 18px !important;
 }
-body:has(#canvas-graph) .card .row:nth-of-type(9) button:nth-child(5) {
-  height: 38px !important;
+body:has(#canvas-graph) .card .row:nth-of-type(10) button:nth-child(5) {
+  height: 40px !important;
   font-size: 11px !important;
-  border-radius: 14px 14px 22px 22px !important;
+  border-radius: 14px 14px 24px 24px !important;
 }
