@@ -305,7 +305,13 @@ fn parsePrimary
             callOut fnOut applyNamedFn ident arg
             return fnOut
         end
-        if ident is "pi"
+        if ident is "sqrt"
+            let sArg to 0
+            callOut sArg parseUnary
+            let sOut to 0
+            callOut sOut applyNamedFn "sqrt" sArg
+            return sOut
+        elif ident is "pi"
             return 3.141592653589793
         elif ident is "e"
             return 2.718281828459045
@@ -424,7 +430,11 @@ fn parseAddSub
 end
 
 fn evalFormula srcText xVal
-    let evalSrc to srcText
+    let norm to srcText
+    replaceStr norm norm "π" "pi"
+    replaceStr norm norm "√(" "sqrt("
+    replaceStr norm norm "√" "sqrt "
+    let evalSrc to norm
     len evalLen evalSrc
     let evalPos to 0
     let evalX to xVal
@@ -554,7 +564,7 @@ fn runMenuChoice choice
         elif choice is 2
             let exprText to "{exprText}M"
         elif choice is 3
-            let exprText to "{exprText}pi"
+            let exprText to "{exprText}π"
         elif choice is 4
             let exprText to "{exprText}e"
         end
@@ -745,7 +755,7 @@ fn renderScreen
         call drawMenuRow 0 "1:X"
         call drawMenuRow 1 "2:Ans"
         call drawMenuRow 2 "3:M (memory)"
-        call drawMenuRow 3 "4:pi"
+        call drawMenuRow 3 "4:π"
         call drawMenuRow 4 "5:e"
     elif screenMode is "PRGM"
         textCanvas graph "EXEC  EDIT  NEW" 14 44 13 "#111811"
@@ -1259,7 +1269,7 @@ card
             if alphaOn is 1
                 call emitAlpha "H"
             elif secondOn is 1
-                call appendToken "pi"
+                call appendToken "π"
             else
                 call appendOp "^"
             end
@@ -1271,7 +1281,7 @@ card
             if alphaOn is 1
                 call emitAlpha "I"
             elif secondOn is 1
-                call appendToken "sqrt("
+                call appendToken "√("
             else
                 call appendOp "^2"
             end
