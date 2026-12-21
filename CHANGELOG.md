@@ -1,5 +1,9 @@
 # Changelog
 
+## `v1.0.0-alpha.92`
+
+- Added useCanvas clear alias, VS Code useCanvas snippet, canvas_reset example test, and repackaged VSIX.
+
 ## `v1.0.0-alpha.91`
 
 - Added useCanvas none reset, Studio Assert Demo button, doctor version/grammar checks, and synced VS Code grammar.

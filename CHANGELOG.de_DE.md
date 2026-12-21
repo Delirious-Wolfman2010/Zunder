@@ -1,5 +1,9 @@
 ## `v1.0.0-alpha.87` (`2026-12-19`)
 
+## `v1.0.0-alpha.92`
+
+- useCanvas clear, VS-Code-Snippet für useCanvas, Beispieltest canvas_reset und aktualisiertes VSIX-Paket ergänzt.
+
 ## `v1.0.0-alpha.91`
 
 - useCanvas none, Studio-Button Assert Demo sowie Versions- und Grammatikprüfungen in zunder doctor ergänzt.
