@@ -21,6 +21,7 @@ if (fs.existsSync("src/zg1_runtime.js")) {
 }
 
 const window = { angleMode: "RAD", decMode: "DEC-10", exprText: "", evalErr: 0 };
+globalThis.window = window;
 new Function("window", fwCode)(window);
 
 assert.equal(window.__ti84Eval("0.1+0.2", 0), 0.3);
