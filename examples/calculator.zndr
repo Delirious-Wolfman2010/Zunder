@@ -47,9 +47,8 @@ fn peekCh
     if evalPos >= evalLen
         return ""
     end
-    let nextIdx to evalPos + 1
     let ch to ""
-    slice ch evalSrc evalPos nextIdx
+    slice ch evalSrc evalPos 1
     return ch
 end
 
@@ -302,7 +301,8 @@ fn parsePrimary
             end
         end
         let tok to ""
-        slice tok evalSrc startIdx evalPos
+        let tokLen to evalPos - startIdx
+        slice tok evalSrc startIdx tokLen
         let val to 0
         toNum val tok
         return val
@@ -325,7 +325,8 @@ fn parsePrimary
             end
         end
         let ident to ""
-        slice ident evalSrc startIdx evalPos
+        let idLen to evalPos - startIdx
+        slice ident evalSrc startIdx idLen
         call skipSpaces
         let nextCh to ""
         callOut nextCh peekCh
@@ -492,7 +493,7 @@ fn renderMathExpr rawText baseX baseY fontSize inkColor
     while i < rLen
         let nextI to i + 1
         let ch to ""
-        slice ch rawText i nextI
+        slice ch rawText i 1
         if ch is "{"
             let underBar to 1
             let barStartX to curX
@@ -988,9 +989,12 @@ fn evalEnter
                 let statusNote to "ERR:SYNTAX"
             else
                 let lastAns to val
-                let rounded to val * 100000000
-                round rounded
-                let cleanVal to rounded / 100000000
+                let cleanVal to val
+                if val > -1000000 and val < 1000000
+                    let rounded to val * 100000000
+                    round rounded
+                    let cleanVal to rounded / 100000000
+                end
                 let ansStr to ""
                 toStr ansStr cleanVal
                 let histAns2 to "{ansStr}"
