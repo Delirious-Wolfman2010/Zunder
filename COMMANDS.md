@@ -487,3 +487,6 @@
 - `clap` / `tom` / `rim` — Built-in percussion hits (`audio`).
 - `useCanvas canvasId` — Set active default canvas target (`canvas`).
 - `assertEq actual expected` / `assertTrue cond` — Runtime assertions (`core`).
+
+## Built-in Examples
+- `zunder -e calculator` — Launch the **Zunder ZG-1** graphing calculator (**ZunderOS 1.0**) with `DEG`/`RAD` trig, `A`–`Z` `STO▸`/`RCL` registers, `DEC-10`/`FIX4`/`SCI` display modes, and `FN=`/`TRACE` plotting.
