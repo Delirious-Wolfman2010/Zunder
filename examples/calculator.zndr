@@ -47,8 +47,9 @@ fn peekCh
     if evalPos >= evalLen
         return ""
     end
+    let nextIdx to evalPos + 1
     let ch to ""
-    slice ch evalSrc evalPos 1
+    slice ch evalSrc evalPos nextIdx
     return ch
 end
 
@@ -301,8 +302,7 @@ fn parsePrimary
             end
         end
         let tok to ""
-        let tokLen to evalPos - startIdx
-        slice tok evalSrc startIdx tokLen
+        slice tok evalSrc startIdx evalPos
         let val to 0
         toNum val tok
         return val
@@ -325,8 +325,7 @@ fn parsePrimary
             end
         end
         let ident to ""
-        let idLen to evalPos - startIdx
-        slice ident evalSrc startIdx idLen
+        slice ident evalSrc startIdx evalPos
         call skipSpaces
         let nextCh to ""
         callOut nextCh peekCh
@@ -493,7 +492,7 @@ fn renderMathExpr rawText baseX baseY fontSize inkColor
     while i < rLen
         let nextI to i + 1
         let ch to ""
-        slice ch rawText i 1
+        slice ch rawText i nextI
         if ch is "{"
             let underBar to 1
             let barStartX to curX
