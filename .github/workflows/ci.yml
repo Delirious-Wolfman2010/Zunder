@@ -39,3 +39,9 @@ jobs:
         run: |
           gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --prerelease --generate-notes
           gh release upload "$TAG" vscode-extension/zunder-lang.vsix --clobber
+      - name: Run ZG-1 firmware assertions
+        run: node scripts/test_zg1_firmware.mjs
+      - name: Check install.sh shell syntax
+        run: bash -n install.sh
+      - name: Verify required docs exist
+        run: test -f README.md -a -f README.de_DE.md -a -f CHANGELOG.md -a -f CHANGELOG.de_DE.md -a -f COMMANDS.md
