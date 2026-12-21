@@ -154,3 +154,78 @@ iframe.zunder-frame {
     border-radius: 8px;
     background-color: #141414;
 }
+
+body:has(#canvas-graph) .card {
+  max-width: 556px !important;
+  margin: 18px auto !important;
+  padding: 18px !important;
+  background: #1b1e24 !important;
+  border: 2px solid #383e48 !important;
+  border-radius: 28px 28px 44px 44px !important;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55) !important;
+}
+body:has(#canvas-graph) .card > h2 {
+  text-align: center !important;
+  letter-spacing: 0.08em !important;
+  color: #d6dbe2 !important;
+  font-size: 14px !important;
+  margin: 0 0 10px 0 !important;
+}
+body:has(#canvas-graph) #canvas-graph {
+  display: block !important;
+  width: 520px !important;
+  height: 250px !important;
+  border: 10px solid #cfd5dc !important;
+  border-radius: 14px !important;
+  margin: 0 auto 14px auto !important;
+  box-sizing: border-box !important;
+}
+body:has(#canvas-graph) .card .row {
+  display: grid !important;
+  grid-template-columns: repeat(5, 1fr) !important;
+  gap: 8px !important;
+  width: 520px !important;
+  margin: 0 auto 8px auto !important;
+}
+body:has(#canvas-graph) .card .row button {
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 38px !important;
+  padding: 0 4px !important;
+  margin: 0 !important;
+  border-radius: 10px 10px 14px 14px !important;
+  background: #2b3038 !important;
+  color: #f3f4f6 !important;
+  border: 1px solid #454c57 !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.02em !important;
+  box-shadow: 0 3px 0 #101216 !important;
+}
+body:has(#canvas-graph) .card .row:nth-of-type(1) button {
+  background: #d5dbe2 !important;
+  color: #181c22 !important;
+  height: 30px !important;
+  border-radius: 999px !important;
+}
+body:has(#canvas-graph) .card .row:nth-of-type(2) button:nth-child(1) {
+  background: #2f89c9 !important;
+  color: #ffffff !important;
+}
+body:has(#canvas-graph) .card .row:nth-of-type(3) button:nth-child(1) {
+  background: #6da34d !important;
+  color: #101810 !important;
+}
+body:has(#canvas-graph) .card .row:nth-of-type(n+6) button:nth-child(2),
+body:has(#canvas-graph) .card .row:nth-of-type(n+6) button:nth-child(3),
+body:has(#canvas-graph) .card .row:nth-of-type(n+6) button:nth-child(4) {
+  background: #f1f3f5 !important;
+  color: #14171c !important;
+  font-size: 15px !important;
+  border-radius: 14px !important;
+}
+body:has(#canvas-graph) .card .row:nth-of-type(n+4) button:nth-child(5) {
+  background: #cfd5dc !important;
+  color: #14171c !important;
+  font-size: 14px !important;
+}
