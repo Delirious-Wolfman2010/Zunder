@@ -351,3 +351,45 @@ body:has(#canvas-graph) .card .row:nth-of-type(10) button:nth-child(5) {
   font-size: 10.5px !important;
   border-radius: 14px 14px 26px 26px !important;
 }
+
+body:has(#canvas-graph) .card .row button::after {
+  position: absolute !important;
+  top: -11px !important;
+  right: 0px !important;
+  font-size: 7px !important;
+  font-weight: 800 !important;
+  color: #7ee05a !important;
+  white-space: nowrap !important;
+  pointer-events: none !important;
+}
+body:has(#canvas-graph) .card .row:nth-of-type(4) button:nth-child(1)::after { content: "A"; }
+body:has(#canvas-graph) .card .row:nth-of-type(4) button:nth-child(2)::after { content: "B"; }
+body:has(#canvas-graph) .card .row:nth-of-type(4) button:nth-child(3)::after { content: "C"; }
+body:has(#canvas-graph) .card .row:nth-of-type(5) button:nth-child(1)::after { content: "D"; }
+body:has(#canvas-graph) .card .row:nth-of-type(5) button:nth-child(2)::after { content: "E"; }
+body:has(#canvas-graph) .card .row:nth-of-type(5) button:nth-child(3)::after { content: "F"; }
+body:has(#canvas-graph) .card .row:nth-of-type(5) button:nth-child(4)::after { content: "G"; }
+body:has(#canvas-graph) .card .row:nth-of-type(5) button:nth-child(5)::after { content: "H"; }
+body:has(#canvas-graph) .card .row:nth-of-type(6) button:nth-child(1)::after { content: "I"; }
+body:has(#canvas-graph) .card .row:nth-of-type(6) button:nth-child(2)::after { content: "J"; }
+body:has(#canvas-graph) .card .row:nth-of-type(6) button:nth-child(3)::after { content: "K"; }
+body:has(#canvas-graph) .card .row:nth-of-type(6) button:nth-child(4)::after { content: "L"; }
+body:has(#canvas-graph) .card .row:nth-of-type(6) button:nth-child(5)::after { content: "M"; }
+body:has(#canvas-graph) .card .row:nth-of-type(7) button:nth-child(1)::after { content: "N"; }
+body:has(#canvas-graph) .card .row:nth-of-type(7) button:nth-child(2)::after { content: "O"; }
+body:has(#canvas-graph) .card .row:nth-of-type(7) button:nth-child(3)::after { content: "P"; }
+body:has(#canvas-graph) .card .row:nth-of-type(7) button:nth-child(4)::after { content: "Q"; }
+body:has(#canvas-graph) .card .row:nth-of-type(7) button:nth-child(5)::after { content: "R"; }
+body:has(#canvas-graph) .card .row:nth-of-type(8) button:nth-child(1)::after { content: "S"; }
+body:has(#canvas-graph) .card .row:nth-of-type(8) button:nth-child(2)::after { content: "T"; }
+body:has(#canvas-graph) .card .row:nth-of-type(8) button:nth-child(3)::after { content: "U"; }
+body:has(#canvas-graph) .card .row:nth-of-type(8) button:nth-child(4)::after { content: "V"; }
+body:has(#canvas-graph) .card .row:nth-of-type(8) button:nth-child(5)::after { content: "W"; }
+body:has(#canvas-graph) .card .row:nth-of-type(9) button:nth-child(1)::after { content: "X"; }
+body:has(#canvas-graph) .card .row:nth-of-type(9) button:nth-child(2)::after { content: "Y"; }
+body:has(#canvas-graph) .card .row:nth-of-type(9) button:nth-child(3)::after { content: "Z"; }
+body:has(#canvas-graph) .card .row:nth-of-type(9) button:nth-child(4)::after { content: "θ"; }
+body:has(#canvas-graph) .card .row:nth-of-type(9) button:nth-child(5)::after { content: '"'; }
+body:has(#canvas-graph) .card .row:nth-of-type(10) button:nth-child(2)::after { content: "␣"; }
+body:has(#canvas-graph) .card .row:nth-of-type(10) button:nth-child(3)::after { content: ":"; }
+body:has(#canvas-graph) .card .row:nth-of-type(10) button:nth-child(4)::after { content: "?"; }

@@ -9,6 +9,7 @@ title "TI-84 Plus — Zunder"
 let screenMode to "HOME"
 let secondOn to 0
 let alphaOn to 0
+let alphaLock to 0
 let insMode to 0
 let angleMode to "RAD"
 let exprText to ""
@@ -573,6 +574,21 @@ fn runMenuChoice choice
     return 0
 end
 
+fn emitAlpha ch
+    if alphaLock is 0
+        let alphaOn to 0
+    end
+    let secondOn to 0
+    if screenMode is "Y="
+        let y1Expr to "{y1Expr}{ch}"
+    else
+        let screenMode to "HOME"
+        let exprText to "{exprText}{ch}"
+    end
+    beep 980 0.02
+    call renderScreen
+end
+
 fn appendOp tok
     if screenMode is "Y="
         let y1Expr to "{y1Expr}{tok}"
@@ -676,6 +692,8 @@ fn renderScreen
     let modTag to "NORMAL FLOAT {angleMode} REAL"
     if secondOn is 1
         let modTag to "[2ND]  {angleMode}  REAL"
+    elif alphaLock is 1
+        let modTag to "[A-LK] {angleMode}  REAL"
     elif alphaOn is 1
         let modTag to "[A]    {angleMode}  REAL"
     end
@@ -1085,11 +1103,20 @@ card
 
     row
         button "ALPHA"
-            if alphaOn is 0
-                let alphaOn to 1
+            if secondOn is 1
                 let secondOn to 0
-            else
+                if alphaLock is 1
+                    let alphaLock to 0
+                    let alphaOn to 0
+                else
+                    let alphaLock to 1
+                    let alphaOn to 1
+                end
+            elif alphaOn is 1
                 let alphaOn to 0
+                let alphaLock to 0
+            else
+                let alphaOn to 1
             end
             call renderScreen
         end
@@ -1126,22 +1153,20 @@ card
 
     row
         button "MATH"
-            let menuIdx to 0
             if alphaOn is 1
-                let alphaOn to 0
-                call appendToken "A"
+                call emitAlpha "A"
             else
+                let menuIdx to 0
                 let screenMode to "MATH"
                 let secondOn to 0
                 call renderScreen
             end
         end
         button "APPS"
-            let menuIdx to 0
             if alphaOn is 1
-                let alphaOn to 0
-                call appendToken "B"
+                call emitAlpha "B"
             elif secondOn is 1
+                let menuIdx to 0
                 let secondOn to 0
                 let screenMode to "ANGLE"
                 call renderScreen
@@ -1151,11 +1176,10 @@ card
             end
         end
         button "PRGM"
-            let menuIdx to 0
             if alphaOn is 1
-                let alphaOn to 0
-                call appendToken "C"
+                call emitAlpha "C"
             else
+                let menuIdx to 0
                 let screenMode to "PRGM"
                 let secondOn to 0
                 call renderScreen
@@ -1198,31 +1222,43 @@ card
 
     row
         button "x⁻¹"
-            call appendOp "^(-1)"
+            if alphaOn is 1
+                call emitAlpha "D"
+            else
+                call appendOp "^(-1)"
+            end
         end
         button "SIN"
-            if secondOn is 1
+            if alphaOn is 1
+                call emitAlpha "E"
+            elif secondOn is 1
                 call appendToken "asin("
             else
                 call appendToken "sin("
             end
         end
         button "COS"
-            if secondOn is 1
+            if alphaOn is 1
+                call emitAlpha "F"
+            elif secondOn is 1
                 call appendToken "acos("
             else
                 call appendToken "cos("
             end
         end
         button "TAN"
-            if secondOn is 1
+            if alphaOn is 1
+                call emitAlpha "G"
+            elif secondOn is 1
                 call appendToken "atan("
             else
                 call appendToken "tan("
             end
         end
         button "^"
-            if secondOn is 1
+            if alphaOn is 1
+                call emitAlpha "H"
+            elif secondOn is 1
                 call appendToken "pi"
             else
                 call appendOp "^"
@@ -1232,27 +1268,41 @@ card
 
     row
         button "x²"
-            if secondOn is 1
+            if alphaOn is 1
+                call emitAlpha "I"
+            elif secondOn is 1
                 call appendToken "sqrt("
             else
                 call appendOp "^2"
             end
         end
         button ","
-            if secondOn is 1
+            if alphaOn is 1
+                call emitAlpha "J"
+            elif secondOn is 1
                 call appendToken "E"
             else
                 call appendToken ","
             end
         end
         button "("
-            call appendToken "("
+            if alphaOn is 1
+                call emitAlpha "K"
+            else
+                call appendToken "("
+            end
         end
         button ")"
-            call appendToken ")"
+            if alphaOn is 1
+                call emitAlpha "L"
+            else
+                call appendToken ")"
+            end
         end
         button "÷"
-            if secondOn is 1
+            if alphaOn is 1
+                call emitAlpha "M"
+            elif secondOn is 1
                 call appendToken "e"
             else
                 call appendOp "/"
@@ -1262,51 +1312,89 @@ card
 
     row
         button "LOG"
-            if secondOn is 1
+            if alphaOn is 1
+                call emitAlpha "N"
+            elif secondOn is 1
                 call appendToken "tenpow("
             else
                 call appendToken "log("
             end
         end
         button "7"
-            call appendToken "7"
+            if alphaOn is 1
+                call emitAlpha "O"
+            else
+                call appendToken "7"
+            end
         end
         button "8"
-            call appendToken "8"
+            if alphaOn is 1
+                call emitAlpha "P"
+            else
+                call appendToken "8"
+            end
         end
         button "9"
-            call appendToken "9"
+            if alphaOn is 1
+                call emitAlpha "Q"
+            else
+                call appendToken "9"
+            end
         end
         button "×"
-            call appendOp "*"
+            if alphaOn is 1
+                call emitAlpha "R"
+            else
+                call appendOp "*"
+            end
         end
     end
 
     row
         button "LN"
-            if secondOn is 1
+            if alphaOn is 1
+                call emitAlpha "S"
+            elif secondOn is 1
                 call appendToken "exp("
             else
                 call appendToken "ln("
             end
         end
         button "4"
-            call appendToken "4"
+            if alphaOn is 1
+                call emitAlpha "T"
+            else
+                call appendToken "4"
+            end
         end
         button "5"
-            call appendToken "5"
+            if alphaOn is 1
+                call emitAlpha "U"
+            else
+                call appendToken "5"
+            end
         end
         button "6"
-            call appendToken "6"
+            if alphaOn is 1
+                call emitAlpha "V"
+            else
+                call appendToken "6"
+            end
         end
         button "−"
-            call appendOp "-"
+            if alphaOn is 1
+                call emitAlpha "W"
+            else
+                call appendOp "-"
+            end
         end
     end
 
     row
         button "STO▸"
-            if secondOn is 1
+            if alphaOn is 1
+                call emitAlpha "X"
+            elif secondOn is 1
                 call appendToken "M"
             else
                 let memVal to lastAns
@@ -1315,16 +1403,32 @@ card
             end
         end
         button "1"
-            call appendToken "1"
+            if alphaOn is 1
+                call emitAlpha "Y"
+            else
+                call appendToken "1"
+            end
         end
         button "2"
-            call appendToken "2"
+            if alphaOn is 1
+                call emitAlpha "Z"
+            else
+                call appendToken "2"
+            end
         end
         button "3"
-            call appendToken "3"
+            if alphaOn is 1
+                call emitAlpha "θ"
+            else
+                call appendToken "3"
+            end
         end
         button "+"
-            call appendOp "+"
+            if alphaOn is 1
+                call emitAlpha "\""
+            else
+                call appendOp "+"
+            end
         end
     end
 
@@ -1339,13 +1443,23 @@ card
             call renderScreen
         end
         button "0"
-            call appendToken "0"
+            if alphaOn is 1
+                call emitAlpha " "
+            else
+                call appendToken "0"
+            end
         end
         button "."
-            call appendToken "."
+            if alphaOn is 1
+                call emitAlpha ":"
+            else
+                call appendToken "."
+            end
         end
         button "(-)"
-            if secondOn is 1
+            if alphaOn is 1
+                call emitAlpha "?"
+            elif secondOn is 1
                 call appendToken "Ans"
             else
                 call appendToken "-"
