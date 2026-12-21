@@ -72,3 +72,5 @@ Launch with `zunder studio` (or `zunder -s`).
 ## Attribution
 
 Copyright (c) 2026 StriderTheLiar (Delirious-Wolfman2010)
+
+- Run `zunder -e calculator` to launch the **Zunder ZG-1** graphing calculator running **ZunderOS 1.0** (`DEG`/`RAD` trig, `A`–`Z` `STO▸`/`RCL` registers, `DEC-10`/`FIX4`/`SCI` display modes, and `FN=`/`TRACE` plotting).

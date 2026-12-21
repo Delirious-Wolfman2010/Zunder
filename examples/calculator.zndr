@@ -825,7 +825,7 @@ fn renderScreen
         textCanvas graph "MODE" 14 44 13 "#111811"
         call drawMenuRow 0 "1:RADIAN"
         call drawMenuRow 1 "2:DEGREE"
-        textCanvas graph "Active angle: {angleMode}" 18 148 12 "#263026"
+        textCanvas graph "Active angle: {angleMode}  |  Display format: {decMode}" 18 148 12 "#263026"
         textCanvas graph "Press 2nd MODE (QUIT) to exit" 18 224 11 "#263026"
     elif screenMode is "VARS"
         textCanvas graph "VARS  Y-VARS" 14 44 13 "#111811"

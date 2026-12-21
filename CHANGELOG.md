@@ -310,3 +310,8 @@ All notable changes across the **Zunder** alpha releases (`v1.0.0-alpha.1` throu
 * **Language Foundation:** Designed Zunder's readable block syntax (`let`, `watch`, `if/else/end`, `repeat`, `while`, `each`, `fn/call/return`, `every`, `wait`).
 * **Native macOS Runtime (`src/runtime.swift`):** Built the lightweight Cocoa + `WKWebView` desktop window host with custom rounded Zunder flame app icons.
 * **2D Canvas, 3D WebGL, & Web Audio:** Added hardware-accelerated 2D canvas drawing, Three.js 3D scene primitives, keyboard/mouse input, and Web Audio synthesizer beeps.
+
+### Zunder ZG-1 Calculator (ZunderOS 1.0)
+- Rebranded faceplate and bezel to `Zunder ZG-1` running `ZunderOS 1.0` with `FN=`, `HUB`, and `RUN` keys.
+- Added `DEG`/`RAD` trig evaluation, `A`–`Z` register storage (`STO▸`) and recall (`RCL` via `2nd` + `STO▸`), and live `DEC-10` / `FIX4` / `SCI` cycling in `MODE`.
+- Unified `FN=` curve plotting and `TRACE` evaluation through `window.__ti84Eval`, plus added `scripts/test_zg1_firmware.mjs`.
