@@ -125,7 +125,7 @@ every 0.016
             let bestScore = score
             save "zunder_3d_best" bestScore
         end
-        call sfxCoin
+        beep 880 0.08
         add ox 7
         if ox > 9
             sub ox 18
