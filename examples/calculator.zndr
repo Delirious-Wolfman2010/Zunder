@@ -229,8 +229,12 @@ fn parsePrimary
     call skipSpaces
     let ch to ""
     callOut ch peekCh
-    if ch is "√"
-        let evalPos to evalPos + 1
+    if ch is "√" or ch is "\xe2"
+        if ch is "\xe2"
+            let evalPos to evalPos + 3
+        else
+            let evalPos to evalPos + 1
+        end
         call skipSpaces
         let afterSqrt to ""
         callOut afterSqrt peekCh
@@ -259,8 +263,12 @@ fn parsePrimary
         let sqRes to 0
         callOut sqRes applyNamedFn "sqrt" radVal
         return sqRes
-    elif ch is "π"
-        let evalPos to evalPos + 1
+    elif ch is "π" or ch is "\xcf"
+        if ch is "\xcf"
+            let evalPos to evalPos + 2
+        else
+            let evalPos to evalPos + 1
+        end
         return 3.141592653589793
     end
     if ch is "("
