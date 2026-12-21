@@ -32,7 +32,7 @@ let derivAtX to 0
 let integralVal to 0
 let secondArg to 6
 
-fn evalFunc out xVal
+fn evalFunc xVal
     let u to paramB * (xVal - paramH)
     let ang to u
     if angleMode is "DEG"
@@ -72,18 +72,18 @@ fn evalFunc out xVal
     elif fnPreset is "sinh"
         sinh baseY u
     end
-    let out to paramA * baseY + paramK
+    return paramA * baseY + paramK
 end
 
 fn computeCalc
-    call evalFunc traceY traceX
+    callOut traceY evalFunc traceX
     let eps to 0.001
     let xp to traceX + eps
     let xm to traceX - eps
     let yp to 0
     let ym to 0
-    call evalFunc yp xp
-    call evalFunc ym xm
+    callOut yp evalFunc xp
+    callOut ym evalFunc xm
     let rawD to (yp - ym) / (2 * eps)
     let sd to rawD * 10000
     round sd
@@ -101,8 +101,8 @@ fn computeCalc
         let xb to xa + dx
         let ya to 0
         let yb to 0
-        call evalFunc ya xa
-        call evalFunc yb xb
+        callOut ya evalFunc xa
+        callOut yb evalFunc xb
         if ya > -50
             if ya < 50
                 if yb > -50
@@ -149,7 +149,7 @@ fn renderScreen
         repeat 260 as gi
             let wx to xMin + (gi / 259) * xSpan
             let wy to 0
-            call evalFunc wy wx
+            callOut wy evalFunc wx
             if wy >= yMin
                 if wy <= yMax
                     let px to gi * 2
