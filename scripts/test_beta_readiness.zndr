@@ -71,3 +71,15 @@ assertTrue ex
 readFile content tmpPath
 assertEq content "alpha96"
 deleteFile tmpPath
+
+use "ui"
+let uiClicks = 0
+card
+    heading "Headless UI Smoke"
+    text "Clicks: {uiClicks}"
+    watch uiClicks
+    button "Tap"
+        add uiClicks 1
+    end
+end
+assertEq uiClicks 0

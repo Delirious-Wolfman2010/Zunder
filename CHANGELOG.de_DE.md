@@ -1,3 +1,7 @@
+## [v1.0.0-alpha.97] - 2026-12-21
+- Pruefung `docs:no_placeholder_stubs` und zusaetzliche zeilengenaue Negativtests (`stray_else`, `unclosed_while`) zu `zunder test` (`-t`) hinzugefuegt.
+- Headless-UI-Widget-Tests (`card`, `heading`, `text`, `watch`, `button`) in `scripts/test_beta_readiness.zndr` ergaenzt.
+
 ## [v1.0.0-alpha.96] - 2026-12-21
 - `scripts/bump_version.py` auf `src/VERSION` aktualisiert (unterstuetzt Alpha- und Beta-Tags).
 - `scripts/test_beta_readiness.zndr` um End-to-End-Tests fuer `str`, `math` und `fs` erweitert.

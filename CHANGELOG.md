@@ -1,3 +1,7 @@
+## [v1.0.0-alpha.97] - 2026-12-21
+- Added `docs:no_placeholder_stubs` validation and extra line-accurate negative syntax tests (`stray_else`, `unclosed_while`) to `zunder test` (`-t`).
+- Added headless UI widget smoke assertions (`card`, `heading`, `text`, `watch`, `button`) to `scripts/test_beta_readiness.zndr`.
+
 ## [v1.0.0-alpha.96] - 2026-12-21
 - Updated `scripts/bump_version.py` to target `src/VERSION` directly and support both alpha and beta tags.
 - Expanded `scripts/test_beta_readiness.zndr` with end-to-end headless assertions for `str`, `math`, and `fs` modules.

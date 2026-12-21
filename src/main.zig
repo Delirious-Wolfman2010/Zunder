@@ -864,11 +864,28 @@ pub fn main(init: std.process.Init) !void {
                 std.debug.print("  \xe2\x9c\x97 syntax:not_and_mod\n", .{});
             }
         }
+        {
+            var stub_docs: usize = 0;
+            for (@import("command_docs.zig").ALL_DOCS) |doc| {
+                if (std.mem.startsWith(u8, doc.desc, "Built-in `") and std.mem.endsWith(u8, doc.desc, "` command.")) {
+                    stub_docs += 1;
+                }
+            }
+            if (stub_docs == 0) {
+                passed += 1;
+                std.debug.print("  ✓ docs:no_placeholder_stubs ({d} entries)\n", .{@import("command_docs.zig").ALL_DOCS.len});
+            } else {
+                failed += 1;
+                std.debug.print("  ✗ docs:no_placeholder_stubs ({d} stubs found)\n", .{stub_docs});
+            }
+        }
         const bad_cases = [_]struct { name: []const u8, code: []const u8, line: usize }{
             .{ .name = "stray_end", .code = "let x = 1\nend\n", .line = 2 },
             .{ .name = "stray_elif", .code = "let x = 1\nelif x == 2\nend\n", .line = 2 },
+            .{ .name = "stray_else", .code = "let x = 1\nelse\nend\n", .line = 2 },
             .{ .name = "unclosed_if", .code = "let x = 1\nif x == 1\n  let x = 2\n", .line = 2 },
             .{ .name = "unclosed_fn", .code = "fn demo\n  let x = 1\n", .line = 1 },
+            .{ .name = "unclosed_while", .code = "while 1 == 1\n  let x = 1\n", .line = 1 },
         };
         for (bad_cases) |bc| {
             const toks = try compiler.tokenize(alloc, bc.code);
