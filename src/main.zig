@@ -635,6 +635,10 @@ pub fn main(init: std.process.Init) !void {
             \\const window = this;
             \\window.close = function() {{ $.exit(0); }};
             \\window._zArgs = {s};
+            \\const _mkEl = () => ({{ style: {{}}, dataset: {{}}, children: [], classList: {{ add(){{}}, remove(){{}}, toggle(){{}} }}, setAttribute(){{}}, appendChild(c){{ return c; }}, insertAdjacentHTML(){{}}, remove(){{}}, focus(){{}}, scrollIntoView(){{}}, addEventListener(){{}}, getContext(){{ return null; }}, innerHTML: '', textContent: '', value: '' }});
+            \\const document = {{ body: _mkEl(), head: _mkEl(), documentElement: _mkEl(), title: '', createElement: _mkEl, getElementById: _mkEl, querySelector: () => null, querySelectorAll: () => [], addEventListener(){{}} }};
+            \\function setTimeout(fn) {{ return 0; }}
+            \\function setInterval(fn) {{ return 0; }}
             \\function updateBindings() {{}}
             \\function readText(p) {{
             \\  const d = $.NSString.stringWithContentsOfFileEncodingError($(absPath(p)), $.NSUTF8StringEncoding, null);
