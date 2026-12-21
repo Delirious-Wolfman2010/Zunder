@@ -75,6 +75,24 @@ class ZunderAppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKScript
         window.makeFirstResponder(webView)
         window.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps: true)
+        let wantFullscreen = ProcessInfo.processInfo.environment["ZUNDER_FULLSCREEN"] == "1" || CommandLine.arguments.contains("--fullscreen")
+        if wantFullscreen {
+            window.collectionBehavior.insert(.fullScreenPrimary)
+            func enterFullscreen(_ attemptsLeft: Int) {
+                guard attemptsLeft > 0, !self.window.styleMask.contains(.fullScreen) else { return }
+                NSApp.activate(ignoringOtherApps: true)
+                self.window.makeKeyAndOrderFront(nil)
+                if self.window.isKeyWindow {
+                    self.window.toggleFullScreen(nil)
+                }
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                    enterFullscreen(attemptsLeft - 1)
+                }
+            }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) {
+                enterFullscreen(12)
+            }
+        }
 
         let url = URL(fileURLWithPath: filePath)
         webView.loadFileURL(url, allowingReadAccessTo: url.deletingLastPathComponent())
