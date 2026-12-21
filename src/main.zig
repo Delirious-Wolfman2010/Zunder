@@ -639,6 +639,8 @@ pub fn main(init: std.process.Init) !void {
             \\const document = {{ body: _mkEl(), head: _mkEl(), documentElement: _mkEl(), title: '', createElement: _mkEl, getElementById: _mkEl, querySelector: () => null, querySelectorAll: () => [], addEventListener(){{}} }};
             \\function setTimeout(fn) {{ return 0; }}
             \\function setInterval(fn) {{ return 0; }}
+            \\const _memStore = {{}};
+            \\const localStorage = {{ getItem: k => Object.prototype.hasOwnProperty.call(_memStore, k) ? _memStore[k] : null, setItem: (k, v) => {{ _memStore[k] = String(v); }}, removeItem: k => {{ delete _memStore[k]; }}, clear: () => {{ for (const k in _memStore) delete _memStore[k]; }} }};
             \\function updateBindings() {{}}
             \\function readText(p) {{
             \\  const d = $.NSString.stringWithContentsOfFileEncodingError($(absPath(p)), $.NSUTF8StringEncoding, null);
@@ -655,6 +657,7 @@ pub fn main(init: std.process.Init) !void {
             \\  if (url.endsWith('/fs/read')) return {{ json: () => ({{ data: readText(b.path) }}) }};
             \\  if (url.endsWith('/fs/write')) {{ writeText(b.path, b.data || ''); return {{ json: () => ({{ ok: true }}) }}; }}
             \\  if (url.endsWith('/fs/exists')) return {{ json: () => ({{ exists: fileExists(b.path) }}) }};
+            \\  if (url.endsWith('/fs/delete')) {{ fm.removeItemAtPathError($(absPath(b.path)), null); return {{ json: () => ({{ ok: true }}) }}; }}
             \\  if (url.endsWith('/sys/exec')) return {{ json: () => ({{ out: app.doShellScript(b.cmd) }}) }};
             \\  if (url.endsWith('/sys/print')) {{ return {{ json: () => ({{ ok: true }}) }}; }}
             \\  if (url.endsWith('/sys/exit')) $.exit(Number(b.code) || 0);

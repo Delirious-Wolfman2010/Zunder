@@ -1,3 +1,7 @@
+## [v1.0.0-alpha.96] - 2026-12-21
+- Updated `scripts/bump_version.py` to target `src/VERSION` directly and support both alpha and beta tags.
+- Expanded `scripts/test_beta_readiness.zndr` with end-to-end headless assertions for `str`, `math`, and `fs` modules.
+
 ## v1.0.0-alpha.95 (2026-12-21)
 
 ### Zunder ZG-1 Calculator (ZunderOS 1.0)

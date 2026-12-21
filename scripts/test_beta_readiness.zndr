@@ -1,6 +1,7 @@
 use "str"
 use "math"
 use "anim"
+use "fs"
 
 let sum = 0
 let i = 0
@@ -45,3 +46,28 @@ fn doubleIt n
 end
 callOut doubled doubleIt 21
 assertEq doubled 42
+
+trimStr trimmed "  zunder  "
+toUpper upper trimmed
+assertEq upper "ZUNDER"
+camelCase cc "hello world test"
+assertEq cc "helloWorldTest"
+contains hasSub "ZunderOS 1.0" "OS"
+assertTrue hasSub
+
+sqrt sq 144
+assertEq sq 12
+clamp cl 150 0 100
+assertEq cl 100
+gcd g 48 18
+assertEq g 6
+isPrime pr 29
+assertTrue pr
+
+let tmpPath = "/tmp/zunder_beta_readiness_fs.txt"
+writeFile tmpPath "alpha96"
+fileExists ex tmpPath
+assertTrue ex
+readFile content tmpPath
+assertEq content "alpha96"
+deleteFile tmpPath

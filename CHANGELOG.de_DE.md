@@ -1,3 +1,7 @@
+## [v1.0.0-alpha.96] - 2026-12-21
+- `scripts/bump_version.py` auf `src/VERSION` aktualisiert (unterstuetzt Alpha- und Beta-Tags).
+- `scripts/test_beta_readiness.zndr` um End-to-End-Tests fuer `str`, `math` und `fs` erweitert.
+
 ## v1.0.0-alpha.95 (2026-12-21)
 
 ### Zunder ZG-1 Taschenrechner (ZunderOS 1.0)
