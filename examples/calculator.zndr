@@ -1495,7 +1495,7 @@ card
             if alphaOn is 1
                 call emitAlpha "X"
             elif secondOn is 1
-                call appendToken "M"
+                call appendToken "RCL"
             else
                 let exprText to "{exprText}→"
                 let statusNote to ""
