@@ -1,3 +1,6 @@
+## [v1.0.0-alpha.99] - 2026-12-21
+- Unified scripts/release.py around bump_version.py and pack_vsix.py and verified standalone HTML bundle export.
+
 ## [v1.0.0-alpha.98] - 2026-12-21
 - Synchronized `vscode-extension/command_docs.json`, `COMMANDS.md`, and `vscode-extension/README.md` with all 414 enriched entries in `src/command_docs.zig`.
 - Rebuilt `vscode-extension/zunder-lang.vsix` (`0.1.98`) with updated command docs and `--no-bump` version alignment.
