@@ -14,7 +14,7 @@ const ENUM_ARGS = {
   use: () => Object.entries(LIBS).map(([lib, cmds]) => ({
     label: lib,
     detail: `use "${lib}" (${cmds.length} commands)`,
-    doc: `Imports \`${lib}\`: ${cmds.map(c => "`" + c + "`").join(", ")}`
+    doc: `Imports \\`${lib}\\`: ${cmds.map(c => "`" + c + "`").join(", ")}`
   })),
   theme: () => ["dark", "light"].map(v => ({ label: v, detail: `theme "${v}"`, doc: `Switch UI to ${v} theme.` })),
   tone: () => ["sine", "square", "sawtooth", "triangle"].map(v => ({ label: v, detail: `${v} oscillator`, doc: `Play a ${v} waveform.` })),
@@ -99,9 +99,9 @@ new_comp = '''    vscode.languages.registerCompletionItemProvider("zunder", {
           if (ENUM_ARGS[cmd]) choices = ENUM_ARGS[cmd]();
           else if (["onKeyDown", "onKeyUp", "isKeyDown"].includes(cmd)) choices = ENUM_ARGS.key();
           else if (["setPos", "moveObj", "rotateObj", "scaleObj", "setColor3D", "setGlow", "setShadow", "removeObj", "checkHit3D", "getPos3D"].includes(cmd)) {
-            choices = syms.objs3d.map(id => ({ label: id, detail: "3D Object ID", doc: `3D object \`"${id}"\` in current file.` }));
+            choices = syms.objs3d.map(id => ({ label: id, detail: "3D Object ID", doc: `3D object \\`"${id}"\\` in current file.` }));
           } else if (["goTo", "navLink"].includes(cmd)) {
-            choices = syms.pages.map(id => ({ label: id, detail: "Page ID", doc: `Page \`"${id}"\` in current file.` }));
+            choices = syms.pages.map(id => ({ label: id, detail: "Page ID", doc: `Page \\`"${id}"\\` in current file.` }));
           }
           if (choices.length > 0) {
             return choices.map(c => {
