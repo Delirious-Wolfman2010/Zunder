@@ -1,3 +1,8 @@
+## v1.0.0-alpha.94 (2026-12-21)
+
+- Auto-unwrap `call` when invoked before built-in stdlib commands (`cToF`, `fToC`, `sfxCoin`, `orbitCamera3D`, etc.).
+- Resolve extensionless `.zndr` and `.zunder` source paths automatically across CLI file commands (`-r`, `-b`, `-c`, `-B`, `-eA`).
+
 ## v1.0.0-alpha.93 (2026-12-21)
 
 - Match `zunder -e` / `zunder examples` by stem with or without `.zndr` / `.zunder` extensions.

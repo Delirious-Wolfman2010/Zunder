@@ -32,6 +32,22 @@ fn getRepoDir(io: std.Io, alloc: std.mem.Allocator) ![]const u8 {
     return parent;
 }
 
+fn resolveZunderSrc(io: std.Io, alloc: std.mem.Allocator, raw_opt: ?[]const u8) ![]const u8 {
+    const cwd = std.Io.Dir.cwd();
+    if (raw_opt) |raw| {
+        if (cwd.access(io, raw, .{})) |_| return raw else |_| {}
+        if (!std.mem.endsWith(u8, raw, ".zndr") and !std.mem.endsWith(u8, raw, ".zunder")) {
+            const zndr = try std.fmt.allocPrint(alloc, "{s}.zndr", .{raw});
+            if (cwd.access(io, zndr, .{})) |_| return zndr else |_| {}
+            const zunder = try std.fmt.allocPrint(alloc, "{s}.zunder", .{raw});
+            if (cwd.access(io, zunder, .{})) |_| return zunder else |_| {}
+        }
+        return raw;
+    }
+    if (cwd.access(io, "app.zndr", .{})) |_| return "app.zndr" else |_| {}
+    return "app.zunder";
+}
+
 fn compileFileToHtml(io: std.Io, alloc: std.mem.Allocator, src_path: []const u8, repo_dir: []const u8, de: bool) ![]const u8 {
     const cwd = std.Io.Dir.cwd();
     const src = try cwd.readFileAlloc(io, src_path, alloc, .limited(4 * 1024 * 1024));
@@ -571,12 +587,12 @@ pub fn main(init: std.process.Init) !void {
             std.debug.print("{s}✓{s} Created project '{s}{s}{s}'.\n  Run it with: {s}cd {s} && zunder -r app.zndr{s}\n", .{ GREEN, RESET, CYAN, proj, RESET, CYAN, proj, RESET });
         }
     } else if (std.mem.eql(u8, cmd, "build") or std.mem.eql(u8, cmd, "-b")) {
-        const src = if (args.len > 2) args[2] else "app.zunder";
+        const src = try resolveZunderSrc(io, alloc, if (args.len > 2) args[2] else null);
         const html = try compileFileToHtml(io, alloc, src, repo_dir, de);
         try cwd.writeFile(io, .{ .sub_path = "index.html", .data = html });
         std.debug.print("{s}✓{s} Compiled '{s}' -> 'index.html'\n", .{ GREEN, RESET, src });
     } else if (std.mem.eql(u8, cmd, "check") or std.mem.eql(u8, cmd, "-c")) {
-        const src = if (args.len > 2) args[2] else "app.zunder";
+        const src = try resolveZunderSrc(io, alloc, if (args.len > 2) args[2] else null);
         _ = compileFileToHtml(io, alloc, src, repo_dir, de) catch std.process.exit(1);
         std.debug.print("{s}✓{s} '{s}' passed all syntax checks.\n", .{ GREEN, RESET, src });
     } else if (std.mem.eql(u8, cmd, "runScript") or std.mem.eql(u8, cmd, "-rS")) {
@@ -659,7 +675,7 @@ pub fn main(init: std.process.Init) !void {
             else => std.process.exit(1),
         }
     } else if (std.mem.eql(u8, cmd, "run") or std.mem.eql(u8, cmd, "-r")) {
-        const src = if (args.len > 2) args[2] else "app.zunder";
+        const src = try resolveZunderSrc(io, alloc, if (args.len > 2) args[2] else null);
         const html = try compileFileToHtml(io, alloc, src, repo_dir, de);
         try cwd.writeFile(io, .{ .sub_path = "index.html", .data = html });
         const cur_dir = try std.process.currentPathAlloc(io, alloc);
@@ -668,13 +684,13 @@ pub fn main(init: std.process.Init) !void {
         const ico = try std.fmt.allocPrint(alloc, "{s}/src/assets/default-icon.png", .{repo_dir});
         _ = try std.process.spawn(io, .{ .argv = &.{ rt, abs_html, "Zunder App", ico } });
     } else if (std.mem.eql(u8, cmd, "bundle") or std.mem.eql(u8, cmd, "-B")) {
-        const src = if (args.len > 2) args[2] else "app.zunder";
+        const src = try resolveZunderSrc(io, alloc, if (args.len > 2) args[2] else null);
         const out_file = if (args.len > 3) args[3] else "dist.html";
         const html = try compileFileToHtml(io, alloc, src, repo_dir, de);
         try cwd.writeFile(io, .{ .sub_path = out_file, .data = html });
         std.debug.print("{s}✓{s} Bundled '{s}' -> '{s}{s}{s}'\n", .{ GREEN, RESET, src, CYAN, out_file, RESET });
     } else if (std.mem.eql(u8, cmd, "exportApp") or std.mem.eql(u8, cmd, "-eA")) {
-        const src = if (args.len > 2) args[2] else "app.zunder";
+        const src = try resolveZunderSrc(io, alloc, if (args.len > 2) args[2] else null);
         const name = if (args.len > 3) args[3] else "ZunderApp";
         const ico = if (args.len > 4) args[4] else null;
         try exportNativeApp(io, alloc, src, name, ico, repo_dir, de);

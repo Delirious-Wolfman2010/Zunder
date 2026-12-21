@@ -1,3 +1,8 @@
+## v1.0.0-alpha.94 (2026-12-21)
+
+- `call` vor eingebauten Standardbibliotheks-Befehlen (`cToF`, `fToC`, `sfxCoin`, `orbitCamera3D` usw.) wird automatisch direkt aufgelöst.
+- Dateipfade ohne `.zndr`- oder `.zunder`-Endung werden in den CLI-Dateibefehlen (`-r`, `-b`, `-c`, `-B`, `-eA`) automatisch gefunden.
+
 ## v1.0.0-alpha.93 (2026-12-21)
 
 - `zunder -e` / `zunder examples` findet Beispiele jetzt anhand des Namens mit oder ohne `.zndr`- / `.zunder`-Endung.

@@ -425,8 +425,11 @@ pub const Compiler = struct {
     }
 
     fn parseStmt(self: *Compiler, out: *std.ArrayList(u8)) anyerror!void {
-        const tok = self.next();
+        var tok = self.next();
         if (tok.kind != .ident) return self.fail(tok, "Expected a command", "Every line in Zunder starts with a command name.");
+        if (std.mem.eql(u8, tok.text, "call") and self.peek().kind == .ident and requiredLib(self.peek().text) != null) {
+            tok = self.next();
+        }
         const cmd = tok.text;
         self.cur_cmd = cmd;
         if (std.mem.eql(u8, cmd, "end") or std.mem.eql(u8, cmd, "else") or std.mem.eql(u8, cmd, "elif") or std.mem.eql(u8, cmd, "catch") or std.mem.eql(u8, cmd, "case") or std.mem.eql(u8, cmd, "default")) {
@@ -2460,4 +2463,23 @@ test "new built-in commands and legacy use aliases" {
     c.parseBlock(null, null, null, null, &out) catch |err| { if (c.err) |e| std.debug.print("{d}:{d} {s}\n", .{ e.line, e.col, e.message }); return err; };
     try std.testing.expect(std.mem.indexOf(u8, out.items, "TorusGeometry") != null);
     try std.testing.expect(std.mem.indexOf(u8, out.items, "window.ok =") != null);
+}
+
+test "auto-unwrap call on built-in commands" {
+    var arena = std.heap.ArenaAllocator.init(std.testing.allocator);
+    defer arena.deinit();
+    const alloc = arena.allocator();
+    const src =
+        \\use "math"
+        \\use "threeD"
+        \\call cToF tempF 20
+        \\call orbitCamera3D 1.0 5.0 2.0
+    ;
+    const toks = try tokenize(alloc, src);
+    var c = try Compiler.init(alloc, std.testing.io, toks, ".", ".");
+    var out: std.ArrayList(u8) = .empty;
+    try c.parseBlock(null, null, null, null, &out);
+    try std.testing.expect(std.mem.indexOf(u8, out.items, "await cToF") == null);
+    try std.testing.expect(std.mem.indexOf(u8, out.items, "window.tempF =") != null);
+    try std.testing.expect(std.mem.indexOf(u8, out.items, "await orbitCamera3D") == null);
 }
