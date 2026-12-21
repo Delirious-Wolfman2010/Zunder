@@ -20,6 +20,7 @@ let histAns2 to ""
 let lastAns to 0
 let memVal to 0
 let statusNote to ""
+let menuIdx to 0
 
 let y1Expr to "sin(X)"
 let xMin to -6.283185
@@ -41,8 +42,9 @@ fn peekCh
     if evalPos >= evalLen
         return ""
     end
+    let nextIdx to evalPos + 1
     let ch to ""
-    slice ch evalSrc evalPos 1
+    slice ch evalSrc evalPos nextIdx
     return ch
 end
 
@@ -233,9 +235,8 @@ fn parsePrimary
                 let scan to 0
             end
         end
-        let numLen to evalPos - startIdx
         let tok to ""
-        slice tok evalSrc startIdx numLen
+        slice tok evalSrc startIdx evalPos
         let val to 0
         toNum val tok
         return val
@@ -257,9 +258,8 @@ fn parsePrimary
                 let scan to 0
             end
         end
-        let idLen to evalPos - startIdx
         let ident to ""
-        slice ident evalSrc startIdx idLen
+        slice ident evalSrc startIdx evalPos
         call skipSpaces
         let nextCh to ""
         callOut nextCh peekCh
@@ -402,6 +402,33 @@ fn evalFormula srcText xVal
 end
 
 fn appendToken tok
+    if screenMode is "APPS"
+        if tok is "1"
+            let screenMode to "FINANCE"
+            let menuIdx to 0
+            call renderScreen
+            return 0
+        elif tok is "2"
+            let screenMode to "HOME"
+            let statusNote to "CBL/CBR: No link detected"
+            call renderScreen
+            return 0
+        end
+    elif screenMode is "ANGLE"
+        if tok is "1"
+            let angleMode to "DEG"
+            let screenMode to "HOME"
+            let statusNote to "Angle set: DEGREE"
+            call renderScreen
+            return 0
+        elif tok is "2"
+            let angleMode to "RAD"
+            let screenMode to "HOME"
+            let statusNote to "Angle set: RADIAN"
+            call renderScreen
+            return 0
+        end
+    end
     if screenMode is "Y="
         let y1Expr to "{y1Expr}{tok}"
     else
@@ -468,7 +495,34 @@ fn renderScreen
     end
     textCanvas graph "{modTag}" 10 14 11 "#182018"
 
-    if screenMode is "GRAPH"
+    if screenMode is "APPS"
+        textCanvas graph "APPLICATIONS" 14 44 13 "#111811"
+        let selY to 64 + menuIdx * 24
+        rect graph 12 selY 240 20 "#182018"
+        textCanvas graph "1:Finance..." 18 78 13 "#182018"
+        textCanvas graph "2:CBL/CBR" 18 102 13 "#182018"
+        textCanvas graph "3:CabriJr" 18 126 13 "#182018"
+        textCanvas graph "4:Conics" 18 150 13 "#182018"
+        textCanvas graph "5:Inequalz" 18 174 13 "#182018"
+        textCanvas graph "6:PolySmlt2" 18 198 13 "#182018"
+        textCanvas graph "7:SciTools" 18 222 13 "#182018"
+    elif screenMode is "ANGLE"
+        textCanvas graph "ANGLE" 14 44 13 "#111811"
+        let selY to 64 + menuIdx * 24
+        rect graph 12 selY 240 20 "#182018"
+        textCanvas graph "1:DEGREE mode" 18 78 13 "#182018"
+        textCanvas graph "2:RADIAN mode" 18 102 13 "#182018"
+        textCanvas graph "3:pi/180 factor" 18 126 13 "#182018"
+        textCanvas graph "4:>DMS" 18 150 13 "#182018"
+    elif screenMode is "FINANCE"
+        textCanvas graph "TVM SOLVER" 14 44 13 "#111811"
+        textCanvas graph "N=12" 18 74 13 "#182018"
+        textCanvas graph "I%=5" 18 98 13 "#182018"
+        textCanvas graph "PV=1000" 18 122 13 "#182018"
+        textCanvas graph "PMT=-85.61" 18 146 13 "#182018"
+        textCanvas graph "FV=0   P/Y=12  C/Y=12" 18 170 13 "#182018"
+        textCanvas graph "Press CLEAR or 2nd QUIT to exit" 18 224 11 "#263026"
+    elif screenMode is "GRAPH"
         call computeCalc
         let xSpan to xMax - xMin
         let ySpan to yMax - yMin
@@ -558,9 +612,9 @@ fn renderScreen
         rect graph 0 0 520 250 "#353b34"
     else
         textCanvas graph "{histExpr1}" 14 46 13 "#263026"
-        textCanvas graph "{histAns1}" 360 46 13 "#111811"
+        textCanvas graph "{histAns1}" 340 46 13 "#111811"
         textCanvas graph "{histExpr2}" 14 86 13 "#263026"
-        textCanvas graph "{histAns2}" 360 86 13 "#111811"
+        textCanvas graph "{histAns2}" 340 86 13 "#111811"
         textCanvas graph "{statusNote}" 14 126 12 "#263026"
         let cursorMark to "_"
         if insMode is 1
@@ -575,6 +629,22 @@ fn evalEnter
         let screenMode to "HOME"
         let exprText to "{lastExpr}"
         let secondOn to 0
+        call renderScreen
+    elif screenMode is "APPS"
+        if menuIdx is 0
+            let screenMode to "FINANCE"
+        else
+            let screenMode to "HOME"
+            let statusNote to "App requires Flash ROM image"
+        end
+        call renderScreen
+    elif screenMode is "ANGLE"
+        if menuIdx is 0
+            let angleMode to "DEG"
+        elif menuIdx is 1
+            let angleMode to "RAD"
+        end
+        let screenMode to "HOME"
         call renderScreen
     elif screenMode is "Y="
         let screenMode to "GRAPH"
@@ -713,7 +783,15 @@ card
             call renderScreen
         end
         button "▲"
-            if screenMode is "WINDOW"
+            if screenMode is "APPS"
+                if menuIdx > 0
+                    let menuIdx to menuIdx - 1
+                end
+            elif screenMode is "ANGLE"
+                if menuIdx > 0
+                    let menuIdx to menuIdx - 1
+                end
+            elif screenMode is "WINDOW"
                 let yShift to (yMax - yMin) * 0.15
                 let yMin to yMin + yShift
                 let yMax to yMax + yShift
@@ -731,7 +809,15 @@ card
             call renderScreen
         end
         button "▼"
-            if screenMode is "WINDOW"
+            if screenMode is "APPS"
+                if menuIdx < 6
+                    let menuIdx to menuIdx + 1
+                end
+            elif screenMode is "ANGLE"
+                if menuIdx < 3
+                    let menuIdx to menuIdx + 1
+                end
+            elif screenMode is "WINDOW"
                 let yShift to (yMax - yMin) * 0.15
                 let yMin to yMin - yShift
                 let yMax to yMax - yShift
@@ -798,12 +884,16 @@ card
             end
         end
         button "APPS"
+            let menuIdx to 0
             if alphaOn is 1
                 let alphaOn to 0
                 call appendToken "B"
-            else
-                let screenMode to "Y="
+            elif secondOn is 1
                 let secondOn to 0
+                let screenMode to "ANGLE"
+                call renderScreen
+            else
+                let screenMode to "APPS"
                 call renderScreen
             end
         end
@@ -827,19 +917,21 @@ card
         button "CLEAR"
             if screenMode is "Y="
                 let y1Expr to ""
-            else
-                let screenMode to "HOME"
-                let exprText to ""
-                let statusNote to ""
-                if secondOn is 1
-                    let memVal to 0
-                    let lastAns to 0
+            elif screenMode is "HOME"
+                let eLen to 0
+                len eLen exprText
+                if eLen > 0
+                    let exprText to ""
+                else
                     let histExpr1 to ""
                     let histAns1 to ""
                     let histExpr2 to ""
                     let histAns2 to ""
-                    let statusNote to "MEM CLEARED"
+                    let statusNote to ""
                 end
+            else
+                let screenMode to "HOME"
+                let statusNote to ""
             end
             let secondOn to 0
             beep 320 0.035
