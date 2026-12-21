@@ -1068,7 +1068,17 @@ card
                 let screenMode to "HOME"
                 let secondOn to 0
             else
-                let screenMode to "MODE"
+                if screenMode is "MODE"
+                    if decMode is "DEC-10"
+                        let decMode to "FIX4"
+                    elif decMode is "FIX4"
+                        let decMode to "SCI"
+                    else
+                        let decMode to "DEC-10"
+                    end
+                else
+                    let screenMode to "MODE"
+                end
             end
             call renderScreen
         end
