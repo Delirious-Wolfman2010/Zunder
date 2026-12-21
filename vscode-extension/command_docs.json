@@ -2482,5 +2482,11 @@
     "syntax": "writeJson path obj",
     "desc": "Built-in `fs` command (path, obj).",
     "example": "writeJson \"demo\" 10"
+  },
+  "autoUpdate": {
+    "lib": "cli",
+    "syntax": "zunder autoUpdate [enable|disable|status|run]",
+    "desc": "Schedule daily 6:00 AM GitHub auto-updates (searches the entire computer for your Zunder folder).",
+    "example": "zunder autoUpdate enable"
   }
 }
