@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 
 let fwCode = "";
-if (fs.existsSync("scripts/zg1_runtime.js")) {
-  fwCode = fs.readFileSync("scripts/zg1_runtime.js", "utf8");
+if (fs.existsSync("src/zg1_runtime.js")) {
+  fwCode = fs.readFileSync("src/zg1_runtime.js", "utf8");
 } else {
   const zigSrc = fs.readFileSync("src/main.zig", "utf8");
   const start = zigSrc.indexOf("window.__ti84Ans=0;");
