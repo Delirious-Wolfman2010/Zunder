@@ -537,11 +537,12 @@ pub fn main(init: std.process.Init) !void {
             \\  {s}test, -t{s}                     Run automated checks on all libs & examples
             \\  {s}doctor, -d{s}                   Check Zig, runtime, and VS Code health
             \\  {s}update, -u{s}                   Pull latest updates and rebuild Zig compiler
+            \\  {s}autoUpdate, -aU{s}              Schedule daily 6:00 AM GitHub auto-updates
             \\  {s}devBuild, -dB{s}                Update, test, and launch Zunder Studio
             \\  {s}version, -v{s}                  Print installed Zunder version
             \\  {s}help, -h{s}                     Show this help message
             \\
-        , .{
+        , .{ CYAN, RESET,
             BOLD, RESET, CYAN, RESET, CYAN, RESET, CYAN, RESET, CYAN, RESET, CYAN, RESET, CYAN, RESET, CYAN, RESET, CYAN, RESET, CYAN, RESET, CYAN, RESET,
         });
     } else if (std.mem.eql(u8, cmd, "new") or std.mem.eql(u8, cmd, "-n")) {
