@@ -497,3 +497,10 @@ end` | Built-in `input` command (deltaYVar). | `onWheel res /     beep 440 0.1 /
 | `printLine` | `printLine` | Built-in `sys` command (no arguments). | `printLine` |
 | `screenHeight` | `screenHeight outVar` | Built-in `sys` command (outVar). | `screenHeight res` |
 | `screenWidth` | `screenWidth outVar` | Built-in `sys` command (outVar). | `screenWidth res` |
+
+## CLI Maintenance & Auto-Update
+
+| Command | Shorthand | Description | Example |
+| --- | --- | --- | --- |
+| `zunder update` | `-u` | Pull latest changes from GitHub and rebuild Zunder CLI & VS Code extension. | `zunder -u` |
+| `zunder autoUpdate [enable\|disable\|status\|run]` | `-aU` | Schedule daily **6:00 AM** GitHub auto-updates via `launchd` (macOS), Task Scheduler (Windows), or `cron` (Linux). Scans the full computer to locate your `Zunder` clone automatically and skips updating if local uncommitted edits exist. | `zunder autoUpdate enable` |

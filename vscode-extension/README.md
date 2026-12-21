@@ -27,6 +27,7 @@
 | `zunder test` | `-t` | Run automated tests across all libraries & examples |
 | `zunder doctor` | `-d` | Verify compiler, runtime, and VS Code health |
 | `zunder update` | `-u` | Pull updates and rebuild Zunder CLI & extension |
+| `zunder autoUpdate [enable\|disable\|status\|run]` | `-aU` | Schedule daily 6:00 AM updates from GitHub (auto-locates Zunder folder) |
 | `zunder devBuild` | `-dB` | Run update, test suite, and launch Zunder Studio |
 | `zunder clean` | `-C` | Remove generated HTML files |
 | `zunder version` | `-v` | Print installed Zunder version |

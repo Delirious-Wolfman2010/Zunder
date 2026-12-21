@@ -1,3 +1,6 @@
+## [Unreleased]
+- Added cross-platform daily **6:00 AM** GitHub auto-updater (`zunder autoUpdate` / `-aU` via `scripts/auto_update.py`) with full-computer `Zunder` folder discovery and dirty-working-tree protection.
+
 ## [v1.0.0-alpha.100] - 2026-12-21
 - 100th Alpha milestone: verified native compiler, 414 documented commands, headless runtime shims, VS Code extension packaging, and standalone bundle export.
 

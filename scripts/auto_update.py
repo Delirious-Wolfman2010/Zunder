@@ -198,7 +198,7 @@ def enable_schedule() -> int:
 {env_block}  </dict>
   <key>StartCalendarInterval</key>
   <dict>
-    <key>Hour</key><integer>3</integer>
+    <key>Hour</key><integer>6</integer>
     <key>Minute</key><integer>0</integer>
   </dict>
   <key>StandardOutPath</key><string>{log_file}</string>
@@ -209,7 +209,7 @@ def enable_schedule() -> int:
         plist_path.write_text(plist, encoding="utf-8")
         subprocess.run(["launchctl", "unload", str(plist_path)], capture_output=True)
         subprocess.run(["launchctl", "load", str(plist_path)], check=True)
-        print(f"Enabled daily Zunder auto-update (03:00 AM via launchd): {plist_path}")
+        print(f"Enabled daily Zunder auto-update (06:00 AM via launchd): {plist_path}")
         if repo:
             print(f"Detected Zunder folder: {repo}")
         return 0
@@ -217,19 +217,19 @@ def enable_schedule() -> int:
     if system == "Windows":
         cmd = f'"{py}" "{script}" run'
         subprocess.run(
-            ["schtasks", "/Create", "/F", "/SC", "DAILY", "/ST", "03:00", "/TN", "ZunderAutoUpdate", "/TR", cmd],
+            ["schtasks", "/Create", "/F", "/SC", "DAILY", "/ST", "06:00", "/TN", "ZunderAutoUpdate", "/TR", cmd],
             check=True,
         )
-        print("Enabled daily Zunder auto-update (03:00 AM via Windows Task Scheduler).")
+        print("Enabled daily Zunder auto-update (06:00 AM via Windows Task Scheduler).")
         return 0
 
     env_prefix = f'ZUNDER_REPO="{repo}" ' if repo else ""
-    cron_line = f'0 3 * * * {env_prefix}"{py}" "{script}" run >> "{log_file}" 2>&1 # zunder-auto-update'
+    cron_line = f'0 6 * * * {env_prefix}"{py}" "{script}" run >> "{log_file}" 2>&1 # zunder-auto-update'
     existing = subprocess.run(["crontab", "-l"], capture_output=True, text=True).stdout
     lines = [ln for ln in existing.splitlines() if "# zunder-auto-update" not in ln]
     lines.append(cron_line)
     subprocess.run(["crontab", "-"], input="\n".join(lines) + "\n", text=True, check=True)
-    print("Enabled daily Zunder auto-update (03:00 AM via cron).")
+    print("Enabled daily Zunder auto-update (06:00 AM via cron).")
     return 0
 
 
@@ -267,7 +267,7 @@ def show_status() -> int:
         existing = subprocess.run(["crontab", "-l"], capture_output=True, text=True).stdout
         enabled = "# zunder-auto-update" in existing
 
-    print(f"Daily Auto-Update: {'ENABLED (03:00 daily)' if enabled else 'DISABLED'}")
+    print(f"Daily Auto-Update: {'ENABLED (06:00 AM daily)' if enabled else 'DISABLED'}")
     print(f"Installed Version: {installed_version() or 'unknown'}")
     print(f"Detected Folder:   {repo or 'none (will clone to ~/.local/share/zunder/repo)'}")
     if log_file.exists():

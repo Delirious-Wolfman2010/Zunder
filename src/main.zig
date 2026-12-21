@@ -422,6 +422,7 @@ fn printTopicHelp(topic: []const u8, de: bool) void {
         .{ "test", "zunder test, -t — Run automated compiler tests across all libraries and examples.", "zunder test, -t — Fuehrt automatisierte Tests fuer alle Bibliotheken & Beispiele aus." },
         .{ "doctor", "zunder doctor, -d — Check Zunder compiler, runtime, and installation health.", "zunder doctor, -d — Prueft Compiler-, Laufzeit- und Installationsstatus." },
         .{ "update", "zunder update, -u — Pull latest changes and rebuild Zunder CLI & VS Code extension.", "zunder update, -u — Ruft Aktualisierungen ab und baut Zunder CLI & Erweiterung neu." },
+        .{ "autoUpdate", "zunder autoUpdate [enable|disable|status|run], -aU — Schedule daily 6:00 AM GitHub auto-updates (searches full disk for Zunder folder).", "zunder autoUpdate [enable|disable|status|run], -aU — Plant taegliche 6:00-Uhr-Updates von GitHub (sucht den Zunder-Ordner auf dem gesamten Computer)." },
         .{ "devBuild", "zunder devBuild, -dB — Run update, test suite, and launch Zunder Studio.", "zunder devBuild, -dB — Fuehrt Update, Tests und Zunder Studio nacheinander aus." },
         .{ "version", "zunder version, -v — Print the installed Zunder version and compiler details.", "zunder version, -v — Zeigt die installierte Zunder-Version und Compiler-Details an." },
         .{ "clean", "zunder clean, -C — Remove compiled index.html and dist.html files.", "zunder clean, -C — Entfernt erzeugte index.html- und dist.html-Dateien." },
@@ -501,11 +502,12 @@ pub fn main(init: std.process.Init) !void {
             \\  {s}test, -t{s}                     Alle Tests ausfuehren
             \\  {s}doctor, -d{s}                   Systemdiagnose ausfuehren
             \\  {s}update, -u{s}                   Aktualisieren und neu bauen
+            \\  {s}autoUpdate, -aU{s}              Taegliche 6:00-Uhr-Updates einrichten
             \\  {s}devBuild, -dB{s}                Update, Test und Studio starten
             \\  {s}version, -v{s}                  Installierte Version anzeigen
             \\  {s}help, -h{s}                     Diese Hilfe anzeigen
             \\
-        , .{
+        , .{ CYAN, RESET,
             BOLD, RESET, CYAN, RESET, CYAN, RESET, CYAN, RESET, CYAN, RESET, CYAN, RESET, CYAN, RESET, CYAN, RESET, CYAN, RESET, CYAN, RESET, CYAN, RESET,
         });
     } else if (std.mem.eql(u8, cmd, "help") or std.mem.eql(u8, cmd, "-h")) {
@@ -773,11 +775,7 @@ pub fn main(init: std.process.Init) !void {
         const au = try std.fmt.allocPrint(alloc, "{s}/scripts/auto_update.py", .{repo_dir});
         const res = try std.process.run(alloc, io, .{ .argv = &.{ "python3", au, sub }, .cwd = .{ .path = repo_dir } });
         std.debug.print("{s}{s}", .{ res.stdout, res.stderr });
-    } else if (std.mem.eql(u8, cmd, "autoUpdate") or std.mem.eql(u8, cmd, "-aU")) {
-        const sub = if (args.len >= 3) args[2] else "enable";
-        const au = try std.fmt.allocPrint(alloc, "{s}/scripts/auto_update.py", .{repo_dir});
-        const res = try std.process.run(alloc, io, .{ .argv = &.{ "python3", au, sub }, .cwd = .{ .path = repo_dir } });
-        std.debug.print("{s}{s}", .{ res.stdout, res.stderr });
+
     } else if (std.mem.eql(u8, cmd, "devBuild") or std.mem.eql(u8, cmd, "-dB")) {
         const self_exe = try std.process.executablePathAlloc(io, alloc);
         const r1 = try std.process.run(alloc, io, .{ .argv = &.{ self_exe, "update" } });

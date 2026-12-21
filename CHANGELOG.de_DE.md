@@ -1,3 +1,6 @@
+## [Unveroeffentlicht]
+- Plattformuebergreifenden taeglichen **6:00-Uhr**-GitHub-Auto-Updater (`zunder autoUpdate` / `-aU` ueber `scripts/auto_update.py`) mit automatischer Suche nach dem `Zunder`-Ordner auf dem gesamten Computer und Schutz vor ungesicherten lokalen Aenderungen hinzugefuegt.
+
 ## [v1.0.0-alpha.100] - 2026-12-21
 - 100. Alpha-Meilenstein: Nativer Compiler, 414 dokumentierte Befehle, Headless-Runtime-Shims, VS-Code-Erweiterung und eigenstaendiger Bundle-Export verifiziert.
 
