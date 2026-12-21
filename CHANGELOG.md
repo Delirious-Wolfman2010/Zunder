@@ -1,3 +1,6 @@
+## [v1.0.0-alpha.100] - 2026-12-21
+- 100th Alpha milestone: verified native compiler, 414 documented commands, headless runtime shims, VS Code extension packaging, and standalone bundle export.
+
 ## [v1.0.0-alpha.99] - 2026-12-21
 - Unified scripts/release.py around bump_version.py and pack_vsix.py and verified standalone HTML bundle export.
 

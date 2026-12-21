@@ -1,4 +1,4 @@
-# Zunder Command Reference (`v1.0.0-alpha.98`)
+# Zunder Command Reference (`v1.0.0-alpha.100`)
 
 Complete reference for all **414** core commands and standard library modules (`zunder docs <command>` / `zunder -D`).
 

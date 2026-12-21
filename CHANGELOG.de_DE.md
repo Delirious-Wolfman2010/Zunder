@@ -1,3 +1,6 @@
+## [v1.0.0-alpha.100] - 2026-12-21
+- 100. Alpha-Meilenstein: Nativer Compiler, 414 dokumentierte Befehle, Headless-Runtime-Shims, VS-Code-Erweiterung und eigenstaendiger Bundle-Export verifiziert.
+
 ## [v1.0.0-alpha.99] - 2026-12-21
 - scripts/release.py mit bump_version.py und pack_vsix.py vereinheitlicht und den eigenstaendigen HTML-Bundle-Export verifiziert.
 
