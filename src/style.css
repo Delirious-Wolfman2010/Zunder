@@ -179,7 +179,7 @@ body:has(#canvas-graph) .card > h2 {
   margin: 0 0 8px 0 !important;
 }
 body:has(#canvas-graph) .card > h2::after {
-  content: "Texas Instruments";
+  content: "ZunderOS 1.0";
   float: right;
   padding-right: 16px;
   font-style: normal;
