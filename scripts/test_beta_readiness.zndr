@@ -1,0 +1,47 @@
+use "str"
+use "math"
+use "anim"
+
+let sum = 0
+let i = 0
+while i < 10
+    add i 1
+    if i is 3
+        continue
+    end
+    if i is 7
+        break
+    end
+    add sum i
+end
+assertEq sum 18
+
+list nums
+push nums 30
+push nums 10
+push nums 20
+sortList nums
+get first nums 0
+assertEq first 10
+len count nums
+assertEq count 3
+
+dict meta
+setKey meta "os" "ZunderOS"
+hasKey hasOs meta "os"
+assertTrue hasOs
+
+let caught = 0
+try
+    let ok = 1
+catch
+    let caught = 1
+end
+assertEq caught 0
+
+fn doubleIt n
+    mul n 2
+    return n
+end
+callOut doubled doubleIt 21
+assertEq doubled 42

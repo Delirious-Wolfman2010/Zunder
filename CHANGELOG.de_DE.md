@@ -1,5 +1,10 @@
 ## v1.0.0-alpha.94 (2026-12-21)
 
+### Zunder ZG-1 Taschenrechner (ZunderOS 1.0)
+- Gehäuse und Beschriftung auf `Zunder ZG-1` mit `ZunderOS 1.0` sowie den Tasten `FN=`, `HUB` und `RUN` umgestellt.
+- `DEG`/`RAD`-Trigonometrie, `A`–`Z`-Registerspeicher (`STO▸`) und Abruf (`RCL` über `2nd` + `STO▸`) sowie Live-Umschaltung zwischen `DEC-10`, `FIX4` und `SCI` in `MODE` ergänzt.
+- `FN=`-Kurvendarstellung und `TRACE`-Auswertung über `window.__ti84Eval` vereinheitlicht und `scripts/test_zg1_firmware.mjs` hinzugefügt.
+
 - `call` vor eingebauten Standardbibliotheks-Befehlen (`cToF`, `fToC`, `sfxCoin`, `orbitCamera3D` usw.) wird automatisch direkt aufgelöst.
 - Dateipfade ohne `.zndr`- oder `.zunder`-Endung werden in den CLI-Dateibefehlen (`-r`, `-b`, `-c`, `-B`, `-eA`) automatisch gefunden.
 
@@ -289,8 +294,3 @@ Alle wichtigen Änderungen der **Zunder** Alpha-Versionen (`v1.0.0-alpha.1` bis 
 
 ## `v1.0.0-alpha.1` – `v1.0.0-alpha.29` — Kernsprache, macOS-Runtime, 2D/3D-Engine & VS Code Erweiterung
 * **Kernsprache & Runtime:** Entwicklung der Zunder-Syntax, der nativen Cocoa/WebKit-Laufzeitumgebung (`src/runtime.swift`), 16 Standardbibliotheken und der VS Code Erweiterung.
-
-### Zunder ZG-1 Taschenrechner (ZunderOS 1.0)
-- Gehäuse und Beschriftung auf `Zunder ZG-1` mit `ZunderOS 1.0` sowie den Tasten `FN=`, `HUB` und `RUN` umgestellt.
-- `DEG`/`RAD`-Trigonometrie, `A`–`Z`-Registerspeicher (`STO▸`) und Abruf (`RCL` über `2nd` + `STO▸`) sowie Live-Umschaltung zwischen `DEC-10`, `FIX4` und `SCI` in `MODE` ergänzt.
-- `FN=`-Kurvendarstellung und `TRACE`-Auswertung über `window.__ti84Eval` vereinheitlicht und `scripts/test_zg1_firmware.mjs` hinzugefügt.

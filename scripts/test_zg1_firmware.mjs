@@ -1,20 +1,24 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 
-const zigSrc = fs.readFileSync("src/main.zig", "utf8");
-const start = zigSrc.indexOf("window.__ti84Ans=0;");
-const end = zigSrc.indexOf("setInterval(function(){{", start);
-assert.ok(start !== -1 && end > start, "Could not locate ZG-1 firmware block in src/main.zig");
-
-const fwCode = zigSrc
-  .slice(start, end)
-  .replaceAll('"\n    "', "")
-  .replace(/^"/, "")
-  .replace(/"$/, "")
-  .replaceAll("\\\"", '"')
-  .replaceAll("\\\\", "\\")
-  .replaceAll("{{", "{")
-  .replaceAll("}}", "}");
+let fwCode = "";
+if (fs.existsSync("scripts/zg1_runtime.js")) {
+  fwCode = fs.readFileSync("scripts/zg1_runtime.js", "utf8");
+} else {
+  const zigSrc = fs.readFileSync("src/main.zig", "utf8");
+  const start = zigSrc.indexOf("window.__ti84Ans=0;");
+  const end = zigSrc.indexOf("setInterval(function(){{", start);
+  assert.ok(start !== -1 && end > start, "Could not locate ZG-1 firmware block");
+  fwCode = zigSrc
+    .slice(start, end)
+    .replaceAll('"\n    "', "")
+    .replace(/^"/, "")
+    .replace(/"$/, "")
+    .replaceAll('\\"', '"')
+    .replaceAll("\\\\", "\\")
+    .replaceAll("{{", "{")
+    .replaceAll("}}", "}");
+}
 
 const window = { angleMode: "RAD", decMode: "DEC-10", exprText: "", evalErr: 0 };
 new Function("window", fwCode)(window);
