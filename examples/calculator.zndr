@@ -5,7 +5,7 @@ use "str"
 use "audio"
 use "input"
 
-title "TI-84 Plus — Zunder"
+title "Zunder ZG-1"
 
 let screenMode to "HOME"
 let secondOn to 0
@@ -775,7 +775,7 @@ fn renderScreen
     clearCanvas graph
     rect graph 0 0 520 250 "#9ea792"
     rect graph 0 0 520 20 "#87917c"
-    let modTag to "NORMAL FLOAT {angleMode} REAL"
+    let modTag to "ZUNDER OS  {angleMode}  DEC-10"
     if secondOn is 1
         let modTag to "[2ND]  {angleMode}  REAL"
     elif alphaLock is 1
@@ -1011,7 +1011,7 @@ fn evalEnter
 end
 
 card
-    subheading "TI-84 Plus"
+    subheading "Zunder ZG-1"
     canvas graph 520 250
 
     row
