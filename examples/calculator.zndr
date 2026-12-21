@@ -1,6 +1,7 @@
 use "ui"
 use "canvas"
 use "math"
+use "str"
 use "audio"
 
 title "TI-84 Plus — Zunder"
@@ -30,9 +31,8 @@ let traceX to 0
 let traceY to 0
 let derivAtX to 0
 let integralVal to 0
-let secondArg to 6
 
-fn evalFunc xVal
+fn evalAt xVal
     let u to paramB * (xVal - paramH)
     let ang to u
     if angleMode is "DEG"
@@ -76,14 +76,14 @@ fn evalFunc xVal
 end
 
 fn computeCalc
-    callOut traceY evalFunc traceX
+    callOut traceY evalAt traceX
     let eps to 0.001
     let xp to traceX + eps
     let xm to traceX - eps
     let yp to 0
     let ym to 0
-    callOut yp evalFunc xp
-    callOut ym evalFunc xm
+    callOut yp evalAt xp
+    callOut ym evalAt xm
     let rawD to (yp - ym) / (2 * eps)
     let sd to rawD * 10000
     round sd
@@ -101,8 +101,8 @@ fn computeCalc
         let xb to xa + dx
         let ya to 0
         let yb to 0
-        callOut ya evalFunc xa
-        callOut yb evalFunc xb
+        callOut ya evalAt xa
+        callOut yb evalAt xb
         if ya > -50
             if ya < 50
                 if yb > -50
@@ -149,7 +149,7 @@ fn renderScreen
         repeat 260 as gi
             let wx to xMin + (gi / 259) * xSpan
             let wy to 0
-            callOut wy evalFunc wx
+            callOut wy evalAt wx
             if wy >= yMin
                 if wy <= yMax
                     let px to gi * 2
@@ -177,7 +177,7 @@ fn renderScreen
         textCanvas graph "Y = {traceY}" 14 116 14 "#111811"
         textCanvas graph "dy/dx = {derivAtX}" 14 148 13 "#182018"
         textCanvas graph "fnInt(Y1,Xmin,Xmax) = {integralVal}" 14 178 13 "#182018"
-        textCanvas graph "Use Left/Right arrows to move cursor" 14 222 11 "#263026"
+        textCanvas graph "Left/Right arrows move trace cursor" 14 222 11 "#263026"
     elif screenMode is "WINDOW"
         textCanvas graph "WINDOW" 14 48 14 "#111811"
         textCanvas graph "Xmin = {xMin}" 14 78 13 "#182018"
@@ -189,8 +189,8 @@ fn renderScreen
     elif screenMode is "Y="
         textCanvas graph "PLOT1  PLOT2  PLOT3" 14 48 12 "#182018"
         textCanvas graph "\Y1 = {paramA}*{fnPreset}({paramB}(X-{paramH}))+{paramK}" 14 84 14 "#111811"
-        textCanvas graph "Press Up/Down arrows to cycle Y1" 14 126 12 "#182018"
-        textCanvas graph "Presets: sin cos tan x^2 x^3 sqrt gauss ln inv abs" 14 162 11 "#263026"
+        textCanvas graph "Up arrow or X,T,theta,n cycles Y1" 14 126 12 "#182018"
+        textCanvas graph "sin cos tan x^2 x^3 sqrt gauss ln inv abs" 14 162 11 "#263026"
         textCanvas graph "Press GRAPH to plot Y1" 14 222 11 "#263026"
     else
         textCanvas graph "{statusNote}" 14 58 13 "#182018"
@@ -223,6 +223,38 @@ fn cyclePreset
     end
 end
 
+fn applyPending
+    toNum display entry
+    let res to display
+    if pendingOp is "+"
+        let res to stored + display
+    elif pendingOp is "-"
+        let res to stored - display
+    elif pendingOp is "*"
+        let res to stored * display
+    elif pendingOp is "/"
+        if display is 0
+            let statusNote to "ERR:DIVIDE BY 0"
+            let res to 0
+        else
+            let res to stored / display
+        end
+    elif pendingOp is "mod"
+        if display is 0
+            let statusNote to "ERR:DOMAIN"
+            let res to 0
+        else
+            let res to stored % display
+        end
+    elif pendingOp is "^"
+        let res to stored
+        pow res display
+    end
+    let display to res
+    let lastAns to res
+    toStr entry res
+end
+
 fn pushDigit dText
     let screenMode to "HOME"
     if freshEntry is 1
@@ -240,6 +272,11 @@ end
 
 fn setOp sym
     let screenMode to "HOME"
+    if pendingOp != ""
+        if freshEntry is 0
+            call applyPending
+        end
+    end
     toNum display entry
     let stored to display
     let pendingOp to sym
@@ -251,37 +288,10 @@ end
 
 fn evalEnter
     if screenMode is "HOME"
-        toNum display entry
-        let res to display
-        if pendingOp is "+"
-            let res to stored + display
-        elif pendingOp is "-"
-            let res to stored - display
-        elif pendingOp is "*"
-            let res to stored * display
-        elif pendingOp is "/"
-            if display is 0
-                let statusNote to "ERR:DIVIDE BY 0"
-                let res to 0
-            else
-                let res to stored / display
-            end
-        elif pendingOp is "mod"
-            if display is 0
-                let statusNote to "ERR:DOMAIN"
-                let res to 0
-            else
-                let res to stored % display
-            end
-        elif pendingOp is "^"
-            let res to stored
-            pow res display
-        end
-        let display to res
-        let lastAns to res
-        toStr entry res
+        call applyPending
         let pendingOp to ""
         let freshEntry to 1
+        let statusNote to "{angleMode}  NORMAL  FLOAT"
         beep 1120 0.04
     else
         let screenMode to "GRAPH"
@@ -305,10 +315,6 @@ card
             call renderScreen
         end
         button "ZOOM"
-            let xMin to xMin * 0.7
-            let xMax to xMax * 0.7
-            let yMin to yMin * 0.7
-            let yMax to yMax * 0.7
             if secondOn is 1
                 let xMin to -6.283185
                 let xMax to 6.283185
@@ -316,6 +322,11 @@ card
                 let yMax to 4
                 let traceX to 0
                 let secondOn to 0
+            else
+                let xMin to xMin * 0.7
+                let xMax to xMax * 0.7
+                let yMin to yMin * 0.7
+                let yMax to yMax * 0.7
             end
             let screenMode to "GRAPH"
             call renderScreen
@@ -352,9 +363,17 @@ card
         end
         button "DEL"
             let screenMode to "HOME"
-            let entry to "0"
-            let display to 0
-            let freshEntry to 1
+            let eLen to 0
+            len eLen entry
+            if eLen <= 1
+                let entry to "0"
+                let display to 0
+                let freshEntry to 1
+            else
+                let cut to eLen - 1
+                slice entry entry 0 cut
+                toNum display entry
+            end
             call renderScreen
         end
         button "◀"
@@ -382,7 +401,7 @@ card
     row
         button "ALPHA"
             let screenMode to "HOME"
-            let statusNote to "A={paramA} B={paramB} H={paramH} K={paramK}"
+            let statusNote to "Y1={fnPreset}  A={paramA} B={paramB} H={paramH} K={paramK}"
             call renderScreen
         end
         button "X,T,θ,n"
