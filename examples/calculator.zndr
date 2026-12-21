@@ -3,8 +3,11 @@ use "canvas"
 use "math"
 use "audio"
 
-title "Zunder Graphing Calculator"
+title "TI-84 Plus — Zunder"
 
+let screenMode to "GRAPH"
+let secondOn to 0
+let angleMode to "RAD"
 let display to 0
 let entry to "0"
 let stored to 0
@@ -12,16 +15,13 @@ let pendingOp to ""
 let freshEntry to 1
 let lastAns to 0
 let memVal to 0
-let angleMode to "RAD"
-let statusNote to "Ready"
+let statusNote to "RAD  NORMAL  FLOAT"
 
+let fnPreset to "sin"
 let paramA to 1
 let paramB to 1
 let paramH to 0
 let paramK to 0
-let secondArg to 6
-
-let fnPreset to "sin"
 let xMin to -6.283185
 let xMax to 6.283185
 let yMin to -4
@@ -30,6 +30,7 @@ let traceX to 0
 let traceY to 0
 let derivAtX to 0
 let integralVal to 0
+let secondArg to 6
 
 fn evalFunc out xVal
     let u to paramB * (xVal - paramH)
@@ -49,14 +50,14 @@ fn evalFunc out xVal
     elif fnPreset is "x^3"
         let baseY to u * u * u - 3 * u
     elif fnPreset is "sqrt"
-        let au to u
+        let au to 0
         abs au u
         sqrt baseY au
     elif fnPreset is "gauss"
         let negSq to 0 - u * u
         exp baseY negSq
     elif fnPreset is "ln"
-        let au to u
+        let au to 0
         abs au u
         let shifted to au + 0.1
         log baseY shifted
@@ -74,54 +75,7 @@ fn evalFunc out xVal
     let out to paramA * baseY + paramK
 end
 
-fn drawGraph
-    clearCanvas graph
-    rect graph 0 0 640 320 "#0f172a"
-
-    let xSpan to xMax - xMin
-    let ySpan to yMax - yMin
-    if xSpan <= 0
-        let xSpan to 1
-    end
-    if ySpan <= 0
-        let ySpan to 1
-    end
-
-    repeat 9 as gi
-        let gx to gi * 80
-        rect graph gx 0 1 320 "#1e293b"
-    end
-    repeat 5 as gj
-        let gy to gj * 80
-        rect graph 0 gy 640 1 "#1e293b"
-    end
-
-    let yAxisPx to (0 - xMin) / xSpan * 640
-    let xAxisPy to 320 - (0 - yMin) / ySpan * 320
-    if yAxisPx >= 0
-        if yAxisPx <= 640
-            rect graph yAxisPx 0 2 320 "#64748b"
-        end
-    end
-    if xAxisPy >= 0
-        if xAxisPy <= 320
-            rect graph 0 xAxisPy 640 2 "#64748b"
-        end
-    end
-
-    repeat 320 as si
-        let wx to xMin + (si / 319) * xSpan
-        let wy to 0
-        call evalFunc wy wx
-        if wy >= yMin
-            if wy <= yMax
-                let px to si * 2
-                let py to 320 - (wy - yMin) / ySpan * 320
-                circle graph px py 2 "#38bdf8"
-            end
-        end
-    end
-
+fn computeCalc
     call evalFunc traceY traceX
     let eps to 0.001
     let xp to traceX + eps
@@ -130,12 +84,16 @@ fn drawGraph
     let ym to 0
     call evalFunc yp xp
     call evalFunc ym xm
-    let rawDeriv to (yp - ym) / (2 * eps)
-    let scaledD to rawDeriv * 10000
-    round scaledD
-    let derivAtX to scaledD / 10000
+    let rawD to (yp - ym) / (2 * eps)
+    let sd to rawD * 10000
+    round sd
+    let derivAtX to sd / 10000
 
-    let steps to 80
+    let xSpan to xMax - xMin
+    if xSpan <= 0
+        let xSpan to 1
+    end
+    let steps to 64
     let dx to xSpan / steps
     let area to 0
     repeat steps as ii
@@ -155,27 +113,118 @@ fn drawGraph
             end
         end
     end
-    let scaledI to area * 10000
-    round scaledI
-    let integralVal to scaledI / 10000
+    let si to area * 10000
+    round si
+    let integralVal to si / 10000
+end
 
-    if traceX >= xMin
-        if traceX <= xMax
-            if traceY >= yMin
-                if traceY <= yMax
-                    let tpx to (traceX - xMin) / xSpan * 640
-                    let tpy to 320 - (traceY - yMin) / ySpan * 320
-                    circle graph tpx tpy 5 "#facc15"
+fn renderScreen
+    clearCanvas graph
+    rect graph 0 0 520 250 "#9ea792"
+    rect graph 0 0 520 22 "#86907b"
+    textCanvas graph "{angleMode}  2ND:{secondOn}  MEM:{memVal}  [{screenMode}]" 10 15 11 "#182018"
+
+    if screenMode is "GRAPH"
+        call computeCalc
+        let xSpan to xMax - xMin
+        let ySpan to yMax - yMin
+        if xSpan <= 0
+            let xSpan to 1
+        end
+        if ySpan <= 0
+            let ySpan to 1
+        end
+        let yAxisPx to (0 - xMin) / xSpan * 520
+        let xAxisPy to 22 + (228 - (0 - yMin) / ySpan * 228)
+        if yAxisPx >= 0
+            if yAxisPx <= 520
+                rect graph yAxisPx 22 1 228 "#2f382f"
+            end
+        end
+        if xAxisPy >= 22
+            if xAxisPy <= 250
+                rect graph 0 xAxisPy 520 1 "#2f382f"
+            end
+        end
+        repeat 260 as gi
+            let wx to xMin + (gi / 259) * xSpan
+            let wy to 0
+            call evalFunc wy wx
+            if wy >= yMin
+                if wy <= yMax
+                    let px to gi * 2
+                    let py to 22 + (228 - (wy - yMin) / ySpan * 228)
+                    rect graph px py 2 2 "#111811"
                 end
             end
         end
+        if traceX >= xMin
+            if traceX <= xMax
+                if traceY >= yMin
+                    if traceY <= yMax
+                        let tpx to (traceX - xMin) / xSpan * 520
+                        let tpy to 22 + (228 - (traceY - yMin) / ySpan * 228)
+                        circle graph tpx tpy 4 "#111811"
+                    end
+                end
+            end
+        end
+        textCanvas graph "Y1={paramA}*{fnPreset}({paramB}(X-{paramH}))+{paramK}" 10 242 11 "#182018"
+    elif screenMode is "TRACE"
+        call computeCalc
+        textCanvas graph "TRACE  Y1 = {fnPreset}(X)" 14 54 14 "#111811"
+        textCanvas graph "X = {traceX}" 14 88 14 "#111811"
+        textCanvas graph "Y = {traceY}" 14 116 14 "#111811"
+        textCanvas graph "dy/dx = {derivAtX}" 14 148 13 "#182018"
+        textCanvas graph "fnInt(Y1,Xmin,Xmax) = {integralVal}" 14 178 13 "#182018"
+        textCanvas graph "Use Left/Right arrows to move cursor" 14 222 11 "#263026"
+    elif screenMode is "WINDOW"
+        textCanvas graph "WINDOW" 14 48 14 "#111811"
+        textCanvas graph "Xmin = {xMin}" 14 78 13 "#182018"
+        textCanvas graph "Xmax = {xMax}" 14 102 13 "#182018"
+        textCanvas graph "Ymin = {yMin}" 14 126 13 "#182018"
+        textCanvas graph "Ymax = {yMax}" 14 150 13 "#182018"
+        textCanvas graph "a={paramA}  b={paramB}  h={paramH}  k={paramK}" 14 184 12 "#182018"
+        textCanvas graph "Arrows pan window; ZOOM scales" 14 222 11 "#263026"
+    elif screenMode is "Y="
+        textCanvas graph "PLOT1  PLOT2  PLOT3" 14 48 12 "#182018"
+        textCanvas graph "\Y1 = {paramA}*{fnPreset}({paramB}(X-{paramH}))+{paramK}" 14 84 14 "#111811"
+        textCanvas graph "Press Up/Down arrows to cycle Y1" 14 126 12 "#182018"
+        textCanvas graph "Presets: sin cos tan x^2 x^3 sqrt gauss ln inv abs" 14 162 11 "#263026"
+        textCanvas graph "Press GRAPH to plot Y1" 14 222 11 "#263026"
+    else
+        textCanvas graph "{statusNote}" 14 58 13 "#182018"
+        textCanvas graph "Ans: {lastAns}" 14 104 14 "#182018"
+        textCanvas graph "{entry}" 14 186 28 "#111811"
     end
+end
 
-    textCanvas graph "f(x) = {fnPreset}" 12 22 13 "#e2e8f0"
-    textCanvas graph "x:[{xMin}, {xMax}]  y:[{yMin}, {yMax}]" 12 40 11 "#94a3b8"
+fn cyclePreset
+    if fnPreset is "sin"
+        let fnPreset to "cos"
+    elif fnPreset is "cos"
+        let fnPreset to "tan"
+    elif fnPreset is "tan"
+        let fnPreset to "x^2"
+    elif fnPreset is "x^2"
+        let fnPreset to "x^3"
+    elif fnPreset is "x^3"
+        let fnPreset to "sqrt"
+    elif fnPreset is "sqrt"
+        let fnPreset to "gauss"
+    elif fnPreset is "gauss"
+        let fnPreset to "ln"
+    elif fnPreset is "ln"
+        let fnPreset to "inv"
+    elif fnPreset is "inv"
+        let fnPreset to "abs"
+    else
+        let fnPreset to "sin"
+    end
 end
 
 fn pushDigit dText
+    let screenMode to "HOME"
     if freshEntry is 1
         let entry to "{dText}"
         let freshEntry to 0
@@ -185,339 +234,360 @@ fn pushDigit dText
         let entry to "{entry}{dText}"
     end
     toNum display entry
-    beep 920 0.03
+    beep 920 0.025
+    call renderScreen
 end
 
-fn setOperator sym
+fn setOp sym
+    let screenMode to "HOME"
     toNum display entry
     let stored to display
     let pendingOp to sym
     let freshEntry to 1
     let statusNote to "{stored} {sym}"
-    beep 640 0.04
+    beep 640 0.03
+    call renderScreen
 end
 
-fn runEquals
-    toNum display entry
-    let res to display
-    if pendingOp is "+"
-        let res to stored + display
-    elif pendingOp is "-"
-        let res to stored - display
-    elif pendingOp is "*"
-        let res to stored * display
-    elif pendingOp is "/"
-        if display is 0
-            let statusNote to "Error: divide by zero"
-            let res to 0
-        else
-            let res to stored / display
+fn evalEnter
+    if screenMode is "HOME"
+        toNum display entry
+        let res to display
+        if pendingOp is "+"
+            let res to stored + display
+        elif pendingOp is "-"
+            let res to stored - display
+        elif pendingOp is "*"
+            let res to stored * display
+        elif pendingOp is "/"
+            if display is 0
+                let statusNote to "ERR:DIVIDE BY 0"
+                let res to 0
+            else
+                let res to stored / display
+            end
+        elif pendingOp is "mod"
+            if display is 0
+                let statusNote to "ERR:DOMAIN"
+                let res to 0
+            else
+                let res to stored % display
+            end
+        elif pendingOp is "^"
+            let res to stored
+            pow res display
         end
-    elif pendingOp is "mod"
-        if display is 0
-            let statusNote to "Error: mod by zero"
-            let res to 0
-        else
-            let res to stored % display
-        end
-    elif pendingOp is "^"
-        let res to stored
-        pow res display
+        let display to res
+        let lastAns to res
+        toStr entry res
+        let pendingOp to ""
+        let freshEntry to 1
+        beep 1120 0.04
+    else
+        let screenMode to "GRAPH"
     end
-    let display to res
-    let lastAns to res
-    toStr entry res
-    let pendingOp to ""
-    let freshEntry to 1
-    beep 1100 0.05
+    call renderScreen
 end
 
 card
-    heading "Zunder Graphing Calculator"
-    text "Mode: {angleMode} | Memory: {memVal} | Ans: {lastAns} | {statusNote}"
-    subheading "{entry}"
+    subheading "TI-84 Plus"
+    canvas graph 520 250
 
     row
-        button "DEG/RAD"
+        button "Y="
+            let screenMode to "Y="
+            let secondOn to 0
+            call renderScreen
+        end
+        button "WINDOW"
+            let screenMode to "WINDOW"
+            let secondOn to 0
+            call renderScreen
+        end
+        button "ZOOM"
+            let xMin to xMin * 0.7
+            let xMax to xMax * 0.7
+            let yMin to yMin * 0.7
+            let yMax to yMax * 0.7
+            if secondOn is 1
+                let xMin to -6.283185
+                let xMax to 6.283185
+                let yMin to -4
+                let yMax to 4
+                let traceX to 0
+                let secondOn to 0
+            end
+            let screenMode to "GRAPH"
+            call renderScreen
+        end
+        button "TRACE"
+            let screenMode to "TRACE"
+            let secondOn to 0
+            call renderScreen
+        end
+        button "GRAPH"
+            let screenMode to "GRAPH"
+            let secondOn to 0
+            call renderScreen
+        end
+    end
+
+    row
+        button "2ND"
+            if secondOn is 0
+                let secondOn to 1
+            else
+                let secondOn to 0
+            end
+            call renderScreen
+        end
+        button "MODE"
             if angleMode is "RAD"
                 let angleMode to "DEG"
             else
                 let angleMode to "RAD"
             end
-            call drawGraph
+            let statusNote to "{angleMode}  NORMAL  FLOAT"
+            call renderScreen
         end
-        button "MC"
-            let memVal to 0
-            let statusNote to "Memory cleared"
-        end
-        button "MR"
-            let display to memVal
-            toStr entry memVal
+        button "DEL"
+            let screenMode to "HOME"
+            let entry to "0"
+            let display to 0
             let freshEntry to 1
+            call renderScreen
         end
-        button "M+"
-            toNum display entry
-            let memVal to memVal + display
-            let statusNote to "Added to memory"
+        button "◀"
+            if screenMode is "TRACE"
+                let traceX to traceX - 0.5
+            else
+                let shift to (xMax - xMin) * 0.15
+                let xMin to xMin - shift
+                let xMax to xMax - shift
+            end
+            call renderScreen
         end
-        button "M-"
-            toNum display entry
-            let memVal to memVal - display
-            let statusNote to "Subtracted from memory"
-        end
-        button "Ans"
-            let display to lastAns
-            toStr entry lastAns
-            let freshEntry to 1
+        button "▶"
+            if screenMode is "TRACE"
+                let traceX to traceX + 0.5
+            else
+                let shift to (xMax - xMin) * 0.15
+                let xMin to xMin + shift
+                let xMax to xMax + shift
+            end
+            call renderScreen
         end
     end
 
     row
-        button "sin"
-            toNum display entry
-            let a to display
-            if angleMode is "DEG"
-                degToRad a display
-            end
-            sin display a
-            let lastAns to display
-            toStr entry display
-            let freshEntry to 1
+        button "ALPHA"
+            let screenMode to "HOME"
+            let statusNote to "A={paramA} B={paramB} H={paramH} K={paramK}"
+            call renderScreen
         end
-        button "cos"
-            toNum display entry
-            let a to display
-            if angleMode is "DEG"
-                degToRad a display
-            end
-            cos display a
-            let lastAns to display
-            toStr entry display
-            let freshEntry to 1
+        button "X,T,θ,n"
+            call cyclePreset
+            let screenMode to "GRAPH"
+            call renderScreen
         end
-        button "tan"
+        button "STAT"
+            let screenMode to "HOME"
             toNum display entry
-            let a to display
-            if angleMode is "DEG"
-                degToRad a display
+            let pFlag to 0
+            isPrime pFlag display
+            if pFlag
+                let statusNote to "{display}: PRIME"
+            else
+                let statusNote to "{display}: COMPOSITE"
             end
-            tan display a
-            let lastAns to display
-            toStr entry display
-            let freshEntry to 1
+            call renderScreen
         end
-        button "asin"
-            toNum display entry
-            asin display display
-            if angleMode is "DEG"
-                radToDeg display display
-            end
-            let lastAns to display
-            toStr entry display
-            let freshEntry to 1
+        button "▲"
+            call cyclePreset
+            call renderScreen
         end
-        button "acos"
-            toNum display entry
-            acos display display
-            if angleMode is "DEG"
-                radToDeg display display
-            end
-            let lastAns to display
-            toStr entry display
+        button "CLEAR"
+            let screenMode to "HOME"
+            let entry to "0"
+            let display to 0
+            let pendingOp to ""
             let freshEntry to 1
-        end
-        button "atan"
-            toNum display entry
-            atan display display
-            if angleMode is "DEG"
-                radToDeg display display
+            if secondOn is 1
+                let stored to 0
+                let memVal to 0
+                let secondOn to 0
+                let statusNote to "MEM CLEARED"
+            else
+                let statusNote to "{angleMode}  NORMAL  FLOAT"
             end
-            let lastAns to display
-            toStr entry display
-            let freshEntry to 1
+            beep 320 0.04
+            call renderScreen
         end
     end
 
     row
-        button "sinh"
+        button "MATH"
+            let screenMode to "HOME"
             toNum display entry
-            sinh display display
+            if secondOn is 1
+                factorial display display
+                let secondOn to 0
+            else
+                round display
+            end
             let lastAns to display
             toStr entry display
             let freshEntry to 1
+            call renderScreen
         end
-        button "cosh"
+        button "SIN"
+            let screenMode to "HOME"
             toNum display entry
-            cosh display display
+            if secondOn is 1
+                asin display display
+                if angleMode is "DEG"
+                    radToDeg display display
+                end
+                let secondOn to 0
+            else
+                let a to display
+                if angleMode is "DEG"
+                    degToRad a display
+                end
+                sin display a
+            end
             let lastAns to display
             toStr entry display
             let freshEntry to 1
+            call renderScreen
         end
-        button "tanh"
+        button "COS"
+            let screenMode to "HOME"
             toNum display entry
-            tanh display display
+            if secondOn is 1
+                acos display display
+                if angleMode is "DEG"
+                    radToDeg display display
+                end
+                let secondOn to 0
+            else
+                let a to display
+                if angleMode is "DEG"
+                    degToRad a display
+                end
+                cos display a
+            end
             let lastAns to display
             toStr entry display
             let freshEntry to 1
+            call renderScreen
         end
-        button "ln"
+        button "TAN"
+            let screenMode to "HOME"
             toNum display entry
-            log display display
+            if secondOn is 1
+                atan display display
+                if angleMode is "DEG"
+                    radToDeg display display
+                end
+                let secondOn to 0
+            else
+                let a to display
+                if angleMode is "DEG"
+                    degToRad a display
+                end
+                tan display a
+            end
             let lastAns to display
             toStr entry display
             let freshEntry to 1
+            call renderScreen
         end
-        button "log10"
-            toNum display entry
-            log10 display display
-            let lastAns to display
-            toStr entry display
-            let freshEntry to 1
-        end
-        button "log2"
-            toNum display entry
-            log2 display display
-            let lastAns to display
-            toStr entry display
-            let freshEntry to 1
+        button "^"
+            if secondOn is 1
+                let screenMode to "HOME"
+                let display to 3.141592653589793
+                toStr entry display
+                let freshEntry to 1
+                let secondOn to 0
+                call renderScreen
+            else
+                call setOp "^"
+            end
         end
     end
 
     row
-        button "x^2"
-            toNum display entry
-            let display to display * display
-            let lastAns to display
-            toStr entry display
-            let freshEntry to 1
-        end
-        button "x^3"
-            toNum display entry
-            let display to display * display * display
-            let lastAns to display
-            toStr entry display
-            let freshEntry to 1
-        end
-        button "sqrt"
-            toNum display entry
-            sqrt display display
-            let lastAns to display
-            toStr entry display
-            let freshEntry to 1
-        end
-        button "1/x"
+        button "x⁻¹"
+            let screenMode to "HOME"
             toNum display entry
             if display is 0
-                let statusNote to "Error: divide by zero"
+                let statusNote to "ERR:DIVIDE BY 0"
             else
                 let display to 1 / display
                 let lastAns to display
                 toStr entry display
             end
             let freshEntry to 1
+            call renderScreen
         end
-        button "e^x"
+        button "x²"
+            let screenMode to "HOME"
             toNum display entry
-            exp display display
+            if secondOn is 1
+                sqrt display display
+                let secondOn to 0
+            else
+                let display to display * display
+            end
             let lastAns to display
             toStr entry display
             let freshEntry to 1
+            call renderScreen
         end
-        button "10^x"
-            toNum display entry
-            let pExp to display
-            let display to 10
-            pow display pExp
-            let lastAns to display
-            toStr entry display
-            let freshEntry to 1
+        button "mod"
+            call setOp "mod"
         end
-    end
-
-    row
         button "|x|"
+            let screenMode to "HOME"
             toNum display entry
             abs display display
             let lastAns to display
             toStr entry display
             let freshEntry to 1
+            call renderScreen
         end
-        button "floor"
-            toNum display entry
-            floor display
-            let lastAns to display
-            toStr entry display
-            let freshEntry to 1
-        end
-        button "ceil"
-            toNum display entry
-            ceil display
-            let lastAns to display
-            toStr entry display
-            let freshEntry to 1
-        end
-        button "round"
-            toNum display entry
-            round display
-            let lastAns to display
-            toStr entry display
-            let freshEntry to 1
-        end
-        button "n!"
-            toNum display entry
-            factorial display display
-            let lastAns to display
-            toStr entry display
-            let freshEntry to 1
-        end
-        button "prime?"
-            toNum display entry
-            let pFlag to 0
-            isPrime pFlag display
-            if pFlag
-                let statusNote to "{display} is prime"
+        button "÷"
+            if secondOn is 1
+                let screenMode to "HOME"
+                let display to 2.718281828459045
+                toStr entry display
+                let freshEntry to 1
+                let secondOn to 0
+                call renderScreen
             else
-                let statusNote to "{display} is composite"
+                call setOp "/"
             end
         end
     end
 
     row
-        button "pi"
-            let display to 3.141592653589793
-            toStr entry display
-            let freshEntry to 1
-        end
-        button "e"
-            let display to 2.718281828459045
-            toStr entry display
-            let freshEntry to 1
-        end
-        button "phi"
-            let display to 1.618033988749895
-            toStr entry display
-            let freshEntry to 1
-        end
-        button "gcd(x,B)"
+        button "LOG"
+            let screenMode to "HOME"
             toNum display entry
-            gcd display display secondArg
+            if secondOn is 1
+                let pExp to display
+                let display to 10
+                pow display pExp
+                let secondOn to 0
+            else
+                log10 display display
+            end
             let lastAns to display
             toStr entry display
             let freshEntry to 1
+            call renderScreen
         end
-        button "lcm(x,B)"
-            toNum display entry
-            lcm display display secondArg
-            let lastAns to display
-            toStr entry display
-            let freshEntry to 1
-        end
-        button "x^y"
-            call setOperator "^"
-        end
-    end
-
-    row
         button "7"
             call pushDigit "7"
         end
@@ -527,24 +597,26 @@ card
         button "9"
             call pushDigit "9"
         end
-        button "/"
-            call setOperator "/"
-        end
-        button "mod"
-            call setOperator "mod"
-        end
-        button "AC"
-            let display to 0
-            let entry to "0"
-            let stored to 0
-            let pendingOp to ""
-            let freshEntry to 1
-            let statusNote to "Cleared"
-            beep 320 0.05
+        button "×"
+            call setOp "*"
         end
     end
 
     row
+        button "LN"
+            let screenMode to "HOME"
+            toNum display entry
+            if secondOn is 1
+                exp display display
+                let secondOn to 0
+            else
+                log display display
+            end
+            let lastAns to display
+            toStr entry display
+            let freshEntry to 1
+            call renderScreen
+        end
         button "4"
             call pushDigit "4"
         end
@@ -554,23 +626,27 @@ card
         button "6"
             call pushDigit "6"
         end
-        button "*"
-            call setOperator "*"
-        end
-        button "%"
-            toNum display entry
-            let display to display / 100
-            toStr entry display
-            let freshEntry to 1
-        end
-        button "CE"
-            let display to 0
-            let entry to "0"
-            let freshEntry to 1
+        button "−"
+            call setOp "-"
         end
     end
 
     row
+        button "STO▸"
+            let screenMode to "HOME"
+            if secondOn is 1
+                let display to memVal
+                toStr entry memVal
+                let freshEntry to 1
+                let secondOn to 0
+                let statusNote to "RCL M"
+            else
+                toNum display entry
+                let memVal to display
+                let statusNote to "STO▸M ({memVal})"
+            end
+            call renderScreen
+        end
         button "1"
             call pushDigit "1"
         end
@@ -580,117 +656,49 @@ card
         button "3"
             call pushDigit "3"
         end
-        button "-"
-            call setOperator "-"
+        button "+"
+            call setOp "+"
         end
-        button "+/-"
-            toNum display entry
-            let display to 0 - display
-            toStr entry display
-            let freshEntry to 1
+    end
+
+    row
+        button "ON"
+            let screenMode to "HOME"
+            let statusNote to "TI-84 Plus Ready"
+            call renderScreen
+        end
+        button "0"
+            call pushDigit "0"
         end
         button "."
+            let screenMode to "HOME"
             if freshEntry is 1
                 let entry to "0."
                 let freshEntry to 0
             else
                 let entry to "{entry}."
             end
+            call renderScreen
         end
-    end
-
-    row
-        button "0"
-            call pushDigit "0"
+        button "(-)"
+            let screenMode to "HOME"
+            if secondOn is 1
+                let display to lastAns
+                toStr entry lastAns
+                let freshEntry to 1
+                let secondOn to 0
+            else
+                toNum display entry
+                let display to 0 - display
+                toStr entry display
+                let freshEntry to 1
+            end
+            call renderScreen
         end
-        button "00"
-            call pushDigit "00"
-        end
-        button "+"
-            call setOperator "+"
-        end
-        button "="
-            call runEquals
-        end
-    end
-
-    divider
-
-    subheading "Function Plotter: y = a * f(b * (x - h)) + k"
-    canvas graph 640 320
-    text "Trace: ({traceX}, {traceY}) | f'(x) = {derivAtX} | Integral [xMin..xMax] = {integralVal}"
-
-    row
-        select fnPreset "sin" "cos" "tan" "x^2" "x^3" "sqrt" "gauss" "ln" "inv" "abs" "sinh"
-        button "Plot"
-            call drawGraph
-        end
-        button "Zoom In"
-            let xMin to xMin * 0.65
-            let xMax to xMax * 0.65
-            let yMin to yMin * 0.65
-            let yMax to yMax * 0.65
-            call drawGraph
-        end
-        button "Zoom Out"
-            let xMin to xMin * 1.5
-            let xMax to xMax * 1.5
-            let yMin to yMin * 1.5
-            let yMax to yMax * 1.5
-            call drawGraph
-        end
-        button "Pan Left"
-            let shift to (xMax - xMin) * 0.2
-            let xMin to xMin - shift
-            let xMax to xMax - shift
-            call drawGraph
-        end
-        button "Pan Right"
-            let shift to (xMax - xMin) * 0.2
-            let xMin to xMin + shift
-            let xMax to xMax + shift
-            call drawGraph
-        end
-        button "Reset View"
-            let xMin to -6.283185
-            let xMax to 6.283185
-            let yMin to -4
-            let yMax to 4
-            let traceX to 0
-            let paramA to 1
-            let paramB to 1
-            let paramH to 0
-            let paramK to 0
-            call drawGraph
-        end
-    end
-
-    row
-        button "Trace -0.5"
-            let traceX to traceX - 0.5
-            call drawGraph
-        end
-        button "Trace +0.5"
-            let traceX to traceX + 0.5
-            call drawGraph
-        end
-        button "a + 0.5"
-            let paramA to paramA + 0.5
-            call drawGraph
-        end
-        button "b + 0.5"
-            let paramB to paramB + 0.5
-            call drawGraph
-        end
-        button "h + 0.5"
-            let paramH to paramH + 0.5
-            call drawGraph
-        end
-        button "k + 0.5"
-            let paramK to paramK + 0.5
-            call drawGraph
+        button "ENTER"
+            call evalEnter
         end
     end
 end
 
-call drawGraph
+call renderScreen
