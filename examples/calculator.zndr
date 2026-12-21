@@ -22,6 +22,9 @@ let lastAns to 0
 let memVal to 0
 let statusNote to ""
 let menuIdx to 0
+let inSqrt to 0
+let sqrtStartIdx to 0
+let sqrtEndIdx to 0
 
 let y1Expr to "sin(X)"
 let xMin to -10
@@ -430,8 +433,10 @@ fn parseAddSub
 end
 
 fn evalFormula srcText xVal
-    let norm to srcText
+    let norm to "{srcText}"
     replaceStr norm norm "π" "pi"
+    replaceStr norm norm "√{" "sqrt("
+    replaceStr norm norm "}" ")"
     replaceStr norm norm "√(" "sqrt("
     replaceStr norm norm "√" "sqrt "
     let evalSrc to norm
@@ -445,6 +450,58 @@ fn evalFormula srcText xVal
     let out to 0
     callOut out parseAddSub
     return out
+end
+
+fn renderMathExpr rawText baseX baseY fontSize inkColor
+    let curX to baseX
+    let rLen to 0
+    len rLen rawText
+    let i to 0
+    let underBar to 0
+    let barStartX to 0
+    let stepW to fontSize * 0.56
+    while i < rLen
+        let nextI to i + 1
+        let ch to ""
+        slice ch rawText i nextI
+        if ch is "{"
+            let underBar to 1
+            let barStartX to curX
+            let i to nextI
+        elif ch is "}"
+            if underBar is 1
+                let barW to curX - barStartX
+                if barW < 10
+                    let barW to 10
+                end
+                let barY to baseY - fontSize + 1
+                rect graph barStartX barY barW 2 inkColor
+                let underBar to 0
+            end
+            let i to nextI
+        else
+            let drawCh to "{ch}"
+            if ch is "\xcf"
+                let n2 to i + 2
+                slice drawCh rawText i n2
+                let i to n2
+            elif ch is "\xe2"
+                let n3 to i + 3
+                slice drawCh rawText i n3
+                let i to n3
+            else
+                let i to nextI
+            end
+            textCanvas graph "{drawCh}" curX baseY fontSize inkColor
+            let curX to curX + stepW
+        end
+    end
+    if underBar is 1
+        let barW to curX - barStartX + 8
+        let barY to baseY - fontSize + 1
+        rect graph barStartX barY barW 2 inkColor
+    end
+    return curX
 end
 
 fn drawMenuRow idx label
@@ -858,16 +915,18 @@ fn renderScreen
     elif screenMode is "OFF"
         rect graph 0 0 520 250 "#353b34"
     else
-        textCanvas graph "{histExpr1}" 14 46 13 "#263026"
+        call renderMathExpr histExpr1 14 46 13 "#263026"
         textCanvas graph "{histAns1}" 340 46 13 "#111811"
-        textCanvas graph "{histExpr2}" 14 86 13 "#263026"
+        call renderMathExpr histExpr2 14 86 13 "#263026"
         textCanvas graph "{histAns2}" 340 86 13 "#111811"
         textCanvas graph "{statusNote}" 14 126 12 "#263026"
+        let endX to 14
+        callOut endX renderMathExpr exprText 14 188 22 "#111811"
         let cursorMark to "_"
         if insMode is 1
             let cursorMark to "|"
         end
-        textCanvas graph "{exprText}{cursorMark}" 14 188 22 "#111811"
+        textCanvas graph "{cursorMark}" endX 188 22 "#111811"
     end
 end
 
@@ -888,6 +947,10 @@ fn evalEnter
         let screenMode to "GRAPH"
         call renderScreen
     elif screenMode is "HOME"
+        if inSqrt is 1
+            let exprText to "{exprText}}"
+            let inSqrt to 0
+        end
         let activeExpr to "{exprText}"
         let eLen to 0
         len eLen activeExpr
@@ -1150,7 +1213,10 @@ card
             call renderScreen
         end
         button "▶"
-            if screenMode is "TRACE"
+            if inSqrt is 1
+                let inSqrt to 0
+                let exprText to "{exprText}}"
+            elif screenMode is "TRACE"
                 let traceX to traceX + 0.5
             else
                 let shift to (xMax - xMin) * 0.15
@@ -1212,6 +1278,7 @@ card
                 len eLen exprText
                 if eLen > 0
                     let exprText to ""
+                    let inSqrt to 0
                 else
                     let histExpr1 to ""
                     let histAns1 to ""
@@ -1281,7 +1348,8 @@ card
             if alphaOn is 1
                 call emitAlpha "I"
             elif secondOn is 1
-                call appendToken "√("
+                let inSqrt to 1
+                call appendToken "√{"
             else
                 call appendOp "^2"
             end
