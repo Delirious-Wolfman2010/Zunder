@@ -104,11 +104,11 @@ fn isAlphaChar ch
     end
     if ch is "+"
         return 0
-    elif ch is "-"
+    elif ch is "-" or ch is "−"
         return 0
-    elif ch is "*"
+    elif ch is "*" or ch is "×"
         return 0
-    elif ch is "/"
+    elif ch is "/" or ch is "÷"
         return 0
     elif ch is "^"
         return 0
@@ -229,12 +229,8 @@ fn parsePrimary
     call skipSpaces
     let ch to ""
     callOut ch peekCh
-    if ch is "√" or ch is "\xe2"
-        if ch is "\xe2"
-            let evalPos to evalPos + 3
-        else
-            let evalPos to evalPos + 1
-        end
+    if ch is "√"
+        let evalPos to evalPos + 1
         call skipSpaces
         let afterSqrt to ""
         callOut afterSqrt peekCh
@@ -263,12 +259,8 @@ fn parsePrimary
         let sqRes to 0
         callOut sqRes applyNamedFn "sqrt" radVal
         return sqRes
-    elif ch is "π" or ch is "\xcf"
-        if ch is "\xcf"
-            let evalPos to evalPos + 2
-        else
-            let evalPos to evalPos + 1
-        end
+    elif ch is "π"
+        let evalPos to evalPos + 1
         return 3.141592653589793
     end
     if ch is "("
@@ -518,17 +510,7 @@ fn renderMathExpr rawText baseX baseY fontSize inkColor
             let i to nextI
         else
             let drawCh to "{ch}"
-            if ch is "\xcf"
-                let n2 to i + 2
-                slice drawCh rawText i n2
-                let i to n2
-            elif ch is "\xe2"
-                let n3 to i + 3
-                slice drawCh rawText i n3
-                let i to n3
-            else
-                let i to nextI
-            end
+            let i to nextI
             textCanvas graph "{drawCh}" curX baseY fontSize inkColor
             let curX to curX + stepW
         end
