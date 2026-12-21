@@ -57,8 +57,12 @@ hud
         button "Reset"
             let px = 0
             let pz = 0
+            let ox = 3
+            let oz = -3
             let score = 0
             setPos "hero" 0 0.6 0
+            setPos "orb" ox 0.8 oz
+            setPos "orbGlow" ox 1.8 oz
             beep 523 0.06
         end
     end
@@ -95,23 +99,47 @@ every 0.016
         add pz 0.15
     end
 
-    call keepInBounds px -10 10
-    call keepInBounds pz -10 10
+    if px < -10
+        let px = -10
+    end
+    if px > 10
+        let px = 10
+    end
+    if pz < -10
+        let pz = -10
+    end
+    if pz > 10
+        let pz = 10
+    end
 
     setPos "hero" px 0.6 pz
     rotateObj "hero" 0.01 0.03 0
     rotateObj "orb" 0 0.05 0
 
-    checkHit3D hitOrb "hero" "orb" 1.3
-    if hitOrb is true
+    let dx = px - ox
+    let dz = pz - oz
+    let distSq = dx * dx + dz * dz
+    if distSq <= 2.25
         add score 1
         if score > bestScore
             let bestScore = score
             save "zunder_3d_best" bestScore
         end
         call sfxCoin
-        random ox -9 9
-        random oz -9 9
+        add ox 7
+        if ox > 9
+            sub ox 18
+        end
+        add oz 11
+        if oz > 9
+            sub oz 18
+        end
+        let ndx = px - ox
+        let ndz = pz - oz
+        if ndx * ndx + ndz * ndz < 6.25
+            let ox = 0 - ox
+            let oz = 0 - oz
+        end
         setPos "orb" ox 0.8 oz
         setPos "orbGlow" ox 1.8 oz
     end
