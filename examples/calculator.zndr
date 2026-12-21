@@ -300,7 +300,7 @@ fn evalEnter
 end
 
 card
-    subheading "TI-84 Plus"
+    subheading "TI-84 Plus  •  Texas Instruments"
     canvas graph 520 250
 
     row
@@ -564,10 +564,10 @@ card
             let freshEntry to 1
             call renderScreen
         end
-        button "mod"
+        button "("
             call setOp "mod"
         end
-        button "|x|"
+        button ")"
             let screenMode to "HOME"
             toNum display entry
             abs display display
