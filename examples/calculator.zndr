@@ -23,10 +23,10 @@ let statusNote to ""
 let menuIdx to 0
 
 let y1Expr to "sin(X)"
-let xMin to -6.283185
-let xMax to 6.283185
-let yMin to -4
-let yMax to 4
+let xMin to -10
+let xMax to 10
+let yMin to -10
+let yMax to 10
 let traceX to 0
 let traceY to 0
 let derivAtX to 0
@@ -119,6 +119,21 @@ fn isAlphaChar ch
     return 1
 end
 
+fn startsImplicitFactor
+    call skipSpaces
+    let ch to ""
+    callOut ch peekCh
+    if ch is "("
+        return 1
+    end
+    let a to 0
+    callOut a isAlphaChar ch
+    if a is 1
+        return 1
+    end
+    return 0
+end
+
 fn applyNamedFn fnName argVal
     let out to argVal
     if fnName is "sin"
@@ -160,6 +175,18 @@ fn applyNamedFn fnName argVal
             let out to 0
         else
             sqrt out argVal
+        end
+    elif fnName is "cbrt"
+        if argVal < 0
+            let mag to 0 - argVal
+            let p to 0.3333333333333333
+            pow mag p
+            let out to 0 - mag
+        else
+            let mag to argVal
+            let p to 0.3333333333333333
+            pow mag p
+            let out to mag
         end
     elif fnName is "log"
         if argVal <= 0
@@ -356,7 +383,15 @@ fn parseMulDiv
                 let left to left / right
             end
         else
-            let loopOn to 0
+            let imp to 0
+            callOut imp startsImplicitFactor
+            if imp is 1
+                let right to 0
+                callOut right parsePower
+                let left to left * right
+            else
+                let loopOn to 0
+            end
         end
     end
     return left
@@ -401,31 +436,182 @@ fn evalFormula srcText xVal
     return out
 end
 
-fn appendToken tok
+fn drawMenuRow idx label
+    let yBase to 64 + idx * 24
+    let textY to yBase + 14
+    if menuIdx is idx
+        rect graph 12 yBase 290 20 "#182018"
+        textCanvas graph "{label}" 18 textY 13 "#9ea792"
+    else
+        textCanvas graph "{label}" 18 textY 13 "#182018"
+    end
+end
+
+fn runMenuChoice choice
     if screenMode is "APPS"
-        if tok is "1"
+        if choice is 0
             let screenMode to "FINANCE"
-            let menuIdx to 0
-            call renderScreen
-            return 0
-        elif tok is "2"
+        elif choice is 1
             let screenMode to "HOME"
             let statusNote to "CBL/CBR: No link detected"
-            call renderScreen
-            return 0
+        else
+            let screenMode to "HOME"
+            let statusNote to "App requires Flash ROM image"
         end
+        let menuIdx to 0
+        call renderScreen
+        return 1
     elif screenMode is "ANGLE"
-        if tok is "1"
+        if choice is 0
             let angleMode to "DEG"
-            let screenMode to "HOME"
             let statusNote to "Angle set: DEGREE"
-            call renderScreen
-            return 0
-        elif tok is "2"
+        elif choice is 1
             let angleMode to "RAD"
-            let screenMode to "HOME"
             let statusNote to "Angle set: RADIAN"
-            call renderScreen
+        elif choice is 2
+            let exprText to "{exprText}*(pi/180)"
+        elif choice is 3
+            let exprText to "{exprText}*(180/pi)"
+        end
+        let screenMode to "HOME"
+        let menuIdx to 0
+        call renderScreen
+        return 1
+    elif screenMode is "MATH"
+        let screenMode to "HOME"
+        let menuIdx to 0
+        if choice is 0
+            let exprText to "{exprText}^3"
+        elif choice is 1
+            let exprText to "{exprText}cbrt("
+        elif choice is 2
+            let exprText to "{exprText}abs("
+        elif choice is 3
+            let exprText to "{exprText}round("
+        elif choice is 4
+            let statusNote to "Dec: {lastAns}"
+        end
+        call renderScreen
+        return 1
+    elif screenMode is "STAT"
+        let menuIdx to 0
+        if choice is 0
+            let screenMode to "TABLE"
+        else
+            let screenMode to "HOME"
+            let statusNote to "STAT: L1 empty"
+        end
+        call renderScreen
+        return 1
+    elif screenMode is "ZOOM"
+        if choice is 0
+            let xMin to xMin * 0.5
+            let xMax to xMax * 0.5
+            let yMin to yMin * 0.5
+            let yMax to yMax * 0.5
+        elif choice is 1
+            let xMin to xMin * 2
+            let xMax to xMax * 2
+            let yMin to yMin * 2
+            let yMax to yMax * 2
+        elif choice is 2
+            let xMin to -4.7
+            let xMax to 4.7
+            let yMin to -3.1
+            let yMax to 3.1
+        elif choice is 3
+            let xMin to -10
+            let xMax to 10
+            let yMin to -10
+            let yMax to 10
+        elif choice is 4
+            let xMin to -6.283185
+            let xMax to 6.283185
+            let yMin to -4
+            let yMax to 4
+        end
+        let traceX to 0
+        let menuIdx to 0
+        let screenMode to "GRAPH"
+        call renderScreen
+        return 1
+    elif screenMode is "MODE"
+        if choice is 0
+            let angleMode to "RAD"
+        elif choice is 1
+            let angleMode to "DEG"
+        end
+        call renderScreen
+        return 1
+    elif screenMode is "VARS"
+        let screenMode to "HOME"
+        let menuIdx to 0
+        if choice is 0
+            let exprText to "{exprText}X"
+        elif choice is 1
+            let exprText to "{exprText}Ans"
+        elif choice is 2
+            let exprText to "{exprText}M"
+        elif choice is 3
+            let exprText to "{exprText}pi"
+        elif choice is 4
+            let exprText to "{exprText}e"
+        end
+        call renderScreen
+        return 1
+    elif screenMode is "PRGM"
+        let menuIdx to 0
+        if choice is 0
+            let screenMode to "GRAPH"
+        else
+            let screenMode to "HOME"
+            let statusNote to "PRGM: No saved programs"
+        end
+        call renderScreen
+        return 1
+    end
+    return 0
+end
+
+fn appendOp tok
+    if screenMode is "Y="
+        let y1Expr to "{y1Expr}{tok}"
+    else
+        let screenMode to "HOME"
+        let curLen to 0
+        len curLen exprText
+        if curLen is 0
+            let exprText to "Ans{tok}"
+        else
+            let exprText to "{exprText}{tok}"
+        end
+    end
+    let secondOn to 0
+    beep 860 0.02
+    call renderScreen
+end
+
+fn appendToken tok
+    let numPick to -1
+    if tok is "1"
+        let numPick to 0
+    elif tok is "2"
+        let numPick to 1
+    elif tok is "3"
+        let numPick to 2
+    elif tok is "4"
+        let numPick to 3
+    elif tok is "5"
+        let numPick to 4
+    elif tok is "6"
+        let numPick to 5
+    elif tok is "7"
+        let numPick to 6
+    end
+    if numPick >= 0
+        let handled to 0
+        callOut handled runMenuChoice numPick
+        if handled is 1
             return 0
         end
     end
@@ -497,23 +683,56 @@ fn renderScreen
 
     if screenMode is "APPS"
         textCanvas graph "APPLICATIONS" 14 44 13 "#111811"
-        let selY to 64 + menuIdx * 24
-        rect graph 12 selY 240 20 "#182018"
-        textCanvas graph "1:Finance..." 18 78 13 "#182018"
-        textCanvas graph "2:CBL/CBR" 18 102 13 "#182018"
-        textCanvas graph "3:CabriJr" 18 126 13 "#182018"
-        textCanvas graph "4:Conics" 18 150 13 "#182018"
-        textCanvas graph "5:Inequalz" 18 174 13 "#182018"
-        textCanvas graph "6:PolySmlt2" 18 198 13 "#182018"
-        textCanvas graph "7:SciTools" 18 222 13 "#182018"
+        call drawMenuRow 0 "1:Finance..."
+        call drawMenuRow 1 "2:CBL/CBR"
+        call drawMenuRow 2 "3:CabriJr"
+        call drawMenuRow 3 "4:Conics"
+        call drawMenuRow 4 "5:Inequalz"
+        call drawMenuRow 5 "6:PolySmlt2"
+        call drawMenuRow 6 "7:SciTools"
     elif screenMode is "ANGLE"
         textCanvas graph "ANGLE" 14 44 13 "#111811"
-        let selY to 64 + menuIdx * 24
-        rect graph 12 selY 240 20 "#182018"
-        textCanvas graph "1:DEGREE mode" 18 78 13 "#182018"
-        textCanvas graph "2:RADIAN mode" 18 102 13 "#182018"
-        textCanvas graph "3:pi/180 factor" 18 126 13 "#182018"
-        textCanvas graph "4:>DMS" 18 150 13 "#182018"
+        call drawMenuRow 0 "1:DEGREE mode"
+        call drawMenuRow 1 "2:RADIAN mode"
+        call drawMenuRow 2 "3:r (to radians)"
+        call drawMenuRow 3 "4:>DMS (to degrees)"
+    elif screenMode is "MATH"
+        textCanvas graph "MATH  NUM  CPX  PRB" 14 44 13 "#111811"
+        call drawMenuRow 0 "1:^3 (cube)"
+        call drawMenuRow 1 "2:cbrt( (cube root)"
+        call drawMenuRow 2 "3:abs("
+        call drawMenuRow 3 "4:round("
+        call drawMenuRow 4 "5:>Dec (show Ans)"
+    elif screenMode is "STAT"
+        textCanvas graph "EDIT  CALC  TESTS" 14 44 13 "#111811"
+        call drawMenuRow 0 "1:Edit... (Table)"
+        call drawMenuRow 1 "2:SortA("
+        call drawMenuRow 2 "3:SortD("
+        call drawMenuRow 3 "4:ClrList"
+    elif screenMode is "ZOOM"
+        textCanvas graph "ZOOM  MEMORY" 14 44 13 "#111811"
+        call drawMenuRow 0 "1:Zoom In"
+        call drawMenuRow 1 "2:Zoom Out"
+        call drawMenuRow 2 "3:ZDecimal"
+        call drawMenuRow 3 "4:ZStandard (-10..10)"
+        call drawMenuRow 4 "5:ZTrig (-2pi..2pi)"
+    elif screenMode is "MODE"
+        textCanvas graph "MODE" 14 44 13 "#111811"
+        call drawMenuRow 0 "1:RADIAN"
+        call drawMenuRow 1 "2:DEGREE"
+        textCanvas graph "Active angle: {angleMode}" 18 148 12 "#263026"
+        textCanvas graph "Press 2nd MODE (QUIT) to exit" 18 224 11 "#263026"
+    elif screenMode is "VARS"
+        textCanvas graph "VARS  Y-VARS" 14 44 13 "#111811"
+        call drawMenuRow 0 "1:X"
+        call drawMenuRow 1 "2:Ans"
+        call drawMenuRow 2 "3:M (memory)"
+        call drawMenuRow 3 "4:pi"
+        call drawMenuRow 4 "5:e"
+    elif screenMode is "PRGM"
+        textCanvas graph "EXEC  EDIT  NEW" 14 44 13 "#111811"
+        call drawMenuRow 0 "1:PLOTY1"
+        call drawMenuRow 1 "2:LISTDIR"
     elif screenMode is "FINANCE"
         textCanvas graph "TVM SOLVER" 14 44 13 "#111811"
         textCanvas graph "N=12" 18 74 13 "#182018"
@@ -630,34 +849,30 @@ fn evalEnter
         let exprText to "{lastExpr}"
         let secondOn to 0
         call renderScreen
-    elif screenMode is "APPS"
-        if menuIdx is 0
-            let screenMode to "FINANCE"
-        else
-            let screenMode to "HOME"
-            let statusNote to "App requires Flash ROM image"
-        end
-        call renderScreen
-    elif screenMode is "ANGLE"
-        if menuIdx is 0
-            let angleMode to "DEG"
-        elif menuIdx is 1
-            let angleMode to "RAD"
-        end
-        let screenMode to "HOME"
-        call renderScreen
-    elif screenMode is "Y="
+        return 0
+    end
+    let menuDone to 0
+    callOut menuDone runMenuChoice menuIdx
+    if menuDone is 1
+        return 0
+    end
+    if screenMode is "Y="
         let screenMode to "GRAPH"
         call renderScreen
     elif screenMode is "HOME"
+        let activeExpr to "{exprText}"
         let eLen to 0
-        len eLen exprText
+        len eLen activeExpr
+        if eLen is 0
+            let activeExpr to "{lastExpr}"
+            len eLen activeExpr
+        end
         if eLen > 0
             let val to 0
-            callOut val evalFormula exprText 0
+            callOut val evalFormula activeExpr 0
             let histExpr1 to "{histExpr2}"
             let histAns1 to "{histAns2}"
-            let histExpr2 to "{exprText}"
+            let histExpr2 to "{activeExpr}"
             if evalErr is 1
                 let histAns2 to "ERR:SYNTAX"
                 let statusNote to "ERR:SYNTAX"
@@ -671,7 +886,7 @@ fn evalEnter
                 let histAns2 to "{ansStr}"
                 let statusNote to ""
             end
-            let lastExpr to "{exprText}"
+            let lastExpr to "{activeExpr}"
             let exprText to ""
             beep 1120 0.035
         end
@@ -702,20 +917,9 @@ card
             call renderScreen
         end
         button "ZOOM"
-            if secondOn is 1
-                let xMin to -6.283185
-                let xMax to 6.283185
-                let yMin to -4
-                let yMax to 4
-                let traceX to 0
-            else
-                let xMin to xMin * 0.7
-                let xMax to xMax * 0.7
-                let yMin to yMin * 0.7
-                let yMax to yMax * 0.7
-            end
+            let menuIdx to 0
+            let screenMode to "ZOOM"
             let secondOn to 0
-            let screenMode to "GRAPH"
             call renderScreen
         end
         button "TRACE"
@@ -745,15 +949,12 @@ card
             call renderScreen
         end
         button "MODE"
+            let menuIdx to 0
             if secondOn is 1
                 let screenMode to "HOME"
                 let secondOn to 0
             else
-                if angleMode is "RAD"
-                    let angleMode to "DEG"
-                else
-                    let angleMode to "RAD"
-                end
+                let screenMode to "MODE"
             end
             call renderScreen
         end
@@ -791,6 +992,30 @@ card
                 if menuIdx > 0
                     let menuIdx to menuIdx - 1
                 end
+            elif screenMode is "MATH"
+                if menuIdx > 0
+                    let menuIdx to menuIdx - 1
+                end
+            elif screenMode is "STAT"
+                if menuIdx > 0
+                    let menuIdx to menuIdx - 1
+                end
+            elif screenMode is "ZOOM"
+                if menuIdx > 0
+                    let menuIdx to menuIdx - 1
+                end
+            elif screenMode is "MODE"
+                if menuIdx > 0
+                    let menuIdx to menuIdx - 1
+                end
+            elif screenMode is "VARS"
+                if menuIdx > 0
+                    let menuIdx to menuIdx - 1
+                end
+            elif screenMode is "PRGM"
+                if menuIdx > 0
+                    let menuIdx to menuIdx - 1
+                end
             elif screenMode is "WINDOW"
                 let yShift to (yMax - yMin) * 0.15
                 let yMin to yMin + yShift
@@ -815,6 +1040,30 @@ card
                 end
             elif screenMode is "ANGLE"
                 if menuIdx < 3
+                    let menuIdx to menuIdx + 1
+                end
+            elif screenMode is "MATH"
+                if menuIdx < 4
+                    let menuIdx to menuIdx + 1
+                end
+            elif screenMode is "STAT"
+                if menuIdx < 3
+                    let menuIdx to menuIdx + 1
+                end
+            elif screenMode is "ZOOM"
+                if menuIdx < 4
+                    let menuIdx to menuIdx + 1
+                end
+            elif screenMode is "MODE"
+                if menuIdx < 1
+                    let menuIdx to menuIdx + 1
+                end
+            elif screenMode is "VARS"
+                if menuIdx < 4
+                    let menuIdx to menuIdx + 1
+                end
+            elif screenMode is "PRGM"
+                if menuIdx < 1
                     let menuIdx to menuIdx + 1
                 end
             elif screenMode is "WINDOW"
@@ -848,7 +1097,8 @@ card
             call appendToken "X"
         end
         button "STAT"
-            let screenMode to "TABLE"
+            let menuIdx to 0
+            let screenMode to "STAT"
             let secondOn to 0
             call renderScreen
         end
@@ -876,11 +1126,14 @@ card
 
     row
         button "MATH"
+            let menuIdx to 0
             if alphaOn is 1
                 let alphaOn to 0
                 call appendToken "A"
             else
-                call appendToken "abs("
+                let screenMode to "MATH"
+                let secondOn to 0
+                call renderScreen
             end
         end
         button "APPS"
@@ -898,20 +1151,23 @@ card
             end
         end
         button "PRGM"
+            let menuIdx to 0
             if alphaOn is 1
                 let alphaOn to 0
                 call appendToken "C"
             else
-                let screenMode to "GRAPH"
+                let screenMode to "PRGM"
                 let secondOn to 0
                 call renderScreen
             end
         end
         button "VARS"
+            let menuIdx to 0
             if secondOn is 1
                 call appendToken "normpdf("
             else
-                call appendToken "Ans"
+                let screenMode to "VARS"
+                call renderScreen
             end
         end
         button "CLEAR"
@@ -931,6 +1187,7 @@ card
                 end
             else
                 let screenMode to "HOME"
+                let menuIdx to 0
                 let statusNote to ""
             end
             let secondOn to 0
@@ -941,7 +1198,7 @@ card
 
     row
         button "x⁻¹"
-            call appendToken "^(-1)"
+            call appendOp "^(-1)"
         end
         button "SIN"
             if secondOn is 1
@@ -968,7 +1225,7 @@ card
             if secondOn is 1
                 call appendToken "pi"
             else
-                call appendToken "^"
+                call appendOp "^"
             end
         end
     end
@@ -978,7 +1235,7 @@ card
             if secondOn is 1
                 call appendToken "sqrt("
             else
-                call appendToken "^2"
+                call appendOp "^2"
             end
         end
         button ","
@@ -998,7 +1255,7 @@ card
             if secondOn is 1
                 call appendToken "e"
             else
-                call appendToken "/"
+                call appendOp "/"
             end
         end
     end
@@ -1021,7 +1278,7 @@ card
             call appendToken "9"
         end
         button "×"
-            call appendToken "*"
+            call appendOp "*"
         end
     end
 
@@ -1043,7 +1300,7 @@ card
             call appendToken "6"
         end
         button "−"
-            call appendToken "-"
+            call appendOp "-"
         end
     end
 
@@ -1067,7 +1324,7 @@ card
             call appendToken "3"
         end
         button "+"
-            call appendToken "+"
+            call appendOp "+"
         end
     end
 
