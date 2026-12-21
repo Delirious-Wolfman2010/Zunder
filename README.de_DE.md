@@ -57,3 +57,5 @@
 | `physics` | Zunder-Lib | `applyDrag`, `applyGravity`, `bounceBounds`, `checkBoxHit`, `checkCircleHit`, `keepInBounds`, `pointInBox`, `pointInCircle` |
 
 - Starte `zunder -e drums` für die 16-Step-Drum-Machine mit 6 Spuren (`30`–`300` BPM mit `±1`, `±5`, `±10` und `±25`).
+
+- Mit `zunder -e calculator` startet der Grafikrechner **Zunder ZG-1** mit **ZunderOS 1.0** (`DEG`/`RAD`-Trigonometrie, `A`–`Z`-Register mit `STO▸`/`RCL`, `DEC-10`/`FIX4`/`SCI`-Anzeigemodi sowie `FN=`/`TRACE`-Plots).
