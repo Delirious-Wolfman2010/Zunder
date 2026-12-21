@@ -1,5 +1,6 @@
 import json
 import shutil
+import sys
 import zipfile
 from pathlib import Path
 
@@ -9,11 +10,14 @@ pkg_path = ext_dir / "package.json"
 pkg = json.loads(pkg_path.read_text(encoding="utf-8"))
 
 old_ver = pkg["version"]
-parts = old_ver.split(".")
-parts[-1] = str(int(parts[-1]) + 1)
-new_ver = ".".join(parts)
-pkg["version"] = new_ver
-pkg_path.write_text(json.dumps(pkg, indent=2) + "\n", encoding="utf-8")
+if "--no-bump" not in sys.argv:
+    parts = old_ver.split(".")
+    parts[-1] = str(int(parts[-1]) + 1)
+    new_ver = ".".join(parts)
+    pkg["version"] = new_ver
+    pkg_path.write_text(json.dumps(pkg, indent=2) + "\n", encoding="utf-8")
+else:
+    new_ver = old_ver
 
 root_readme = root / "README.md"
 if root_readme.exists():
@@ -26,4 +30,4 @@ with zipfile.ZipFile(vsix_path, "w", zipfile.ZIP_DEFLATED) as zf:
             continue
         zf.write(p, f"extension/{p.relative_to(ext_dir).as_posix()}")
 
-print(f"Packaged vscode-extension/zunder-lang.vsix as v{new_ver} (from {old_ver}, synced README.md)")
+print(f"Packaged vscode-extension/zunder-lang.vsix as v{new_ver} (synced README.md & command_docs.json)")

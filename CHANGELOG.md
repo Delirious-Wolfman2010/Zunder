@@ -1,3 +1,7 @@
+## [v1.0.0-alpha.98] - 2026-12-21
+- Synchronized `vscode-extension/command_docs.json`, `COMMANDS.md`, and `vscode-extension/README.md` with all 414 enriched entries in `src/command_docs.zig`.
+- Rebuilt `vscode-extension/zunder-lang.vsix` (`0.1.98`) with updated command docs and `--no-bump` version alignment.
+
 ## [v1.0.0-alpha.97] - 2026-12-21
 - Added `docs:no_placeholder_stubs` validation and extra line-accurate negative syntax tests (`stray_else`, `unclosed_while`) to `zunder test` (`-t`).
 - Added headless UI widget smoke assertions (`card`, `heading`, `text`, `watch`, `button`) to `scripts/test_beta_readiness.zndr`.
