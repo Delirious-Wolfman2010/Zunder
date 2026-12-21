@@ -1497,8 +1497,8 @@ card
             elif secondOn is 1
                 call appendToken "M"
             else
-                let memVal to lastAns
-                let statusNote to "Stored {memVal} -> M"
+                let exprText to "{exprText}→"
+                let statusNote to ""
                 call renderScreen
             end
         end
