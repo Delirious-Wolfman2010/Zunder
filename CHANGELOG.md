@@ -1,4 +1,4 @@
-## v1.0.0-alpha.94 (2026-12-21)
+## v1.0.0-alpha.95 (2026-12-21)
 
 ### Zunder ZG-1 Calculator (ZunderOS 1.0)
 - Rebranded faceplate and bezel to `Zunder ZG-1` running `ZunderOS 1.0` with `FN=`, `HUB`, and `RUN` keys.

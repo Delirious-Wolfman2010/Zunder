@@ -1,4 +1,4 @@
-## v1.0.0-alpha.94 (2026-12-21)
+## v1.0.0-alpha.95 (2026-12-21)
 
 ### Zunder ZG-1 Taschenrechner (ZunderOS 1.0)
 - Gehäuse und Beschriftung auf `Zunder ZG-1` mit `ZunderOS 1.0` sowie den Tasten `FN=`, `HUB` und `RUN` umgestellt.
