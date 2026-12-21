@@ -1,3 +1,4 @@
+title "Showcase 407"
 // Zunder 407 Showcase: Tests new built-in modules & legacy use aliases
 use "ui"
 use "canvas"
