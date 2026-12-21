@@ -773,6 +773,11 @@ pub fn main(init: std.process.Init) !void {
         const au = try std.fmt.allocPrint(alloc, "{s}/scripts/auto_update.py", .{repo_dir});
         const res = try std.process.run(alloc, io, .{ .argv = &.{ "python3", au, sub }, .cwd = .{ .path = repo_dir } });
         std.debug.print("{s}{s}", .{ res.stdout, res.stderr });
+    } else if (std.mem.eql(u8, cmd, "autoUpdate") or std.mem.eql(u8, cmd, "-aU")) {
+        const sub = if (args.len >= 3) args[2] else "enable";
+        const au = try std.fmt.allocPrint(alloc, "{s}/scripts/auto_update.py", .{repo_dir});
+        const res = try std.process.run(alloc, io, .{ .argv = &.{ "python3", au, sub }, .cwd = .{ .path = repo_dir } });
+        std.debug.print("{s}{s}", .{ res.stdout, res.stderr });
     } else if (std.mem.eql(u8, cmd, "devBuild") or std.mem.eql(u8, cmd, "-dB")) {
         const self_exe = try std.process.executablePathAlloc(io, alloc);
         const r1 = try std.process.run(alloc, io, .{ .argv = &.{ self_exe, "update" } });

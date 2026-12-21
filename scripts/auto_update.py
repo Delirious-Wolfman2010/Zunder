@@ -4,6 +4,7 @@
 import os
 import platform
 import shutil
+import string
 import subprocess
 import sys
 import urllib.request
@@ -13,6 +14,12 @@ from pathlib import Path
 REPO_URL = "https://github.com.git"
 RAW_VERSION = "https://githubusercontent.com"
 PLIST_LABEL = "dev.zunder.autoupdate"
+SKIP_DIRS = {
+    ".git", "node_modules", ".zig-cache", "zig-out", "__pycache__",
+    "Library", "AppData", "Windows", "System", "Program Files",
+    "Program Files (x86)", "ProgramData", ".Trash", ".cache",
+    "Applications", "Movies", "Music", "Pictures", "Photos Library.photoslibrary",
+}
 
 
 def log_dir() -> Path:
@@ -21,17 +28,65 @@ def log_dir() -> Path:
     return d
 
 
+def is_zunder_repo(p: Path) -> bool:
+    return (p / "src" / "main.zig").exists() and (p / "build.zig").exists()
+
+
+def search_entire_computer() -> Path | None:
+    roots: list[Path] = [Path.home()]
+    sys_name = platform.system()
+    if sys_name == "Windows":
+        for letter in string.ascii_uppercase:
+            drv = Path(f"{letter}:\\")
+            if drv.exists() and drv not in roots:
+                roots.append(drv)
+    else:
+        for base in ("/Users", "/home", "/opt", "/usr/local", "/srv", "/Volumes"):
+            bp = Path(base)
+            if bp.exists() and bp not in roots:
+                roots.append(bp)
+
+    seen: set[str] = set()
+    for root in roots:
+        try:
+            for dirpath, dirnames, _ in os.walk(root, topdown=True, followlinks=False):
+                dirnames[:] = [
+                    d for d in dirnames
+                    if d not in SKIP_DIRS and not d.startswith(".Trash")
+                ]
+                cur = Path(dirpath)
+                real = os.path.realpath(cur)
+                if real in seen:
+                    dirnames[:] = []
+                    continue
+                seen.add(real)
+                if is_zunder_repo(cur):
+                    return cur
+        except (PermissionError, OSError):
+            continue
+    return None
+
+
 def find_repo_root() -> Path | None:
     env_root = os.environ.get("ZUNDER_REPO")
+    z_bin = shutil.which("zunder") or str(Path.home() / ".local" / "bin" / "zunder")
+    symlink_repo = None
+    if Path(z_bin).exists():
+        resolved = Path(os.path.realpath(z_bin))
+        if resolved.parent.name == "bin":
+            symlink_repo = resolved.parent.parent
+
     candidates = [
         Path(env_root) if env_root else None,
         Path(__file__).resolve().parent.parent,
+        symlink_repo,
         Path.home() / ".local" / "share" / "zunder" / "repo",
     ]
     for c in candidates:
-        if c and (c / "src" / "main.zig").exists():
+        if c and is_zunder_repo(c):
             return c
-    return None
+
+    return search_entire_computer()
 
 
 def installed_version() -> str:
@@ -70,7 +125,7 @@ def run_update(force: bool = False) -> int:
             ["git", "-C", str(repo), "rev-parse", f"origin/{branch}"], capture_output=True, text=True
         ).stdout.strip()
         if not force and local_sha and remote_sha and local_sha == remote_sha:
-            print(f"[{stamp}] Zunder is already up to date ({installed_version() or local_sha[:7]}).")
+            print(f"[{stamp}] Zunder is already up to date at {repo} ({installed_version() or local_sha[:7]}).")
             return 0
         dirty = subprocess.run(
             ["git", "-C", str(repo), "status", "--porcelain"], capture_output=True, text=True
@@ -83,7 +138,7 @@ def run_update(force: bool = False) -> int:
             subprocess.run(["powershell", "-ExecutionPolicy", "Bypass", "-File", str(repo / "install.ps1")], cwd=repo, check=True)
         else:
             subprocess.run(["bash", str(repo / "install.sh")], cwd=repo, check=True)
-        print(f"[{stamp}] Updated Zunder from GitHub ({installed_version()}).")
+        print(f"[{stamp}] Updated Zunder in {repo} ({installed_version()}).")
         return 0
 
     cur = installed_version()
@@ -155,6 +210,8 @@ def enable_schedule() -> int:
         subprocess.run(["launchctl", "unload", str(plist_path)], capture_output=True)
         subprocess.run(["launchctl", "load", str(plist_path)], check=True)
         print(f"Enabled daily Zunder auto-update (03:00 AM via launchd): {plist_path}")
+        if repo:
+            print(f"Detected Zunder folder: {repo}")
         return 0
 
     if system == "Windows":
@@ -199,6 +256,7 @@ def disable_schedule() -> int:
 def show_status() -> int:
     system = platform.system()
     log_file = log_dir() / "auto-update.log"
+    repo = find_repo_root()
     if system == "Darwin":
         plist_path = Path.home() / "Library" / "LaunchAgents" / f"{PLIST_LABEL}.plist"
         enabled = plist_path.exists()
@@ -211,6 +269,7 @@ def show_status() -> int:
 
     print(f"Daily Auto-Update: {'ENABLED (03:00 daily)' if enabled else 'DISABLED'}")
     print(f"Installed Version: {installed_version() or 'unknown'}")
+    print(f"Detected Folder:   {repo or 'none (will clone to ~/.local/share/zunder/repo)'}")
     if log_file.exists():
         lines = log_file.read_text(encoding="utf-8").splitlines()
         if lines:
