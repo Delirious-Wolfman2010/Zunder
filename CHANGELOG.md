@@ -1,3 +1,9 @@
+## v1.0.0-alpha.93 (2026-12-21)
+
+- Match `zunder -e` / `zunder examples` by stem with or without `.zndr` / `.zunder` extensions.
+- Pruned redundant scratch/demo examples and removed `game3d` for now.
+- Renamed `focus_timer` example to `alarm`.
+
 # Changelog
 
 ## `v1.0.0-alpha.92`

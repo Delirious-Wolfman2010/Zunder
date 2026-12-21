@@ -1,3 +1,9 @@
+## v1.0.0-alpha.93 (2026-12-21)
+
+- `zunder -e` / `zunder examples` findet Beispiele jetzt anhand des Namens mit oder ohne `.zndr`- / `.zunder`-Endung.
+- Redundante Test- und Demo-Beispiele sowie `game3d` vorerst entfernt.
+- Beispiel `focus_timer` in `alarm` umbenannt.
+
 ## `v1.0.0-alpha.87` (`2026-12-19`)
 
 ## `v1.0.0-alpha.92`
