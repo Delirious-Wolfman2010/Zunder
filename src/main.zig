@@ -692,6 +692,11 @@ pub fn main(init: std.process.Init) !void {
             }
         } else {
             var matched_name: ?[]const u8 = null;
+            const raw_q = args[2];
+            const q_stem = if (std.mem.endsWith(u8, raw_q, ".zunder") or std.mem.endsWith(u8, raw_q, ".zndr"))
+                std.fs.path.stem(raw_q)
+            else
+                raw_q;
             if (cwd.openDir(io, ex_dir, .{ .iterate = true })) |d_val| {
                 var dir = d_val;
                 defer dir.close(io);
@@ -699,7 +704,7 @@ pub fn main(init: std.process.Init) !void {
                 while (try it.next(io)) |entry| {
                     if (!std.mem.endsWith(u8, entry.name, ".zunder") and !std.mem.endsWith(u8, entry.name, ".zndr")) continue;
                     const stem = std.fs.path.stem(entry.name);
-                    if (std.ascii.eqlIgnoreCase(entry.name, args[2]) or std.ascii.eqlIgnoreCase(stem, args[2])) {
+                    if (std.ascii.eqlIgnoreCase(entry.name, raw_q) or std.ascii.eqlIgnoreCase(stem, q_stem)) {
                         matched_name = try alloc.dupe(u8, entry.name);
                         break;
                     }
