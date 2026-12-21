@@ -8,6 +8,7 @@ use "input"
 title "Zunder ZG-1"
 
 let screenMode to "HOME"
+let decMode to "DEC-10"
 let secondOn to 0
 let alphaOn to 0
 let alphaLock to 0
@@ -775,7 +776,7 @@ fn renderScreen
     clearCanvas graph
     rect graph 0 0 520 250 "#9ea792"
     rect graph 0 0 520 20 "#87917c"
-    let modTag to "ZUNDER OS  {angleMode}  DEC-10"
+    let modTag to "ZUNDER OS  {angleMode}  {decMode}"
     if secondOn is 1
         let modTag to "[2ND]  {angleMode}  REAL"
     elif alphaLock is 1
@@ -1015,7 +1016,7 @@ card
     canvas graph 520 250
 
     row
-        button "Y="
+        button "FN="
             let screenMode to "Y="
             let secondOn to 0
             call renderScreen
@@ -1260,7 +1261,7 @@ card
                 call renderScreen
             end
         end
-        button "APPS"
+        button "HUB"
             if alphaOn is 1
                 call emitAlpha "B"
             elif secondOn is 1
@@ -1273,7 +1274,7 @@ card
                 call renderScreen
             end
         end
-        button "PRGM"
+        button "RUN"
             if alphaOn is 1
                 call emitAlpha "C"
             else
