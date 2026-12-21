@@ -3,6 +3,7 @@ use "canvas"
 use "math"
 use "str"
 use "audio"
+use "input"
 
 title "TI-84 Plus — Zunder"
 
@@ -228,6 +229,40 @@ fn parsePrimary
     call skipSpaces
     let ch to ""
     callOut ch peekCh
+    if ch is "√"
+        let evalPos to evalPos + 1
+        call skipSpaces
+        let afterSqrt to ""
+        callOut afterSqrt peekCh
+        let radVal to 0
+        if afterSqrt is "{"
+            let evalPos to evalPos + 1
+            callOut radVal parseAddSub
+            call skipSpaces
+            let endBrace to ""
+            callOut endBrace peekCh
+            if endBrace is "}"
+                let evalPos to evalPos + 1
+            end
+        elif afterSqrt is "("
+            let evalPos to evalPos + 1
+            callOut radVal parseAddSub
+            call skipSpaces
+            let endParen to ""
+            callOut endParen peekCh
+            if endParen is ")"
+                let evalPos to evalPos + 1
+            end
+        else
+            callOut radVal parseUnary
+        end
+        let sqRes to 0
+        callOut sqRes applyNamedFn "sqrt" radVal
+        return sqRes
+    elif ch is "π"
+        let evalPos to evalPos + 1
+        return 3.141592653589793
+    end
     if ch is "("
         let evalPos to evalPos + 1
         let inner to 0
@@ -433,13 +468,7 @@ fn parseAddSub
 end
 
 fn evalFormula srcText xVal
-    let norm to "{srcText}"
-    replaceStr norm norm "π" "pi"
-    replaceStr norm norm "√{" "sqrt("
-    replaceStr norm norm "}" ")"
-    replaceStr norm norm "√(" "sqrt("
-    replaceStr norm norm "√" "sqrt "
-    let evalSrc to norm
+    let evalSrc to "{srcText}"
     len evalLen evalSrc
     let evalPos to 0
     let evalX to xVal
