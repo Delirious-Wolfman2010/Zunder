@@ -59,8 +59,27 @@ fn compileFileToHtml(io: std.Io, alloc: std.mem.Allocator, src_path: []const u8,
         if (comp.err) |e| {
             const hdr = if (de) "Zunder Kompilierungsfehler:" else "Zunder Compile Error:";
             const hlbl = if (de) "Hinweis:" else "Hint:";
-            std.debug.print("\n{s}{s}{s}{s} {s}{s}{s}\n  {s}--> {s}:{d}:{d}{s}\n  {s}{s}{s}{s} {s}\n\n", .{
-                RED, BOLD, hdr, RESET, BOLD, e.message, RESET, CYAN, src_path, e.line, e.col, RESET, YELLOW, BOLD, hlbl, RESET, e.hint,
+            var src_line: []const u8 = "";
+            var it_lines = std.mem.splitScalar(u8, src, '\n');
+            var cur_ln: usize = 1;
+            while (it_lines.next()) |ln| : (cur_ln += 1) {
+                if (cur_ln == e.line) {
+                    src_line = std.mem.trimEnd(u8, ln, "\r");
+                    break;
+                }
+            }
+            var caret_buf: [128]u8 = undefined;
+            @memset(&caret_buf, ' ');
+            const pad = @min(if (e.col > 0) e.col - 1 else 0, 126);
+            caret_buf[pad] = '^';
+            const caret_slice = caret_buf[0 .. pad + 1];
+            std.debug.print("\n{s}{s}{s}{s} {s}{s}{s}\n  {s}--> {s}:{d}:{d}{s}\n   {s}|{s}\n{s}{d:>2} |{s} {s}\n   {s}|{s} {s}{s}{s}{s}\n  {s}{s}{s}{s} {s}\n\n", .{
+                RED, BOLD, hdr, RESET, BOLD, e.message, RESET,
+                CYAN, src_path, e.line, e.col, RESET,
+                CYAN, RESET,
+                CYAN, e.line, RESET, src_line,
+                CYAN, RESET, RED, BOLD, caret_slice, RESET,
+                YELLOW, BOLD, hlbl, RESET, e.hint,
             });
         }
         return error.CompileFailed;

@@ -1,3 +1,11 @@
+## [1.0.0-beta.2] - 2026-12-22
+### Hinzugefügt
+- **Datenstrukturen & Punktzugriff**: `struct`, `make`, `setField` und verketteter Punktzugriff (`player.pos.x`) in Ausdrücken und `{obj.field}`-String-Interpolation hinzugefügt.
+- **Erweiterte Fehlerdiagnose**: Levenshtein-Tippfehlervorschläge („Meintest du...?“) sowie exakte Quellzeile und `^`-Spaltenzeiger ergänzt.
+- **Native macOS-Fenstersteuerung**: `setWindowSize`, `centerWindow`, `setFullscreen`, `setAlwaysOnTop` und natives Drag-and-Drop (`onFileDrop`) in `runtime.swift` integriert.
+- **Neue Standardbibliotheken (`db`, `charts`, `gamepad`)**: Persistente Speicherung (`dbOpen`/`dbSet`/`dbGet`), Canvas-Diagramme (`barChart`/`lineChart`/`pieChart`/`sparkline`) und Controller-Unterstützung hinzugefügt.
+- **Zunder Studio & VS Code**: Neue Vorlagen (`Charts & DB`, `File Drop`), aktualisierte Befehlsreferenz (`437` Befehle) sowie aktualisierte VS-Code-Syntax und Snippets.
+
 ## [v1.0.0-beta.1] - 2026-12-21
 - **Erster oeffentlicher Beta-Meilenstein (`v1.0.0-beta.1`):** Nativer Zig-Compiler, 415 dokumentierte Befehle, Headless-Runtime-Shims, eigenstaendiger HTML-Bundle-Export und VS-Code-Erweiterung (`0.2.1`) verifiziert.
 - Native macOS-Vollbild-Unterstuetzung (`ZUNDER_FULLSCREEN=1` / `--fullscreen`) in `zunder-runtime` hinzugefuegt.

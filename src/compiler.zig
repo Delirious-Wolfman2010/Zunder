@@ -58,8 +58,17 @@ pub fn requiredLib(cmd: []const u8) ?[]const u8 {
     const fs_cmds = [_][]const u8{ "readFile", "writeFile", "fileExists", "openFileDialog", "saveFileDialog", "appendFile", "deleteFile", "pathJoin", "pathDir", "pathBase", "pathExt", "readJson", "writeJson" };
     for (fs_cmds) |c| if (std.mem.eql(u8, cmd, c)) return "fs";
 
-    const sys_cmds = [_][]const u8{ "getArgs", "execCmd", "printLine", "exitApp", "getPlatform", "getUserAgent", "getLanguage", "isOnline", "screenWidth", "screenHeight" };
+    const sys_cmds = [_][]const u8{ "getArgs", "execCmd", "printLine", "exitApp", "getPlatform", "getUserAgent", "getLanguage", "isOnline", "screenWidth", "screenHeight", "setWindowSize", "centerWindow", "setFullscreen", "setAlwaysOnTop", "onFileDrop" };
     for (sys_cmds) |c| if (std.mem.eql(u8, cmd, c)) return "sys";
+
+    const db_cmds = [_][]const u8{ "dbOpen", "dbSet", "dbGet", "dbHas", "dbDelete", "dbKeys", "dbClear" };
+    for (db_cmds) |c| if (std.mem.eql(u8, cmd, c)) return "db";
+
+    const chart_cmds = [_][]const u8{ "barChart", "lineChart", "pieChart", "sparkline" };
+    for (chart_cmds) |c| if (std.mem.eql(u8, cmd, c)) return "charts";
+
+    const gamepad_cmds = [_][]const u8{ "gamepadConnected", "gamepadAxis", "gamepadButton", "onGamepadButton" };
+    for (gamepad_cmds) |c| if (std.mem.eql(u8, cmd, c)) return "gamepad";
 
     return null;
 }
@@ -140,6 +149,54 @@ pub fn tokenize(alloc: std.mem.Allocator, src: []const u8) ![]Token {
     }
     try tokens.append(alloc, .{ .kind = .eof, .text = "", .line = line, .col = 1 });
     return tokens.toOwnedSlice(alloc);
+}
+
+fn editDistance(a: []const u8, b: []const u8) usize {
+    if (a.len == 0) return b.len;
+    if (b.len == 0) return a.len;
+    if (a.len > 64 or b.len > 64) return 99;
+    var prev: [65]usize = undefined;
+    var curr: [65]usize = undefined;
+    for (0..b.len + 1) |j| prev[j] = j;
+    for (a, 0..) |ca, i| {
+        curr[0] = i + 1;
+        for (b, 0..) |cb, j| {
+            const cost: usize = if (std.ascii.toLower(ca) == std.ascii.toLower(cb)) 0 else 1;
+            const del = prev[j + 1] + 1;
+            const ins = curr[j] + 1;
+            const sub = prev[j] + cost;
+            curr[j + 1] = @min(del, @min(ins, sub));
+        }
+        @memcpy(prev[0 .. b.len + 1], curr[0 .. b.len + 1]);
+    }
+    return prev[b.len];
+}
+
+fn suggestCommand(cmd: []const u8) ?[]const u8 {
+    var best: ?[]const u8 = null;
+    var best_dist: usize = 4;
+    const core_kw = [_][]const u8{
+        "use", "include", "title", "icon", "let", "watch", "if", "elif", "else",
+        "repeat", "while", "each", "break", "continue", "try", "catch", "fn",
+        "call", "callOut", "return", "end", "list", "push", "get", "remove",
+        "len", "clearList", "sortList", "reverseList", "hasItem", "dict",
+        "setKey", "getKey", "hasKey", "struct", "make", "setField", "toNum", "toStr", "typeOf",
+    };
+    for (core_kw) |kw| {
+        const d = editDistance(cmd, kw);
+        if (d < best_dist) {
+            best_dist = d;
+            best = kw;
+        }
+    }
+    for (cmd_docs.ALL_DOCS) |doc| {
+        const d = editDistance(cmd, doc.name);
+        if (d < best_dist) {
+            best_dist = d;
+            best = doc.name;
+        }
+    }
+    return best;
 }
 
 pub const Compiler = struct {
@@ -377,11 +434,17 @@ pub const Compiler = struct {
                     else expr;
                 expr = try std.fmt.allocPrint(self.alloc, "{s}({s})", .{ mapped, args_buf.items });
             }
-            while (self.peek().kind == .op and std.mem.eql(u8, self.peek().text, "[")) {
-                _ = self.next();
-                const idx_expr = try self.parseExpr();
-                if (self.peek().kind == .op and std.mem.eql(u8, self.peek().text, "]")) _ = self.next();
-                expr = try std.fmt.allocPrint(self.alloc, "{s}[{s}]", .{ expr, idx_expr });
+            while (self.peek().kind == .op and (std.mem.eql(u8, self.peek().text, "[") or std.mem.eql(u8, self.peek().text, "."))) {
+                if (std.mem.eql(u8, self.peek().text, "[")) {
+                    _ = self.next();
+                    const idx_expr = try self.parseExpr();
+                    if (self.peek().kind == .op and std.mem.eql(u8, self.peek().text, "]")) _ = self.next();
+                    expr = try std.fmt.allocPrint(self.alloc, "{s}[{s}]", .{ expr, idx_expr });
+                } else {
+                    _ = self.next();
+                    const field_tok = self.next();
+                    expr = try std.fmt.allocPrint(self.alloc, "{s}.{s}", .{ expr, field_tok.text });
+                }
             }
             return expr;
         } else if (t.kind == .op and std.mem.eql(u8, t.text, "(")) {
@@ -447,7 +510,7 @@ pub const Compiler = struct {
 
         if (std.mem.eql(u8, cmd, "use")) {
             const lib_name = unquote(self.next().text);
-            const builtins = [_][]const u8{ "ui", "canvas", "threeD", "input", "audio", "net", "math", "str", "fs", "sys", "anim" };
+            const builtins = [_][]const u8{ "ui", "canvas", "threeD", "input", "audio", "net", "math", "str", "fs", "sys", "anim", "db", "charts", "gamepad" };
             const aliases = .{
                 .{ "mathPlus", "math" }, .{ "convert", "math" }, .{ "easing", "anim" },
                 .{ "sfx", "audio" }, .{ "camera3D", "threeD" }, .{ "particles", "canvas" },
@@ -737,6 +800,44 @@ pub const Compiler = struct {
             try self.parseBlock("end", null, null, tok, out);
             if (self.peek().kind == .ident and std.mem.eql(u8, self.peek().text, "end")) _ = self.next();
             try out.appendSlice(self.alloc, "};\n");
+        } else if (std.mem.eql(u8, cmd, "struct")) {
+            const sname = self.next().text;
+            try out.print(self.alloc, "window._zStruct_{s} = [", .{sname});
+            var first_f = true;
+            while (self.peek().kind != .newline and self.peek().kind != .eof) {
+                const ft = self.next();
+                if (ft.kind == .op and std.mem.eql(u8, ft.text, ",")) continue;
+                if (!first_f) try out.appendSlice(self.alloc, ", ");
+                try out.print(self.alloc, "\"{s}\"", .{ft.text});
+                first_f = false;
+            }
+            try out.appendSlice(self.alloc, "];\n");
+        } else if (std.mem.eql(u8, cmd, "make")) {
+            const var_name = self.next().text;
+            const sname = self.next().text;
+            var args_list: std.ArrayList([]const u8) = .empty;
+            while (self.peek().kind != .newline and self.peek().kind != .eof) {
+                if (self.peek().kind == .op and std.mem.eql(u8, self.peek().text, ",")) {
+                    _ = self.next();
+                    continue;
+                }
+                try args_list.append(self.alloc, try self.parseExpr());
+            }
+            try out.print(self.alloc, "window.{s} = ((fields, vals) => {{ const o = {{ _type: \"{s}\" }}; fields.forEach((f, i) => o[f] = i < vals.length ? vals[i] : null); return o; }})(window._zStruct_{s} || [], [", .{ var_name, sname, sname });
+            for (args_list.items, 0..) |a, idx| {
+                if (idx > 0) try out.appendSlice(self.alloc, ", ");
+                try out.appendSlice(self.alloc, a);
+            }
+            try out.appendSlice(self.alloc, "]); updateBindings();\n");
+        } else if (std.mem.eql(u8, cmd, "setField")) {
+            const obj_name = self.next().text;
+            const field_expr = if (self.peek().kind == .ident)
+                try std.fmt.allocPrint(self.alloc, "\"{s}\"", .{self.next().text})
+            else
+                try self.parseExpr();
+            self.skipFiller();
+            const val_expr = try self.parseExpr();
+            try out.print(self.alloc, "{s}[{s}] = {s}; updateBindings();\n", .{ obj_name, field_expr, val_expr });
         } else if (std.mem.eql(u8, cmd, "dict")) {
             try out.print(self.alloc, "window.{s} = {{}};\n", .{self.next().text});
         } else if (std.mem.eql(u8, cmd, "setKey")) {
@@ -2419,9 +2520,99 @@ pub const Compiler = struct {
         } else if (std.mem.eql(u8, cmd, "screenHeight")) {
             const out_v = self.next().text;
             try out.print(self.alloc, "window.{s} = window.screen?.height || window.innerHeight; updateBindings();\n", .{out_v});
+        } else if (std.mem.eql(u8, cmd, "setWindowSize")) {
+            const w = try self.parseExpr();
+            const h = try self.parseExpr();
+            try out.print(self.alloc, "{{ const _w = Number({s}), _h = Number({s}); try {{ window.webkit?.messageHandlers?.zunderWindow?.postMessage({{ op: 'size', w: _w, h: _h }}); }} catch (_) {{}} try {{ window.resizeTo(_w, _h); }} catch (_) {{}} }}\n", .{ w, h });
+        } else if (std.mem.eql(u8, cmd, "centerWindow")) {
+            try out.appendSlice(self.alloc, "try { window.webkit?.messageHandlers?.zunderWindow?.postMessage({ op: 'center' }); } catch (_) {}\n");
+        } else if (std.mem.eql(u8, cmd, "setFullscreen")) {
+            const fl = try self.parseExpr();
+            try out.print(self.alloc, "{{ const _fs = Boolean({s}); try {{ window.webkit?.messageHandlers?.zunderWindow?.postMessage({{ op: 'fullscreen', flag: _fs }}); }} catch (_) {{}} if (_fs && document.documentElement.requestFullscreen) {{ document.documentElement.requestFullscreen().catch(() => {{}}); }} else if (!_fs && document.fullscreenElement && document.exitFullscreen) {{ document.exitFullscreen().catch(() => {{}}); }} }}\n", .{fl});
+        } else if (std.mem.eql(u8, cmd, "setAlwaysOnTop")) {
+            const fl = try self.parseExpr();
+            try out.print(self.alloc, "try {{ window.webkit?.messageHandlers?.zunderWindow?.postMessage({{ op: 'top', flag: Boolean({s}) }}); }} catch (_) {{}}\n", .{fl});
+        } else if (std.mem.eql(u8, cmd, "onFileDrop")) {
+            const pvar = self.next().text;
+            try out.print(self.alloc, "window.__zunderOnFileDrop = async function(_paths) {{ window.{s} = _paths || [];\n", .{pvar});
+            try self.parseBlock("end", null, null, tok, out);
+            if (self.peek().kind == .ident and std.mem.eql(u8, self.peek().text, "end")) _ = self.next();
+            try out.appendSlice(self.alloc, "updateBindings(); };\nwindow.addEventListener('dragover', (e) => e.preventDefault());\nwindow.addEventListener('drop', (e) => { e.preventDefault(); const files = Array.from(e.dataTransfer?.files || []).map(f => f.path || f.name); if (files.length && window.__zunderOnFileDrop) window.__zunderOnFileDrop(files); });\n");
+        } else if (std.mem.eql(u8, cmd, "dbOpen")) {
+            const ns = try self.parseExpr();
+            try out.print(self.alloc, "window._zDbNs = '_zdb_' + String({s}) + '_';\n", .{ns});
+        } else if (std.mem.eql(u8, cmd, "dbSet")) {
+            const k = try self.parseExpr();
+            const v = try self.parseExpr();
+            try out.print(self.alloc, "{{ const _ns = window._zDbNs || '_zdb_default_'; try {{ localStorage.setItem(_ns + String({s}), JSON.stringify({s})); }} catch (_) {{}} }}\n", .{ k, v });
+        } else if (std.mem.eql(u8, cmd, "dbGet")) {
+            const out_v = self.next().text;
+            const k = try self.parseExpr();
+            const def_v = if (self.peek().kind != .newline and self.peek().kind != .eof) try self.parseExpr() else "null";
+            try out.print(self.alloc, "{{ const _ns = window._zDbNs || '_zdb_default_'; let _raw = null; try {{ _raw = localStorage.getItem(_ns + String({s})); }} catch (_) {{}} window.{s} = _raw !== null ? JSON.parse(_raw) : ({s}); updateBindings(); }}\n", .{ k, out_v, def_v });
+        } else if (std.mem.eql(u8, cmd, "dbHas")) {
+            const out_v = self.next().text;
+            const k = try self.parseExpr();
+            try out.print(self.alloc, "{{ const _ns = window._zDbNs || '_zdb_default_'; let _has = false; try {{ _has = localStorage.getItem(_ns + String({s})) !== null; }} catch (_) {{}} window.{s} = _has; updateBindings(); }}\n", .{ k, out_v });
+        } else if (std.mem.eql(u8, cmd, "dbDelete")) {
+            const k = try self.parseExpr();
+            try out.print(self.alloc, "{{ const _ns = window._zDbNs || '_zdb_default_'; try {{ localStorage.removeItem(_ns + String({s})); }} catch (_) {{}} }}\n", .{k});
+        } else if (std.mem.eql(u8, cmd, "dbKeys")) {
+            const out_v = self.next().text;
+            try out.print(self.alloc, "{{ const _ns = window._zDbNs || '_zdb_default_'; const _ks = []; try {{ for (let i = 0; i < localStorage.length; i++) {{ const k = localStorage.key(i); if (k && k.startsWith(_ns)) _ks.push(k.slice(_ns.length)); }} }} catch (_) {{}} window.{s} = _ks; updateBindings(); }}\n", .{out_v});
+        } else if (std.mem.eql(u8, cmd, "dbClear")) {
+            try out.appendSlice(self.alloc, "{ const _ns = window._zDbNs || '_zdb_default_'; try { const rm = []; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith(_ns)) rm.push(k); } rm.forEach(k => localStorage.removeItem(k)); } catch (_) {} }\n");
+        } else if (std.mem.eql(u8, cmd, "barChart")) {
+            const vals = try self.parseExpr();
+            const labels = try self.parseExpr();
+            const col = if (self.peek().kind != .newline and self.peek().kind != .eof) try self.parseExpr() else "'#f97316'";
+            try out.print(self.alloc, "{{ const _c = document.querySelector('canvas'); if (_c) {{ const _g = _c.getContext('2d'), _v = ({s}) || [], _l = ({s}) || [], _col = String({s}); const W = _c.width, H = _c.height, pad = 42, plotW = W - pad * 2, plotH = H - pad * 2; const maxV = Math.max(1, ..._v.map(Number)); _g.save(); _g.strokeStyle = 'rgba(255,255,255,0.12)'; _g.lineWidth = 1; for (let s = 0; s <= 4; s++) {{ const gy = pad + (plotH * s) / 4; _g.beginPath(); _g.moveTo(pad, gy); _g.lineTo(W - pad, gy); _g.stroke(); }} const n = Math.max(1, _v.length), step = plotW / n, bw = Math.max(8, step * 0.62); _v.forEach((val, idx) => {{ const num = Number(val) || 0, bh = (num / maxV) * plotH, bx = pad + idx * step + (step - bw) / 2, by = pad + plotH - bh; _g.fillStyle = _col; _g.beginPath(); if (_g.roundRect) _g.roundRect(bx, by, bw, bh, [6, 6, 0, 0]); else _g.rect(bx, by, bw, bh); _g.fill(); _g.fillStyle = '#e5e7eb'; _g.font = '12px sans-serif'; _g.textAlign = 'center'; _g.fillText(String(num), bx + bw / 2, by - 6); if (_l[idx] !== undefined) _g.fillText(String(_l[idx]), bx + bw / 2, H - pad + 18); }}); _g.restore(); }} }}\n", .{ vals, labels, col });
+        } else if (std.mem.eql(u8, cmd, "lineChart")) {
+            const vals = try self.parseExpr();
+            const labels = try self.parseExpr();
+            const col = if (self.peek().kind != .newline and self.peek().kind != .eof) try self.parseExpr() else "'#facc15'";
+            try out.print(self.alloc, "{{ const _c = document.querySelector('canvas'); if (_c) {{ const _g = _c.getContext('2d'), _v = ({s}) || [], _l = ({s}) || [], _col = String({s}); const W = _c.width, H = _c.height, pad = 42, plotW = W - pad * 2, plotH = H - pad * 2; const nums = _v.map(Number), minV = nums.length ? Math.min(...nums) : 0, maxV = nums.length ? Math.max(...nums) : 1, span = Math.max(0.0001, maxV - minV); _g.save(); _g.strokeStyle = 'rgba(255,255,255,0.12)'; _g.lineWidth = 1; for (let s = 0; s <= 4; s++) {{ const gy = pad + (plotH * s) / 4; _g.beginPath(); _g.moveTo(pad, gy); _g.lineTo(W - pad, gy); _g.stroke(); }} if (nums.length > 0) {{ const pts = nums.map((n, i) => ({{ x: pad + (nums.length === 1 ? plotW / 2 : (plotW * i) / (nums.length - 1)), y: pad + plotH - ((n - minV) / span) * plotH, n }})); _g.strokeStyle = _col; _g.lineWidth = 3; _g.beginPath(); pts.forEach((p, i) => i === 0 ? _g.moveTo(p.x, p.y) : _g.lineTo(p.x, p.y)); _g.stroke(); pts.forEach((p, i) => {{ _g.fillStyle = _col; _g.beginPath(); _g.arc(p.x, p.y, 4.5, 0, Math.PI * 2); _g.fill(); _g.fillStyle = '#e5e7eb'; _g.font = '12px sans-serif'; _g.textAlign = 'center'; _g.fillText(String(p.n), p.x, p.y - 10); if (_l[i] !== undefined) _g.fillText(String(_l[i]), p.x, H - pad + 18); }}); }} _g.restore(); }} }}\n", .{ vals, labels, col });
+        } else if (std.mem.eql(u8, cmd, "pieChart")) {
+            const vals = try self.parseExpr();
+            const labels = try self.parseExpr();
+            try out.print(self.alloc, "{{ const _c = document.querySelector('canvas'); if (_c) {{ const _g = _c.getContext('2d'), _v = (({s}) || []).map(Number), _l = ({s}) || []; const pal = ['#f97316', '#facc15', '#38bdf8', '#22c55e', '#a855f7', '#f43f5e']; const sum = _v.reduce((a, b) => a + Math.max(0, b), 0) || 1; const cx = _c.width * 0.36, cy = _c.height * 0.5, r = Math.min(cx, cy) - 24; let ang = -Math.PI / 2; _g.save(); _v.forEach((v, i) => {{ const sl = (Math.max(0, v) / sum) * Math.PI * 2, c = pal[i % pal.length]; _g.fillStyle = c; _g.beginPath(); _g.moveTo(cx, cy); _g.arc(cx, cy, r, ang, ang + sl); _g.closePath(); _g.fill(); ang += sl; const ly = 36 + i * 24, lx = _c.width * 0.66; _g.fillRect(lx, ly - 10, 12, 12); _g.fillStyle = '#e5e7eb'; _g.font = '13px sans-serif'; _g.textAlign = 'left'; _g.fillText((_l[i] !== undefined ? String(_l[i]) + ': ' : '') + String(v), lx + 18, ly); }}); _g.restore(); }} }}\n", .{ vals, labels });
+        } else if (std.mem.eql(u8, cmd, "sparkline")) {
+            const vals = try self.parseExpr();
+            const sx = try self.parseExpr();
+            const sy = try self.parseExpr();
+            const sw = try self.parseExpr();
+            const sh = try self.parseExpr();
+            const col = if (self.peek().kind != .newline and self.peek().kind != .eof) try self.parseExpr() else "'#f97316'";
+            try out.print(self.alloc, "{{ const _c = document.querySelector('canvas'); if (_c) {{ const _g = _c.getContext('2d'), _v = (({s}) || []).map(Number), x = Number({s}), y = Number({s}), w = Number({s}), h = Number({s}), _col = String({s}); if (_v.length > 1) {{ const mn = Math.min(..._v), mx = Math.max(..._v), sp = Math.max(0.0001, mx - mn); _g.save(); _g.strokeStyle = _col; _g.lineWidth = 2; _g.beginPath(); _v.forEach((n, i) => {{ const px = x + (w * i) / (_v.length - 1), py = y + h - ((n - mn) / sp) * h; i === 0 ? _g.moveTo(px, py) : _g.lineTo(px, py); }}); _g.stroke(); _g.restore(); }} }} }}\n", .{ vals, sx, sy, sw, sh, col });
+        } else if (std.mem.eql(u8, cmd, "gamepadConnected")) {
+            const out_v = self.next().text;
+            const idx = if (self.peek().kind != .newline and self.peek().kind != .eof) try self.parseExpr() else "0";
+            try out.print(self.alloc, "{{ const _pads = navigator.getGamepads ? navigator.getGamepads() : []; window.{s} = Boolean(_pads && _pads[Number({s})]); updateBindings(); }}\n", .{ out_v, idx });
+        } else if (std.mem.eql(u8, cmd, "gamepadAxis")) {
+            const out_v = self.next().text;
+            const axis = try self.parseExpr();
+            const idx = if (self.peek().kind != .newline and self.peek().kind != .eof) try self.parseExpr() else "0";
+            try out.print(self.alloc, "{{ const _pads = navigator.getGamepads ? navigator.getGamepads() : []; const _p = _pads && _pads[Number({s})]; const _raw = (_p && _p.axes && _p.axes[Number({s})]) || 0; window.{s} = Math.abs(_raw) < 0.08 ? 0 : _raw; updateBindings(); }}\n", .{ idx, axis, out_v });
+        } else if (std.mem.eql(u8, cmd, "gamepadButton")) {
+            const out_v = self.next().text;
+            const btn = try self.parseExpr();
+            const idx = if (self.peek().kind != .newline and self.peek().kind != .eof) try self.parseExpr() else "0";
+            try out.print(self.alloc, "{{ const _pads = navigator.getGamepads ? navigator.getGamepads() : []; const _p = _pads && _pads[Number({s})]; window.{s} = Boolean(_p && _p.buttons && _p.buttons[Number({s})]?.pressed); updateBindings(); }}\n", .{ idx, out_v, btn });
+        } else if (std.mem.eql(u8, cmd, "onGamepadButton")) {
+            const btn = try self.parseExpr();
+            self.counter += 1;
+            const fn_id = self.counter;
+            try out.print(self.alloc, "async function _zGpCb_{d}() {{\n", .{fn_id});
+            try self.parseBlock("end", null, null, tok, out);
+            if (self.peek().kind == .ident and std.mem.eql(u8, self.peek().text, "end")) _ = self.next();
+            try out.print(self.alloc, "updateBindings(); }}\n(function() {{ let _prev = false; setInterval(() => {{ const _pads = navigator.getGamepads ? navigator.getGamepads() : []; const _p = _pads && _pads[0]; const _cur = Boolean(_p && _p.buttons && _p.buttons[Number({s})]?.pressed); if (_cur && !_prev) _zGpCb_{d}(); _prev = _cur; }}, 16); }})();\n", .{ btn, fn_id });
         } else {
             const msg = try std.fmt.allocPrint(self.alloc, "Unknown command '{s}'", .{cmd});
-            return self.fail(tok, msg, "Check spelling (commands use camelCase). Run `zunder libs` for available commands.");
+            const hint = if (suggestCommand(cmd)) |sug|
+                try std.fmt.allocPrint(self.alloc, "Did you mean '{s}'? Run `zunder docs {s}` for syntax.", .{ sug, sug })
+            else
+                "Check spelling (commands use camelCase). Run `zunder libs` for available commands.";
+            return self.fail(tok, msg, hint);
         }
     }
 };
@@ -2482,4 +2673,56 @@ test "auto-unwrap call on built-in commands" {
     try std.testing.expect(std.mem.indexOf(u8, out.items, "await cToF") == null);
     try std.testing.expect(std.mem.indexOf(u8, out.items, "window.tempF =") != null);
     try std.testing.expect(std.mem.indexOf(u8, out.items, "await orbitCamera3D") == null);
+}
+
+test "beta.2 structs, dot-access, diagnostics, db, charts, gamepad, and window commands" {
+    var arena = std.heap.ArenaAllocator.init(std.testing.allocator);
+    defer arena.deinit();
+    const alloc = arena.allocator();
+    const src =
+        \\use "db"
+        \\use "charts"
+        \\use "gamepad"
+        \\use "sys"
+        \\use "canvas"
+        \\struct Player name hp
+        \\make hero Player "Aria" 100
+        \\setField hero "hp" 85
+        \\let summary to "{hero.name}:{hero.hp}"
+        \\setWindowSize 1024 768
+        \\centerWindow
+        \\setAlwaysOnTop true
+        \\onFileDrop dropped
+        \\    let firstDrop to dropped[0]
+        \\end
+        \\dbOpen "test_ns"
+        \\dbSet "hero" hero
+        \\dbGet loaded "hero" null
+        \\canvas c 300 200
+        \\list vals
+        \\push vals 10
+        \\push vals 20
+        \\list lbls
+        \\push lbls "A"
+        \\push lbls "B"
+        \\barChart vals lbls "#f97316"
+        \\gamepadConnected hasPad
+        \\gamepadAxis ax 0
+    ;
+    const toks = try tokenize(alloc, src);
+    var comp = try Compiler.init(alloc, std.testing.io, toks, ".", ".");
+    var out: std.ArrayList(u8) = .empty;
+    try comp.parseBlock(null, null, null, null, &out);
+    try std.testing.expect(std.mem.indexOf(u8, out.items, "window._zStruct_Player") != null);
+    try std.testing.expect(std.mem.indexOf(u8, out.items, "hero.name") != null);
+    try std.testing.expect(std.mem.indexOf(u8, out.items, "__zunderOnFileDrop") != null);
+    try std.testing.expect(std.mem.indexOf(u8, out.items, "_zdb_") != null);
+    try std.testing.expect(std.mem.indexOf(u8, out.items, "getGamepads") != null);
+
+    const typo_toks = try tokenize(alloc, "headding \"Hi\"\n");
+    var typo_comp = try Compiler.init(alloc, std.testing.io, typo_toks, ".", ".");
+    var typo_out: std.ArrayList(u8) = .empty;
+    try std.testing.expectError(error.SyntaxError, typo_comp.parseBlock(null, null, null, null, &typo_out));
+    try std.testing.expect(typo_comp.err != null);
+    try std.testing.expect(std.mem.indexOf(u8, typo_comp.err.?.hint, "heading") != null);
 }

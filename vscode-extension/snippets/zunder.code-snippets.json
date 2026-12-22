@@ -184,5 +184,33 @@
       "useCanvas \"${1|main,none,clear|}\""
     ],
     "description": "Select active canvas target or clear it with none/clear"
+  },
+  "Struct Blueprint & Instance": {
+    "prefix": "struct",
+    "body": [
+      "struct ${1:Player} ${2:name} ${3:hp}",
+      "make ${4:p} ${1:Player} \"${5:Hero}\" ${6:100}"
+    ],
+    "description": "Declare a Zunder struct and instantiate it"
+  },
+  "Persistent DB Store": {
+    "prefix": "db",
+    "body": [
+      "use \"db\"",
+      "dbOpen \"${1:app_db}\"",
+      "dbSet \"${2:key}\" ${3:value}",
+      "dbGet ${4:outVar} \"${2:key}\" ${5:0}"
+    ],
+    "description": "Store and load persistent state with Zunder db"
+  },
+  "Bar Chart": {
+    "prefix": "barChart",
+    "body": [
+      "use \"canvas\"",
+      "use \"charts\"",
+      "canvas ${1:chart} ${2:400} ${3:240}",
+      "barChart ${4:values} ${5:labels} \"#f97316\""
+    ],
+    "description": "Draw a bar chart on a Zunder canvas"
   }
 }

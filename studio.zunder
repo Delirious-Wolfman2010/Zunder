@@ -19,7 +19,7 @@ let docsAll to ""
 let docsRef to ""
 let docsQuery to ""
 let docsCat to "ALL"
-let docsCountText to "All 192 commands"
+let docsCountText to "All 437 commands"
 readFile docsAll "COMMANDS.md"
 let docsRef to docsAll
 
@@ -27,7 +27,7 @@ fn filterDocs
     if docsCat == "ALL"
         if docsQuery == ""
             let docsRef to docsAll
-            let docsCountText to "Showing all 192 commands"
+            let docsCountText to "Showing all 437 commands"
             return 0
         end
     end
@@ -79,6 +79,20 @@ fn filterDocs
             if m1
                 let catOk to true
             elif m2
+                let catOk to true
+            end
+        elif docsCat == "BETA2"
+            let b1 to false
+            let b2 to false
+            let b3 to false
+            contains b1 ln "(db)"
+            contains b2 ln "(charts)"
+            contains b3 ln "(gamepad)"
+            if b1
+                let catOk to true
+            elif b2
+                let catOk to true
+            elif b3
                 let catOk to true
             end
         end
@@ -243,6 +257,14 @@ row
         let code to "use \"ui\"\nuse \"audio\"\nuse \"input\"\n\ntitle \"Synth\"\nlet note to 440\n\ncard\n    subheading \"Tone Generator\"\n    slider note 110 880\n    watch note\n    row\n        button \"Pulse\"\n            beep note 0.2\n        end\n        button \"Chord\"\n            beep 440 0.25\n            beep 554 0.25\n            beep 659 0.25\n        end\n    end\nend"
         compileZunder code previewHtml false
     end
+    button "Charts & DB"
+        let code to "use \"ui\"\nuse \"canvas\"\nuse \"db\"\nuse \"charts\"\n\ntitle \"Weekly Activity\"\nstruct Metric label count\nmake m Metric \"Runs\" 5\ndbOpen \"studio_demo\"\nlist vals\npush vals 4\npush vals 7\npush vals 5\npush vals 9\npush vals 8\nlist days\npush days \"Mon\"\npush days \"Tue\"\npush days \"Wed\"\npush days \"Thu\"\npush days \"Fri\"\ndbSet \"weekly\" vals\ncard\n    subheading \"Saved Metrics ({m.label}: {m.count})\"\n    canvas chartBox 360 220\n    barChart vals days \"#f97316\"\nend"
+        compileZunder code previewHtml false
+    end
+    button "File Drop"
+        let code to "use \"ui\"\nuse \"sys\"\n\ntitle \"Drop Zone\"\nlet dropped to \"Drag any file onto this window...\"\nonFileDrop files\n    let dropped to files[0]\nend\ncard\n    subheading \"Native File Drop\"\n    watch dropped\nend"
+        compileZunder code previewHtml false
+    end
 end
 
 row
@@ -250,7 +272,7 @@ row
     if docsMode
         card
             row
-                input docsQuery "Search 192 commands (e.g. cube, tone, save, if)..."
+                input docsQuery "Search 437 commands (e.g. cube, tone, save, if)..."
                 button "Search"
                     call filterDocs
                 end
@@ -299,6 +321,10 @@ row
                 end
                 button "Math/Anim"
                     let docsCat to "MATHANIM"
+                    call filterDocs
+                end
+                button "DB/Charts/Pad"
+                    let docsCat to "BETA2"
                     call filterDocs
                 end
             end

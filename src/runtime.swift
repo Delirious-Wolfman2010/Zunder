@@ -7,6 +7,31 @@ class ZunderWindow: NSWindow {
     }
 }
 
+class ZunderWebView: WKWebView {
+    override init(frame: CGRect, configuration: WKWebViewConfiguration) {
+        super.init(frame: frame, configuration: configuration)
+        registerForDraggedTypes([.fileURL])
+    }
+    required init?(coder: NSCoder) {
+        super.init(coder: coder)
+        registerForDraggedTypes([.fileURL])
+    }
+    override func draggingEntered(_ sender: NSDraggingInfo) -> NSDragOperation {
+        return .copy
+    }
+    override func performDragOperation(_ sender: NSDraggingInfo) -> Bool {
+        let pb = sender.draggingPasteboard
+        if let urls = pb.readObjects(forClasses: [NSURL.self], options: [.urlReadingFileURLsOnly: true]) as? [URL], !urls.isEmpty {
+            let paths = urls.map { $0.path }
+            if let json = try? JSONSerialization.data(withJSONObject: paths), let js = String(data: json, encoding: .utf8) {
+                evaluateJavaScript("window.__zunderOnFileDrop && window.__zunderOnFileDrop(\(js))")
+            }
+            return true
+        }
+        return false
+    }
+}
+
 class ZunderAppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKScriptMessageHandler, UNUserNotificationCenterDelegate {
     var window: ZunderWindow!
     var webView: WKWebView!
@@ -54,6 +79,7 @@ class ZunderAppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKScript
         config.userContentController.add(self, name: "zunderDialog")
         config.userContentController.add(self, name: "zunderNotify")
         config.userContentController.add(self, name: "zunderTitle")
+        config.userContentController.add(self, name: "zunderWindow")
         if Bundle.main.bundleIdentifier != nil {
             let center = UNUserNotificationCenter.current()
             center.delegate = self
@@ -69,7 +95,7 @@ class ZunderAppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKScript
         window.center()
         window.title = appTitle
         window.backgroundColor = NSColor(red: 0.06, green: 0.09, blue: 0.16, alpha: 1.0)
-        webView = WKWebView(frame: rect, configuration: config)
+        webView = ZunderWebView(frame: rect, configuration: config)
         webView.uiDelegate = self
         window.contentView = webView
         window.makeFirstResponder(webView)
@@ -101,6 +127,23 @@ class ZunderAppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKScript
     func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
         if message.name == "zunderTitle", let t = message.body as? String {
             window.title = t
+            return
+        }
+        if message.name == "zunderWindow", let payload = message.body as? [String: Any], let op = payload["op"] as? String {
+            if op == "size", let w = payload["w"] as? Double, let h = payload["h"] as? Double {
+                window.setContentSize(NSSize(width: max(120, w), height: max(80, h)))
+                window.center()
+            } else if op == "center" {
+                window.center()
+            } else if op == "fullscreen", let flag = payload["flag"] as? Bool {
+                window.collectionBehavior.insert(.fullScreenPrimary)
+                let isFs = window.styleMask.contains(.fullScreen)
+                if flag != isFs {
+                    window.toggleFullScreen(nil)
+                }
+            } else if op == "top", let flag = payload["flag"] as? Bool {
+                window.level = flag ? .floating : .normal
+            }
             return
         }
         if message.name == "zunderNotify", let payload = message.body as? [String: Any] {

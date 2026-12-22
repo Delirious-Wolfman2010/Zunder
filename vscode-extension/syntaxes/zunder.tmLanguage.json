@@ -54,7 +54,7 @@
     },
     {
       "name": "keyword.control.zunder",
-      "match": "\\b(use|include|title|icon|let|watch|if|else|elif|repeat|audioTime|as|useCanvas|assertEq|assertTrue|while|each|break|continue|try|catch|fn|call|callOut|return|end|every|wait)\\b"
+      "match": "\\b(use|include|title|icon|let|watch|if|else|elif|repeat|audioTime|as|useCanvas|assertEq|assertTrue|while|each|break|continue|try|catch|struct|make|setField|fn|call|callOut|return|end|every|wait)\\b"
     },
     {
       "name": "keyword.operator.word.zunder",
@@ -70,11 +70,11 @@
     },
     {
       "name": "support.function.graphics.zunder",
-      "match": "\\b(canvas|rect|circle|imageCanvas|line|poly|clearCanvas|textCanvas|strokeRect|scene|fullScene|cube|sphere|floor|pointLight|setPos|moveObj|rotateObj|scaleObj|checkHit3D|setCamera|lookAt|removeObj|setColor3D|getPos3D|orbitCamera3D|burst)\\b"
+      "match": "\\b(canvas|rect|circle|imageCanvas|line|poly|clearCanvas|textCanvas|strokeRect|scene|fullScene|cube|sphere|floor|pointLight|setPos|moveObj|rotateObj|scaleObj|checkHit3D|setCamera|lookAt|removeObj|setColor3D|getPos3D|orbitCamera3D|burst|barChart|lineChart|pieChart|sparkline)\\b"
     },
     {
       "name": "support.function.data.zunder",
-      "match": "\\b(list|push|get|remove|len|clearList|sortList|reverseList|hasItem|dict|setKey|getKey|hasKey|charAt|slice|startsWith|indexOf|charCode|appendStr|splitStr|trimStr|toLower|toUpper|replaceStr|contains|joinStr)\\b"
+      "match": "\\b(list|push|get|remove|len|clearList|sortList|reverseList|hasItem|dict|setKey|getKey|hasKey|dbOpen|dbSet|dbGet|dbHas|dbDelete|dbKeys|dbClear|charAt|slice|startsWith|indexOf|charCode|appendStr|splitStr|trimStr|toLower|toUpper|replaceStr|contains|joinStr)\\b"
     },
     {
       "name": "support.function.math.zunder",
@@ -82,7 +82,7 @@
     },
     {
       "name": "support.function.system.zunder",
-      "match": "\\b(onKeyDown|onKeyUp|isKeyDown|onClick|onMove|onCanvasClick|onCanvasMove|beep|buzz|tone|stopAudio|sfxCoin|sfxHit|sfxJump|sfxPowerup|sfxWin|save|load|fetchJson|parseJson|toJson|copy|paste|compileZunder|openUrl|notify|time|readFile|writeFile|fileExists|openFileDialog|saveFileDialog|getArgs|execCmd|printLine|exitApp)\\b"
+      "match": "\\b(onKeyDown|onKeyUp|isKeyDown|onClick|onMove|onCanvasClick|onCanvasMove|beep|buzz|tone|stopAudio|sfxCoin|sfxHit|sfxJump|sfxPowerup|sfxWin|save|load|fetchJson|parseJson|toJson|copy|paste|compileZunder|openUrl|notify|time|readFile|writeFile|fileExists|openFileDialog|saveFileDialog|getArgs|execCmd|printLine|exitApp|setWindowSize|centerWindow|setFullscreen|setAlwaysOnTop|onFileDrop|gamepadConnected|gamepadAxis|gamepadButton|onGamepadButton)\\b"
     },
     {
       "name": "variable.other.zunder",

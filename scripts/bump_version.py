@@ -7,11 +7,12 @@ if len(sys.argv) != 2 or not re.fullmatch(r"v\d+\.\d+\.\d+-(alpha|beta)\.\d+", s
 
 tag = sys.argv[1]
 num = tag.split(".")[-1]
+minor = "2" if "-beta." in tag else "1"
 targets = [
     (Path("src/VERSION"), r"v\d+\.\d+\.\d+-(alpha|beta)\.\d+", tag),
     (Path("README.md"), r"`v\d+\.\d+\.\d+-(alpha|beta)\.\d+`", f"`{tag}`"),
     (Path("README.de_DE.md"), r"`v\d+\.\d+\.\d+-(alpha|beta)\.\d+`", f"`{tag}`"),
-    (Path("vscode-extension/package.json"), r'"version": "[^"]+"', f'"version": "0.1.{num}"'),
+    (Path("vscode-extension/package.json"), r'"version": "[^"]+"', f'"version": "0.{minor}.{num}"'),
 ]
 
 for path, pat, repl in targets:
