@@ -1,4 +1,6 @@
-## [Unveroeffentlicht]
+## [v1.0.0-beta.1] - 2026-12-21
+- **Erster oeffentlicher Beta-Meilenstein (`v1.0.0-beta.1`):** Nativer Zig-Compiler, 415 dokumentierte Befehle, Headless-Runtime-Shims, eigenstaendiger HTML-Bundle-Export und VS-Code-Erweiterung (`0.2.1`) verifiziert.
+- Native macOS-Vollbild-Unterstuetzung (`ZUNDER_FULLSCREEN=1` / `--fullscreen`) in `zunder-runtime` hinzugefuegt.
 - Plattformuebergreifenden taeglichen **6:00-Uhr**-GitHub-Auto-Updater (`zunder autoUpdate` / `-aU` ueber `scripts/auto_update.py`) mit automatischer Suche nach dem `Zunder`-Ordner auf dem gesamten Computer und Schutz vor ungesicherten lokalen Aenderungen hinzugefuegt.
 
 ## [v1.0.0-alpha.100] - 2026-12-21

@@ -1,4 +1,6 @@
-## [Unreleased]
+## [v1.0.0-beta.1] - 2026-12-21
+- **First Public Beta Milestone (`v1.0.0-beta.1`):** Verified native Zig compiler, 415 documented commands, headless runtime shims, standalone HTML bundle export, and VS Code extension (`0.2.1`).
+- Added native macOS fullscreen launch support (`ZUNDER_FULLSCREEN=1` / `--fullscreen`) in `zunder-runtime`.
 - Added cross-platform daily **6:00 AM** GitHub auto-updater (`zunder autoUpdate` / `-aU` via `scripts/auto_update.py`) with full-computer `Zunder` folder discovery and dirty-working-tree protection.
 
 ## [v1.0.0-alpha.100] - 2026-12-21
