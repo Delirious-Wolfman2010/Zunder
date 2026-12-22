@@ -47,3 +47,4 @@ window.decMode = "SCI";
 assert.equal(window.__ti84Eval("1234567", 0), 1.234567e6);
 
 console.log("ZG-1 firmware assertions passed.");
+process.exit(0);
